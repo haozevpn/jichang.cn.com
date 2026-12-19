@@ -1,0 +1,29 @@
+---
+slug: "clash-mi"
+name: "Clash Mi"
+title: "Clash Mi 官方下载、支持协议与安装配置教程"
+description: "Clash Mi 官方正版资源档案（v1.0.34.2003（2026-12-07 官方核验））：覆盖 Windows / macOS / Linux / Android / iOS 平台安装指南、支持协议（Shadowsocks/Trojan/VMess/VLESS/Hysteria2/TUIC/AnyTLS）、官方仓库安全校验与机场订阅配置教程。"
+verifiedAt: "2026-12-18"
+installSteps:
+  - "根据设备类型从官方 GitHub KaringX/clashmi Releases 获取安装包（Android 下载 arm64 APK，桌面下载对应安装包，iOS 需使用外区 App Store）。"
+  - "打开应用点击“添加配置”，直接粘贴机场提供的通用或 Clash 订阅网址完成初次拉取。"
+  - "在首页选择默认规则模式与延迟最优节点，Android 与 iOS 端授权本地虚拟 VPN 开关后即可连接。"
+  - "需要自定义规则或禁用系统代理冲突时，进入设置关闭不需要的后台并发接管选项。"
+faqItems:
+  - question: "Clash Mi 和已经停止主力开发的 Clash Meta for Android 是什么关系？"
+    answer: "Clash Mi 是由开源团队基于现代 Mihomo 内核重新设计推出的全平台一致客户端，兼容全桌面和手机，非常适合作为老版 Clash Meta for Android 的现代替代品。"
+  - question: "手机端开启 Clash Mi 会很耗电吗？"
+    answer: "相比后台频繁轮询测速的老版本客户端，在开启智能分流模式并关闭高频自动 ping 测速后，日常纯文字与社交通讯续航表现平稳；如遇个别国产安卓系统杀后台，需在系统电池设置中放行白名单。"
+---
+
+## 一、全平台一致体验的现代 Mihomo 客户端
+
+许多用户需要在 Windows 笔记本、Mac 台式机和 Android 手机之间切换工作。**Clash Mi** 的核心目标就是用同一套极简逻辑覆盖全平台：不再需要在桌面端学一套操作、到手机上又重学另一套完全不同的菜单。
+
+### 主要特点
+1. **底层紧跟 Mihomo 上游更新**：对 VLESS Reality、Hysteria2、AnyTLS 等较新协议保持及时同步，不易因为机场后端升级协议而报错“不支持的节点类型”。
+2. **克制清爽的交互面板**：界面去掉了大量复杂冗余的开发者统计图表，重点突出“订阅导入、节点测速、模式切换、开启连接”四项核心动作，降低新手配置误操作。
+
+## 二、安全下载提醒
+
+iOS 端获取必须确保是自行注册的外区 Apple ID 正版下载；Android 与桌面版本请务必直接访问 GitHub `KaringX/clashmi` 获取签发包，严防第三方修改包混入隐私采集代码。

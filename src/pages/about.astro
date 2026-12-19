@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="关于本站、编辑原则与透明评测方法论 | 机场索引"
+  description="了解机场索引的建立初衷、编辑独立原则、商业推广披露声明、客观算术评测口径及禁止虚构跑分准则。"
+  canonicalPath="/about/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '关于与评测方法' }]} />
+      <span class="badge-lime">编辑原则与评测方法论</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        关于机场索引与评测方法论
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        “发现优质连接，建立自己的网络选择标准。”——这是我们搭建本站的全部出发点。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory max-w-4xl space-y-8 prose-directory">
+      <div>
+        <h2>一、商业合作披露与独立底线</h2>
+        <p>
+          本站会通过官方渠道推广链接（一律在 HTML 层标注 <code>rel="sponsored noopener noreferrer"</code>）获取部分合作返佣以覆盖运维成本，且核心合作品牌（极连云、光年梯、快狸、大佬云、速界、瞬云、环球梯、神行加速）在首页重点推荐区拥有固定推荐位次。
+        </p>
+        <p>
+          但我们严格恪守三条底线：<strong>第一，绝不将已确认跑路（如奈云）或同主体高危预警（如隐云）机场保留在正常推荐排序中；第二，客观排行榜严格依据套餐价格、标称配额与每 GB 算术成本动态排序，任何商业合作不能修改数学计算结果；第三，绝对不在未运行跨省长期代理探针时伪造“实测速率”或“9.9 分综合评分”。</strong>
+        </p>
+      </div>
+
+      <div>
+        <h2>二、资料核验与日期更新纪律</h2>
+        <p>
+          全站机场套餐数据（<code>data/plans.json</code>）、优惠码（<code>data/coupons.json</code>）与客户端维护状态（<code>data/clients.json</code>）实行统一结构化管理，只在价格、规则、可用状态或文章技术步骤发生实质性改变时才更新 <code>dateModified</code> 与页面变更记录，绝不通过机械刷新发布日期制造“虚假新鲜度”。
+        </p>
+      </div>
+
+      <div>
+        <h2>三、联络、勘误与风险反馈</h2>
+        <p>
+          如发现任意收录机场出现跑路、官网域名失效、套餐下架或客户端开源仓库迁移情况，欢迎致信 <code class="font-mono-num">ops@jichang.cn.com</code> 提交核验线索。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

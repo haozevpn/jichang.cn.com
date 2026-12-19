@@ -1,0 +1,25 @@
+---
+slug: "surge"
+name: "Surge"
+title: "Surge 官方下载、支持协议与安装配置教程"
+description: "Surge 官方正版资源档案（官网 & App Store 商业最新分支）：覆盖 macOS / iOS / iPadOS / tvOS 平台安装指南、支持协议（Shadowsocks/Trojan/VMess/Hysteria2/TUIC/Snell/WireGuard）、官方仓库安全校验与机场订阅配置教程。"
+verifiedAt: "2026-12-18"
+installSteps:
+  - "从官网 nssurge.com 或对应地区 App Store 获取正版授权（iOS 与 macOS 按官方授权版本区分）。"
+  - "导入机场针对 Surge 优化的标准托管配置或手动配置外部节点组引用。"
+  - "macOS 用户可在顶部状态栏菜单根据场景一键切换“设置为系统代理”或“增强模式（接管全部底层数据包）”。"
+  - "利用内置的 Dashboard 实时抓包请求检查器排查特定域名的延迟与握手状态。"
+faqItems:
+  - question: "Surge 价格显著高于其他软件，它的核心不可替代性在哪里？"
+    answer: "Surge 本质上是一套极其稳健的企业级网络开发调试与代理综合网关：它提供了精准的真实 RTT 延迟评估、macOS 网关模式（让局域网内其他苹果设备无需装客户端即可共享分流）、Ponte 组网及无与伦比的长时间挂机稳定性，适合高频跨境工作站与开发者。"
+  - question: "网上传播的所谓 macOS Surge 注入破解版能用吗？"
+    answer: "绝对禁止使用任何注入破解版！一方面代理客户端掌握着本机全部 HTTPS 请求与核心密码链路，注入篡改代码的程序极易埋入后门；另一方面正版授权校验非常严格，改包极易导致断流与系统不稳定。"
+---
+
+## 一、专业网络工程师与高标准桌面端的选择
+
+如果把一般代理工具看作消费级播放器，那么 **Surge** 就是苹果生态中的网络示波器与专业路由网关。在跨国研发、远程会议与外贸高稳定场景中，很多团队会配合 **[花云](/airport/huayun/)**、**[极连云](/airport/jilianyun/)** 等企业/高稳专线使用 Surge。
+
+### 关键工程能力
+1. **真实连接测速（True RTT Benchmark）**：不同于简易软件只看单次响应，Surge 能够反映从 DNS 解析到 TLS 握手完成的全流程真实延迟，帮你精准识别哪些节点在“虚高假快”。
+2. **Mac 网关模式（Gateway Mode）**：让一台常亮供电的 Mac Mini 或 Mac Studio 充当家庭或小型办公室旁路由，同局域网的 Apple TV、游戏机甚至手机只需改网关 IP 即可共享分流。

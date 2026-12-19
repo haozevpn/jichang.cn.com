@@ -1,0 +1,23 @@
+---
+slug: "hiddify"
+name: "Hiddify (Hiddify-app)"
+title: "Hiddify (Hiddify-app) 官方下载、支持协议与安装配置教程"
+description: "Hiddify (Hiddify-app) 官方正版资源档案（v5.9.15（2026-11-19 官方核验））：覆盖 Windows / macOS / Linux / Android / iOS 平台安装指南、支持协议（VLESS/VMess/Trojan/Shadowsocks/Hysteria2/TUIC/SSH/WireGuard）、官方仓库安全校验与机场订阅配置教程。"
+verifiedAt: "2026-12-18"
+installSteps:
+  - "从官方项目页 github.com/hiddify/hiddify-app/releases 下载匹配 Windows/macOS/Android/Linux 的最新版（iOS 需外区 App Store）。"
+  - "首次进入软件语言支持简体中文，点击主界面大号“+ 新配置文件”。"
+  - "直接粘贴机场提供的通用订阅地址、Clash YAML 链接或 sing-box 链接均可一键识别加载。"
+  - "点击中心大圆形开关建立连接，可在“代理”页签直观查看各区域延迟测试结果。"
+faqItems:
+  - question: "为什么很多刚入门多协议机场的新手被推荐用 Hiddify？"
+    answer: "因为 Hiddify 底层集成了最新的 sing-box 核心，能完美跑通 Hysteria2/AnyTLS 等新协议，同时在前端自动做了订阅格式解析——这意味着你不需要研究什么是 Clash 配置、什么是 sing-box JSON，直接复制机场订阅通常就能一次连接成功。"
+---
+
+## 一、全平台无缝识别订阅的新生代客户端
+
+基于 Flutter 与 sing-box 打造的 **Hiddify** 在界面简洁度与多格式兼容性之间做到了极好平衡。无论你订阅的是以老牌 Shadowsocks/Trojan 为主的 IEPL 专线机场，还是采用 Hysteria2/AnyTLS 的新兴混合架构（如 Lumina），Hiddify 都能原生解析并高效驱动。
+
+### 日常配置注意事项
+- 软件内提供了“自动 / 系统代理 / 仅服务 / VPN (TUN)”等多种模式，日常桌面浏览保持在“系统代理”，需要命令行全接管时切换到“VPN (TUN)”模式（需管理员权限）。
+- 从官方 GitHub Releases 下载时注意仔细核对域名拼写，避开高仿付费山寨域名。

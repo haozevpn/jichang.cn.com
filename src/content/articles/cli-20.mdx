@@ -1,0 +1,148 @@
+---
+id: "cli-20"
+title: "NekoBox / NekoRay 使用须知：分支维护现状辨别与 Android 版实操"
+description: "深度解析 NekoBox 与 NekoRay 的最新分支维护现状与防假冒安全提醒：区分仍在活跃维护的 Android 端 NekoBoxForAndroid 与已归档的 PC 原主仓，并提供 Android 版订阅导入、sing-box 路由配置及常见替换方案。"
+cluster: "clients"
+primaryKeyword: "NekoBox使用教程"
+secondaryKeywords:
+  - "NekoRay还能用吗"
+  - "NekoBox Android教程"
+  - "NekoBox自定义路由"
+  - "NekoRay替代方案"
+searchIntent: "informational"
+directAnswer: "使用 NekoBox / NekoRay 前必须先明确其分支分化现状：Android 端的 MatsuriDayo/NekoBoxForAndroid 依然具备极强协议兼容性（含 Hysteria2、TUIC、NaïveProxy 插件式支持）且适合技术向安卓用户；但原 PC 端 NekoRay 主仓库早已停止官方维护并归档，目前存在多个社区接棒分支，普通 Windows/macOS/Linux 用户若无辨别代码仓库能力，强烈建议直接改用活跃维护的 v2rayN、Clash Verge Rev 或 Hiddify，切勿从搜索引擎下载不明“魔改复活版”。"
+applicableConditions: "适用于计划在 Android 手机使用 NekoBox 处理冷门协议节点的技术用户，或曾经使用 PC 端 NekoRay、现需安全迁移替代工具的桌面端用户。"
+relatedProviders:
+  - "lumina"
+  - "shenxingjiasu"
+  - "jilianyun"
+relatedClients:
+  - "nekobox"
+  - "sing-box"
+  - "v2rayng"
+  - "flclash"
+  - "v2rayn"
+relatedTools:
+  - "latency-logger"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-20/"
+faqItems:
+  - question: "PC 端原版 NekoRay 停止更新后还能继续用吗？有没有安全隐患？"
+    answer: "虽然老版本本地可执行文件短时间内还能连上 SS 或 VMess 等旧协议，但因为底层 sing-box 与 Xray 内核不再跟随上游修复安全漏洞，且无法支持如 AnyTLS、新版 Reality 等现代传输协议，长期使用既不安全也容易出现握手失败。此外网传诸多不开源的“NekoRay 2026 更新版”风险极大，桌面端迁移到正在高频更新的 v2rayN 或 Clash Verge Rev 才是最稳妥的选择。"
+  - question: "Android 端 NekoBox 与 v2rayNG 最核心的差异是什么？"
+    answer: "v2rayNG 偏向极简轻量化，核心以 Xray-core 生态为主；而 NekoBox for Android 底层基于 sing-box 构建，除全面覆盖 Hysteria2、TUIC、VLESS、Trojan 外，还支持通过扩展插件运行 NaïveProxy、Mieru 等冷门高抗审查协议，并且允许用户直接编辑与导入原始 sing-box 路由/出站 JSON，定制上限极高。"
+  - question: "在 NekoBox 里导入 Clash 订阅后，为什么节点测速全是超时或无法切换策略组？"
+    answer: "NekoBox 对 Clash 订阅是提取其中单个节点配置导入分组，不会原生加载 Clash 规则引擎（rules 与 proxy-groups）。同时请核实你在配置设置里是否勾选了匹配该协议类型的核心参数，以及本地设备时间是否保持精确同步。"
+sources:
+  - label: "MatsuriDayo/NekoBoxForAndroid 官方 GitHub"
+    url: "https://github.com/MatsuriDayo/NekoBoxForAndroid"
+    note: "确认 Android 版分支架构、插件机制及发行版本"
+  - label: "机场索引 客户端风险档案"
+    url: "/download/#nekobox"
+    note: "查阅 NekoRay 原仓归档警告与维护分化说明"
+  - label: "SagerNet/sing-box 文档"
+    url: "https://sing-box.sagernet.org/"
+    note: "NekoBox 底层通用核心路由 JSON 规范参考"
+---
+
+## 一、必须先看清的现状：NekoBox 与 NekoRay 的分支分化与安全警告
+
+在很多过时的旧教程中，“NekoRay + NekoBox”常被并列推荐为全平台通用神器。但随着开源生态的迭代，如果你在搜索并准备下载它们，**第一件事不是找安装包，而是看清两者截然不同的维护状态**（参见本站 [客户端维护状态总表](/download/#nekobox)）：
+
+1. **PC 端（Windows / Linux）原 NekoRay 主仓已归档停更**：
+   原开发者 MatsuriDayo 早已宣布停止维护 PC 端 NekoRay 仓库，并将项目归档（Archived）。虽然 GitHub 上衍生出了如 `Mahdi-zarei/nekoray` 等少数社区接棒 Fork，但对于不具备代码审计能力、也无法持续验证编译来源（GitHub Actions Build Provenance）的普通用户而言，贸然从非原生渠道安装社区接棒版或百度搜出来的“汉化复活打包版”，面临极高的内核版本分裂或木马投毒风险。
+   - **桌面端迁移明确建议**：原 Windows/Linux NekoRay 用户，若偏好类似的多内核多协议调度手感，直接无缝迁移到 **正在极高频率维护的 [v2rayN 跨平台版](/articles/cli-16/)** 或 **[Hiddify](/articles/cli-19/)**，或者转投 Mihomo 生态的 **[Clash Verge Rev](/articles/cli-01/)**。
+2. **Android 端 `NekoBoxForAndroid` 依然可用且特色鲜明**：
+   由 `MatsuriDayo/NekoBoxForAndroid` 维护的安卓版是目前极客玩家的重要备用选择，它以 **sing-box** 为底座，具备插件式冷门协议加载能力和透明的 JSON 编辑入口。
+
+---
+
+## 二、Android 端 NekoBox 正版下载与校验
+
+仅从唯一官方仓库下载 Android APK：`https://github.com/MatsuriDayo/NekoBoxForAndroid/releases`。
+
+选择标准如下：
+- 常规主流安卓手机：选择 **`NB4A-x.x.x-arm64-v8a.apk`**
+- 旧款 32 位安卓或电视盒子：选择 **`NB4A-x.x.x-armeabi-v7a.apk`**
+
+下载后通过终端比对官方发布的校验值（完整安全校验方法见 [防假冒哈希核验教程](/articles/cli-23/)）：
+
+```bash
+# 使用 sha256sum 核对安卓 APK 完整性
+sha256sum NB4A-*-arm64-v8a.apk
+```
+
+> **提示**：如果你只是使用市面上主流的 IEPL/IPLC 专线（Trojan / Shadowsocks / VLESS），并且追求极简省电或与桌面 Clash 同步，其实 [v2rayNG](/articles/cli-17/) 或 [FlClash](/articles/cli-07/) 上手门槛比 NekoBox 更低；仅当你的机场或自建节点明确依赖 Hysteria2、TUIC、NaïveProxy 插件或需要深度手动覆盖 sing-box JSON 路由时，NekoBox 才会发挥独有价值。
+
+---
+
+## 三、Android 版 NekoBox 实操配置全流程
+
+### 1. 添加机场订阅与自动分组
+1. 打开 NekoBox，点击右上角菜单（或切换进入左侧边栏 **`分组（Groups）`**）。
+2. 点击右上角 **`+`** 新建一个分组：
+   - **分组名称**：填写机场名称（例如“Lumina”或“极连云”）。
+   - **分组类型**：选择 **`订阅（Subscription）`**。
+   - **订阅链接**：粘贴机场后台提供的通用 Base64 订阅链接或 sing-box/Clash 节点链接。
+   - 开启 **“自动更新”**（建议设置间隔为 1440 分钟即每天一次），保存后点击该分组卡片右上角的 **更新图标** 即可拉取全部节点。
+
+### 2. 配置路由与防止国内应用卡顿
+默认情况下如果全流量都走海外出口，国内软件的打开速度会明显下降且消耗大量配额。请进入左侧边栏 **`设置（Settings）` → `路由设置（Route Settings）`**：
+- **绕过局域网（Bypass LAN）**：务必勾选开启。
+- **绕过中国大陆（Bypass China）** 或规则资产选 **`geosite:cn` 与 `geoip:cn`**：开启后国内常用网站与应用请求会直接走本地运营商网络。
+- **DNS 模式优化**：在 **`DNS 设置`** 中，远程 DNS 可配置可信加密 DNS（如 `https://1.1.1.1/dns-query` 或 `tls://8.8.8.8`），直连 DNS 设为国内公共 DNS（如 `223.5.5.5` 或 `https://dns.alidns.com/dns-query`），勾选 **“启用 FakeDNS”**（即 sing-box FakeIP 机制，能显著降低初次网页解析延迟并隔离本地 DNS 污染）。
+
+### 3. 设置分应用代理（Per-App Proxy）
+在 `设置 -> VPN 设置 -> 分应用代理` 中勾选开启：
+- 选择 **“绕过模式（Bypass）”**，并将微信、支付宝、网银 App、国内视频和导航软件勾选出来。这样即便规则集出现个别域名遗漏，国内软件的联网请求依然 100% 走物理直连。
+
+---
+
+## 四、高阶玩法：在 NekoBox 中使用自定义 Outbound / 路由 JSON
+
+NekoBox 之所以受高级玩家喜爱，是因为它允许在不编译内核的前提下注入原生的 `sing-box` JSON 规则覆盖。假设你希望强制将某些冷门开发服务或特定 AI 域名固定路由至代理，或屏蔽某些统计域名，可在 **`设置 -> 路由设置 -> 自定义路由规则`**（或导出配置文件手动编辑后通过 **`+ -> 手动输入 -> 自定义配置`**）加入如下标准片段：
+
+```json
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "openai.com",
+        "chatgpt.com",
+        "claude.ai",
+        "anthropic.com"
+      ],
+      "outbound": "proxy"
+    },
+    {
+      "domain_suffix": [
+        "doubleclick.net",
+        "googlesyndication.com"
+      ],
+      "outbound": "block"
+    },
+    {
+      "ip_cidr": [
+        "192.168.0.0/16",
+        "10.0.0.0/8"
+      ],
+      "outbound": "direct"
+    }
+  ]
+}
+```
+
+此外，如果你需要在 Android 上通过 NekoBox 连接诸如 `NaïveProxy` 等需要独立外部核心支撑的冷门节点协议，可在 GitHub 同一作者发布的官方插件库确认并安装对应的独立 Plugin APK，安装后 NekoBox 会自动识别并调用，切勿随便下载不知来源的第三方插件 APK。
+
+---
+
+## 五、总结：不同用户该如何抉择？
+
+为了避免在已停更的软件分支上浪费时间排障，建议按照当前设备场景做清晰切分：
+- **Windows / macOS / Linux 桌面用户**：全面告别旧版 NekoRay，根据喜好迁移至 [v2rayN](/articles/cli-16/)（多协议极客体验）或 [Clash Verge Rev](/articles/cli-01/)（Clash 规则集体验）。
+- **Android 主力日常用户**：普通用户首选 [FlClash](/articles/cli-07/) 或 [v2rayNG](/articles/cli-17/)；仅在需要 NaïveProxy 插件或深度手动编排 sing-box JSON 时，认准官方 **`MatsuriDayo/NekoBoxForAndroid`** 使用。
+- **跨五端统一体验需求**：直接选用基于同一套 sing-box 引擎但维护活跃度极高的 [Hiddify](/articles/cli-19/)。

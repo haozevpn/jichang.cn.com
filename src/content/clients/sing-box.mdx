@@ -1,0 +1,22 @@
+---
+slug: "sing-box"
+name: "sing-box"
+title: "sing-box 官方下载、支持协议与安装配置教程"
+description: "sing-box 官方正版资源档案（v1.14.10（2026-12-18 官方核验））：覆盖 Windows / macOS / Linux / iOS / Android / tvOS / OpenWrt 平台安装指南、支持协议（VLESS/VMess/Trojan/Shadowsocks/Hysteria2/TUIC/ShadowTLS/WireGuard/AnyTLS）、官方仓库安全校验与机场订阅配置教程。"
+verifiedAt: "2026-12-18"
+installSteps:
+  - "从官方 SagerNet/sing-box Releases 获取对应系统核心或下载官方图形应用（苹果系统在 App Store 搜索 SFI/SFM，安卓选 SFA）。"
+  - "由于标准 sing-box 核心直接接收 JSON 格式配置，如果机场后台原生提供了 sing-box 订阅链接，请直接导入该链接。"
+  - "如果机场仅提供传统 Clash YAML 链接，请使用官方支持的转换工具在本地安全转换或改用内置 sing-box 的 Hiddify / Clash Mi。"
+  - "通过核心内置面板或日志检查模块核对入站 TUN 与出站规则是否正常握手。"
+faqItems:
+  - question: "sing-box 和 Mihomo（Clash.Meta）现在有什么区别？普通用户选哪个？"
+    answer: "两者均属于 2026 年最顶尖的新一代全协议开源代理平台。Clash/Mihomo 在中文圈内的机场原生订阅直接支持度接近 100%，入手最省心；而 sing-box 的配置文件结构极其现代统一，对部分超前传输协议及 OpenWrt 新式 HomeProxy 的性能和内存控制尤为出色。"
+---
+
+## 一、新一代全协议统一平台引擎
+
+**sing-box** 由知名开发者主导打造，定位为面向未来的通用代理核心平台。它从零用现代工程结构重新统一了几乎所有加密代理协议（VLESS、Trojan、Shadowsocks、Hysteria2、TUIC、ShadowTLS、AnyTLS、WireGuard），在内存效率、连接池调度与系统底层对接（如 iOS Network Extension 与 OpenWrt tun）方面极受推崇。
+
+### 适用边界提示
+对于初次配置的新手而言，由于国内大多数机场面板默认优先输出 Clash YAML 或通用 Base64 链接，若机场后台尚未直接提供 `sing-box JSON` 订阅导出按钮，推荐使用基于 sing-box 内核但原生支持直接导入 Clash 链接的图形软件（例如 **[Hiddify](/clients/hiddify/)** 或 **[v2rayN](/clients/v2rayn/)**）作为桥梁。

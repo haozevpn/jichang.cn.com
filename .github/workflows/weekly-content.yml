@@ -1,0 +1,184 @@
+name: Weekly Content & Data Verification
+
+# 北京时间每周一上午 09:00 = UTC 每周一 01:00
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '仅执行校验与演练，不写入文件变更'
+        required: false
+        default: false
+        type: boolean
+      offline:
+        description: '跳过 GitHub Releases 等外网实时查询'
+        required: false
+        default: false
+        type: boolean
+      submit_indexnow_after_deploy:
+        description: '仅在确认生产构建已发布后，向 IndexNow 提交真实变更 URL'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-content-automation
+  cancel-in-progress: false
+
+jobs:
+  weekly-verify-and-update:
+    name: 每周数据核验、内容复核与周报 PR 生成
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: production
+      # 仅通过 GitHub Secrets / Variables 传递密钥与模型配置，严禁在代码或 YAML 中硬编码模型名或 API Key
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+      OPENAI_MODEL: ${{ secrets.OPENAI_MODEL || vars.OPENAI_MODEL }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || vars.GEMINI_MODEL }}
+      AI_DAILY_BUDGET_USD: ${{ vars.AI_DAILY_BUDGET_USD || '5.00' }}
+      AI_MAX_CONCURRENCY: ${{ vars.AI_MAX_CONCURRENCY || '2' }}
+      BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+      GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    steps:
+      - name: 检出仓库代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: 配置 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: 安装确定性依赖 (npm ci)
+        run: npm ci
+
+      - name: 1. TypeScript 静态类型检查
+        run: npx tsc --noEmit
+
+      - name: 2. 核验 47 家机场源数据与风险隔离
+        run: npx tsx scripts/verify-providers.ts
+
+      - name: 3. 核验套餐价格、每 GB 成本与历史异动
+        run: npx tsx scripts/verify-pricing.ts
+
+      - name: 4. 核验优惠码与在营关联状态
+        run: npx tsx scripts/check-coupons.ts
+
+      - name: 5. 核验 16 款客户端官方入口与 GitHub Releases 版本
+        run: |
+          if [ "${{ inputs.offline }}" = "true" ]; then
+            npx tsx scripts/check-client-versions.ts --offline
+          else
+            npx tsx scripts/check-client-versions.ts
+          fi
+
+      - name: 6. 核验测速基准结构完整性（严禁虚假跑分）
+        run: npx tsx scripts/import-benchmarks.ts
+
+      - name: 7. 校验任务库与内容集合一致性
+        run: npx tsx scripts/validate-content.ts
+
+      - name: 8. 站内主题/关键词/正文查重
+        run: npx tsx scripts/check-duplicates.ts
+
+      - name: 9. 执行每周自动化运营调度（复核旧文<=20、研究缺口<=8、无实质变化不改时间戳）
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ "${{ inputs.offline }}" = "true" ]; then
+            ARGS="$ARGS --offline"
+          fi
+          npx tsx scripts/weekly-update.ts $ARGS
+
+      - name: 10. 站内链接与 SEO 静态审计
+        run: |
+          npx tsx scripts/check-links.ts
+          npx tsx scripts/seo-audit.ts
+
+      - name: 11. 生成图文周报 (reports/weekly-report-latest.md)
+        run: npx tsx scripts/weekly-report.ts
+
+      - name: 12. 上传周报与变更清单产物
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weekly-reports
+          path: |
+            reports/weekly-report-latest.md
+            reports/weekly-changes-latest.json
+          retention-days: 30
+
+      - name: 13. 自动创建审核 Pull Request
+        if: inputs.dry_run != true
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "chore(weekly): 每周自动核验与内容更新周报"
+          title: "chore(weekly): JICHANG INDEX 每周自动核验与更新审核 PR"
+          body: |
+            本 PR 由 `.github/workflows/weekly-content.yml` 按北京时间每周一上午 09:00 (`0 1 * * 1` UTC) 自动生成。
+
+            ### 执行清单
+            - 已完成 47 家机场源数据、194 档套餐、优惠码及 16 款客户端官方入口核验
+            - 已完成任务库一致性与站内 N-gram 查重检查
+            - 已执行旧文章复核（周上限 20 篇）与独立价值缺口选题分析（周上限 8 篇）
+            - 严格遵守：**无实质内容变化绝不机械修改 `updatedAt` / `dateModified` / `lastmod`**
+            - 详细检查汇总请审阅 `reports/weekly-report-latest.md`
+
+            > 合并 PR 并确认 Cloudflare Pages 生产构建发布成功后，请触发 IndexNow 步骤推送真实变更 URL（严禁对普通文章调用 Google Indexing API）。
+          branch: automation/weekly-update
+          delete-branch: true
+          labels: |
+            automation
+            weekly-update
+
+  # ============================================================================
+  # 生产构建发布后的 IndexNow 推送步骤说明：
+  # 1. Cloudflare Pages 构建命令（npm run build）绝不允许调用 AI 或外部科研 API。
+  # 2. IndexNow 仅应在 PR 合并且 Cloudflare Pages 生产站点完成发布后触发，且仅提交真实发生变更的 URL。
+  # 3. 严禁使用 Google Indexing API 提交普通博客文章或机场页面（该 API 仅允许 JobPosting / BroadcastEvent）。
+  # ============================================================================
+  indexnow-after-production-deploy:
+    name: 生产发布后向 IndexNow 提交真实变更 URL
+    needs: weekly-verify-and-update
+    if: always() && (github.event_name == 'workflow_dispatch' || needs.weekly-verify-and-update.result == 'success')
+    runs-on: ubuntu-latest
+    env:
+      INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+      INDEXNOW_HOST: ${{ vars.INDEXNOW_HOST || 'jichang.cn.com' }}
+      INDEXNOW_KEY_LOCATION: ${{ vars.INDEXNOW_KEY_LOCATION || 'https://jichang.cn.com/jichangcncom2026indexnowkey8848.txt' }}
+    steps:
+      - name: 检出最新主分支代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: 配置 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: 安装依赖 (npm ci)
+        run: npm ci
+
+      - name: 向 IndexNow 提交真实变更 URL（未确认生产发布时默认 --dry-run）
+        run: |
+          if [ "${{ inputs.submit_indexnow_after_deploy }}" = "true" ] && [ -n "${INDEXNOW_KEY}" ]; then
+            npx tsx scripts/indexnow.ts --git-diff
+          else
+            echo "当前未收到生产发布确认 (submit_indexnow_after_deploy=true) 或未配置 INDEXNOW_KEY，执行只读演练 (--dry-run)："
+            npx tsx scripts/indexnow.ts --git-diff --dry-run
+          fi

@@ -1,0 +1,299 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import ArticleToc from '../../components/article/ArticleToc';
+import CopyBadge from '../../components/common/CopyBadge';
+import { getProviderBySlug, getClientBySlug, allArticleTasks } from '../../utils/data';
+import { TOOLS_CATALOG } from '../../utils/tools-catalog';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((entry) => ({
+    params: { id: entry.data.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content, headings } = await render(entry);
+
+const clusterPillarMap: Record<string, { label: string; href: string }> = {
+  recommendations: { label: '梯子推荐', href: '/ladder/' },
+  reviews: { label: '机场大全', href: '/airport/' },
+  clients: { label: '客户端下载', href: '/download/' },
+  wiki: { label: '线路百科', href: '/wiki/' },
+  faq: { label: '常见问题', href: '/faq/' },
+  'digital-life': { label: 'AI工具与资源', href: '/ai/' },
+};
+const pillar = clusterPillarMap[data.cluster] || { label: '文章目录', href: '/articles/' };
+
+const relProviders = data.relatedProviders
+  .map((slug) => getProviderBySlug(slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p))
+  .filter((p) => p.riskStatus === 'active');
+
+const relClients = data.relatedClients
+  .map((slug) => getClientBySlug(slug))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c));
+
+const relTools = data.relatedTools
+  .map((slug) => TOOLS_CATALOG.find((t) => t.slug === slug))
+  .filter((t): t is NonNullable<typeof t> => Boolean(t));
+
+const relatedArticles = allArticleTasks
+  .filter((a) => a.cluster === data.cluster && a.id !== data.id)
+  .slice(0, 6);
+
+const schemas: Array<Record<string, unknown>> = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: data.title,
+    description: data.description,
+    keywords: [data.primaryKeyword, ...data.secondaryKeywords].join(', '),
+    datePublished: data.publishedAt,
+    dateModified: data.updatedAt,
+    inLanguage: 'zh-CN',
+    author: {
+      '@type': 'Organization',
+      name: '机场索引技术编辑部',
+      url: 'https://jichang.cn.com/about/',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: '机场索引',
+      url: 'https://jichang.cn.com/',
+    },
+    mainEntityOfPage: `https://jichang.cn.com/articles/${data.id}/`,
+  },
+];
+
+if (data.faqItems.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: data.faqItems.map((q) => ({
+      '@type': 'Question',
+      name: q.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: q.answer,
+      },
+    })),
+  });
+}
+---
+
+<BaseLayout
+  title={`${data.title} | 机场索引`}
+  description={data.description}
+  canonicalPath={`/articles/${data.id}/`}
+  ogType="article"
+  showReadingProgress={true}
+  structuredData={schemas}
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-8 sm:py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: pillar.label, href: pillar.href }, { label: data.primaryKeyword }]} />
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="badge-lime">{pillar.label}</span>
+        <span class="badge-emerald">主词：{data.primaryKeyword}</span>
+        <span class="font-mono-num text-[var(--text-muted)]">更新：{data.updatedAt}</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-4xl font-black text-[var(--text-primary)] leading-tight max-w-4xl">
+        {data.title}
+      </h1>
+
+      <!-- GEO / AEO 编辑摘要与直接核心答案 -->
+      <div class="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 max-w-4xl space-y-2 shadow-[var(--shadow-sm)]">
+        <div class="text-xs font-extrabold tracking-wider text-[var(--accent-primary)]">
+          核心结论直答
+        </div>
+        <p class="text-sm sm:text-base font-medium text-[var(--text-primary)] leading-relaxed">
+          {data.directAnswer}
+        </p>
+        {data.applicableConditions && (
+          <p class="text-xs text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">
+            <strong>适用前提条件：</strong>{data.applicableConditions}
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- 主阅读区：移动端目录置顶，桌面端中央正文 + 右侧粘性目录 -->
+  <section class="py-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="container-directory">
+      <div class="mb-6 lg:hidden">
+        <ArticleToc headings={headings} client:visible />
+      </div>
+
+      <div class="grid gap-10 lg:grid-cols-12 items-start">
+        <article id="article-prose-root" class="lg:col-span-8 prose-directory">
+          <Content />
+
+          <!-- 参考资料来源 -->
+          {data.sources.length > 0 && (
+            <div class="mt-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 text-xs space-y-2">
+              <h2 class="text-sm font-black m-0 border-0 pb-1">参考资料与核验依据</h2>
+              <ul class="list-disc pl-5 m-0 space-y-1">
+                {data.sources.map((src) => (
+                  <li>
+                    {src.url ? (
+                      <a href={src.url} target="_blank" rel="noopener noreferrer" class="text-[var(--accent-primary)] underline">
+                        {src.label}
+                      </a>
+                    ) : (
+                      <span>{src.label}</span>
+                    )}
+                    {src.note && <span class="text-[var(--text-muted)]">（{src.note}）</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <!-- 文章级 FAQ -->
+          {data.faqItems.length > 0 && (
+            <div class="mt-10 space-y-4">
+              <h2 class="text-xl font-black">延伸常见问题解答</h2>
+              <div class="space-y-3">
+                {data.faqItems.map((faq) => (
+                  <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+                    <h3 class="text-sm font-extrabold m-0">{faq.question}</h3>
+                    <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-1.5 mb-0">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </article>
+
+        <!-- 桌面端右侧栏：目录 + 相关数据库卡片 -->
+        <aside class="hidden lg:block lg:col-span-4 sticky top-6 space-y-5">
+          <ArticleToc headings={headings} client:visible />
+
+          {relProviders.length > 0 && (
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 space-y-3">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-[var(--text-primary)]">关联机场参考</h2>
+              <div class="space-y-2.5 text-xs">
+                {relProviders.map((p) => (
+                  <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <a href={`/airport/${p.slug}/`} class="font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
+                        {p.name}
+                      </a>
+                      <span class="font-mono-num text-[var(--accent-primary)] font-bold">
+                        {p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}/月起` : ''}
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-[var(--text-muted)] line-clamp-1">{p.lineType}</p>
+                    {p.couponCode && <CopyBadge value={p.couponCode} compact variant="lime" client:visible />}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {relClients.length > 0 && (
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 space-y-2">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-[var(--text-primary)]">相关官方客户端</h2>
+              <ul class="space-y-1.5 text-xs list-none p-0 m-0">
+                {relClients.map((c) => (
+                  <li>
+                    <a href={`/clients/${c.slug}/`} class="font-semibold text-[var(--accent-primary)] hover:underline">
+                      {c.name} ({c.platforms.slice(0, 3).join('/')}) →
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {relTools.length > 0 && (
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 space-y-2">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-[var(--text-primary)]">配套计算工具</h2>
+              <ul class="space-y-1.5 text-xs list-none p-0 m-0">
+                {relTools.map((t) => (
+                  <li>
+                    <a href={`/tools/${t.slug}/`} class="font-semibold text-[var(--accent-primary)] hover:underline">
+                      {t.name} →
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 相关推荐文章 -->
+  <section class="py-10">
+    <div class="container-directory space-y-4">
+      <h2 class="text-xl font-black">同专题延伸阅读</h2>
+      <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        {relatedArticles.map((art) => (
+          <a href={art.canonicalUrl} class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)] no-underline block">
+            <span class="text-[11px] font-bold text-[var(--accent-primary)]">{art.primaryKeyword}</span>
+            <h3 class="mt-1 text-sm font-extrabold text-[var(--text-primary)] line-clamp-2">{art.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 图片灯箱原生 Dialog（支持点击文内配图放大） -->
+  <dialog id="article-img-lightbox" closedby="any" aria-label="图片放大预览" class="m-auto max-w-[92vw] max-h-[90dvh] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 shadow-2xl">
+    <div class="flex justify-end mb-2">
+      <form method="dialog">
+        <button type="submit" class="btn-outline text-xs py-1 px-3 min-h-[30px]">关闭预览 (Esc)</button>
+      </form>
+    </div>
+    <img id="article-img-lightbox-target" src="" alt="" class="max-w-full max-h-[78dvh] rounded-lg object-contain" />
+  </dialog>
+
+  <script is:inline>
+    // 自动为文章代码块添加一键复制按钮 & 为图片添加放大预览
+    (function () {
+      var root = document.getElementById('article-prose-root');
+      if (!root) return;
+
+      root.querySelectorAll('pre').forEach(function (pre) {
+        if (pre.dataset.enhanced) return;
+        pre.dataset.enhanced = '1';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = '复制代码';
+        btn.className = 'absolute top-2 right-2 rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-bold text-[var(--text-primary)] cursor-pointer hover:border-[var(--accent-primary)]';
+        btn.addEventListener('click', function () {
+          var code = pre.querySelector('code');
+          var txt = code ? code.innerText : pre.innerText;
+          navigator.clipboard && navigator.clipboard.writeText(txt).then(function () {
+            btn.textContent = '已复制';
+            setTimeout(function () { btn.textContent = '复制代码'; }, 1600);
+          });
+        });
+        pre.appendChild(btn);
+      });
+
+      var dlg = document.getElementById('article-img-lightbox');
+      var target = document.getElementById('article-img-lightbox-target');
+      if (dlg && target) {
+        root.querySelectorAll('img').forEach(function (img) {
+          img.style.cursor = 'zoom-in';
+          img.addEventListener('click', function () {
+            target.src = img.src;
+            target.alt = img.alt || '技术配图放大预览';
+            dlg.showModal();
+          });
+        });
+      }
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,59 @@
+---
+id: "faq-06"
+title: "v2rayN 打开系统代理后浏览器依然无法科学上网或局部软件不走代理"
+description: "v2rayN 点击启动并设为系统代理后浏览器仍然打不开海外网站，原因主要集中于：1）电脑同时存在其他修改系统代理的软件或 Chrome 扩展（如 SwitchyOmega 冲突）把端口抢走；2）内核压缩包缺失（下载了无核心精简包未包含 Xray/sing-box 核心）；3）非浏览器命令行工具或桌面"
+cluster: "faq"
+primaryKeyword: "v2rayN连接失败怎么办"
+secondaryKeywords:
+  - "v2rayN连接失败怎么办"
+  - "机场常见问题及长尾词"
+searchIntent: "informational"
+directAnswer: "v2rayN 点击启动并设为系统代理后浏览器仍然打不开海外网站，原因主要集中于：1）电脑同时存在其他修改系统代理的软件或 Chrome 扩展（如 SwitchyOmega 冲突）把端口抢走；2）内核压缩包缺失（下载了无核心精简包未包含 Xray/sing-box 核心）；3）非浏览器命令行工具或桌面 App 默认不走系统代理，必须在 v2rayN 底部开启“Tun 模式”。"
+applicableConditions: "Windows 10/11、macOS 下使用 v2rayN 的新老用户。"
+relatedProviders:
+  - "shenxingjiasu"
+  - "jiuyunjichang"
+relatedClients:
+  - "v2rayn"
+  - "clash-verge-rev"
+relatedTools:
+  - "ip-dns-checker"
+sources:
+  - label: "机场索引常见问题库与客户实操排障汇总"
+    url: "/faq/"
+    note: "基于公开传输协议原理及客户端机制总结"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/faq-06/"
+faqItems:
+  - question: "v2rayN 文件夹可以放在 C:\\Program Files\\ 里面吗？"
+    answer: "不推荐！该目录需要管理员写入权限，v2rayN 运行期间会实时读写配置文件和核心日志，放在普通用户桌面或 `D:\\Tools\\v2rayN\\` 等无中文纯英文可写目录最为稳定。"
+---
+
+**核心结论：** v2rayN 点击启动并设为系统代理后浏览器仍然打不开海外网站，原因主要集中于：1）电脑同时存在其他修改系统代理的软件或 Chrome 扩展（如 SwitchyOmega 冲突）把端口抢走；2）内核压缩包缺失（下载了无核心精简包未包含 Xray/sing-box 核心）；3）非浏览器命令行工具或桌面 App 默认不走系统代理，必须在 v2rayN 底部开启“Tun 模式”。
+
+---
+
+## 一、检查 v2rayN 软件状态栏与日志信息
+
+打开 v2rayN 主窗口底部日志区，观察是否有红字报错：
+
+- 若提示 **`找不到 Core 可执行文件`**：说明下载时没有选择包含完整内核的 SelfContained / WithCore 压缩包，返回 GitHub `2dust/v2rayN/releases` 重新下载完整整合版解压即可。
+
+- 若日志无报错但浏览器提示代理服务器连接拒绝：打开 Windows 系统设置 → 网络和 Internet → 代理，核对手动代理服务器地址是否为 `127.0.0.1` 且端口号与 v2rayN 左下角显示的本地监听端口（通常 `10808` 或 `10809`）一致。
+
+## 二、关闭冲突插件与开启 TUN 模式
+
+如果以前装过别的代理或广告拦截扩展强制锁定了 Chrome 浏览器代理配置，务必先在扩展管理中改回“系统代理”。此外，要在终端、Docker 或游戏内生效，右键以管理员身份启动 v2rayN 后勾选底部的 **“启用 Tun”** 即可解决局部软件不走代理的难题。
+## 三、理解 v2rayN 的 PAC / 绕过大陆与系统端口接管细节
+
+使用 v2rayN 时，很多新手习惯沿用早期老版本的思维去折腾繁琐的 PAC 脚本，结果导致不少现代海外站点依然找不到出口或国内网站极度卡顿。在新版跨平台 v2rayN（7.x 版本）中，最稳定省心的方案是保持底部**“清除/自动配置系统代理”配合“路由模式：绕过大陆 (Bypass mainland)”**；此时软件会在本地开启稳定监听端口同时借助内置规则把国内请求直接放行直连。只有当你发现终端 Git、Docker、Python requests 等根本不读系统代理设置的开发程序报错时，再右击以管理员权限打开 v2rayN 勾选启用底部的 **Tun 模式**。
+## 四、处理与浏览器安全扩展（如 SwitchyOmega）的端口打架
+
+很多从早期代理工具迁移过来的老电脑，Chrome 浏览器里依然留着以前装过的 Proxy SwitchyOmega 插件且一直保持着开启“固定情景模式（例如指向已弃用的老端口 1080）”！当你重新装了新版 v2rayN 并打开了系统代理，结果浏览器插件强行接管并依然往死端口发请求，自然怎么开都连不上网！排障时一定要点开浏览器右上角扩展列表，将任何代理辅助插件切换回“系统代理（System Proxy）”或暂时禁用插件，把端口调度权完整交还给系统底层客户端即可。
+## 四、处理与浏览器安全扩展（如 SwitchyOmega）的端口打架
+
+很多从早期代理工具迁移过来的老电脑，Chrome 浏览器里依然留着以前装过的 Proxy SwitchyOmega 插件且一直保持着开启“固定情景模式（例如指向已弃用的老端口 1080）”！当你重新装了新版 v2rayN 并打开了系统代理，结果浏览器插件强行接管并依然往死端口发请求，自然怎么开都连不上网！排障时一定要点开浏览器右上角扩展列表，将任何代理辅助插件切换回“系统代理（System Proxy）”或暂时禁用插件，把端口调度权完整交还给系统底层客户端即可。

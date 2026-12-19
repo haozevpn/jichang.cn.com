@@ -1,0 +1,170 @@
+@layer tokens {
+  :root {
+    /* 1. 品牌基础调色板（严格遵循指定色板） */
+    --palette-pine-deep: #142D29;
+    --palette-pine-darker: #0B1917;
+    --palette-pine-panel: #102421;
+    --palette-pine-elevated: #193833;
+    --palette-emerald: #087F68;
+    --palette-emerald-bright: #14A78B;
+    --palette-emerald-hover: #066956;
+    --palette-lime: #C9F36B;
+    --palette-lime-deep: #B5E64D;
+    --palette-mist: #F1F5F3;
+    --palette-mist-alt: #E5ECE9;
+    --palette-white: #FFFFFF;
+    --palette-slate-green: #536B64;
+    --palette-slate-dark: #3B504A;
+    --palette-slate-light: #B8CCC5;
+    --palette-danger-light: #B42318;
+    --palette-danger-dark: #FDA29B;
+    --palette-warning-light: #B54708;
+    --palette-warning-dark: #FEC84B;
+
+    /* 2. 默认浅色模式语义令牌 (保证旧浏览器 fallback) */
+    --bg-canvas: var(--palette-mist);
+    --bg-surface: var(--palette-white);
+    --bg-surface-subtle: var(--palette-mist-alt);
+    --bg-surface-elevated: var(--palette-white);
+    --bg-ink-block: var(--palette-pine-deep);
+    --bg-ink-block-elevated: var(--palette-pine-elevated);
+
+    --text-primary: var(--palette-pine-deep);
+    --text-secondary: var(--palette-slate-dark);
+    --text-muted: var(--palette-slate-green);
+    --text-on-ink: var(--palette-white);
+    --text-on-ink-muted: var(--palette-slate-light);
+
+    --accent-primary: var(--palette-emerald);
+    --accent-primary-hover: var(--palette-emerald-hover);
+    --accent-primary-text: var(--palette-white);
+    --accent-highlight: var(--palette-lime);
+    --accent-highlight-text: var(--palette-pine-deep);
+
+    --border-subtle: #D2DFDA;
+    --border-strong: #9FB5AD;
+    --border-ink: #274D46;
+
+    --status-danger: var(--palette-danger-light);
+    --status-danger-bg: #FEF3F2;
+    --status-warning: var(--palette-warning-light);
+    --status-warning-bg: #FFFAEB;
+
+    --shadow-sm: 0 1px 2px 0 rgb(20 45 41 / 0.05);
+    --shadow-md: 0 8px 24px -6px rgb(20 45 41 / 0.08);
+    --shadow-lg: 0 20px 44px -12px rgb(20 45 41 / 0.14);
+
+    /* 3. 排版与间距令牌 */
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --radius-sm: 0.375rem;
+    --radius-md: 0.625rem;
+    --radius-lg: 0.875rem;
+    --radius-xl: 1.25rem;
+
+    --container-max: 1380px;
+    --gutter: clamp(1rem, 2.5vw, 2rem);
+
+    /* 声明支持明暗配色方案 */
+    color-scheme: light dark;
+    accent-color: var(--accent-primary);
+    scrollbar-color: var(--border-strong) var(--bg-surface-subtle);
+  }
+
+  /* 系统偏好深色 fallback */
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+      --bg-canvas: var(--palette-pine-darker);
+      --bg-surface: var(--palette-pine-deep);
+      --bg-surface-subtle: var(--palette-pine-panel);
+      --bg-surface-elevated: var(--palette-pine-elevated);
+      --bg-ink-block: var(--palette-pine-panel);
+      --bg-ink-block-elevated: #1E443E;
+
+      --text-primary: var(--palette-mist);
+      --text-secondary: #CFE0DA;
+      --text-muted: #98B1A9;
+      --text-on-ink: var(--palette-white);
+      --text-on-ink-muted: var(--palette-slate-light);
+
+      --accent-primary: var(--palette-emerald-bright);
+      --accent-primary-hover: #1CC2A2;
+      --accent-primary-text: #071714;
+      --accent-highlight: var(--palette-lime);
+      --accent-highlight-text: var(--palette-pine-deep);
+
+      --border-subtle: #244841;
+      --border-strong: #3E6C64;
+      --border-ink: #315D55;
+
+      --status-danger: var(--palette-danger-dark);
+      --status-danger-bg: rgb(180 35 24 / 0.22);
+      --status-warning: var(--palette-warning-dark);
+      --status-warning-bg: rgb(181 71 8 / 0.22);
+
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+      --shadow-md: 0 8px 24px -6px rgb(0 0 0 / 0.45);
+      --shadow-lg: 0 20px 44px -12px rgb(0 0 0 / 0.6);
+    }
+  }
+
+  /* 显式切换为深色 */
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+    --bg-canvas: var(--palette-pine-darker);
+    --bg-surface: var(--palette-pine-deep);
+    --bg-surface-subtle: var(--palette-pine-panel);
+    --bg-surface-elevated: var(--palette-pine-elevated);
+    --bg-ink-block: var(--palette-pine-panel);
+    --bg-ink-block-elevated: #1E443E;
+
+    --text-primary: var(--palette-mist);
+    --text-secondary: #CFE0DA;
+    --text-muted: #98B1A9;
+    --text-on-ink: var(--palette-white);
+    --text-on-ink-muted: var(--palette-slate-light);
+
+    --accent-primary: var(--palette-emerald-bright);
+    --accent-primary-hover: #1CC2A2;
+    --accent-primary-text: #071714;
+    --accent-highlight: var(--palette-lime);
+    --accent-highlight-text: var(--palette-pine-deep);
+
+    --border-subtle: #244841;
+    --border-strong: #3E6C64;
+    --border-ink: #315D55;
+
+    --status-danger: var(--palette-danger-dark);
+    --status-danger-bg: rgb(180 35 24 / 0.22);
+    --status-warning: var(--palette-warning-dark);
+    --status-warning-bg: rgb(181 71 8 / 0.22);
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+    --shadow-md: 0 8px 24px -6px rgb(0 0 0 / 0.45);
+    --shadow-lg: 0 20px 44px -12px rgb(0 0 0 / 0.6);
+  }
+
+  /* 显式切换为浅色 */
+  :root:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* 现代支持 light-dark() 的浏览器增强 */
+  @supports (color: light-dark(white, black)) {
+    :root {
+      --bg-canvas: light-dark(var(--palette-mist), var(--palette-pine-darker));
+      --bg-surface: light-dark(var(--palette-white), var(--palette-pine-deep));
+      --bg-surface-subtle: light-dark(var(--palette-mist-alt), var(--palette-pine-panel));
+      --bg-surface-elevated: light-dark(var(--palette-white), var(--palette-pine-elevated));
+      --text-primary: light-dark(var(--palette-pine-deep), var(--palette-mist));
+      --text-secondary: light-dark(var(--palette-slate-dark), #CFE0DA);
+      --text-muted: light-dark(var(--palette-slate-green), #98B1A9);
+      --accent-primary: light-dark(var(--palette-emerald), var(--palette-emerald-bright));
+      --accent-primary-hover: light-dark(var(--palette-emerald-hover), #1CC2A2);
+      --accent-primary-text: light-dark(var(--palette-white), #071714);
+      --border-subtle: light-dark(#D2DFDA, #244841);
+      --border-strong: light-dark(#9FB5AD, #3E6C64);
+    }
+  }
+}

@@ -1,0 +1,132 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import CopyBadge from '../components/common/CopyBadge';
+import { allClients, allArticleTasks, activeProviders } from '../utils/data';
+
+const clashClients = allClients.filter((c) =>
+  ['clash-verge-rev', 'clash-nyanpasu', 'clash-mi', 'mihomo', 'flclash', 'clash-meta-for-android', 'stash'].includes(c.slug)
+);
+const clashArticles = allArticleTasks.filter(
+  (a) => a.cluster === 'clients' && (a.title.includes('Clash') || a.title.includes('Mihomo') || a.title.includes('FlClash') || a.title.includes('Stash') || a.title.includes('TUN') || a.title.includes('规则'))
+);
+const mihomoProviders = activeProviders.filter((p) => p.protocols.some((pr) => ['Shadowsocks', 'Trojan', 'VLESS'].includes(pr))).slice(0, 6);
+
+const sampleScript = `// Clash Verge Rev 全局脚本扩展 (覆写 AI 服务分流示例)
+function main(config) {
+  config.rules = config.rules || [];
+  config.rules.unshift(
+    "DOMAIN-SUFFIX,openai.com,🤖 AI专用节点",
+    "DOMAIN-SUFFIX,anthropic.com,🤖 AI专用节点",
+    "DOMAIN-SUFFIX,claude.ai,🤖 AI专用节点",
+    "DOMAIN-SUFFIX,gemini.google.com,🤖 AI专用节点"
+  );
+  return config;
+}`;
+---
+
+<BaseLayout
+  title="Clash 教程与客户端指南 - Clash Verge Rev / Mihomo / FlClash 配置 | 机场索引"
+  description="Clash 全系列现代客户端教程中心：梳理原版停更后的 Mihomo 内核演进、Clash Verge Rev / FlClash / Clash Mi 下载渠道、TUN 网卡模式、分流覆写及排障手册。"
+  canonicalPath="/clash/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: 'Clash教程' }]} />
+      <span class="badge-lime">Clash 与 Mihomo 全系教程</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        Clash 教程中心：Verge Rev、Mihomo 与现代跨端配置
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        原版 Clash for Windows / ClashX 闭源归档后，开源生态已经全面过渡到基于 <strong>Mihomo (原 Clash.Meta) 内核</strong> 的现代化客户端（如 <strong>Clash Verge Rev、Clash Nyanpasu、FlClash、Clash Mi</strong> 以及苹果端 <strong>Stash</strong>）。切勿通过搜索引擎下载来源不明的“绿色修改破解版”，务必从官方 GitHub Releases 核验安装。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="container-directory space-y-5">
+      <h2 class="text-2xl font-black">一、Clash / Mihomo 生态官方客户端矩阵</h2>
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {
+          clashClients.map((c) => (
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <a href={`/clients/${c.slug}/`} class="font-black text-base text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
+                    {c.name}
+                  </a>
+                  <span class={c.maintenanceStatus === 'active' ? 'badge-emerald' : 'badge-danger'}>
+                    {c.maintenanceStatus === 'active' ? '活跃维护' : '已归档停更'}
+                  </span>
+                </div>
+                <p class="mt-1.5 text-xs text-[var(--text-muted)]">支持：{c.platforms.join(' / ')}</p>
+                <p class="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">{c.summary}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
+                <a href={`/clients/${c.slug}/`} class="font-bold text-[var(--text-primary)] hover:underline">查看安装指南</a>
+                <a href={c.officialDownloadUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-[var(--accent-primary)] hover:underline">官方 Releases →</a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)]">
+    <div class="container-directory grid gap-8 lg:grid-cols-12 items-start">
+      <div class="lg:col-span-6 space-y-4">
+        <h2 class="text-2xl font-black">二、新手 4 步快速导入订阅上手流程</h2>
+        <ol class="space-y-3 text-sm text-[var(--text-secondary)] list-decimal pl-5">
+          <li><strong>获取官方正版软件：</strong>前往上方对应的 GitHub 官方发布页下载匹配自己芯片架构的安装包（Mac Apple Silicon 选 <code class="font-mono-num">aarch64</code>，Windows 常规选 <code class="font-mono-num">x64</code>）。</li>
+          <li><strong>复制机场标准 Clash 订阅链接：</strong>登录已选定的机场控制台，点击“一键导入 Clash”或手动复制完整订阅 URL（严禁把订阅 URL 分享到公开群聊）。</li>
+          <li><strong>选择节点与开启“规则模式（Rule）”：</strong>切勿长期开启 Global 全局模式，建议保留 Rule 规则模式实现国内直连、海外走专线分流。</li>
+          <li><strong>需要命令行或全局软件走代理时开启 TUN：</strong>在“设置 → 虚拟网卡模式 (TUN)”中安装并启用服务模式，即可接管 Git、Docker、Python 等底层流量。</li>
+        </ol>
+      </div>
+
+      <div class="lg:col-span-6 rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-ink-block)] p-5 text-[var(--text-on-ink)] space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[var(--accent-highlight)]">进阶参考：Clash Verge Rev 全局脚本覆写片段</span>
+          <CopyBadge value={sampleScript} label="复制脚本" compact variant="lime" client:visible />
+        </div>
+        <pre class="overflow-x-auto rounded-xl bg-[var(--palette-pine-darker)] p-4 text-xs font-mono-num text-[#CFE0DA] border border-[var(--border-ink)]"><code>{sampleScript}</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="container-directory space-y-4">
+      <h2 class="text-2xl font-black">三、兼容 Clash / Mihomo 标准订阅的重点推荐机场</h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          mihomoProviders.map((p) => (
+            <a href={`/airport/${p.slug}/`} class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 hover:border-[var(--accent-primary)] no-underline block">
+              <div class="flex items-center justify-between">
+                <span class="font-black text-base text-[var(--text-primary)]">{p.name}</span>
+                <span class="font-mono-num text-xs font-bold text-[var(--accent-primary)]">{p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}/月起` : ''}</span>
+              </div>
+              <p class="mt-1 text-xs text-[var(--text-secondary)]">{p.lineType} · {p.protocols.join('/')}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory space-y-4">
+      <h2 class="text-2xl font-black">四、Clash 生态深度教程文章集合</h2>
+      <div class="grid gap-2.5 md:grid-cols-2">
+        {
+          clashArticles.map((art) => (
+            <a href={art.canonicalUrl} class="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs sm:text-sm hover:border-[var(--accent-primary)] no-underline">
+              <span class="font-bold text-[var(--text-primary)]">{art.title}</span>
+              <span class="text-xs font-semibold text-[var(--accent-primary)] shrink-0">阅读 →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

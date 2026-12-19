@@ -1,0 +1,64 @@
+---
+id: "cli-04"
+title: "Mihomo (Clash.Meta) 内核深度解析：为什么它成为现代 Clash 的事实标准"
+description: "在原版开源 Clash 核心宣布归档删库并引发大量生态迁移后，MetaCubeX 开源社区主导维护的 Mihomo（前身 Clash.Meta）成为了事实上的新一代全行业代理核心标准。它原生支持 VLESS Reality、Hysteria2、TUIC、AnyTLS、MRS 高速二进制规则集及智能 "
+cluster: "clients"
+primaryKeyword: "Mihomo内核教程"
+secondaryKeywords:
+  - "Mihomo内核教程"
+  - "客户端教程及下载"
+searchIntent: "informational"
+directAnswer: "在原版开源 Clash 核心宣布归档删库并引发大量生态迁移后，MetaCubeX 开源社区主导维护的 Mihomo（前身 Clash.Meta）成为了事实上的新一代全行业代理核心标准。它原生支持 VLESS Reality、Hysteria2、TUIC、AnyTLS、MRS 高速二进制规则集及智能 DNS 调度，支撑了如今 Clash Verge Rev、FlClash、Nyanpasu 与 OpenClash 等全系热门软件。"
+applicableConditions: "希望理解各种 Clash 衍生客户端底层原理，以及需要单独部署软路由/Linux 无界面代理网关的用户。"
+relatedProviders:
+  - "lumina"
+  - "shenxingjiasu"
+  - "jilianyun"
+relatedClients:
+  - "mihomo"
+  - "clash-verge-rev"
+  - "flclash"
+  - "clash-nyanpasu"
+relatedTools: []
+sources:
+  - label: "机场索引数据库与公开文档"
+    url: "/airport/"
+    note: "基于公开套餐与客户端官方仓库参数整理"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-04/"
+faqItems:
+  - question: "以前叫 Clash.Meta，现在叫 Mihomo，它们是两套不兼容的系统吗？"
+    answer: "完全不是。Mihomo 就是原 Clash.Meta 内核在后续演进中的正式项目更名，完美向下兼容原本全部 Clash YAML 配置文件格式，所有之前为 Meta 编写的扩展参数同样在 Mihomo 上顺畅运行。"
+  - question: "OpenWrt 软路由的 OpenClash 插件支持替换成最新版 Mihomo 内核吗？"
+    answer: "支持的，目前新版本 OpenClash 与 Nikki 均默认以 Meta/Mihomo 内核为主引擎驱动。"
+---
+
+**核心结论：** 在原版开源 Clash 核心宣布归档删库并引发大量生态迁移后，MetaCubeX 开源社区主导维护的 Mihomo（前身 Clash.Meta）成为了事实上的新一代全行业代理核心标准。它原生支持 VLESS Reality、Hysteria2、TUIC、AnyTLS、MRS 高速二进制规则集及智能 DNS 调度，支撑了如今 Clash Verge Rev、FlClash、Nyanpasu 与 OpenClash 等全系热门软件。
+
+---
+
+## 一、从闭源绝唱到开源生态的全面重塑
+
+老用户记忆里的早期 Clash Premium 核心曾因闭源且停更停止了对新一代传输协议的支持。随后 **Clash.Meta** 站出来完全开源接棒，并随着品牌去 Clash 化最终定名为 **Mihomo**。
+
+## 二、Mihomo 带来的三大技术代差
+
+1. **终结“核心不支持新协议”的历史痛点**：
+   传统内核只能跑 Shadowsocks、VMess 和早期 Trojan；而 Mihomo 在一套核心内直接完整集成了 **VLESS (XTLS-Vision & Reality)、Hysteria2、TUIC、AnyTLS 以及 WireGuard 出站**，使得用户无论买专线老牌机场还是极客新协议机场都只需装一个核心。
+2. **MRS 二进制规则集大幅降低内存**：
+   过去加载几万行的 GeoIP/GeoSite 文本列表经常让低内存软路由瞬间内存溢出。Mihomo 推出的 `.mrs` 专属二进制前缀树规则编译文件，不仅将加载耗时缩短至几十毫秒，还将运行时内存占用压低了大半。
+3. **Sniffer 域名嗅探解决真假 IP 疑难杂症**：
+   当遇到只发目标 IP 地址而未先发标准域名查询的应用（如部分手机 APP 或内网转发）时，内置 TLS/HTTP Sniffer 可以精准还原出原始访问域名并准确套用分流规则，彻底告别“绕过规则失效”。
+## 三、从普通应用到软路由：Mihomo 的真实部署边界
+
+在理解了 Mihomo 作为底层引擎的强大能力之后，普通个人用户只需要清楚自己的使用边界即可：
+- **桌面与手机端用户**：你不需要手动去 GitHub 下载裸奔的命令行二进制内核。无论你用的是 **Clash Verge Rev**、**FlClash**、**Clash Mi** 还是 **Clash Nyanpasu**，它们安装包内均已经帮你优雅地封好了最新版 Mihomo 并提供直观开关与图表。
+- **OpenWrt 软路由、NAS（飞牛/群晖/PVE）旁路由与纯 Linux 服务器用户**：这时才需要真正直接面对 Mihomo 二进制文件或 OpenClash/Nikki 集成包。此时配置重点在于把 \`tun\` 或 \`tproxy\` 入站模式、\`external-controller\` 安全密钥及 \`mrs\` 二进制规则自动更新周期打通，一旦跑稳，全家电视、手机和游戏机连上家里的 Wi-Fi 即享受零配置全局优雅分流。
+
+## 四、维护规则集更新频率的合理建议
+
+Mihomo 极度依赖正确的本地 GeoIP 与 GeoSite 数据库识别国内网站和海外流媒体。建议在客户端设置中将 GeoData 更新间隔设定为每周一次，切勿设置每小时疯狂轮询拉取以免浪费大量带宽甚至触发上游 GitHub CDN 限流。

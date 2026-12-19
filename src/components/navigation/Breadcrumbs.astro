@@ -1,0 +1,47 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+
+const fullItems: BreadcrumbItem[] = [{ label: '首页 · 机场推荐', href: '/' }, ...items];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: fullItems.map((item, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: item.label,
+    ...(item.href ? { item: new URL(item.href, 'https://jichang.cn.com').toString() } : {}),
+  })),
+};
+---
+
+<nav aria-label="面包屑路径" class="mb-5 text-xs text-[var(--text-muted)]">
+  <ol class="flex flex-wrap items-center gap-1.5 list-none p-0 m-0">
+    {
+      fullItems.map((item, idx) => (
+        <li class="inline-flex items-center gap-1.5">
+          {idx > 0 && <span aria-hidden="true" class="opacity-50">/</span>}
+          {item.href && idx < fullItems.length - 1 ? (
+            <a href={item.href} class="hover:text-[var(--accent-primary)] no-underline text-[var(--text-secondary)] font-medium">
+              {item.label}
+            </a>
+          ) : (
+            <span class="font-bold text-[var(--text-primary)]" aria-current="page">
+              {item.label}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

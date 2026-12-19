@@ -1,0 +1,605 @@
+[
+  {
+    "slug": "clash-verge-rev",
+    "name": "Clash Verge Rev",
+    "category": "desktop",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "architectures": [
+      "x64",
+      "ARM64 (Apple Silicon / Windows ARM)"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "VMess",
+      "VLESS",
+      "Hysteria2",
+      "TUIC",
+      "WireGuard"
+    ],
+    "coreEngine": "Mihomo (Clash.Meta) / Clash Rust",
+    "developer": "clash-verge-rev 开源社区",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "活跃维护（推荐主力桌面端）",
+    "officialRepoUrl": "https://github.com/clash-verge-rev/clash-verge-rev",
+    "officialDownloadUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+    "pricing": "开源免费 (GPL-3.0)",
+    "versionDisplay": "v2.6.0（2026-12-15 官方核验）",
+    "summary": "基于 Tauri 构建的现代化跨平台 Clash 桌面客户端，内置高性能 Mihomo 内核，支持原生暗色模式、TUN 虚拟网卡模式、增强规则脚本（Merge/Script）及一键订阅管理。",
+    "securityNote": "仅从 GitHub clash-verge-rev 官方 Releases 下载，安装前核对 SHA256 校验和，切勿使用第三方网盘改包。",
+    "recommendedFor": [
+      "Windows 主力用户",
+      "macOS M系列/Intel",
+      "Linux 桌面端"
+    ]
+  },
+  {
+    "slug": "clash-nyanpasu",
+    "name": "Clash Nyanpasu",
+    "category": "desktop",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "architectures": [
+      "x64",
+      "ARM64"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "VMess",
+      "VLESS",
+      "Hysteria2",
+      "TUIC"
+    ],
+    "coreEngine": "Mihomo / Clash-rs",
+    "developer": "libnyanpasu 开源团队",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "活跃维护",
+    "officialRepoUrl": "https://github.com/libnyanpasu/clash-nyanpasu",
+    "officialDownloadUrl": "https://github.com/libnyanpasu/clash-nyanpasu/releases",
+    "pricing": "开源免费 (GPL-3.0)",
+    "versionDisplay": "v2.0.1（2026-10-31 官方核验）",
+    "summary": "注重 UI 美学与 Rust 性能架构的多内核桌面代理客户端，支持在 Mihomo 与 Clash-rs 内核之间灵活切换，提供强大的配置文件链式覆写能力。",
+    "securityNote": "从 GitHub libnyanpasu 仓库获取签发版本。",
+    "recommendedFor": [
+      "高阶规则玩家",
+      "多内核切换测试用户"
+    ]
+  },
+  {
+    "slug": "clash-mi",
+    "name": "Clash Mi",
+    "category": "cross-platform",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android",
+      "iOS"
+    ],
+    "architectures": [
+      "x64",
+      "ARM64"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "VMess",
+      "VLESS",
+      "Hysteria2",
+      "TUIC",
+      "AnyTLS"
+    ],
+    "coreEngine": "Mihomo (Clash.Meta)",
+    "developer": "KaringX / ClashMi 团队",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "活跃维护（跨平台替代首选）",
+    "officialRepoUrl": "https://github.com/KaringX/clashmi",
+    "officialDownloadUrl": "https://github.com/KaringX/clashmi/releases",
+    "pricing": "开源免费",
+    "versionDisplay": "v1.0.34.2003（2026-12-07 官方核验）",
+    "summary": "统一全桌面与移动端体验的新生代 Mihomo 客户端，界面简洁、开箱即用，也是已停止维护的旧版 Clash Meta for Android 的热门现代替代方案之一。",
+    "securityNote": "iOS 端需外区 App Store，桌面与 Android 端优先通过 GitHub 官方 Releases 获取。",
+    "recommendedFor": [
+      "多设备统一习惯用户",
+      "Android 新手用户"
+    ]
+  },
+  {
+    "slug": "mihomo",
+    "name": "Mihomo (Clash.Meta 内核)",
+    "category": "core",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Windows",
+      "OpenWrt/路由器"
+    ],
+    "architectures": [
+      "amd64",
+      "arm64",
+      "armv7",
+      "386",
+      "mips64"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "VMess",
+      "VLESS",
+      "Hysteria2",
+      "TUIC",
+      "AnyTLS",
+      "WireGuard"
+    ],
+    "coreEngine": "Mihomo 原生 Go 内核",
+    "developer": "MetaCubeX 开源社区",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "活跃维护（事实行业核心标准）",
+    "officialRepoUrl": "https://github.com/MetaCubeX/mihomo",
+    "officialDownloadUrl": "https://github.com/MetaCubeX/mihomo/releases",
+    "pricing": "开源免费 (GPL-3.0)",
+    "versionDisplay": "v1.19.35（2026-12-12 官方核验）",
+    "summary": "原 Clash 闭源停更后由 MetaCubeX 社区接棒维护的新一代核心代理引擎，几乎所有现代 Clash 系列图形壳（Verge Rev、FlClash、Nyanpasu、OpenClash）底层均基于 Mihomo。",
+    "securityNote": "纯命令行/服务端核心，配合 Metacubexd 或 Zashboard 面板可运行于软路由或服务器。",
+    "recommendedFor": [
+      "OpenWrt 软路由玩家",
+      "Linux 服务端",
+      "NAS 旁路由网关"
+    ]
+  },
+  {
+    "slug": "flclash",
+    "name": "FlClash",
+    "category": "cross-platform",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android"
+    ],
+    "architectures": [
+      "x64",
+      "ARM64"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "VMess",
+      "VLESS",
+      "Hysteria2",
+      "TUIC"
+    ],
+    "coreEngine": "Mihomo (Clash.Meta)",
+    "developer": "chen08209",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "活跃维护（轻量流畅跨端）",
+    "officialRepoUrl": "https://github.com/chen08209/FlClash",
+    "officialDownloadUrl": "https://github.com/chen08209/FlClash/releases",
+    "pricing": "开源免费 (GPL-3.0)",
+    "versionDisplay": "v0.9.6（2026-12-15 官方核验）",
+    "summary": "基于 Flutter 与 Mihomo 打造的多平台客户端，交互流畅、界面符合 Material Design 规范，支持 WebDAV 云同步配置与多终端一致操作体验。",
+    "securityNote": "仅从 GitHub chen08209/FlClash Releases 下载 APK 或安装包。",
+    "recommendedFor": [
+      "Android 用户",
+      "追求跨设备配置同步的用户"
+    ]
+  },
+  {
+    "slug": "clash-meta-for-android",
+    "name": "Clash Meta for Android",
+    "category": "mobile",
+    "platforms": [
+      "Android"
+    ],
+    "architectures": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "VMess",
+      "VLESS",
+      "Hysteria2",
+      "TUIC"
+    ],
+    "coreEngine": "Mihomo (历史集成版本)",
+    "developer": "MetaCubeX",
+    "maintenanceStatus": "archived",
+    "maintenanceLabel": "已归档停止主要开发（建议迁移至 Clash Mi / FlClash）",
+    "officialRepoUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid",
+    "officialDownloadUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases",
+    "pricing": "开源免费",
+    "versionDisplay": "v2.11.38（2026-12-12 归档仓核验，新设备建议改用 FlClash/Clash Mi）",
+    "summary": "Android 平台曾经最经典的 Clash.Meta 客户端，已宣布归档停止长期迭代。老旧系统设备仍可运行历史安全版本，但新设备建议使用 FlClash、Clash Mi 或 v2rayNG。",
+    "securityNote": "由于已停止积极更新，切勿从任何来历不明的网站下载所谓“2026魔改复活版”，以防被植入恶意代码。",
+    "recommendedFor": [
+      "历史兼容档案查阅",
+      "老旧 Android 设备备用"
+    ]
+  },
+  {
+    "slug": "shadowrocket",
+    "name": "Shadowrocket (小火箭)",
+    "category": "mobile",
+    "platforms": [
+      "iOS",
+      "iPadOS",
+      "macOS (Apple Silicon)"
+    ],
+    "architectures": [
+      "ARM64"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "VMess",
+      "VLESS",
+      "Hysteria2",
+      "TUIC",
+      "WireGuard",
+      "SOCKS5"
+    ],
+    "coreEngine": "自研独立高性能内核",
+    "developer": "Shadow Launch Technology Limited",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "高频活跃维护（iOS 装机必备）",
+    "officialRepoUrl": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+    "officialDownloadUrl": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+    "pricing": "App Store 外区付费买断 ($2.99)",
+    "versionDisplay": "App Store 官方最新版本",
+    "summary": "iOS 生态普及率最高的轻量级全协议网络代理工具，俗称“小火箭”。内存占用极低、协议覆盖面极广，支持 Clash 订阅转换导入、去广告分流模块与按需自动连接。",
+    "securityNote": "务必使用自行注册的美区/港区等非国区 Apple ID 在 App Store 正版购买下载；严禁在公共网站登录陌生共享账号并绑定 iCloud。",
+    "recommendedFor": [
+      "iPhone / iPad 用户",
+      "全协议机场订阅用户"
+    ]
+  },
+  {
+    "slug": "quantumult-x",
+    "name": "Quantumult X (圈X)",
+    "category": "mobile",
+    "platforms": [
+      "iOS",
+      "iPadOS",
+      "macOS (Apple Silicon)"
+    ],
+    "architectures": [
+      "ARM64"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "VMess",
+      "VLESS",
+      "HTTP/SOCKS5"
+    ],
+    "coreEngine": "自研高性能规则与重写内核",
+    "developer": "Cross Utility",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "活跃维护（进阶规则旗舰）",
+    "officialRepoUrl": "https://apps.apple.com/us/app/quantumult-x/id1443988620",
+    "officialDownloadUrl": "https://apps.apple.com/us/app/quantumult-x/id1443988620",
+    "pricing": "App Store 外区买断 ($7.99)",
+    "versionDisplay": "App Store 官方最新版本",
+    "summary": "以极致视觉质感、强大的 HTTP 流量重写（Rewrite）、MITM 抓包脚本（Task）与策略组精细控制闻名的 iOS 代理工具。注意对部分新协议如 Hysteria2 支持节奏较谨慎。",
+    "securityNote": "仅通过官方 App Store 下载，导入第三方远程脚本前需确认规则来源可信。",
+    "recommendedFor": [
+      "iOS 进阶技术玩家",
+      "精细分流与脚本爱好者"
+    ]
+  },
+  {
+    "slug": "surge",
+    "name": "Surge",
+    "category": "desktop",
+    "platforms": [
+      "macOS",
+      "iOS",
+      "iPadOS",
+      "tvOS"
+    ],
+    "architectures": [
+      "ARM64",
+      "x64"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "VMess",
+      "Hysteria2",
+      "TUIC",
+      "Snell",
+      "WireGuard"
+    ],
+    "coreEngine": "自研企业级网络内核 + Ponte",
+    "developer": "Blankwonder / Yach.Me",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "持续商业级维护",
+    "officialRepoUrl": "https://nssurge.com/",
+    "officialDownloadUrl": "https://nssurge.com/",
+    "pricing": "商业授权（按设备数与版本收费）",
+    "versionDisplay": "官网 & App Store 商业最新分支",
+    "summary": "面向网络工程师与重度专业用户的旗舰级网络调试与代理套件。具备 macOS 网关模式、增强模式、真实 RTT 测速、实时包捕获与无与伦比的稳定性。",
+    "securityNote": "官方正版具备硬件签名与授权校验，请勿安装流传的“破解注入版”以防拦截本地 HTTPS 明文凭据。",
+    "recommendedFor": [
+      "专业开发者",
+      "外贸团队桌面工作站",
+      "Apple TV 家庭网关"
+    ]
+  },
+  {
+    "slug": "stash",
+    "name": "Stash",
+    "category": "mobile",
+    "platforms": [
+      "iOS",
+      "iPadOS",
+      "macOS",
+      "tvOS"
+    ],
+    "architectures": [
+      "ARM64"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "VMess",
+      "VLESS",
+      "Hysteria2",
+      "TUIC",
+      "WireGuard"
+    ],
+    "coreEngine": "原生 Swift + Clash 规则生态兼容引擎",
+    "developer": "Stash App",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "活跃维护",
+    "officialRepoUrl": "https://stash.ws/",
+    "officialDownloadUrl": "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349",
+    "pricing": "App Store 外区付费（¥18/$2.99 起或独立授权）",
+    "versionDisplay": "App Store 官方最新版本",
+    "summary": "把完整 Clash 配置文件生态原汁原味带到 iOS、macOS 和 Apple TV 的现代代理客户端，原生支持 Clash 规则覆写（Override）、按需连接与优雅的图表统计。",
+    "securityNote": "支持直接导入绝大多数机场提供的标准 Clash YAML 订阅，无需额外订阅转换。",
+    "recommendedFor": [
+      "习惯 Clash 配置的 iPhone / Mac / Apple TV 用户"
+    ]
+  },
+  {
+    "slug": "loon",
+    "name": "Loon",
+    "category": "mobile",
+    "platforms": [
+      "iOS",
+      "iPadOS",
+      "tvOS"
+    ],
+    "architectures": [
+      "ARM64"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "Trojan",
+      "VMess",
+      "VLESS",
+      "Hysteria2",
+      "WireGuard"
+    ],
+    "coreEngine": "自研轻量高稳内核",
+    "developer": "Loon Dev",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "活跃维护",
+    "officialRepoUrl": "https://nsloon.com/",
+    "officialDownloadUrl": "https://apps.apple.com/us/app/loon/id1373567447",
+    "pricing": "App Store 外区买断",
+    "versionDisplay": "App Store 官方最新版本",
+    "summary": "与 Quantumult X 齐名的苹果生态分流利器，凭借轻量简洁的图形化插件订阅（Plugin）与出色的内存控制受到大量 iOS 与 tvOS 用户青睐。",
+    "securityNote": "仅通过官方 App Store 外区购买安装，警惕非官方分发安装包。",
+    "recommendedFor": [
+      "iOS/tvOS 插件派玩家",
+      "轻量流媒体分流用户"
+    ]
+  },
+  {
+    "slug": "v2rayn",
+    "name": "v2rayN",
+    "category": "desktop",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "architectures": [
+      "x64",
+      "ARM64"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria2",
+      "TUIC",
+      "WireGuard"
+    ],
+    "coreEngine": "Xray-core / sing-box / Mihomo 多核心调度",
+    "developer": "2dust",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "极高活跃度维护（Windows 老牌经典）",
+    "officialRepoUrl": "https://github.com/2dust/v2rayN",
+    "officialDownloadUrl": "https://github.com/2dust/v2rayN/releases",
+    "pricing": "开源免费 (GPL-3.0)",
+    "versionDisplay": "7.25.6（2026-10-11 官方核验）",
+    "summary": "Windows 平台最经典、生命力最强的开源多核心图形客户端，新版已基于 Avalonia UI 实现 Windows、macOS、Linux 全跨平台运行，通吃 Xray 与 sing-box。",
+    "securityNote": "在 GitHub Releases 选择带 SelfContained 或根据文档配置对应核心的官方压缩包，警惕冒名镜像网站。",
+    "recommendedFor": [
+      "Windows 高效用户",
+      "VLESS / Xray 原生协议爱好者"
+    ]
+  },
+  {
+    "slug": "v2rayng",
+    "name": "v2rayNG",
+    "category": "mobile",
+    "platforms": [
+      "Android"
+    ],
+    "architectures": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86_64"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria2",
+      "TUIC",
+      "WireGuard"
+    ],
+    "coreEngine": "Xray-core / AndroidLibXrayLite",
+    "developer": "2dust",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "高频活跃维护（Android 首选之一）",
+    "officialRepoUrl": "https://github.com/2dust/v2rayNG",
+    "officialDownloadUrl": "https://github.com/2dust/v2rayNG/releases",
+    "pricing": "开源免费 (GPL-3.0)",
+    "versionDisplay": "2.3.15（2026-11-01 官方核验）",
+    "summary": "Android 端装机量最大的开源代理客户端，体积小巧、极度省电、兼容性强，支持 Base64 及通用订阅格式，以及精细的分应用代理（Per-App Proxy）。",
+    "securityNote": "优先选择 GitHub 2dust 官方 Releases 的 arm64-v8a APK 或 Google Play 官方上架版本，谨防假冒广告壳应用。",
+    "recommendedFor": [
+      "Android 全机型用户",
+      "分应用代理需求用户"
+    ]
+  },
+  {
+    "slug": "sing-box",
+    "name": "sing-box",
+    "category": "core",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "iOS",
+      "Android",
+      "tvOS",
+      "OpenWrt"
+    ],
+    "architectures": [
+      "amd64",
+      "arm64",
+      "armv7"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria2",
+      "TUIC",
+      "ShadowTLS",
+      "WireGuard",
+      "AnyTLS"
+    ],
+    "coreEngine": "sing-box 通用平台引擎",
+    "developer": "SagerNet / nekohasekai",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "高频迭代维护（新一代通用基准）",
+    "officialRepoUrl": "https://github.com/SagerNet/sing-box",
+    "officialDownloadUrl": "https://github.com/SagerNet/sing-box/releases",
+    "pricing": "开源免费 (GPL-3.0)",
+    "versionDisplay": "v1.14.10（2026-12-18 官方核验）",
+    "summary": "面向未来的通用高性能代理平台，以单一统一 JSON 架构原生地支持几乎所有现代传输与混淆协议，并提供官方 iOS/macOS/tvOS/Android 图形端。",
+    "securityNote": "直接导入 Clash 订阅通常需要经过订阅转换或机场原生提供 sing-box 订阅链接。",
+    "recommendedFor": [
+      "技术极客",
+      "Hysteria2 / AnyTLS 新协议机场用户",
+      "OpenWrt HomeProxy"
+    ]
+  },
+  {
+    "slug": "hiddify",
+    "name": "Hiddify (Hiddify-app)",
+    "category": "cross-platform",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux",
+      "Android",
+      "iOS"
+    ],
+    "architectures": [
+      "x64",
+      "ARM64"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria2",
+      "TUIC",
+      "SSH",
+      "WireGuard"
+    ],
+    "coreEngine": "sing-box",
+    "developer": "Hiddify 开源团队",
+    "maintenanceStatus": "active",
+    "maintenanceLabel": "活跃维护",
+    "officialRepoUrl": "https://github.com/hiddify/hiddify-app",
+    "officialDownloadUrl": "https://github.com/hiddify/hiddify-app/releases",
+    "pricing": "开源免费 (GPL-3.0)",
+    "versionDisplay": "v5.9.15（2026-11-19 官方核验）",
+    "summary": "基于 sing-box 与 Flutter 的现代全平台一键客户端，支持直接读取 Clash 订阅格式和 sing-box 链接，界面直观且自带连接质量面板，适合从零起步的新手。",
+    "securityNote": "从 github.com/hiddify/hiddify-app 下载正版，注意核对仓库拼写避免钓鱼域名。",
+    "recommendedFor": [
+      "多平台跨端用户",
+      "同时需要 Hysteria2 与 Clash 订阅兼容者"
+    ]
+  },
+  {
+    "slug": "nekobox",
+    "name": "NekoBox / NekoRay",
+    "category": "cross-platform",
+    "platforms": [
+      "Android",
+      "Windows",
+      "Linux"
+    ],
+    "architectures": [
+      "arm64-v8a",
+      "x64"
+    ],
+    "protocols": [
+      "VLESS",
+      "VMess",
+      "Trojan",
+      "Shadowsocks",
+      "Hysteria2",
+      "TUIC",
+      "NaïveProxy"
+    ],
+    "coreEngine": "sing-box",
+    "developer": "MatsuriDayo",
+    "maintenanceStatus": "caution",
+    "maintenanceLabel": "分支状态分化（Android NekoBox 较稳；PC 原 NekoRay 主仓曾归档，请注意社区接棒分支）",
+    "officialRepoUrl": "https://github.com/MatsuriDayo/NekoBoxForAndroid",
+    "officialDownloadUrl": "https://github.com/MatsuriDayo/NekoBoxForAndroid/releases",
+    "pricing": "开源免费 (GPL-3.0)",
+    "versionDisplay": "1.4.2（Android 版 2026-02-09 官方核验）",
+    "summary": "基于 sing-box 内核打造的高兼容性工具链：NekoBox for Android 在安卓上协议极全（甚至支持部分插件式协议），PC 端 NekoRay 历史分支后已有社区新分支接力维护。",
+    "securityNote": "PC 端下载时务必看清 GitHub 仓库维护活跃度与发布者签名；Android 端认准 MatsuriDayo/NekoBoxForAndroid。",
+    "recommendedFor": [
+      "需要冷门协议兼容的 Android 进阶用户"
+    ]
+  }
+]

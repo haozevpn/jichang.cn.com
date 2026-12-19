@@ -1,0 +1,66 @@
+---
+id: "cli-02"
+title: "Clash Verge Rev TUN 虚拟网卡模式开启与系统代理区别详解"
+description: "在 Clash Verge Rev 中，“系统代理”仅修改操作系统 HTTP/SOCKS 端口配置，大量不读取系统代理的终端工具、游戏客户端及桌面程序依然会直连报错；而“TUN 虚拟网卡模式”会在操作系统网络层创建一张虚拟网卡并接管全设备所有进出 IP 数据包。普通网页浏览日常开系统代理最省电稳定；"
+cluster: "clients"
+primaryKeyword: "Clash TUN模式设置"
+secondaryKeywords:
+  - "Clash TUN模式设置"
+  - "客户端教程及下载"
+searchIntent: "informational"
+directAnswer: "在 Clash Verge Rev 中，“系统代理”仅修改操作系统 HTTP/SOCKS 端口配置，大量不读取系统代理的终端工具、游戏客户端及桌面程序依然会直连报错；而“TUN 虚拟网卡模式”会在操作系统网络层创建一张虚拟网卡并接管全设备所有进出 IP 数据包。普通网页浏览日常开系统代理最省电稳定；遇到命令行报错或需要全局接管时，先装“服务模式”再开“TUN 模式”即可彻底解决。"
+applicableConditions: "Windows 与 macOS 使用 Clash Verge Rev 时遇到终端 git/npm/curl、Docker、AI桌面客户端或海外游戏无法联网的用户。"
+relatedProviders:
+  - "jilianyun"
+  - "shunyun"
+relatedClients:
+  - "clash-verge-rev"
+  - "mihomo"
+relatedTools:
+  - "ip-dns-checker"
+sources:
+  - label: "机场索引数据库与公开文档"
+    url: "/airport/"
+    note: "基于公开套餐与客户端官方仓库参数整理"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-02/"
+faqItems:
+  - question: "开启 TUN 模式后，我还有必要同时打开“系统代理”吗？"
+    answer: "大多数情况下开启 TUN 模式后可以关闭“系统代理”，以免部分软件重复封装请求造成环路问题；部分特别依赖系统 PAC 指示的程序可实测确认是否需保留。"
+  - question: "为什么 TUN 模式需要安装“服务模式（Service Mode）”且要管理员密码？"
+    answer: "往操作系统的路由表里强行挂载虚拟网卡属于系统内核特权操作，普通权限软件无权创建虚拟网关接口。服务模式就是一个驻留系统的轻量守护提权桥接组件，属于完全正常的底层网络机制。"
+---
+
+**核心结论：** 在 Clash Verge Rev 中，“系统代理”仅修改操作系统 HTTP/SOCKS 端口配置，大量不读取系统代理的终端工具、游戏客户端及桌面程序依然会直连报错；而“TUN 虚拟网卡模式”会在操作系统网络层创建一张虚拟网卡并接管全设备所有进出 IP 数据包。普通网页浏览日常开系统代理最省电稳定；遇到命令行报错或需要全局接管时，先装“服务模式”再开“TUN 模式”即可彻底解决。
+
+---
+
+## 一、核心机制对比：应用层系统代理 vs 网卡层 TUN
+
+| 对比项目 | 系统代理 (System Proxy) | TUN 虚拟网卡模式 |
+| :--- | :--- | :--- |
+| **工作层级** | 应用层（依赖程序主动读取系统 HTTP/SOCKS 设置） | 网络层（IP 数据包级强行接管，应用无感知） |
+| **对浏览器的效果** | Chrome / Edge / Safari 完美生效 | 完美生效 |
+| **对终端/软件效果** | `curl`、`git`、部分桌面游戏、Docker 常直接忽视导致超时 | **几乎 100% 强制穿过代理隧道** |
+| **权限与系统占用** | 无需管理员权限，功耗最低 | 需安装服务模式提权，略增系统路由转发开销 |
+
+## 二、Clash Verge Rev 开启 TUN 模式四步操作
+
+1. 进入左侧 **设置（Settings）**。
+2. 找到 **“服务模式（Service Mode）”** 右侧的齿轮或小盾牌图标，点击安装（Windows 会弹窗 UAC 确认，macOS 需输入开机登录密码）。
+3. 观察“服务模式”图标变为绿色可用后，在上方 **“虚拟网卡模式（TUN Mode）”** 打开开关。
+4. 在 TUN 堆栈设置中（Mihomo 默认推荐 `system` 或 `mixed`），如果使用 Windows 遇到偶发蓝屏或某些杀毒拦截，可把协议栈切换为 `gvisor` 提升稳定性。
+
+## 三、常见冲突避坑
+
+如果电脑上同时开着公司内网 VPN（如 Cisco AnyConnect、EasyConnect、WireGuard）或专业游戏加速器，**务必先关闭 TUN 模式**。两款都在抢系统底层默认网关路由表的软件同时运行，几乎必然引发系统断网或 DNS 解析完全瘫痪。
+## 四、为什么部分企业软件或游戏在开启 TUN 后依然报错？
+
+当发现开启虚拟网卡 TUN 模式后，依然有少数特殊进程无法顺畅加速或遭遇局部报错，可以从以下三个工程层面进一步定位：
+1. **DNS 泄露与系统 IPv6 干扰**：如果在 TUN 设置里启用了 Fake-IP（虚拟地址池 \`198.18.0.1/16\`）但电脑中同时存在某些硬编码直接发往公司局域网网关的私有 DNS，会导致域名解析拿到错误的国内或旧缓存地址。尝试检查 TUN 页面的“接管 DNS（DNS Hijack）”设置是否正确开启，并暂时关闭本地系统不必要的第三方 DNS 加密服务。
+2. **协议栈（Stack）选择适配**：在 Windows 11 较新的系统环境中，默认的 \`system\` 或 \`mixed\` 堆栈在大部分场景性能最佳；若遇到特定杀毒软件驱动冲突或 UDP 丢包异常，可进入 TUN 详细参数把堆栈更改为 \`gvisor\` 重载测试。
+3. **排查浏览器自身独立的安全 DNS（DoH）**：Chrome 和 Edge 默认打开了“使用安全 DNS”，这有时会绕过系统代理或造成奇异慢加载。配合 TUN 运行时若感到网页明显顿挫，可在浏览器设置里尝试关闭自带 DoH 交由客户端统一调度。

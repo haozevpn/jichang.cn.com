@@ -1,0 +1,73 @@
+---
+id: "cli-01"
+title: "Clash Verge Rev 完整安装与订阅导入图文教程（Windows/macOS/Linux）"
+description: "Clash Verge Rev 目前是 Windows、macOS（含 Apple Silicon）与 Linux 桌面端最主流的开源客户端，基于高性能 Mihomo 内核。安装时需从 GitHub clash-verge-rev 官方 Releases 挑选对应芯片架构的安装包，随后在“订阅”页粘"
+cluster: "clients"
+primaryKeyword: "Clash Verge Rev教程"
+secondaryKeywords:
+  - "Clash Verge Rev教程"
+  - "客户端教程及下载"
+searchIntent: "informational"
+directAnswer: "Clash Verge Rev 目前是 Windows、macOS（含 Apple Silicon）与 Linux 桌面端最主流的开源客户端，基于高性能 Mihomo 内核。安装时需从 GitHub clash-verge-rev 官方 Releases 挑选对应芯片架构的安装包，随后在“订阅”页粘贴机场提供的 Clash YAML 订阅链接点击导入，最后保持在“规则（Rule）”模式即可正常分流上网。"
+applicableConditions: "Windows 10/11、macOS 12+ 或主流桌面 Linux 系统，已购买并获取任意支持 Clash 标准订阅的机场链接。"
+relatedProviders:
+  - "jilianyun"
+  - "guangnianti"
+  - "dalaoyun"
+relatedClients:
+  - "clash-verge-rev"
+  - "mihomo"
+relatedTools:
+  - "selector"
+sources:
+  - label: "机场索引数据库与公开文档"
+    url: "/airport/"
+    note: "基于公开套餐与客户端官方仓库参数整理"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-01/"
+faqItems:
+  - question: "macOS 打开下载的 Clash Verge Rev 提示“应用已损坏，无法打开”怎么办？"
+    answer: "这是苹果 macOS 的 Gatekeeper 隔离机制拦截了未交纳苹果公证年费的开源应用。并非文件真的损坏，只需先将软件拖入“应用程序”文件夹，再打开终端运行官方提供的解除隔离属性指令（xattr -r -d com.apple.quarantine）或按提示在隐私与安全性设置点击“仍要打开”即可。"
+  - question: "导入订阅链接时一直提示 Fetch Error 或连接超时怎么处理？"
+    answer: "首先在浏览器确认该订阅地址能否正常打开返回文本；若因国内部分地区运营商污染导致无法直连拉取订阅，先开启其他备用节点后勾选“代理拉取订阅”，或临时更换本机 DNS 为 223.5.5.5 再重试。"
+---
+
+**核心结论：** Clash Verge Rev 目前是 Windows、macOS（含 Apple Silicon）与 Linux 桌面端最主流的开源客户端，基于高性能 Mihomo 内核。安装时需从 GitHub clash-verge-rev 官方 Releases 挑选对应芯片架构的安装包，随后在“订阅”页粘贴机场提供的 Clash YAML 订阅链接点击导入，最后保持在“规则（Rule）”模式即可正常分流上网。
+
+---
+
+## 一、如何选对你的专属版本安装包？
+
+访问官方开源仓库 `github.com/clash-verge-rev/clash-verge-rev/releases`（核验最新版 v2.6.0），面对几十个文件千万不要乱点，对照系统选：
+- **Windows 电脑**：绝大多数选 `Clash.Verge_x.x.x_x64-setup.exe`；Arm 架构笔记本选 `arm64-setup.exe`。
+- **Mac (M1/M2/M3/M4 芯片)**：务必选 **`aarch64.dmg`**；老款 Intel 芯片 Mac 选 **`x64.dmg`**。
+- **Linux 桌面**：Ubuntu/Debian 系选 `.deb`，通用发行版可选 `.AppImage`。
+
+## 二、导入机场订阅与开启分流步骤
+
+1. 打开安装好的 Clash Verge Rev，在左侧栏点击 **“订阅（Profiles）”**。
+2. 将从机场后台复制的 **Clash 订阅链接** 粘贴到顶部输入框中，点击右侧 **“导入”**。
+3. 当下方出现绿色成功卡片后，**用鼠标左键点击一次该配置卡片（确保卡片边框高亮变为当前生效激活状态）**。
+4. 切换到左侧 **“代理（Proxies）”** 页面，将顶部模式保留在 **“规则（Rule）”**。
+5. 回到左侧 **“设置（Settings）”**，打开 **“系统代理（System Proxy）”** 开关，此时浏览器已经可以顺畅访问海外资源。
+
+## 三、终端命令行无法代理怎么解决？
+
+系统代理只接管浏览器等遵循标准环境变量的应用。如需让 Terminal 终端中的 `git`、`npm`、`curl` 或 Python 脚本顺利通过节点加速，可在“设置”中安装并启动 **“服务模式”** 后再开启 **“TUN 模式”**，或者直接在终端临时输入：
+
+```bash
+# macOS / Linux 终端临时代理指令（端口以 Clash Verge Rev 设置中的混合端口为准，常见 7897）
+export http_proxy=http://127.0.0.1:7897
+export https_proxy=http://127.0.0.1:7897
+export all_proxy=socks5://127.0.0.1:7897
+```
+## 四、Clash Verge Rev 常见问题排查与日常维护细节
+
+初次在 Windows 或 macOS 上部署完 Clash Verge Rev 后，很多新用户还会遇到两三个高频小卡点：
+- **关闭软件窗口后代理仍然占用导致浏览器断网**：点击右上角叉号时 Verge Rev 默认最小化到系统托盘（任务栏小图标）；如果直接强杀进程导致没有正常关闭系统代理开关，电脑会留着失效的 \`127.0.0.1:7897\` 设置造成全网瘫痪。养成通过托盘菜单先关闭“系统代理”再彻底退出的习惯，或开启设置里的“静默启动与关闭自动清理”。
+- **多机场订阅之间无缝切换**：在“订阅”列表里可以同时导入极连云主力和另一家不限时备用包两个配置文件，哪天需要切换只需鼠标左键点一下备用卡片，一秒即可生效切换所有节点。
+- **定期升级内置 Mihomo 内核**：Verge Rev 设置页支持检查更新主程序，保持客户端处于活跃版本能第一时间获得最新协议支持与安全修复补丁。

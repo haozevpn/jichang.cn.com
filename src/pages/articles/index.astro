@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import { allArticleTasks } from '../../utils/data';
+
+const groups = [
+  { id: 'recommendations', title: '一、机场推荐与梯子推荐（30 篇）' },
+  { id: 'reviews', title: '二、机场品牌深度评测及套餐对比（30 篇）' },
+  { id: 'clients', title: '三、客户端教程及下载（30 篇）' },
+  { id: 'wiki', title: '四、机场线路及协议百科（20 篇）' },
+  { id: 'faq', title: '五、机场常见问题及长尾词（25 篇）' },
+  { id: 'digital-life', title: '六、AI 工具及海外数字资源（15 篇）' },
+];
+---
+
+<BaseLayout
+  title="全站 150 篇深度文章与技术专题归档 | 机场索引"
+  description="机场索引 150 篇结构化内容归档总目录：涵盖机场推荐、品牌对比、Clash/小火箭客户端教程、IEPL/IPLC 线路百科、排障FAQ 与 AI 海外工具指南。"
+  canonicalPath="/articles/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '文章归档' }]} />
+      <span class="badge-lime">全站文章归档 · 150 篇内容全库</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        机场索引全部 150 篇评测、教程与百科索引
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl">
+        全站文章按 6 大核心内容集群严密排布，所有正文 100% 静态 HTML 输出，兼顾直接答案摘要、结构化数据与排障实操步骤。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory space-y-10">
+      {
+        groups.map((g) => {
+          const items = allArticleTasks.filter((a) => a.cluster === g.id);
+          return (
+            <div class="space-y-4">
+              <h2 class="text-xl sm:text-2xl font-black border-b border-[var(--border-subtle)] pb-2">{g.title}</h2>
+              <div class="grid gap-2.5 md:grid-cols-2">
+                {items.map((art) => (
+                  <a
+                    href={art.canonicalUrl}
+                    class="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs sm:text-sm hover:border-[var(--accent-primary)] no-underline"
+                  >
+                    <span class="font-bold text-[var(--text-primary)]">{art.title}</span>
+                    <span class="text-xs font-semibold text-[var(--accent-primary)] shrink-0">阅读 →</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
+</BaseLayout>

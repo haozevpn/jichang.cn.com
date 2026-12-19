@@ -1,0 +1,64 @@
+---
+id: "cli-13"
+title: "Surge macOS 与 iOS 使用指南：网关模式、Ponte 组网与真实 RTT 测速"
+description: "Surge（覆盖 macOS、iOS 与 Apple TV）是面向开发者与高稳定商务团队的旗舰网络调试代理工具。它凭借 macOS 网关模式（充当局域网旁路由接管全家苹果设备）、增强模式与精准到真实 TCP/TLS 全流程往返时间的 RTT 延迟测试脱颖而出；使用时务必通过官方正规渠道授权购买，切勿"
+cluster: "clients"
+primaryKeyword: "Surge使用教程"
+secondaryKeywords:
+  - "Surge使用教程"
+  - "客户端教程及下载"
+searchIntent: "informational"
+directAnswer: "Surge（覆盖 macOS、iOS 与 Apple TV）是面向开发者与高稳定商务团队的旗舰网络调试代理工具。它凭借 macOS 网关模式（充当局域网旁路由接管全家苹果设备）、增强模式与精准到真实 TCP/TLS 全流程往返时间的 RTT 延迟测试脱颖而出；使用时务必通过官方正规渠道授权购买，切勿碰触盗版注入软件。"
+applicableConditions: "需要长期挂机极高稳定度、有 Mac 局域网旁路由共享或网络包实时抓包分析诉求的专业个人或团队。"
+relatedProviders:
+  - "huayun"
+  - "jilianyun"
+  - "dalaoyun"
+relatedClients:
+  - "surge"
+  - "stash"
+relatedTools: []
+sources:
+  - label: "机场索引数据库与公开文档"
+    url: "/airport/"
+    note: "基于公开套餐与客户端官方仓库参数整理"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-13/"
+faqItems:
+  - question: "怎么利用 Mac 电脑上的 Surge 让家里的 Apple TV 或游戏机一起科学上网？"
+    answer: "开启 Surge for Mac 的“增强模式”和“网关模式（Gateway Mode）”并设置当前 Mac 的局域网静态 IP；接着只需去 Apple TV 或 PS5 的无线网络设置里，把路由器网关（Gateway）和 DNS 手动改成这台 Mac 的局域网 IP 即可，被接管设备无需装任何软件。"
+---
+
+**核心结论：** Surge（覆盖 macOS、iOS 与 Apple TV）是面向开发者与高稳定商务团队的旗舰网络调试代理工具。它凭借 macOS 网关模式（充当局域网旁路由接管全家苹果设备）、增强模式与精准到真实 TCP/TLS 全流程往返时间的 RTT 延迟测试脱颖而出；使用时务必通过官方正规渠道授权购买，切勿碰触盗版注入软件。
+
+---
+
+## 一、从代理工具升级为“全能网络调试器”
+
+绝大多数日常代理客户端只回答“通还是不通”；而 **Surge** 会通过实时请求仪表盘准确告诉你：这个网页为什么打开慢？卡在了 DNS 耗时、TCP 三次握手、TLS 证书协商，还是远端服务器首字节返回（TTFB）？
+
+对于搭配 **[花云](/airport/huayun/)**、**[极连云](/airport/jilianyun/)** 等高品质物理专线做全天候外贸办公、高频远程研发与大模型调试的用户，Surge 在长连接持久稳定性与防断流重连方面拥有非常好的口碑。
+
+## 二、真实 RTT 测速与传统 Ping 的区别
+
+在很多普通客户端里点击测速，看到的往往只是一个粗糙的 HTTP 头部访问延迟；而 Surge 能够将完整的 **DNS + TCP + 代理协议握手总耗费时间** 展示出来。哪怕两个节点看起来都是 40ms，你立刻就能通过真实请求仪表盘发现其中一个存在严重的首包抖动，从而选出真正跟手顺畅的主力链路。
+## 三、Surge 真实请求仪表盘（Dashboard）的日常排障威力
+
+相比于普通客户端只给一句冰冷的“连接超时”，**Surge** 最让技术人员拍案叫绝的，是它的 **HTTP / TCP 请求实时流水线检查器**。当发现某个海外工具打不开或者慢得像蜗牛时，点开 Surge 最近请求列表里发红的那条记录，你可以毫秒级清晰看到：
+- 是卡在了 `DNS Lookup`（说明本地或上游 DNS 配置解析出了问题）；
+- 还是卡在了 `Connect` / `TLS Handshake`（说明当前选中节点到机场入口这段线路丢包或握手被拦截）；
+- 还是连上后对方服务器直接回了 `HTTP 403 Forbidden`（说明这单纯是机场出口 IP 遭到了目标 AI 或流媒体网站拉黑风控，压根不是线路慢，换个冷门或原生地区节点立马搞定！）。
+
+## 四、团队与多屏用户的授权规划建议
+
+Surge 采用商业按授权设备数收费制度（Mac 版与 iOS 版分开计费），对于只有一台手机单兵上网的新手确实预算偏高；但对于手里同时拥有 Mac 工作站、iPhone、iPad 与 Apple TV，且靠稳定跨国联网创造核心生产价值的专业人士，花钱购入一套长年零维护折腾的正版网络工作台极其省心。
+## 五、Surge macOS 增强模式配合 Docker 与本地测试环境的隔离技巧
+
+对于使用 Docker、Kubernetes 本地集群或跑多种本地虚拟机的苹果电脑工程师来说，开启 Surge 增强模式后虽然非常爽，偶尔也会遇到本地 `127.0.0.1` 或容器内网网段（如 `172.17.0.0/16`）被错误劫持导致微服务互访异常。此时只需要在 Surge 配置文件的 `[General]` 区块中仔细补充 `skip-proxy` 列表（填入 `127.0.0.1, localhost, *.local, 172.16.0.0/12, 10.0.0.0/8` 等私有保留段），就能既让终端全部外部流量享受高精度专线加速，又丝毫不干扰本机容器开发调试环境。
+## 五、Surge macOS 增强模式配合 Docker 与本地测试环境的隔离技巧
+
+对于使用 Docker、Kubernetes 本地集群或跑多种本地虚拟机的苹果电脑工程师来说，开启 Surge 增强模式后虽然非常爽，偶尔也会遇到本地 `127.0.0.1` 或容器内网网段（如 `172.17.0.0/16`）被错误劫持导致微服务互访异常。此时只需要在 Surge 配置文件的 `[General]` 区块中仔细补充 `skip-proxy` 列表（填入 `127.0.0.1, localhost, *.local, 172.16.0.0/12, 10.0.0.0/8` 等私有保留段），就能既让终端全部外部流量享受高精度专线加速，又丝毫不干扰本机容器开发调试环境。

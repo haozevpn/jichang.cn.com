@@ -1,0 +1,105 @@
+---
+id: "wiki-12"
+title: "AnyTLS 与 ShadowTLS 新一代混淆隧道技术特点与客户端支持度"
+description: "聚焦前沿代理协议最前线：深入对比 ShadowTLS v3（纯外层 TLS 握手劫持外壳）与新兴抗特征隧道 AnyTLS（时序填充与连接复用平滑整形）的技术原理、防 TLS-in-TLS 识别机制，以及在 Mihomo、sing-box、Clash Mi 与 Hiddify 等现代客户端中的支持现状。"
+cluster: "wiki"
+primaryKeyword: "AnyTLS协议科普"
+secondaryKeywords:
+  - "ShadowTLS v3原理"
+  - "AnyTLS支持哪些客户端"
+  - "TLS-in-TLS怎么防止"
+  - "新一代混淆协议"
+searchIntent: "informational"
+directAnswer: "ShadowTLS（特别是 v3 版本）与 AnyTLS 均是为了应对现代基于流量统计学与 TLS 嵌套特征（TLS-in-TLS）的深度包检测而演化出的新一代封装混淆协议：ShadowTLS 本质是纯外层“TLS 握手劫持套壳”，借用第三方合规大站完成真实 TLS 握手后再于 HMAC 认证后透明转发内层 Shadowsocks 等任何协议，防止全加密流量裸奔；而 AnyTLS 则是基于单层 TLS 的新型多路复用通用代理协议，重点针对内部 TLS 握手期的交互包长、时间序列指纹实施精细化 Padding 填充整形以消灭嵌套特征；两者均属于前沿协议，需搭配支持最新 sing-box 或 Mihomo 内核的现代客户端方能正常使用。"
+applicableConditions: "适用于订阅了提供 AnyTLS / ShadowTLS 协议机场（如 Lumina 等混合技术路线服务商）的新锐用户，以及希望弄懂为什么某些老旧客户端导入此类新协议订阅会彻底失败的技术爱好者。"
+relatedProviders:
+  - "lumina"
+  - "shenxingjiasu"
+relatedClients:
+  - "sing-box"
+  - "mihomo"
+  - "clash-mi"
+  - "hiddify"
+  - "clash-verge-rev"
+relatedTools:
+  - "latency-logger"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/wiki-12/"
+faqItems:
+  - question: "我已经买了支持 AnyTLS 的机场，为什么在电脑上的旧版 Clash 或 iPhone 的 Quantumult X 里找不到这些节点？"
+    answer: "AnyTLS 与 ShadowTLS v3 属于近两年新兴迭代的前沿代理传输规范，早已停止更新的老版本 Clash 核心完全无法识别。另外部分商业软件（如 Quantumult X 对极其前沿小众协议的跟进节奏通常相对保守稳健）若未在最新 Changelog 中宣布原生接入，也会在解析订阅时跳过或报错。建议直接使用基于最新 Mihomo 内核的 Clash Verge Rev / Clash Mi / FlClash，或基于最新 sing-box 内核的 Hiddify / 官方客户端 SFI。"
+  - question: "ShadowTLS v3 和 VLESS Reality 都是“借用大站真实 TLS 证书”，它们有什么实质不同？"
+    answer: "VLESS Reality 是一整套一体化设计的代理协议（内层携带 VLESS 无冗余加密请求 + Vision 流控直接由 X25519 密钥完成交互）；而 ShadowTLS 定位更像一个纯粹通用的“防探测隐身外衣（Transport Wrapper）”，它自己不管里面跑的是什么，专门给 Shadowsocks 甚至传统协议套上一层毫无破绽的真大站 TLS 握手外壳。工程上 Reality 原生一体效率与消除嵌套特征能力更彻底，而 ShadowTLS v3 则方便将已有成熟 SS 后端低成本升级成高抗封锁线路。"
+  - question: "使用 AnyTLS 协议后，日常看网页和传大文件会比 Trojan 耗电或者慢很多吗？"
+    answer: "日常体感几乎无慢感甚至更稳。AnyTLS 引入的 Padding 长度填充主要集中于连接建立初期的极少数敏感握手数据包，以此打乱特征模型分析；一旦进入正常的加密数据流高速传输阶段，以及依靠其自带的高效连接池（Session/Idle Pool）复用长连接特性，不仅后续新建请求的 0-RTT 级响应非常迅捷，额外 CPU 与流量耗费也极为克制。"
+sources:
+  - label: "ihciah/shadow-tls 官方仓库架构文档"
+    url: "https://github.com/ihciah/shadow-tls"
+    note: "核验 ShadowTLS v3 TLS 1.3 会话指纹校验与 HMAC 认证无破绽转发设计"
+  - label: "AnyTLS 官方协议技术文档"
+    url: "https://github.com/anytls/anytls-go"
+    note: "理解 AnyTLS 对 TLS-in-TLS 序列特征的 Padding 整形机制与空闲连接池调度"
+  - label: "机场索引 客户端支持现状库"
+    url: "/download/"
+    note: "核对 Clash Mi、sing-box 与 Mihomo 最新版针对 AnyTLS 的跟进兼容情况"
+---
+
+## 一、为什么在 Trojan 与 VLESS 之外，还需要 ShadowTLS 和 AnyTLS？
+
+在公网传输的持续攻防演进中，高级网络深度包检测系统（DPI）早就不再仅凭端口号或简单的关键词屏蔽流量。过去几年，防御端最核心的两个突破点在于：
+1. **识别“纯随机高熵流”**：裸奔的经典 Shadowsocks 在公网直连环境下没有规范的 TLS 握手帧头，字节分布近似完全随机，容易被专门抓纯加密流的规则限制。
+2. **识别“TLS-in-TLS 嵌套包长指纹”**：如果用普通外层 TLS 包裹（比如早期 VMess+TLS、常规 Trojan+TLS 或简陋的外套壳），虽然外面看上去是正常的 HTTPS，但用户在浏览器访问海外网站时，内层必然紧接着发生“浏览器 ↔ 目标网站”的二次 TLS 握手。二次握手期产生的前几个数据包字节长度分布极具规律性，很容易在统计层暴露出“这条连接里面正在套娃跑代理”。
+
+为了攻克上述两道防线，开源技术社区分别诞生了两条各具巧思的进化路径——**ShadowTLS (v3)** 与 **AnyTLS**。
+
+---
+
+## 二、协议原理深度拆解与横向对比表
+
+| 技术维度 | ShadowTLS (v3) | AnyTLS | VLESS + Reality（对照组） |
+| :--- | :--- | :--- | :--- |
+| **设计定位** | **通用外层 TLS 套壳伪装隧道**（自身不处理内部代理路由，负责给 SS 等协议穿马甲） | **完整的一体化现代代理协议**（自带认证、空闲连接池复用与流内填充整形） | **一体化抗探测代理协议**（Xray 生态核心主力） |
+| **伪装 TLS 证书来源** | 借用外部高信誉合规真实大站（如微软/云大厂）的实时 TLS 1.3 握手响应 | 支持标准合法 TLS 证书及极灵活的自定义 TLS 参数伪装 | 借用外部真实大站真实证书与 X25519 公私钥验证 |
+| **身份验证隐蔽机制** | 在 TLS 1.3 握手交互的加密载荷特征域内注入基于密钥计算的 **HMAC 验证标签** | 外层建立合规 TLS 隧道后，首包进行认证并对后续数据包帧结构统一调度封装 | 利用 `SessionId` 塞入 X25519 派生校验码 |
+| **针对 TLS-in-TLS 特征的对抗策略** | v3 版本重点阻断 TLS 1.3 的异常数据重组嗅探，但需依赖内层负载与特定加密组合 | **核心强项！** 在协议帧设计上内置可配置的 **Padding 长度/时间分布整形策略**，彻底涂抹抹平内层 TLS 握手包长轮廓 | 依赖 **XTLS-Vision** 流控进行握手期 Padding 并于传输期无缝切换零拷贝直通 |
+| **长连接与并发体验** | 每次内部连接依赖标准建立，受限于内部包裹协议（如 SS）的特性 | **内置 Idle Session Pool（连接池复用）**，降低频繁重握手的延迟毛刺，网页连续加载感极佳 | 单连接极致轻量，配合多路并发稳定高效 |
+
+---
+
+## 三、看懂机制：ShadowTLS v3 与 AnyTLS 各自是怎么工作的？
+
+### 1. ShadowTLS v3：借鸡生蛋的“双面人中继”
+早期的 ShadowTLS v1/v2 存在被审查系统通过中间人或假数据长度对比识别的隐患，而成熟稳定的 **v3 版本** 巧妙利用了 TLS 1.3 所有握手后缀高度加密的特性：
+- 当你从客户端连向部署了 ShadowTLS v3 的节点时，服务端实际上实时向你配置好的真实大站（比如某知名合法外企官网）发起了一路真正的 TLS 握手，并将那家大厂的合法证书发回给你的电脑。
+- 若你是普通路过的扫描探测器，由于你的握手数据里没有正确的 **HMAC 密码校验签名**，服务端就彻底老老实实帮你把所有流量透传给那家正规大网站，自己完全透明不留丝毫痕迹！
+- 若你是带着正确口令的合法客户，一旦标准 TLS 1.3 握手刚宣告完成，服务端验对成功，接下来的应用数据就不再送往真实大站，而是瞬间转向服务端本地跑着的 Shadowsocks 核心处理转发。
+
+### 2. AnyTLS：为消灭嵌套特征与握手卡顿而生的“新型整容师”
+AnyTLS 吸取了业界几年来解决 TLS-in-TLS 特征的丰富教训（如 Trojan 的简朴与 Vision 的 Padding 思路），并面向跨平台通用性能做了精巧的工程整合：
+- **精细帧封装与智能 Padding 整形**：在建立起标准外层 TLS 隧道后，内部承载客户端流量的不再是裸露的原生态 TCP 流，而是切分成了带序列控制标志的专用协议帧。在最容易暴露代理身份的连接握手前几个关键包中，AnyTLS 按照预设的混淆矩阵（Padding Scheme）动态补足或打散字节长度，让外人抓包分析统计出的长度分布曲线接近普通网页图文请求，完美掩盖里面的嵌套 TLS 握手。
+- **内置连接池复用（Connection Pooling）**：每次用户点开一个新网页标签都会产生新端口请求。如果每次都重走一次完整的跨国 TLS 三次握手，页面打开慢一截。AnyTLS 内部维护着闲置已认证长连接池，新来的浏览器请求直接抓起池子里已经握好手的现成健康 TLS 管道就往外发，极大地降低了首屏体感延迟！
+
+---
+
+## 四、客户端支持度实战核查矩阵（选购前必看）
+
+由于 AnyTLS 与 ShadowTLS v3 属于较新的前沿协议栈（例如本站收录的 [Lumina](/airport/) 等探索混合抗干扰架构的机场已率先应用 AnyTLS + Hysteria2 组合），**选用不兼容的旧客户端是导致导入节点全部报错或消失的最大原因**。请在下表中核对你的设备应当选择哪款软件：
+
+| 客户端平台与名称 | AnyTLS 支持度 | ShadowTLS v3 支持度 | 工程建议与来源 |
+| :--- | :--- | :--- | :--- |
+| **Mihomo (Clash.Meta) 核心系列**<br/>*(Clash Verge Rev / FlClash / Clash Mi / Clash Nyanpasu)* | **支持**（需更新至较新内核版本，如 [Clash Mi](/download/#clash-mi) 已明确列为原生支持） | **完整原生支持** | 桌面端首选 [Clash Verge Rev](/articles/cli-01/) 或直接采用高频同步新核心的 **Clash Mi** / **FlClash**。 |
+| **sing-box 官方引擎系列**<br/>*(sing-box SFI/SFM/SFA / Hiddify / v2rayN 调起 sing-box)* | **原生一等支持**（sing-box 1.12+ 等现代分支及最新核心深度整合） | **原生一等支持** | 如果机场直接提供 AnyTLS，优先挑选基于最新 sing-box 核心的客户端，更新前注意核对软件版本日期。 |
+| **Shadowrocket (小火箭 iOS)** | **跟进较快（需保持 App Store 最新版）** | **原生支持** | 在外区商店更新至最新版小火箭即可较好兼容前沿机场协议。 |
+| **Quantumult X (圈X) / 已停更原版 Clash / Clash Meta for Android 旧版** | **不支持 / 极其滞后** | **不支持** | 已归档停更软件无法解析新字段；圈X 玩家对冷门新协议跟进较慢，订阅含 AnyTLS 的机场前务必确认是否提供其他通用回退协议或切换客户端。 |
+
+---
+
+## 五、普通用户需要刻意追求 AnyTLS 或 ShadowTLS 吗？
+
+技术协议永远是为底层物理环境服务的，选择不必盲目追新：
+- 如果你选择的是一家**真材实料的 IEPL/IPLC 物理专线机场**（如 [极连云](/airport/jilianyun/)、[大佬云](/airport/)、[光年梯](/airport/)），因为跨境部分本来就是不走公网审查的封闭内网，常规 **Trojan 与 Shadowsocks AEAD** 已经做到了极致的低能耗、全软件兼容性与晚高峰稳定表现，不必非得挑 AnyTLS。
+- 相反，当你处于**高干扰纯公网中转/混合直连环境**，或者追求利用现代连接池与协议整形进一步规避特征阻断与端口干扰时，选择配备了 **AnyTLS / Hysteria2 / VLESS Reality** 且保持软件版本最新（始终通过 [官方下载中心](/download/) 获取最新发行版）的组合，则是兼具抗干扰力与前沿极客乐趣的扎实之选。

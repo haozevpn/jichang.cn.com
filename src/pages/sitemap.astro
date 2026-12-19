@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import { PRIMARY_NAV_ITEMS } from '../utils/navigation';
+import { allProviders, allClients, allArticleTasks } from '../utils/data';
+import { TOOLS_CATALOG } from '../utils/tools-catalog';
+---
+
+<BaseLayout
+  title="网站地图与全站索引目录 | 机场索引"
+  description="机场索引全站网站地图：汇总 20 个平级频道、47 家机场档案、16 款客户端资源、10 款在线工具与 150 篇文章直达链接。"
+  canonicalPath="/sitemap/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '网站地图' }]} />
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">全站网站地图</h1>
+      <p class="text-sm text-[var(--text-secondary)]">
+        需要提交给搜索引擎的索引文件请访问：<a href="/sitemap-index.xml" class="font-mono-num text-[var(--accent-primary)] underline">网站地图标准文件</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory space-y-10">
+      <div>
+        <h2 class="text-xl font-black mb-3">一、20 个主导航频道</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-2.5 text-xs">
+          {PRIMARY_NAV_ITEMS.map((item) => (
+            <a href={item.href} class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 font-bold hover:border-[var(--accent-primary)] no-underline">
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-black mb-3">二、47 家机场品牌档案</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 text-xs">
+          {allProviders.map((p) => (
+            <a href={`/airport/${p.slug}/`} class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 font-semibold hover:border-[var(--accent-primary)] no-underline truncate">
+              {p.name}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="grid gap-8 md:grid-cols-2">
+        <div>
+          <h2 class="text-xl font-black mb-3">三、16 款客户端官方资源</h2>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            {allClients.map((c) => (
+              <a href={`/clients/${c.slug}/`} class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 font-semibold hover:border-[var(--accent-primary)] no-underline truncate">
+                {c.name}
+              </a>
+            ))}
+          </div>
+        </div>
+        <div>
+          <h2 class="text-xl font-black mb-3">四、10 款在线网络工具</h2>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            {TOOLS_CATALOG.map((t) => (
+              <a href={`/tools/${t.slug}/`} class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 font-semibold hover:border-[var(--accent-primary)] no-underline truncate">
+                {t.name}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-black mb-3">五、全部 {allArticleTasks.length} 篇深度文章入口</h2>
+        <div class="grid gap-2 md:grid-cols-2 lg:grid-cols-3 text-xs">
+          {allArticleTasks.map((art) => (
+            <a href={art.canonicalUrl} class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 hover:border-[var(--accent-primary)] no-underline truncate">
+              {art.title}
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

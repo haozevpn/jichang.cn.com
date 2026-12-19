@@ -1,0 +1,44 @@
+---
+slug: "mihomo"
+name: "Mihomo (Clash.Meta 内核)"
+title: "Mihomo (Clash.Meta 内核) 官方下载、支持协议与安装配置教程"
+description: "Mihomo (Clash.Meta 内核) 官方正版资源档案（v1.19.35（2026-12-12 官方核验））：覆盖 Linux / macOS / Windows / OpenWrt/路由器 平台安装指南、支持协议（Shadowsocks/Trojan/VMess/VLESS/Hysteria2/TUIC/AnyTLS/WireGuard）、官方仓库安全校验与机场订阅配置教程。"
+verifiedAt: "2026-12-18"
+installSteps:
+  - "从 MetaCubeX/mihomo 官方仓库依据目标设备的操作系统与 CPU 架构（如 linux-amd64、linux-arm64）下载核心二进制压缩包。"
+  - "在 Linux 服务器或软路由中解压后赋予可执行权限，并编写或由机场订阅拉取标准 config.yaml 配置文件。"
+  - "配置 external-controller 监听地址与安全密钥（secret），结合前端静态面板（如 Metacubexd 或 Zashboard）管理节点。"
+  - "通过 systemd 守护进程或 OpenWrt 服务脚本启动，并检查防火墙放行与 DNS 转发设置。"
+faqItems:
+  - question: "Mihomo 为什么没有图形界面，普通用户需要单独下载它吗？"
+    answer: "Mihomo 是纯粹的底层代理引擎核心（命令行二进制文件）。绝大多数普通用户只需要下载 Clash Verge Rev、FlClash 或 Clash Mi 这类图形软件，它们内部已经集成了 Mihomo，只有使用软路由或纯 Linux 服务器时才需要手动部署内核。"
+  - question: "如何在配置文件中开启 Web 控制台面板并设置访问密码？"
+    answer: "在 YAML 配置文件中指定 external-controller: \"127.0.0.1:9090\" 并设置高强度的 secret 字段，千万不要无密码将 9090 端口直接暴露在公网 IP 上。"
+---
+
+## 一、现代 Clash 生态的真正心脏
+
+几乎所有现代 Clash 系桌面端、安卓端以及 OpenWrt 上的 OpenClash、Nikki 插件，底层真正负责数据包加解密、规则路由与 DNS 分流的组件，正是 **Mihomo（原名 Clash.Meta）**。
+
+### 核心工程价值
+- **全协议吞吐引擎**：从传统的 Shadowsocks AEAD、Trojan，到最新一代抗阻断协议 VLESS Reality、Hysteria2 和 TUIC 均有原生 Go 语言高并发实现。
+- **精细化 Rule-Set（MRS 二进制规则集）**：告别过去每次启动客户端加载上万行文本域名列表造成的内存飙升，基于 MRS 二进制树结构的规则匹配速度极快、资源开销大幅缩减。
+
+## 二、最小化安全配置示例
+
+```yaml
+# OpenWrt / Linux 纯内核核心控制器安全示例
+mixed-port: 7890
+allow-lan: false
+mode: rule
+external-controller: 127.0.0.1:9090
+secret: "请替换为高强度随机密码"
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+```
+
+> **严正安全提醒**：部署于局域网网关或云服务器时，务必将 `external-controller` 绑定到回环或内网安全地址，并设置复杂 `secret` 密钥，防止局域网扫描器恶意改写你的路由策略。

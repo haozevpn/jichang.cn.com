@@ -1,0 +1,15 @@
+# 规范路径与常见旧入口 301 重定向
+/index.html / 301
+/airports/ /airport/ 301
+/airports/:slug/ /airport/:slug/ 301
+/jichang/ /airport/ 301
+/jilianyun/ /airport/jilianyun/ 301
+/review/jilianyun/ /airport/jilianyun/ 301
+/reviews/ /airport/ 301
+/clients/ /download/ 301
+/client/ /download/ 301
+/clash-tutorial/ /clash/ 301
+/shadowrocket-tutorial/ /shadowrocket/ 301
+/coupons/ /coupon/ 301
+/rankings/ /ranking/ 301
+/tool/ /tools/ 301

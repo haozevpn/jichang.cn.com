@@ -1,0 +1,31 @@
+---
+interface Props {
+  size?: number;
+}
+const { size = 36 } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 64 64"
+  fill="none"
+  aria-hidden="true"
+  class="shrink-0"
+>
+  <rect width="64" height="64" rx="14" fill="var(--palette-pine-deep)" />
+  <rect x="4.5" y="4.5" width="55" height="55" rx="10" stroke="var(--palette-emerald)" stroke-opacity="0.6" stroke-width="1.5" />
+  <circle cx="18" cy="18" r="2.5" fill="var(--palette-slate-green)" />
+  <circle cx="18" cy="46" r="2.5" fill="var(--palette-slate-green)" />
+  <circle cx="46" cy="46" r="2.5" fill="var(--palette-emerald)" />
+  <path
+    d="M18 46L30 28L38 35L47 18"
+    stroke="var(--palette-white)"
+    stroke-width="3.6"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path d="M18 18H31" stroke="var(--palette-emerald)" stroke-width="3" stroke-linecap="round" />
+  <circle cx="47" cy="18" r="5.2" fill="var(--palette-lime)" />
+  <circle cx="47" cy="18" r="2" fill="var(--palette-pine-deep)" />
+</svg>

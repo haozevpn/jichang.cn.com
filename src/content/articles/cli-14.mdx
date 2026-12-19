@@ -1,0 +1,63 @@
+---
+id: "cli-14"
+title: "Stash 客户端完全指南：如何在 iPhone 和 Apple TV 上复用 Clash 配置"
+description: "Stash 的核心价值在于“100% 原生继承 Clash 生态的苹果全设备代理端”。对于习惯了 Clash YAML 策略组语法与规则覆写的用户，无需在第三方不明网站上把自己的订阅链接强行转换成小火箭格式，直接在 iPhone、iPad、Mac 以及 Apple TV 上粘贴原版 Clash 订阅"
+cluster: "clients"
+primaryKeyword: "Stash使用教程"
+secondaryKeywords:
+  - "Stash使用教程"
+  - "客户端教程及下载"
+searchIntent: "informational"
+directAnswer: "Stash 的核心价值在于“100% 原生继承 Clash 生态的苹果全设备代理端”。对于习惯了 Clash YAML 策略组语法与规则覆写的用户，无需在第三方不明网站上把自己的订阅链接强行转换成小火箭格式，直接在 iPhone、iPad、Mac 以及 Apple TV 上粘贴原版 Clash 订阅即可开箱运行，同时支持漂亮的图表统计与 Override 覆写。"
+applicableConditions: "日常桌面已经用熟 Clash Verge Rev / Mihomo，拥有 iPhone、Mac 或 Apple TV 的多果粉用户。"
+relatedProviders:
+  - "jilianyun"
+  - "guangnianti"
+  - "huanqiuti"
+relatedClients:
+  - "stash"
+  - "clash-verge-rev"
+  - "shadowrocket"
+relatedTools: []
+sources:
+  - label: "机场索引数据库与公开文档"
+    url: "/airport/"
+    note: "基于公开套餐与客户端官方仓库参数整理"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-14/"
+faqItems:
+  - question: "买了 Apple TV 看 YouTube 4K，用 Stash 配置麻烦吗？"
+    answer: "极度简单！只要在同 Apple ID 下的 iPhone 上把 Stash 配置和规则覆写（Override）调整顺畅并同步到 iCloud，打开 Apple TV 上的 Stash 客户端就会自动出现完整配置文件，甚至省去了用电视遥控器打字的麻烦。"
+---
+
+**核心结论：** Stash 的核心价值在于“100% 原生继承 Clash 生态的苹果全设备代理端”。对于习惯了 Clash YAML 策略组语法与规则覆写的用户，无需在第三方不明网站上把自己的订阅链接强行转换成小火箭格式，直接在 iPhone、iPad、Mac 以及 Apple TV 上粘贴原版 Clash 订阅即可开箱运行，同时支持漂亮的图表统计与 Override 覆写。
+
+---
+
+## 一、打通苹果设备与 Clash 配置的最后一公里
+
+过去使用 Clash 的用户换到 iPhone 上时总有一段别扭的“格式转换期”：机场本来直接提供了极佳的 Clash 策略组，换用某些苹果软件却不得不跑去在线转换网站把 YAML 强转成特定专有格式——这不仅容易丢失策略组微调，更存在将个人订阅 Token 泄露给未知第三方转换服务器的巨大隐患。
+
+**Stash** 用原生 Swift 代码完整兼容了 Clash 生态，直接将这层隔阂彻底抹平。
+
+## 二、核心亮点体验
+
+1. **原汁原味兼容覆盖**：无论是机场提供的标准 Clash 订阅还是你自己在桌面端打磨的覆写规则，都能在 Stash 直接跑通。
+2. **客厅 Apple TV 大屏 4K 神器**：配合 iCloud 云同步与支持大带宽的专线套餐（如极连云进阶、环球梯畅享、光年梯晋级），坐在客厅电视前体验原生 4K 流媒体几乎零学习成本。
+## 三、在 Stash 中玩转 Override 覆写增强（免改原订阅）
+
+因为 **Stash** 高度继承了 Clash 的配置标准，你平时在电脑端 Clash Verge Rev 里习惯了各种便利小规则，到苹果手机上也一样能通过 Stash 的 **覆写（Override）** 功能无缝还原。比如，很多机场原生订阅不把 `Claude` 和 `Gemini` 域名单独切出香港节点组，在 Stash 里无需手动改几百行原配置，只需写一个不到十行的轻量级 YAML 覆写片段追加上去，就能让每次订阅更新后自动生效正确的 AI 分流保护。
+
+## 四、为什么越来越多人把 Stash 和 Apple TV 绑定使用？
+
+随着家用大屏 4K 客厅体验普及，买一台 Apple TV 看 YouTube 4K、Netflix 原生高码率 HDR 视频成为常见刚需。过去往往不得不花大钱再额外买一台硬件软路由，如今只要在 Apple TV App Store 装上 Stash 并开启 iCloud 配置同步，电视机自身就是一个极度稳定且图形化可控的 4K 高速节点终端，配合极连云进阶、环球梯或光年梯大流量包即可获得完整客厅影院级流畅体验。
+## 五、Stash 与 Apple TV 客厅端搭配极连云/环球梯的实操细节
+
+当用户在客厅 Apple TV 4K 上运行 Stash 时，由于电视遥控器几乎无法像电脑一样频繁点开菜单挑节点，前期的策略组自动化设计尤为重要。建议在 iPhone 端先写好一份简明的 Override 覆写规则：利用 `url-test` 或合理的 `fallback` 自动故障切换策略组绑定多条同一国家的优质专线节点（例如将极连云的四条香港或日本 IEPL 节点打包进“电视专线故障自动切换组”），设置好每隔十分钟检测一次连通性并开启 iCloud 自动同步——如此一来哪怕某晚单台物理机器出现短时抖动，大屏电视也会在几秒内无感切入另一条专线继续缓冲 4K 画面。
+## 五、Stash 与 Apple TV 客厅端搭配极连云/环球梯的实操细节
+
+当用户在客厅 Apple TV 4K 上运行 Stash 时，由于电视遥控器几乎无法像电脑一样频繁点开菜单挑节点，前期的策略组自动化设计尤为重要。建议在 iPhone 端先写好一份简明的 Override 覆写规则：利用 `url-test` 或合理的 `fallback` 自动故障切换策略组绑定多条同一国家的优质专线节点（例如将极连云的四条香港或日本 IEPL 节点打包进“电视专线故障自动切换组”），设置好每隔十分钟检测一次连通性并开启 iCloud 自动同步——如此一来哪怕某晚单台物理机器出现短时抖动，大屏电视也会在几秒内无感切入另一条专线继续缓冲 4K 画面。

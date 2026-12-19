@@ -1,0 +1,373 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import CopyBadge from '../../components/common/CopyBadge';
+import CompareButton from '../../components/providers/CompareButton';
+import JilianyunInteractiveSuite from '../../components/reviews/JilianyunInteractiveSuite';
+import ArticleToc from '../../components/article/ArticleToc';
+import {
+  allProviders,
+  getPlansByProvider,
+  getCouponByProvider,
+  coreEightProviders,
+  formatCycleLabel,
+} from '../../utils/data';
+
+export async function getStaticPaths() {
+  const providerEntries = await getCollection('providers');
+  const entryMap = new Map(providerEntries.map((e) => [e.data.slug, e]));
+
+  return allProviders.map((provider) => ({
+    params: { slug: provider.slug },
+    props: {
+      provider,
+      entry: entryMap.get(provider.slug) || null,
+    },
+  }));
+}
+
+const { provider, entry } = Astro.props;
+const plans = getPlansByProvider(provider.slug);
+const coupon = getCouponByProvider(provider.slug);
+const isRisk = provider.riskStatus !== 'active';
+
+const rendered = entry ? await render(entry) : null;
+const Content = rendered?.Content;
+const headings = rendered?.headings || [];
+
+const pageTitle = entry?.data.title || `${provider.name}机场怎么样？深度评测、套餐价格与官网入口 | 机场索引`;
+const pageDescription =
+  entry?.data.description ||
+  `${provider.name}机场档案与核验评测：线路架构为${provider.lineType}，协议支持${provider.protocols.join('/')}，含全档位套餐价格、每GB成本、优缺点与适用人群建议。`;
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: pageTitle,
+  description: pageDescription,
+  datePublished: '2026-12-18',
+  dateModified: entry?.data.verifiedAt || provider.verifiedAt,
+  inLanguage: 'zh-CN',
+  author: {
+    '@type': 'Organization',
+    name: '机场索引评测编辑部',
+    url: 'https://jichang.cn.com/about/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: '机场索引',
+    url: 'https://jichang.cn.com/',
+  },
+};
+
+const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.slug).slice(0, 4);
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalPath={`/airport/${provider.slug}/`}
+  ogType="article"
+  showReadingProgress={true}
+  structuredData={[articleSchema]}
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-8 sm:py-10">
+    <div class="container-directory space-y-5">
+      <Breadcrumbs items={[{ label: '机场大全', href: '/airport/' }, { label: provider.name }]} />
+
+      {isRisk && (
+        <div class="rounded-2xl border-2 border-[var(--status-danger)] bg-[var(--status-danger-bg)] p-5 text-[var(--status-danger)] space-y-2">
+          <div class="text-lg font-black">
+            ⚠️ 高危安全与跑路警告：{provider.riskStatus === 'defunct' ? '该机场已确认跑路失联' : '该品牌与已跑路主体同一运营方'}
+          </div>
+          <p class="text-sm font-bold text-[var(--text-primary)]">{provider.riskWarning || provider.summary}</p>
+          <p class="text-xs text-[var(--text-secondary)]">
+            请立即停止向任何相关渠道付款或充值！如曾在其面板使用过常用密码，建议第一时间修改同名邮箱及其他网站密码。
+          </p>
+        </div>
+      )}
+
+      <div class="grid gap-6 lg:grid-cols-12 items-start">
+        <!-- 品牌主头图与核心结论 -->
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--bg-ink-block)] text-xl font-black text-[var(--accent-highlight)] border border-[var(--border-ink)]">
+              {provider.name.slice(0, 1)}
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                {provider.isFlagship && <span class="badge-lime">核心深度专题</span>}
+                {!provider.isFlagship && provider.isFeatured && !isRisk && <span class="badge-emerald">重点评测品牌</span>}
+                <span class="text-xs text-[var(--text-muted)]">核验日期：{provider.verifiedAt}</span>
+              </div>
+              <h1 class="text-2xl sm:text-4xl font-black text-[var(--text-primary)] leading-tight mt-1">
+                {entry?.data.title || `${provider.name}深度评测与套餐档案`}
+              </h1>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 space-y-2.5 shadow-[var(--shadow-sm)]">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[var(--accent-primary)]">核心评测结论</div>
+            <p class="text-sm sm:text-base text-[var(--text-primary)] leading-relaxed font-medium">
+              {entry?.data.summaryVerdict || provider.summary}
+            </p>
+          </div>
+
+          {!isRisk && (
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href={provider.registerUrl}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                class="btn-primary btn-magnetic text-sm no-underline"
+              >
+                访问 {provider.name} 已核验官网注册入口 →
+              </a>
+              {provider.couponCode && (
+                <CopyBadge value={provider.couponCode} label="优惠码" variant="lime" client:load />
+              )}
+              <CompareButton slug={provider.slug} name={provider.name} client:load />
+            </div>
+          )}
+
+          <p class="text-[11px] text-[var(--text-muted)]">
+            状态声明：{provider.verificationStatus} ｜ {provider.disclosure}
+          </p>
+        </div>
+
+        <!-- 品牌核心参数卡 -->
+        <aside class="lg:col-span-4 rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-ink-block)] p-5 text-[var(--text-on-ink)] space-y-3">
+          <div class="border-b border-[var(--border-ink)] pb-2.5 flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[var(--accent-highlight)] tracking-wider">核心参数档案卡</span>
+            <span class="text-[11px] text-[var(--text-on-ink-muted)]">{provider.name}</span>
+          </div>
+          <dl class="space-y-2 text-xs">
+            <div class="flex justify-between gap-2 border-b border-[var(--border-ink)] pb-1.5">
+              <dt class="text-[var(--text-on-ink-muted)]">线路技术</dt>
+              <dd class="font-bold text-white text-right">{provider.lineType}</dd>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-[var(--border-ink)] pb-1.5">
+              <dt class="text-[var(--text-on-ink-muted)]">支持协议</dt>
+              <dd class="font-mono-num font-bold text-white text-right">{provider.protocols.join(' / ')}</dd>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-[var(--border-ink)] pb-1.5">
+              <dt class="text-[var(--text-on-ink-muted)]">覆盖地区</dt>
+              <dd class="font-semibold text-white text-right">{provider.regions.join('、')}</dd>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-[var(--border-ink)] pb-1.5">
+              <dt class="text-[var(--text-on-ink-muted)]">官方带宽/规模</dt>
+              <dd class="font-semibold text-white text-right">{provider.peakBandwidthLabel} · {provider.nodeCountLabel}</dd>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-[var(--border-ink)] pb-1.5">
+              <dt class="text-[var(--text-on-ink-muted)]">流量倍率</dt>
+              <dd class="font-mono-num font-bold text-[var(--accent-highlight)] text-right">{provider.multiplier}</dd>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-[var(--border-ink)] pb-1.5">
+              <dt class="text-[var(--text-on-ink-muted)]">设备并发限制</dt>
+              <dd class="font-bold text-white text-right">{provider.deviceLimit}</dd>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-[var(--border-ink)] pb-1.5">
+              <dt class="text-[var(--text-on-ink-muted)]">流媒体 & AI 解锁</dt>
+              <dd class="font-semibold text-white text-right">
+                {[...provider.streamingUnlock.slice(0, 2), ...provider.aiUnlock.slice(0, 2)].join(' / ') || '停止服务'}
+              </dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-[var(--text-on-ink-muted)]">售后/退款政策</dt>
+              <dd class="font-semibold text-white text-right">{provider.refundPolicy}</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 套餐价格表（统一从 plans.json 动态渲染） -->
+  <section id="plans" class="py-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="container-directory space-y-5">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 class="text-2xl font-black">{provider.name}全档位套餐价格与每 GB 算术成本表</h2>
+          <p class="text-xs text-[var(--text-muted)] mt-1">
+            数据来源：<code class="font-mono-num">data/plans.json</code> 统一数据库｜优惠备注：{coupon?.note || provider.couponNote}
+          </p>
+        </div>
+        {!isRisk && (
+          <a href="/compare/" class="btn-outline text-xs py-1.5 min-h-[34px] no-underline">与其他品牌横向对比 →</a>
+        )}
+      </div>
+
+      <div class="data-table-wrap" tabindex="0" role="region" aria-label={`${provider.name} 套餐价格表`}>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>套餐名称</th>
+              <th>计费周期</th>
+              <th>公开标价</th>
+              <th>折合月均</th>
+              <th>流量配额</th>
+              <th>每 GB 单价</th>
+              <th>倍率 / 设备</th>
+              <th>适用场景备注</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              plans.map((pl) => (
+                <tr>
+                  <th scope="row" class="font-extrabold">{pl.name}</th>
+                  <td>{formatCycleLabel(pl.cycle)}</td>
+                  <td class="font-mono-num font-black text-[var(--accent-primary)]">
+                    {pl.price === 0 ? '免费试用' : `¥${pl.price}`}
+                    {pl.firstOrderPrice && (
+                      <span class="block text-[11px] font-normal text-[var(--text-muted)]">首单用码 ¥{pl.firstOrderPrice}</span>
+                    )}
+                  </td>
+                  <td class="font-mono-num">
+                    {pl.yearlyMonthlyEquiv
+                      ? `年付约 ¥${pl.yearlyMonthlyEquiv}/月`
+                      : pl.monthlyEquiv
+                        ? `¥${pl.monthlyEquiv}/月`
+                        : '—'}
+                  </td>
+                  <td class="font-mono-num font-bold">
+                    {pl.totalYearlyGb ? `${pl.totalYearlyGb}GB/年` : `${pl.trafficGb}GB`}
+                  </td>
+                  <td class="font-mono-num">{pl.costPerGb ? `¥${pl.costPerGb}` : '—'}</td>
+                  <td class="text-xs">{pl.multiplier} · {pl.deviceLimit}</td>
+                  <td class="text-xs text-[var(--text-secondary)] max-w-sm">{pl.note}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      {provider.slug === 'jilianyun' && (
+        <div class="pt-4">
+          <JilianyunInteractiveSuite
+            plans={plans}
+            couponCode={provider.couponCode || 'JLY888'}
+            registerUrl={provider.registerUrl}
+            client:visible
+          />
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 优缺点、适用人群与购买建议卡片区 -->
+  {entry && (
+    <section class="py-10 border-b border-[var(--border-subtle)]">
+      <div class="container-directory grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-3">
+          <h2 class="text-lg font-black text-[var(--accent-primary)]">✓ 核心优势与亮点</h2>
+          <ul class="space-y-2 text-sm text-[var(--text-secondary)] list-disc pl-5">
+            {entry.data.pros.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-3">
+          <h2 class="text-lg font-black text-[var(--status-warning)]">! 注意事项与局限</h2>
+          <ul class="space-y-2 text-sm text-[var(--text-secondary)] list-disc pl-5">
+            {entry.data.cons.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div class="container-directory mt-6 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-6 space-y-2">
+          <h2 class="text-base font-black">适用人群画像</h2>
+          <ul class="space-y-1.5 text-sm text-[var(--text-secondary)] list-disc pl-5">
+            {entry.data.targetAudience.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 space-y-2">
+          <h2 class="text-base font-black">购买与试水建议</h2>
+          <p class="text-sm text-[var(--text-secondary)] leading-relaxed">{entry.data.buyingAdvice}</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 长文深度正文（移动端目录置顶，桌面端右侧粘性目录） -->
+  {Content && (
+    <section class="py-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      <div class="container-directory">
+        <div class="mb-6 lg:hidden">
+          <ArticleToc headings={headings} client:visible />
+        </div>
+
+        <div class="grid gap-10 lg:grid-cols-12 items-start">
+          <article class="lg:col-span-8 prose-directory">
+            <Content />
+          </article>
+
+          <aside class="hidden lg:block lg:col-span-4 sticky top-6 space-y-5">
+            <ArticleToc headings={headings} client:visible />
+
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 space-y-3 text-xs">
+              <h3 class="font-extrabold text-sm text-[var(--text-primary)]">配套客户端教程</h3>
+              <ul class="space-y-1.5 list-none p-0 m-0">
+                <li><a href="/clash/" class="text-[var(--accent-primary)] font-semibold hover:underline">Clash Verge Rev / Mihomo 配置教程 →</a></li>
+                <li><a href="/shadowrocket/" class="text-[var(--accent-primary)] font-semibold hover:underline">Shadowrocket 小火箭使用教程 →</a></li>
+                <li><a href="/download/" class="text-[var(--accent-primary)] font-semibold hover:underline">16 款客户端官方正版下载中心 →</a></li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 常见问题、官方来源、更新日志与替代对比 -->
+  <section class="py-10">
+    <div class="container-directory space-y-8">
+      {entry && entry.data.faqItems.length > 0 && (
+        <div class="space-y-4">
+          <h2 class="text-2xl font-black">{provider.name} 常见问题解答</h2>
+          <div class="grid gap-4 md:grid-cols-2">
+            {
+              entry.data.faqItems.map((faq) => (
+                <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-2">
+                  <h3 class="text-sm font-black text-[var(--text-primary)]">{faq.question}</h3>
+                  <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">{faq.answer}</p>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      )}
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-2 text-xs">
+          <h2 class="text-base font-black">官方资料来源与更新记录</h2>
+          <p class="text-[var(--text-secondary)]">
+            来源依据：官方公开注册门户、套餐页面与公开协议参数说明；最新核验时间：<span class="font-mono-num font-bold">{provider.verifiedAt}</span>。
+          </p>
+          {entry && entry.data.updateLogs.length > 0 && (
+            <ul class="space-y-1.5 pt-2 list-none p-0 m-0 text-[var(--text-secondary)]">
+              {entry.data.updateLogs.map((log) => (
+                <li><strong class="font-mono-num text-[var(--accent-primary)]">{log.date}：</strong>{log.note}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+
+        <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3 text-xs">
+          <h2 class="text-base font-black">同类机场替代参考</h2>
+          <div class="grid grid-cols-2 gap-2">
+            {
+              peerAlternatives.map((peer) => (
+                <a href={`/airport/${peer.slug}/`} class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-2.5 hover:border-[var(--accent-primary)] no-underline block">
+                  <div class="font-extrabold text-[var(--text-primary)]">{peer.name}</div>
+                  <div class="text-[11px] text-[var(--text-muted)] mt-0.5">{peer.startingMonthlyPrice ? `¥${peer.startingMonthlyPrice}/月起` : peer.lineType}</div>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

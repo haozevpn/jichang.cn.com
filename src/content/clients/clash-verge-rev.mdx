@@ -1,0 +1,45 @@
+---
+slug: "clash-verge-rev"
+name: "Clash Verge Rev"
+title: "Clash Verge Rev 官方下载、支持协议与安装配置教程"
+description: "Clash Verge Rev 官方正版资源档案（v2.6.0（2026-12-15 官方核验））：覆盖 Windows / macOS / Linux 平台安装指南、支持协议（Shadowsocks/Trojan/VMess/VLESS/Hysteria2/TUIC/WireGuard）、官方仓库安全校验与机场订阅配置教程。"
+verifiedAt: "2026-12-18"
+installSteps:
+  - "访问官方仓库发布页下载匹配系统芯片的安装包（Windows 选 x64-setup.exe，macOS M系列芯片务必选 aarch64.dmg）。"
+  - "macOS 若提示“已损坏”或未知开发者，需在系统设置隐私与安全性允许或执行官方说明中的隔离属性移除操作。"
+  - "打开左侧“订阅”栏，粘贴机场后台提供的完整订阅地址点击“导入”，如机场域名遭遇国内污染可开启系统代理后再点更新。"
+  - "点击“设置”，将出站模式保持在“规则（Rule）”，若需让命令行终端或全局游戏走代理，安装并开启“服务模式”与“TUN 模式”。"
+faqItems:
+  - question: "开启 Clash Verge Rev 的 TUN 虚拟网卡模式失败或提示无权限怎么办？"
+    answer: "TUN 模式需要在系统底层创建虚拟网络接口，必须在设置界面点击“服务模式（Service Mode）”旁的安装按钮并授权管理员密码。重启客户端后开关即可点亮，无须再折腾系统环境变量。"
+  - question: "如何用全局覆写脚本强制固定 AI 工具走美国或新加坡节点？"
+    answer: "在“订阅”页右键配置文件选择“编辑全局扩展脚本（Script）”，在 rules 数组头部插入 DOMAIN-SUFFIX 规则，把 openai.com、claude.ai 与 gemini.google.com 指向非港台独立策略组即可。"
+---
+
+## 一、为什么 Clash Verge Rev 成为桌面端首选？
+
+在原版 Clash 桌面端停止维护之后，基于现代 Rust + Tauri 框架并原生集成 **Mihomo（原 Clash.Meta）** 内核的 **Clash Verge Rev** 接过了桌面端主力位置。相比旧款基于 Electron 的前端壳，它在常驻内存占用、冷启动速度以及对原生暗黑模式和 HiDPI 高分屏的适配上表现更轻盈。
+
+### 核心技术优势与工程特性
+- **完整的 Mihomo 协议支持**：开箱兼容 Shadowsocks、Trojan、VMess、VLESS（含 Vision 与 Reality）、Hysteria2 及 TUIC，无论你订阅的是传统 IEPL 专线机场还是新型直连混合机场都无需切换软件。
+- **非破坏式配置覆写（Merge / Script）**：很多用户每次在机场后台更新订阅，自己辛苦微调的规则分流就会被覆盖归零。通过 Verge Rev 的扩展覆写功能，可以仅通过一段简短的 JavaScript 脚本在每次拉取机场配置后自动注入自定义域名规则或修改 DNS 策略。
+- **服务模式 + TUN 接管全流量**：普通“系统代理”只接管遵循系统 HTTP/SOCKS 设置的浏览器。对于终端命令行、Docker 拉取镜像、Git 以及某些无视系统代理的桌面软件，开启 TUN 虚拟网卡是唯一稳妥的解决方案。
+
+## 二、常用覆写脚本参考（防止机场更新覆盖个人分流）
+
+```javascript
+// 在全局扩展脚本中添加自定义 AI 分流锁定示例
+function main(config) {
+  config.rules = config.rules || [];
+  config.rules.unshift(
+    "DOMAIN-SUFFIX,openai.com,美国节点组",
+    "DOMAIN-SUFFIX,anthropic.com,美国节点组",
+    "DOMAIN-SUFFIX,claude.ai,美国节点组"
+  );
+  return config;
+}
+```
+
+## 三、官方下载与安全性校验要点
+
+下载桌面客户端时，切忌通过搜索引擎广告或陌生网盘搜索下载所谓“中文汉化极速版”。任何对代理客户端的篡改都有可能拦截你的登录令牌甚至修改路由表窃取账号权限。务必核对仓库地址为 `clash-verge-rev/clash-verge-rev`，并在安装前确认下载文件具备一致的校验哈希值。

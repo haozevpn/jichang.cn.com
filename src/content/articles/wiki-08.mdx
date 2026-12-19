@@ -1,0 +1,93 @@
+---
+id: "wiki-08"
+title: "Shadowsocks (SS / SS-2022) 协议技术演进与专线环境适用性"
+description: "硬核协议百科：全面回顾 Shadowsocks 从早期存在漏洞的流密码（RC4/CFB）到 AEAD 认证加密（AES-GCM / ChaCha20），再到新一代 Shadowsocks-2022（基于 BLAKE3 密钥派生与严格时间戳抗重放）的技术演进；并深挖为何它至今仍是 IEPL/IPLC 物理专线机场的绝对主力。"
+cluster: "wiki"
+primaryKeyword: "Shadowsocks协议原理"
+secondaryKeywords:
+  - "SS2022协议优势"
+  - "Shadowsocks AEAD加密"
+  - "专线为什么用SS"
+  - "Shadowsocks抗封锁"
+searchIntent: "informational"
+directAnswer: "Shadowsocks (SS) 是一款基于 SOCKS5 设计理念演进的轻量级加密代理协议，它经历了从早期易受主动探测攻击的流密码（RC4-MD5/AES-CFB）到现代认证加密 AEAD（AES-128-GCM / ChaCha20-Poly1305），再到集成 BLAKE3 密钥派生与强时间戳防重放机制的 Shadowsocks-2022 三代进化；虽然在公网直连环境下经典 SS 缺乏标准 TLS 外层伪装，但在 IEPL/IPLC 物理内网专线机场中，因为跨境端不走公网检测，SS 凭借极低的 CPU 加解密开销、极少的握手往返以及手机端极度省电的工程特性，依然是最受欢迎的主力协议之一。"
+applicableConditions: "适用于所有使用极连云、光年梯、大佬云、快狸、99吧、飞鸟机场等支持 Shadowsocks 的服务商用户，以及希望弄懂客户端里加密算法（如 aes-256-gcm、chacha20-ietf-poly1305、2022-blake3-aes-128-gcm）区别与安全边界的读者。"
+relatedProviders:
+  - "guangnianti"
+  - "jilianyun"
+  - "99ba"
+  - "dalaoyun"
+  - "feiniaojichang"
+relatedClients:
+  - "shadowrocket"
+  - "clash-verge-rev"
+  - "mihomo"
+  - "sing-box"
+relatedTools:
+  - "latency-logger"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/wiki-08/"
+faqItems:
+  - question: "网上说 Shadowsocks 早就过时了、很容易被封，为什么像光年梯、极连云、花云这些贵价专线机场反而还在主推 SS？"
+    answer: "这是把“公网直连抗探测”与“物理内网专线转发”混为一谈的经典误区！经典 SS 仅在直接暴露于公网跨境墙面时才容易被基于全加密流量熵值特征的统计模型识别限制；而在 IPLC/IEPL 物理专线架构中，数据包先进入国内机房，随后通过运营商封闭私有内网直通海外，压根不会经过公网特征检测点。在这个环境里，不需要复杂的 TLS 双重嵌套，SS 的低延迟、高吞吐和手机端极致省电就变成了绝对优势。"
+  - question: "在节点配置或客户端里看到 2022-blake3-aes-128-gcm，这种 Shadowsocks-2022 协议有哪些硬要求？"
+    answer: "SS-2022 不仅把老旧算法淘汰并修复了重放攻击隐患，还强制引入了类似 TLS 的时间窗口防重放验证（通常限制客户端与服务端 UTC 时间偏差必须在 30 秒以内！）。如果你在使用 SS-2022 时遇到全线连不上，务必先检查本机是否开启了自动同步网络时钟，否则服务端会直接丢弃请求。"
+  - question: "AES-128-GCM 和 ChaCha20-IETF-Poly1305 这两种加密方式在手机和电脑上选哪个更好？"
+    answer: "近十年发布的桌面 CPU（Intel/AMD 支持 AES-NI 指令集）以及现代智能手机芯片（ARMv8+ 均普遍内置硬件加密加速指令）运行 AES-128-GCM 的吞吐效率极高且耗电极微；仅当你在没有任何硬件 AES 加速指令的极其廉价老旧路由器/树莓派上运行代理时，纯软件算力友好的 ChaCha20-IETF-Poly1305 才能跑出更快速度。"
+sources:
+  - label: "SIP004 / SIP022 (Shadowsocks-2022) 协议规范"
+    url: "https://github.com/Shadowsocks/shadowsocks-org/blob/main/sip/0022-shadowsocks-2022.md"
+    note: "核验 SS AEAD 淘汰流密码原因与 SS-2022 BLAKE3 会话头防重放设计"
+  - label: "MetaCubeX / sing-box SS-2022 兼容文档"
+    url: "https://sing-box.sagernet.org/configuration/outbound/shadowsocks/"
+    note: "查阅客户端对于 2022-blake3-* 加密套件与多用户的支持矩阵"
+  - label: "机场索引 专线机场代表档案"
+    url: "/airport/jilianyun/"
+    note: "了解 Trojan + SS 双协议在物理内网专线机场中的实际配合方式"
+---
+
+## 一、三代演进：Shadowsocks 协议是如何一步步补全短板的？
+
+诞生于 2012 年的 **Shadowsocks（简称 SS）**，初衷是打造一个极轻巧的加密 SOCKS5 转发隧道。十余年来，面对日益严苛的网络环境与密码学攻防对抗，SS 历经了三次具有分水岭意义的协议代际跃迁：
+
+| 演进代际 | 典型代表加密套件 | 密码学与安全特性 | 抗主动探测/重放能力 | 当前建议状态 |
+| :--- | :--- | :--- | :--- | :--- |
+| **第一代：流密码时代（已严重过时）** | `rc4-md5`、`aes-256-cfb`、`chacha20` | 仅提供机密性加密，**缺乏数据完整性校验 (MAC/Auth Tag)**。 | **高危漏洞**：遭受过早期的重定向攻击与恶意字节篡改探测（著名的 GFW 主动探测特征）。 | **彻底淘汰停用**。任何现代正规机场与内核均不再或强烈不建议启用此类无认证加密。 |
+| **第二代：AEAD 时代（现代行业主流）** | `aes-128-gcm`、`aes-256-gcm`、`chacha20-ietf-poly1305` | 认证加密（Authenticated Encryption with Associated Data），每个数据包严格自带加密认证 Tag，篡改 1 比特即直接丢弃。 | 大幅修复主动篡改漏洞；但随着全随机高熵流量统计识别算法兴起，暴露在公网直连中仍有特征区分度。 | **当前商业专线机场绝对主流**（如 [极连云](/airport/jilianyun/)、[光年梯](/airport/)、[99吧](/airport/)）。 |
+| **第三代：Shadowsocks-2022** | `2022-blake3-aes-128-gcm`、`2022-blake3-aes-256-gcm`、`2022-blake3-chacha20-poly1305` | 采用现代高效 **BLAKE3** 哈希算法推导会话密钥，强制固定长度盐值与双向明文载荷封装（取消可变长度导致的长度分析漏隙），并在包头嵌入 **64 位时间戳**。 | **极其严谨的抗重放攻击与抗探测**：彻底封堵老版本重放历史包探测漏洞，服务端完全不回复任何异常握手错误，直接静默丢弃；且原生增强了多用户密码标识与 UDP 会话管理。 | **现代内核原生标配**（Mihomo、sing-box、Shadowrocket、v2rayN 最新版均已全面原生支持）。 |
+
+---
+
+## 二、为什么老牌高端 IEPL/IPLC 专线依然把 SS 当作掌上明珠？
+
+经常逛技术论坛的极客容易走入一个认知误区：“现在公网都是 VLESS Reality 和 Hysteria2 的天下，用 SS 的机场都是技术落后。”
+
+如果我们跳出“个人公网 VPS 自建”的狭窄视野，站到**拥有高规格 IEPL/IPLC 专线机房的专业机场运维视角**，结论截然相反：
+
+### 1. 架构隔离消除了主要矛盾
+在“国内三网 BGP 入口 → 物理封闭专线 → 海外落地”架构下，你的加密连接甚至不走公网跨境墙面；而在“你家路由器 → 国内同城入口机房”的第一公里，连的是完全正常的中国境内商用云服务器。这意味着 SS 面临的外部审查压力极微，协议本身的**“纯粹传输效率”**再次回到舞台中央。
+
+### 2. 极致的加解密效率与单核吞吐极限
+相比套了一层完整 TLS 1.3 证书协商与加解密状态的协议，Shadowsocks AEAD 几乎做到了**零握手往返开销（0-RTT 级建连体感）**，并且没有繁复的 TLS 帧头解析。在一台满载数千并发用户的国内中转服务器上，运行 `aes-128-gcm`（全硬件 AES-NI 指令加速）比纯 TLS/XTLS 解包再封包更能压榨出线速带宽。
+
+### 3. 移动端（尤其是 iOS）极度省电与顺滑
+在苹果 iOS 平台上，无论是使用 [Shadowrocket（小火箭）](/shadowrocket/) 还是 Surge，后台网络扩展（NetworkExtension）有着极其苛刻的内存与功耗控制。长期后台挂着微信、推送与浏览切换时，轻量化、无需频繁重新协商 TLS 握手的 Shadowsocks 节点对电池续航的友好度名列前茅，连接唤醒干脆利落。
+
+---
+
+## 三、公网直连环境下 SS 的边界与配合使用建议
+
+当然，技术选型必须实事求是：
+- **何时不要单用经典 SS？** 如果你打算自己购买海外 VPS 做纯公网跨境直连（不经过国内物理专线或中转），千万不要再裸奔传统 AEAD Shadowsocks，而应当升级到 **Shadowsocks-2022** 并搭配外部混淆封装（如 [ShadowTLS v3](/articles/wiki-12/)），或者直接部署 VLESS Reality。
+- **校园网或严苛企业内网环境下怎么应对？** 少数高校或企业内网防火墙会采用极度严格的“只放行标准 TCP 80/443 HTTPS 与 UDP 53 端口，封杀未知高熵随机端口连接”的白名单策略。在这种局域网下，即便机场后端是顶配 IEPL 专线，传统 SS 的高随机熵流量偶尔也会在本地第一关就被校内防火墙掐断。此时切到同一家机场提供的 **Trojan（标准 TLS 443 伪装）** 协议（如 [极连云](/airport/jilianyun/)、[大佬云](/airport/) 都标配了 Trojan + SS 双协议互补），就能立刻像普通 HTTPS 网页一样无感穿透内网封锁。
+
+---
+
+## 四、使用 SS / SS-2022 的两点必记实操细节
+
+1. **关注客户端版本兼容**：旧版已停止维护的原版 Clash（2023 年停更分支）完全不支持 `2022-blake3-*` 新套件；使用前务必确认已更新至 **Mihomo (Clash.Meta)** 系客户端（[Clash Verge Rev](/download/#clash-verge-rev)、[FlClash](/download/#flclash)）或 **sing-box** 系客户端（[Hiddify](/download/#hiddify)、[v2rayN](/download/#v2rayn)）。
+2. **警惕时间偏差与多节点并发混淆**：启用 SS-2022 节点时，系统日期时间与标准网络时间（UTC）误差绝对不能超过 30 秒，记得在系统设置勾选自动校时（相关排障详见 [时间偏差全红修复教程](/articles/faq-17/)）。

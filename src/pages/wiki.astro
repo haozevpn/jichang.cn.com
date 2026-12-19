@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import { allArticleTasks } from '../utils/data';
+
+const wikiArticles = allArticleTasks.filter((a) => a.cluster === 'wiki');
+---
+
+<BaseLayout
+  title="机场线路与网络协议百科 - IEPL、IPLC、BGP、VLESS、Hysteria2 科普 | 机场索引"
+  description="系统化的科学上网网络技术百科：全面科普 IEPL/IPLC 物理专线、BGP 多线中转、CN2 路由、Shadowsocks、Trojan、VLESS、Hysteria2、节点倍率及原生 IP 概念。"
+  canonicalPath="/wiki/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '线路百科' }]} />
+      <span class="badge-lime">线路与协议技术百科</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        线路百科：跨境专线架构、代理协议与核心指标科普
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        懂一点底层网络原理，就能少花 80% 的冤枉钱。本百科汇集了机场行业核心概念——为什么专线昂贵却在晚高峰抗拥塞？Trojan 与 Hysteria2 究竟差在哪里？延迟数值低为什么看视频还是会卡？全站共整理 20 篇高密度基础技术词条。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="container-directory space-y-4">
+      <h2 class="text-2xl font-black">一、核心线路传输架构速查对照表</h2>
+      <div class="data-table-wrap" tabindex="0" role="region" aria-label="线路传输架构技术对比表">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>线路类型</th>
+              <th>跨境段走向</th>
+              <th>晚高峰表现与抗干扰</th>
+              <th>代表机场定位</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">IEPL / IPLC 物理内网专线</th>
+              <td>企业级以太网/私有电路内网直穿</td>
+              <td>不经过公网阻塞队列，丢包率极低、抗严峻网络波动最强</td>
+              <td>极连云、光年梯、大佬云、榴莲云、花云</td>
+            </tr>
+            <tr>
+              <th scope="row">BGP 多线优化中转</th>
+              <td>国内三网优化入口经公网加速至海外</td>
+              <td>大幅缓解跨网绕路，性价比高，极端公网拥塞时稳定性略逊于纯物理专线</td>
+              <td>神行加速、光速云、星岛梦、秒秒云</td>
+            </tr>
+            <tr>
+              <th scope="row">Hysteria2 / 新协议直连</th>
+              <td>本地直连海外节点，依靠拥塞控制强发包</td>
+              <td>带宽爆发强、成本极低，但对本地运营商 UDP QoS 策略敏感</td>
+              <td>Lumina（混合架构）</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory space-y-4">
+      <h2 class="text-2xl font-black">二、20 篇技术百科全目录</h2>
+      <div class="grid gap-3 md:grid-cols-2">
+        {
+          wikiArticles.map((art) => (
+            <a
+              href={art.canonicalUrl}
+              class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)] transition-colors no-underline block"
+            >
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="rounded bg-[var(--bg-surface-subtle)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-primary)]">
+                  {art.primaryKeyword}
+                </span>
+                <span class="text-xs text-[var(--accent-primary)] font-semibold">阅读 →</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold text-[var(--text-primary)]">{art.title}</h3>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

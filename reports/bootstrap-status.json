@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-12-18T15:59:21.348Z",
+  "totalTasks": 150,
+  "landedVerified": 45,
+  "landedWithWarnings": 0,
+  "pendingMissingMdx": 105,
+  "generatedThisRun": 0,
+  "failedThisRun": 0,
+  "blockedMissingAiKey": 105,
+  "aiStatus": {
+    "configured": false,
+    "provider": null,
+    "model": null,
+    "dailyBudgetUsd": 5,
+    "remainingBudgetUsd": 5,
+    "blockingReasons": [
+      "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY"
+    ]
+  },
+  "concurrency": 2,
+  "maxRetries": 2
+}

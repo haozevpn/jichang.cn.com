@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import SmartSelectorIsland from '../components/providers/SmartSelectorIsland';
+import { activeProviders, allPlans, allProviders, allArticleTasks, coreEightProviders } from '../utils/data';
+
+const recArticles = allArticleTasks.filter((a) => a.cluster === 'recommendations');
+---
+
+<BaseLayout
+  title="梯子推荐指南 - 全平台科学上网工具与节点挑选方案 | 机场索引"
+  description="专业梯子推荐与全平台客户端搭配方案：涵盖 Windows、macOS、iOS、Android 与 Linux 软路由梯子选购要点、稳定专线对比及新手避坑清单。"
+  canonicalPath="/ladder/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '梯子推荐' }]} />
+      <span class="badge-lime">全平台梯子推荐</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        梯子推荐：按操作系统与使用场景匹配优质连接
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        所谓“梯子”，由<strong>前端代理客户端软件（如 Clash Verge Rev、Shadowrocket）</strong>与<strong>后端机场节点订阅</strong>两部分协同组成。选对梯子的核心，不是轻信单一榜单，而是根据自己的本地宽带（电信/联通/移动）、主力设备系统与每月真实流量消耗组合最稳妥的客户端与线路。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)]">
+    <div class="container-directory space-y-6">
+      <h2 class="text-2xl font-black">一、五大操作系统端梯子标准搭配矩阵</h2>
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {[
+          {
+            platform: 'Windows 10 / 11',
+            clients: 'Clash Verge Rev · v2rayN · FlClash',
+            highlights: '需要浏览器加终端一起走代理，务必开启 TUN 虚拟网卡模式（需管理员权限），配合极连云/光年梯等标准 Mihomo 订阅即可开机自启。',
+            href: '/articles/rec-16/',
+          },
+          {
+            platform: 'macOS (Apple Silicon / Intel)',
+            clients: 'Clash Verge Rev · Surge · Stash',
+            highlights: '优先安装 Apple Silicon ARM64 原生版本，注重静默低功耗与系统代理/增强模式无缝切换，避免终端 curl 失效。',
+            href: '/articles/rec-17/',
+          },
+          {
+            platform: 'iOS / iPadOS (iPhone)',
+            clients: 'Shadowrocket (小火箭) · Stash · Loon',
+            highlights: '切勿在网络上登录陌生共享账号！请自备非国区 Apple ID 于 App Store 正版购买 Shadowrocket ($2.99) 并配置按需连接省电。',
+            href: '/shadowrocket/',
+          },
+          {
+            platform: 'Android 安卓手机',
+            clients: 'FlClash · Clash Mi · v2rayNG',
+            highlights: '注意 Clash Meta for Android 已归档停止主要更新。新机建议选用持续迭代的 FlClash 或 v2rayNG，并开启分应用代理。',
+            href: '/articles/rec-19/',
+          },
+          {
+            platform: 'Linux & OpenWrt 软路由',
+            clients: 'Mihomo · sing-box · OpenClash',
+            highlights: '旁路由与 Docker 服务器推荐直接运行 Mihomo/sing-box 原生核心，配合 Fake-IP 或 Redir-Host 处理 DNS 防污染。',
+            href: '/articles/rec-20/',
+          },
+          {
+            platform: '纯小白零配置开箱场景',
+            clients: '自研一键登录客户端机场',
+            highlights: '如果实在不想研究规则分流与订阅导入，可优先参考快狸、速界、大哥云或边缘节点等带自研客户端的服务商。',
+            href: '/articles/rec-27/',
+          },
+        ].map((item) => (
+          <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 flex flex-col justify-between">
+            <div>
+              <span class="badge-emerald">{item.platform}</span>
+              <h3 class="mt-2.5 text-base font-black text-[var(--text-primary)]">{item.clients}</h3>
+              <p class="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">{item.highlights}</p>
+            </div>
+            <a href={item.href} class="mt-4 inline-block text-xs font-bold text-[var(--accent-primary)] hover:underline">
+              阅读该平台完整梯子攻略 →
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="container-directory space-y-5">
+      <h2 class="text-2xl font-black">二、梯子套餐即时筛选与匹配</h2>
+      <SmartSelectorIsland providers={allProviders} plans={allPlans} maxResults={10} client:visible />
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)]">
+    <div class="container-directory space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-2xl font-black">三、重点合作品牌快速对照</h2>
+        <a href="/airport/" class="text-xs font-bold text-[var(--accent-primary)] hover:underline">浏览全库 {activeProviders.length} 家在营品牌 →</a>
+      </div>
+      <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+        {
+          coreEightProviders.map((p) => (
+            <a href={`/airport/${p.slug}/`} class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)] no-underline block">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-[var(--accent-primary)]">重点品牌</span>
+                <span class="font-mono-num font-bold">{p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}/月起` : ''}</span>
+              </div>
+              <div class="mt-1 font-black text-base text-[var(--text-primary)]">{p.name}</div>
+              <p class="mt-1 text-xs text-[var(--text-secondary)] line-clamp-2">{p.tagline}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory space-y-4">
+      <h2 class="text-2xl font-black">四、梯子选购全场景专题文章库（30 篇）</h2>
+      <div class="grid gap-2.5 md:grid-cols-2">
+        {
+          recArticles.map((art) => (
+            <a
+              href={art.canonicalUrl}
+              class="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs sm:text-sm hover:border-[var(--accent-primary)] no-underline"
+            >
+              <span class="font-bold text-[var(--text-primary)]">{art.title}</span>
+              <span class="shrink-0 text-xs font-semibold text-[var(--accent-primary)]">阅读 →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

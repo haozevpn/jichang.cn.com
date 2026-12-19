@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-18T15:59:22.993Z",
+  "dateModifiedPolicyEnforced": true,
+  "mechanicalTimestampChanges": 0,
+  "priceDiffCount": 0,
+  "priceDiffs": [],
+  "changedUrls": [],
+  "weeklyLimits": {
+    "maxNewArticles": 8,
+    "maxReviewArticles": 20,
+    "actualReviewedCount": 20,
+    "actualNewTopicCandidates": 0,
+    "actualGeneratedNewArticles": 0
+  },
+  "summaryByScript": [
+    {
+      "script": "verify-providers.ts",
+      "status": "passed",
+      "summary": "全部 47 家机场校验通过（在营 45 家，风险隔离 2 家；前 8 位合作排序准确；39 家确定性排序完整；无凭据泄漏）。"
+    },
+    {
+      "script": "verify-pricing.ts",
+      "status": "passed",
+      "summary": "已复算全部 194 档套餐每 GB 成本与周期折算；对比快照 data/price-history/2026-12.json 共发现 0 项价格/流量异动。"
+    },
+    {
+      "script": "check-coupons.ts",
+      "status": "passed",
+      "summary": "全部 11 条优惠信息（含 9 个专属优惠码）格式、折扣率与在营状态双向校验通过。"
+    },
+    {
+      "script": "check-client-versions.ts",
+      "status": "passed",
+      "summary": "已核验全部 16 款客户端官方链接及维护状态；GitHub 实时 Release 成功获取 11 款，离线/限流跳过 0 款，非 GitHub 商店/官网 5 款（绝不伪造版本号）。"
+    },
+    {
+      "script": "import-benchmarks.ts",
+      "status": "passed",
+      "summary": "benchmarks/summary.json 结构与防虚假评分底线校验通过（已实测 0 家，待真实探针补录 45 家，风险隔离 2 家）。"
+    },
+    {
+      "script": "validate-content.ts",
+      "status": "passed",
+      "summary": "已核验 BACKLOG(150) / article-tasks(150) / providers(47 数据, 15 MDX) / clients(16 数据, 0 MDX) / articles(45 已落地 MDX)。"
+    },
+    {
+      "script": "check-duplicates.ts",
+      "status": "passed",
+      "summary": "已核验 171 条关键词映射、150 个文章任务标题及 45 篇 MDX 正文（标题高相似对: 0，正文高相似对: 0）。"
+    },
+    {
+      "script": "review-article.ts",
+      "status": "passed",
+      "summary": "已审查 20 篇文章 MDX（平均 2395 字）与 15 篇机场评测 MDX：错误 0 条，警告 0 条。"
+    },
+    {
+      "script": "research-topics.ts",
+      "status": "passed",
+      "summary": "已完成 171 条词库与 150 项任务库缺口扫描（当前尚未生成正文任务 105 篇）；识别真正独立价值新候选 0 篇（周上限 8 篇）。"
+    },
+    {
+      "script": "check-links.ts",
+      "status": "passed",
+      "summary": "已核验 901 条源码/数据/MDX 内部链接（全部符合 trailingSlash: 'always'）；dist/ 尚未构建故 HTML 物理断链检查待构建后执行。"
+    },
+    {
+      "script": "seo-audit.ts",
+      "status": "passed",
+      "summary": "已完成基础设施（robots.txt / astro.config / IndexNow）及 150 项任务 + 45 篇 MDX SEO 静态审计（草稿 0 篇）。"
+    },
+    {
+      "script": "cloudflare-init.ts",
+      "status": "passed",
+      "summary": "已完成只读核验并输出待确认计划至 reports/cloudflare-dry-run-plan.md（远端只读查询: 未配置凭据已跳过；未执行任何 DNS/项目修改）。"
+    }
+  ]
+}

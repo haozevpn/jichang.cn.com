@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import NetworkToolsSuite from '../../components/calculators/NetworkToolsSuite';
+import { TOOLS_CATALOG } from '../../utils/tools-catalog';
+import { allProviders, allPlans, activeCoupons, allArticleTasks } from '../../utils/data';
+
+export async function getStaticPaths() {
+  return TOOLS_CATALOG.map((tool) => ({
+    params: { slug: tool.slug },
+    props: { tool },
+  }));
+}
+
+const { tool } = Astro.props;
+const relatedArticles = allArticleTasks.filter((a) => tool.relatedArticles.includes(a.id));
+const otherTools = TOOLS_CATALOG.filter((t) => t.slug !== tool.slug);
+
+const toolSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: `${tool.name} - 机场索引在线工具`,
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'All',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
+  url: `https://jichang.cn.com/tools/${tool.slug}/`,
+};
+---
+
+<BaseLayout
+  title={`${tool.name} - 在线免费实用网络工具 | 机场索引`}
+  description={`${tool.description} 透明计算公式：${tool.formulaSummary}。`}
+  canonicalPath={`/tools/${tool.slug}/`}
+  structuredData={[toolSchema]}
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '网络工具', href: '/tools/' }, { label: tool.name }]} />
+      <span class="badge-lime">在线工具 · {tool.shortName}</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">{tool.name}</h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">{tool.description}</p>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)]">
+    <div class="container-directory space-y-6">
+      <NetworkToolsSuite
+        toolSlug={tool.slug}
+        providers={allProviders}
+        plans={allPlans}
+        coupons={activeCoupons}
+        client:load
+      />
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-2">
+          <h2 class="text-base font-black">计算公式与工程逻辑</h2>
+          <p class="font-mono-num text-xs bg-[var(--bg-surface-subtle)] p-3 rounded-lg border border-[var(--border-subtle)]">
+            {tool.formulaSummary}
+          </p>
+          {tool.limitationNote && (
+            <p class="text-xs text-[var(--status-warning)] pt-1">
+              <strong>静态环境限制说明：</strong>{tool.limitationNote}
+            </p>
+          )}
+        </div>
+
+        <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3">
+          <h2 class="text-base font-black">关联深度指南文章</h2>
+          <ul class="space-y-2 text-xs list-none p-0 m-0">
+            {relatedArticles.map((art) => (
+              <li>
+                <a href={art.canonicalUrl} class="font-bold text-[var(--accent-primary)] hover:underline">
+                  {art.title} →
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8">
+    <div class="container-directory space-y-3">
+      <h2 class="text-base font-black">切换其他在线网络工具</h2>
+      <div class="flex flex-wrap gap-2">
+        {otherTools.map((t) => (
+          <a href={`/tools/${t.slug}/`} class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-bold hover:border-[var(--accent-primary)] no-underline">
+            {t.name}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

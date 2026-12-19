@@ -1,0 +1,63 @@
+---
+id: "cli-05"
+title: "Clash Nyanpasu 上手指南：双内核切换与界面定制功能实操"
+description: "Clash Nyanpasu 是一款主打极致现代界面设计、Rust 性能内核探索与“链式配置覆写（Chain）”的跨平台桌面代理客户端。相比于同类工具，它允许用户在设置界面无缝在成熟的 Mihomo 内核与纯 Rust 实现的 Clash-rs 内核间自由切换，并提供极度清晰的本地规则链管理，适合热"
+cluster: "clients"
+primaryKeyword: "Clash Nyanpasu教程"
+secondaryKeywords:
+  - "Clash Nyanpasu教程"
+  - "客户端教程及下载"
+searchIntent: "informational"
+directAnswer: "Clash Nyanpasu 是一款主打极致现代界面设计、Rust 性能内核探索与“链式配置覆写（Chain）”的跨平台桌面代理客户端。相比于同类工具，它允许用户在设置界面无缝在成熟的 Mihomo 内核与纯 Rust 实现的 Clash-rs 内核间自由切换，并提供极度清晰的本地规则链管理，适合热爱折腾与多设备协同的桌面进阶用户。"
+applicableConditions: "Windows、macOS 或 Linux 用户，对界面交互与规则工程化管理有较高追求。"
+relatedProviders:
+  - "jilianyun"
+  - "shenxingjiasu"
+relatedClients:
+  - "clash-nyanpasu"
+  - "mihomo"
+  - "clash-verge-rev"
+relatedTools: []
+sources:
+  - label: "机场索引数据库与公开文档"
+    url: "/airport/"
+    note: "基于公开套餐与客户端官方仓库参数整理"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-05/"
+faqItems:
+  - question: "在 Clash Nyanpasu 里应该选 Mihomo 内核还是 Clash-rs 内核？"
+    answer: "对于普通追求 100% 兼容性日常上外网的用户，强烈建议默认使用 Mihomo（Meta）内核；如果你手头正好有多条订阅想研究纯 Rust 内存管理，可以随时点一下切换到 Clash-rs 做对照验证。"
+---
+
+**核心结论：** Clash Nyanpasu 是一款主打极致现代界面设计、Rust 性能内核探索与“链式配置覆写（Chain）”的跨平台桌面代理客户端。相比于同类工具，它允许用户在设置界面无缝在成熟的 Mihomo 内核与纯 Rust 实现的 Clash-rs 内核间自由切换，并提供极度清晰的本地规则链管理，适合热爱折腾与多设备协同的桌面进阶用户。
+
+---
+
+## 一、界面美学与双内核驱动的独特定位
+
+如果你用过传统风格略显硬核的工具，打开 **Clash Nyanpasu** 时往往会被它细腻克制的 Material Design 3 质感卡片与流畅动画吸引。但它绝非“花瓶”——由 `libnyanpasu` 维护的工程底座具备极强的实验前瞻性。
+
+### 两大特色设计
+1. **双内核一键热切换**：直接内嵌标准 **Mihomo** 与社区新生代 Rust 引擎 **Clash-rs**，方便开发者和网络测试者观察不同底层引擎的延迟及带宽调度特性。
+2. **链式覆写（Chains）分离架构**：可以把广告拦截规则链、公司内网直连规则链、AI 地区锁定规则链拆成多个独立的积木片断依次挂载，想停用哪一段直接点开关，比修改庞大单一 JS 脚本直观许多。
+
+## 二、安全下载来源核验
+
+仅在官方仓库 `github.com/libnyanpasu/clash-nyanpasu/releases` 下载（当前核验最新 release 为 `v2.0.1`），配合各家标准 Clash 订阅即可顺利起飞。
+## 三、Clash Nyanpasu 链式配置与多桌面适应表现
+
+在日常高频开发场景中，**Clash Nyanpasu** 的“链式覆写（Chains）”机制展现出了超越传统单文件合并的高维护性。举个日常示例：你可以建立一条专门面向公司内网直连的链（Chain 1）、一条针对 Anthropic Claude 与 OpenAI 的 AI 隔离路由链（Chain 2），以及一条屏蔽海外应用常见遥测弹窗的规则链（Chain 3）。哪怕你这个月同时订阅了两家不同机场轮流切换，这三条链完全无需重复编辑就能按固定优先级挂载上去。
+
+## 四、系统性能与跨平台挑选参考
+
+在 Windows 和 macOS 上，Nyanpasu 与 Verge Rev 的日常延迟几乎完全一致（因为同底层运行 Mihomo 内核时加解密代码相同）；但在界面视觉偏好、多内核探索实验以及希望更细粒度可视化排查日志与连接并发数的玩家眼里，Nyanpasu 的数据呈现面板显然极具现代工程质感。
+## 五、跨系统运行时的日志排查与内存监控优势
+
+在 Clash Nyanpasu 左侧“日志”和“连接”控制台里，开发者设计了非常直观的实时流量速率曲线和并发连接过滤器。当遇到特定网页元素一直转圈时，只需在连接搜索栏输入那个网站的根域名，就能一清二楚看到当前究竟是哪几个 CDN 分域走错了直连还是走错了偏远地区节点；配合链式规则的热关闭开关，定位单域名故障几乎不超过十秒钟，对于经常调试海外接口的全栈开发十分顺手。
+## 五、跨系统运行时的日志排查与内存监控优势
+
+在 Clash Nyanpasu 左侧“日志”和“连接”控制台里，开发者设计了非常直观的实时流量速率曲线和并发连接过滤器。当遇到特定网页元素一直转圈时，只需在连接搜索栏输入那个网站的根域名，就能一清二楚看到当前究竟是哪几个 CDN 分域走错了直连还是走错了偏远地区节点；配合链式规则的热关闭开关，定位单域名故障几乎不超过十秒钟，对于经常调试海外接口的全栈开发十分顺手。

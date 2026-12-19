@@ -1,0 +1,80 @@
+{
+  "$schema": "https://jichang.cn.com/schemas/automation.config.json",
+  "projectName": "JICHANG INDEX (机场索引)",
+  "siteUrl": "https://jichang.cn.com",
+  "schedule": {
+    "cronUtc": "0 1 * * 1",
+    "timezone": "Asia/Shanghai",
+    "localScheduleDescription": "北京时间每周一上午 09:00 (UTC 01:00)"
+  },
+  "weeklyLimits": {
+    "maxNewArticles": 8,
+    "maxReviewArticles": 20,
+    "requireIndependentTopicValue": true,
+    "reduceNewArticlesIfNoValueGap": true
+  },
+  "verificationTasks": {
+    "verifyProviders": true,
+    "verifyPricingAndPlans": true,
+    "verifyCoupons": true,
+    "verifyClientVersions": true,
+    "verifyBenchmarkIntegrity": true,
+    "validateContentConsistency": true,
+    "checkDuplicates": true,
+    "checkLinks": true,
+    "seoAudit": true
+  },
+  "dateModifiedPolicy": {
+    "requireSubstantiveChange": true,
+    "forbidMechanicalTimestampBump": true,
+    "trackedFields": ["updatedAt", "dateModified", "lastmod", "verifiedAt"],
+    "ruleDescription": "严禁在未发生实质内容修订、套餐价格变更、优惠码状态变更或版本号核验变更时机械修改 dateModified、lastmod 或 updatedAt。"
+  },
+  "buildPolicy": {
+    "hostingPlatform": "Cloudflare Pages",
+    "buildCommand": "npm run build",
+    "outputDirectory": "dist",
+    "nodeVersion": "22",
+    "forbidAiInCloudflarePagesBuild": true,
+    "forbidExternalResearchApiInBuild": true,
+    "ruleDescription": "Cloudflare Pages 构建过程仅执行纯静态站编译与 Pagefind 索引构建，绝对禁止在构建命令中调用 AI 模型或外部科研/抓取 API。"
+  },
+  "aiEnvMapping": {
+    "openaiApiKeyEnv": "OPENAI_API_KEY",
+    "openaiBaseUrlEnv": "OPENAI_BASE_URL",
+    "openaiModelEnv": "OPENAI_MODEL",
+    "geminiApiKeyEnv": "GEMINI_API_KEY",
+    "geminiModelEnv": "GEMINI_MODEL",
+    "dailyBudgetUsdEnv": "AI_DAILY_BUDGET_USD",
+    "maxConcurrencyEnv": "AI_MAX_CONCURRENCY",
+    "defaultDailyBudgetUsd": 5.0,
+    "defaultMaxConcurrency": 2
+  },
+  "indexNow": {
+    "enabled": true,
+    "endpoint": "https://api.indexnow.org/indexnow",
+    "hostEnv": "INDEXNOW_HOST",
+    "keyEnv": "INDEXNOW_KEY",
+    "keyLocationEnv": "INDEXNOW_KEY_LOCATION",
+    "submitOnlyChangedUrls": true,
+    "triggerOnlyAfterProductionDeploy": true,
+    "forbidGoogleIndexingApiForBlog": true,
+    "googleIndexingApiNote": "严禁使用 Google Indexing API 提交普通文章或机场评测页，该接口仅适用于 JobPosting 与 BroadcastEvent；普通变更仅通过 IndexNow 与 Sitemap 更新通知搜索引擎。"
+  },
+  "qualityThresholds": {
+    "minArticleChars": 1000,
+    "minCoreReviewChars": 3000,
+    "minDirectAnswerChars": 30,
+    "titleJaccardWarnThreshold": 0.65,
+    "bodyJaccardWarnThreshold": 0.45,
+    "bodyJaccardErrorThreshold": 0.70
+  },
+  "paths": {
+    "reportOutput": "reports/weekly-report-latest.md",
+    "changesOutput": "reports/weekly-changes-latest.json",
+    "bootstrapState": "reports/.bootstrap-state.json",
+    "bootstrapStatus": "reports/bootstrap-status.json",
+    "cronReadme": "scripts/README-CRON.md",
+    "lockFile": ".bootstrap.lock"
+  }
+}

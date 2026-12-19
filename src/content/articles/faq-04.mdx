@@ -1,0 +1,60 @@
+---
+id: "faq-04"
+title: "Clash 导入订阅失败报错（Invalid YAML / Failed to fetch）快速修复"
+description: "Clash（含 Verge Rev / FlClash / Mihomo）导入订阅报错 Invalid YAML 或 Failed to fetch，90% 源自三类原因：1）在浏览器复制链接时误带了前后空格或只复制了短网址前半截；2）把通用 Base64 / v2rayN 格式订阅直接填进了只支持"
+cluster: "faq"
+primaryKeyword: "Clash导入订阅失败怎么办"
+secondaryKeywords:
+  - "Clash导入订阅失败怎么办"
+  - "机场常见问题及长尾词"
+searchIntent: "informational"
+directAnswer: "Clash（含 Verge Rev / FlClash / Mihomo）导入订阅报错 Invalid YAML 或 Failed to fetch，90% 源自三类原因：1）在浏览器复制链接时误带了前后空格或只复制了短网址前半截；2）把通用 Base64 / v2rayN 格式订阅直接填进了只支持 Clash YAML 的旧客户端（应复制“Clash 订阅”专用链接）；3）本地域名污染或安全软件拦截了 HTTP 拉取请求。"
+applicableConditions: "使用 Clash Verge Rev、FlClash、Clash Nyanpasu 或 Stash 导入机场订阅时提示解析失败。"
+relatedProviders:
+  - "jilianyun"
+  - "sujie"
+relatedClients:
+  - "clash-verge-rev"
+  - "flclash"
+  - "stash"
+relatedTools: []
+sources:
+  - label: "机场索引常见问题库与客户实操排障汇总"
+    url: "/faq/"
+    note: "基于公开传输协议原理及客户端机制总结"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/faq-04/"
+faqItems:
+  - question: "能使用网上随便搜到的免费在线“订阅转换网站”把链接转成 Clash 吗？"
+    answer: "极不推荐！很多免费订阅转换站点由未知个人托管且明文记录请求日志。把含有你付费账户核心密钥的订阅链接提交过去，相当于把家门钥匙顺手寄给了陌生人。应优先选用机场官方原生提供的对应格式订阅，或使用支持多格式直读的 Hiddify/Mihomo。"
+---
+
+**核心结论：** Clash（含 Verge Rev / FlClash / Mihomo）导入订阅报错 Invalid YAML 或 Failed to fetch，90% 源自三类原因：1）在浏览器复制链接时误带了前后空格或只复制了短网址前半截；2）把通用 Base64 / v2rayN 格式订阅直接填进了只支持 Clash YAML 的旧客户端（应复制“Clash 订阅”专用链接）；3）本地域名污染或安全软件拦截了 HTTP 拉取请求。
+
+---
+
+## 一、对号入座排查两种常见报错信息
+
+- **报错 `Failed to fetch` / `Network Error`**：软件压根没能从服务器下载到文件。重点排查订阅网址是不是被国内网络拦截了、机场是否停服，或者电脑开了其他的代理软件导致请求死循环。
+
+- **报错 `Invalid YAML` / `No proxies found`**：虽然下载到了内容，但下载下来的其实不是配置文件，而是一张 Cloudflare 网页人机验证 HTML 代码，或者一段 Base64 编码的 v2ray 链接！此时直接用浏览器打开该订阅网址看返回内容是乱码网页还是标准的 `proxies:` YAML 文本，一眼便知。
+
+## 二、立即可行的解决对策
+
+登录机场网站控制台，明确选择**“复制 Clash 订阅链接”**（而不是 Shadowrocket 或通用格式），并在 Verge Rev 导入框中先点击清空再重新完整粘贴。如果依然被浏览器反爬或域名阻断，用手机或浏览器下好 `.yaml` 文件后直接把本地文件拖进客户端使用。
+## 三、如何肉眼快速校验你拿到的订阅链接是否合规？
+
+当 Clash 报错提示 \`Invalid YAML\` 时，最快的排错秘诀是把那长串订阅网址完整复制到 Chrome 或 Safari 浏览器新标签页里直接回车访问！
+- 如果屏幕上显示出来的是几千行缩进整齐、开头带有 \`port:\`、\`proxies:\`、\`proxy-groups:\` 的规范文本，说明链接完全正常，错在你粘贴进客户端时多了前导空格或客户端自身版本过低不认最新参数；
+- 如果屏幕上一大片乱码字母（没有换行空格的一坨字符串），说明这是 Base64 通用订阅格式而不是 Clash YAML；
+- 如果直接弹出一条安全盾牌或者“404 Not Found / 账号不存在”，说明该链接已被机场后台拦截或已失效，需要回控制台重新拷贝。
+## 四、避免编码格式污染导致导入失败的细节提示
+
+有时候部分用户的 Windows 电脑安装了某些会自动监视剪贴板并进行文字排版过滤的辅助工具（或者是从手机聊天框复制长网址再转传到电脑上），结果在不知不觉中将订阅 URL 末尾加上了一个换行符、中文句号或者把 `&` 符号转成了全角符号，一样会导致客户端死活拉取不到有效 YAML 报错 \`Invalid YAML\`！最稳妥的习惯是在官网控制台直接用鼠标点击官方自带的“复制订阅”快捷按钮，然后立刻粘进客户端导入框，中途不要经过富文本编辑器（如 Word 或微信收藏夹）二次转手。
+## 四、避免编码格式污染导致导入失败的细节提示
+
+有时候部分用户的 Windows 电脑安装了某些会自动监视剪贴板并进行文字排版过滤的辅助工具（或者是从手机聊天框复制长网址再转传到电脑上），结果在不知不觉中将订阅 URL 末尾加上了一个换行符、中文句号或者把 `&` 符号转成了全角符号，一样会导致客户端死活拉取不到有效 YAML 报错 \`Invalid YAML\`！最稳妥的习惯是在官网控制台直接用鼠标点击官方自带的“复制订阅”快捷按钮，然后立刻粘进客户端导入框，中途不要经过富文本编辑器（如 Word 或微信收藏夹）二次转手。

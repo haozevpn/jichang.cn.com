@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+
+const siteGroups = [
+  {
+    category: 'AI 科研与开发基础设施',
+    sites: [
+      { name: 'GitHub', url: 'https://github.com/', desc: '全球开源代码托管、文档与 Clash/Mihomo 等客户端官方唯一真实下载源。' },
+      { name: 'arXiv', url: 'https://arxiv.org/', desc: '计算机科学、物理学、AI 大模型前沿预印本学术论文检索库。' },
+      { name: 'Hugging Face', url: 'https://huggingface.co/', desc: '开源模型权重、数据集与机器学习社区，下载大模型权重时建议走大流量专线。' },
+      { name: 'Google Scholar', url: 'https://scholar.google.com/', desc: '跨学科权威学术文献引文检索引擎。' },
+    ],
+  },
+  {
+    category: '生成式 AI 官方工作台',
+    sites: [
+      { name: 'OpenAI ChatGPT', url: 'https://chatgpt.com/', desc: '需非香港区干净 IP（推荐美、新、日节点）。' },
+      { name: 'Anthropic Claude', url: 'https://claude.ai/', desc: '长文本与编码分析旗舰模型，强烈建议使用洁净住宅 IP 并固定节点。' },
+      { name: 'Google AI Studio / Gemini', url: 'https://aistudio.google.com/', desc: 'Gemini 长上下文模型调用与 API 调试台。' },
+      { name: 'Perplexity AI', url: 'https://www.perplexity.ai/', desc: '带实时引文溯源的 AI 搜索引擎。' },
+    ],
+  },
+  {
+    category: '主流流媒体与内容学习',
+    sites: [
+      { name: 'YouTube', url: 'https://www.youtube.com/', desc: '全球最大视频学习与技术分享平台，4K/8K 流畅播放建议 25–50Mbps 以上稳态吞吐。' },
+      { name: 'Netflix', url: 'https://www.netflix.com/', desc: '非自制剧解锁依赖节点原生 IP 属性（支持港/台/新/日/美分区）。' },
+      { name: 'Wikipedia', url: 'https://www.wikipedia.org/', desc: '全球开放多语种百科知识库。' },
+      { name: 'Stack Overflow', url: 'https://stackoverflow.com/', desc: '程序员日常排错与系统架构问答社区。' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="海外网站导航 - 科研学术、AI工作台、开发文档与流媒体入口 | 机场索引"
+  description="权威海外实用网站导航目录：核对 GitHub、arXiv、Hugging Face、Google Scholar、ChatGPT、Claude、Gemini、YouTube 与 Netflix 的官方访问域名与节点建议。"
+  canonicalPath="/websites/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '海外网站' }]} />
+      <span class="badge-lime">海外官网直达导航</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        海外常用权威网站与学术开发入口导航
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        搜索引擎上充斥着大量高仿钓鱼网站（尤其是伪装成 GitHub 镜像、假冒 ChatGPT 付费套壳站点）。收藏并核对官方真实域名，是安全使用海外数字资源的起点。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory space-y-8">
+      {
+        siteGroups.map((grp) => (
+          <div class="space-y-4">
+            <h2 class="text-xl font-black border-b border-[var(--border-subtle)] pb-2">{grp.category}</h2>
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {
+                grp.sites.map((s) => (
+                  <a
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)] transition-colors no-underline block"
+                  >
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-black text-base text-[var(--text-primary)]">{s.name}</span>
+                      <span class="text-xs font-mono-num text-[var(--accent-primary)]">官方 ↗</span>
+                    </div>
+                    <p class="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">{s.desc}</p>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        ))
+      }
+      <div class="pt-4">
+        <a href="/articles/dl-07/" class="btn-outline text-xs no-underline">阅读：科研与开发终端加速配置完整教程 →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

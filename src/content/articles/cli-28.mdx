@@ -1,0 +1,152 @@
+---
+id: "cli-28"
+title: "Fake-IP 与 Redir-Host DNS 解析模式深度对比及防 DNS 泄露检查"
+description: "现代代理客户端核心原理解密：深度对比 Clash (Mihomo) 与 sing-box 中的 Fake-IP 与 Redir-Host 两种 DNS 工作机制在解析延迟、防 DNS 污染/泄露、内网兼容副作用上的差异，附标准 Mihomo 防泄露 DNS YAML 配置与 Fake-IP 过滤清单。"
+cluster: "clients"
+primaryKeyword: "Fake-IP和Redir-Host区别"
+secondaryKeywords:
+  - "Clash Fake-IP原理"
+  - "Redir-Host是什么"
+  - "防DNS泄露检查"
+  - "fake-ip-filter配置"
+searchIntent: "informational"
+directAnswer: "Redir-Host 模式下，客户端必须先将域名交给本地或远程真实 DNS 解析出真实 IP 后再与分流规则比对转发，存在本地先发 DNS 请求带来的往返延迟以及若配置不当导致泄露国内真实 DNS 出口的风险；而 Fake-IP 模式下，内核在拦截到 DNS 请求的瞬间直接下发一个 198.18.0.0/16 保留网段的虚拟假 IP 并记录域名映射，真正建立代理连接时直接把原始域名传给远端代理节点去解析，实现了“零本地解析延迟”与“极高防 DNS 泄露能力”，是目前 Mihomo 与 sing-box 桌面端及软路由 TUN 模式的首选方案。"
+applicableConditions: "适用于所有使用 Mihomo (Clash.Meta) 内核客户端（Clash Verge Rev、FlClash、Clash Mi、OpenClash）、Stash 以及 sing-box / HomeProxy 且对网速响应与防隐私泄露（DNS Leak）有要求的用户。"
+relatedProviders:
+  - "jilianyun"
+  - "huanyuyun"
+  - "nicejiasu"
+relatedClients:
+  - "clash-verge-rev"
+  - "mihomo"
+  - "stash"
+  - "sing-box"
+relatedTools:
+  - "latency-logger"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: true
+draft: false
+canonicalPath: "/articles/cli-28/"
+faqItems:
+  - question: "为什么开启 Fake-IP 模式后，我在终端 ping google.com 返回的全是 198.18.x.x 且延迟低于 1ms？"
+    answer: "这是完全正常的 Fake-IP 运作特征！198.18.0.0/15 是 IANA 专门保留用于网络基准测试的私有网段，代表客户端内核成功拦截了系统的域名解析请求并就地分配了“假 IP”占位符。因此，在 Fake-IP 模式下使用系统命令行 ping 域名测出来的只是本机虚拟网卡回环延迟，不代表实际跨境网络延迟，真实测速须在客户端内测或看网页加载时间。"
+  - question: "为什么开了 Fake-IP 以后，我的迅雷、BT 下载、游戏联机或公司内网登录偶尔会出故障？"
+    answer: "有些应用软件会缓存 IP 进行 P2P 握手或校验连接目标 IP 是否位于特定真实网段（比如校内认证页面、NTP 授时、Apple 推送、部分网游反作弊引擎或 STUN 探测）。当这些程序拿到 198.18.x.x 假 IP 时会校验失败。解决方法是在配置文件的 fake-ip-filter 列表中加入这些域名的通配符，让它们强制回退走真实解析。"
+  - question: "怎么用简单办法测试自己的代理到底有没有发生 DNS 泄露？"
+    answer: "开启代理和 Rule 分流模式后，访问权威的公开检测页面（如 dnsleaktest.com 执行 Extended Test 或 browserleaks.com/dns），观察列表显示的 DNS 服务器归属地和运营商：如果全部显示为你当前所连海外代理节点所在国家/地区或可信远程公共解析商（如 Cloudflare/Google），且绝对没有出现中国电信、联通或移动的国内省市 DNS 服务器地址，就说明防 DNS 泄露配置严密过关。"
+sources:
+  - label: "MetaCubeX Mihomo 官方 DNS 配置文档"
+    url: "https://wiki.metacubex.one/config/dns/"
+    note: "核验 enhanced-mode、fake-ip-filter 与 nameserver-policy 权威语法"
+  - label: "SagerNet/sing-box FakeIP 规范"
+    url: "https://sing-box.sagernet.org/configuration/dns/fakeip/"
+    note: "了解现代内核如何在虚拟网卡与规则引擎之间协同管理假 IP 映射表"
+  - label: "RFC 2544 / IANA IPv4 保留地址块规范"
+    url: "https://www.iana.org/assignments/iana-ipv4-special-registry/"
+    note: "确认 198.18.0.0/15 网段的非公网可路由工程用途"
+---
+
+## 一、底层工作流拆解：一张图看懂两种 DNS 模式
+
+在现代分流代理内核（Mihomo / sing-box）运行过程中，当你的浏览器在地址栏输入 `chatgpt.com` 或 `taobao.com` 时，操作系统首先要拿到一个 IP 地址才肯发包。处理这个 DNS 查询请求的方式，决定着你的上网速度以及隐私安全底线。
+
+### 1. Redir-Host（传统真实解析模式）工作流
+1. 浏览器询问本地代理内核：“`chatgpt.com` 的 IP 是多少？”
+2. 代理内核 **必须** 先向你在配置文件里设置的 `nameserver`（如 `223.5.5.5`）或 `fallback`（如加密 DoH）发起真实的 DNS 查询，等收到真实公网 IP 后再返还给浏览器。
+3. 浏览器拿着真实 IP 向底层发包，此时代理内核介入判断：如果不命中域名分流表，就拿着刚才查出的真实 IP 去核对 `GEOIP,CN` 规则，然后再决定直连还是发给代理节点。
+- **隐藏隐患**：整个过程必须“先等 DNS 查询往返完成才能建连”，白白耗费一次本地或远程 DNS 解析延时；更糟糕的是，如果你配置的 `nameserver` 存在污染风险或国内/海外 DNS 并行竞速（并发请求同时扔给国内 DNS），你的隐私浏览域名会直接暴露给本地宽带运营商，这就是典型的 **DNS 泄露（DNS Leak）**，往往还会引发 ChatGPT、Claude 或 Netflix 对出口所在区判断错乱甚至封禁。
+
+### 2. Fake-IP（现代假 IP 映射模式）工作流
+1. 浏览器询问代理内核：“`chatgpt.com` 的 IP 是多少？”
+2. 代理内核压根**不往外发任何真实 DNS 请求**！它在不到 0.1 毫秒内从 `198.18.0.1/16` 地址池里顺手抽签分配一个假 IP（如 `198.18.0.45`）立刻答复浏览器，同时自己在内存里偷偷记下一笔笔记：*`198.18.0.45 ↔ chatgpt.com`*。
+3. 浏览器兴冲冲拿着假 IP 发数据包，代理内核瞬间截获并反查笔记恢复出原始域名 `chatgpt.com`：
+   - 若命中规则需要**走代理**：直接把原始域名 `chatgpt.com` 打包扔进加密隧道，由远端海外服务器去自己所在地执行最纯净、零污染、贴近 CDN 就近节点的本地 DNS 解析！
+   - 若命中规则需要**直连**：此时才使用你配置好的国内干净 DNS 解析出真实国内 IP 并直连建立。
+
+---
+
+## 二、核心技术对比表：Fake-IP vs Redir-Host
+
+| 评估指标 | Redir-Host 模式 | Fake-IP 模式（现代默认推荐） |
+| :--- | :--- | :--- |
+| **本地首包解析延迟** | 较高，需等待真实 DNS 查出 IP 后才能进建连 | **零额外解析延迟**，本地内存毫秒级生成占位假 IP |
+| **防 DNS 污染与防泄露能力** | 依赖复杂的 `fallback-filter` 和可信 DoH 配置，稍有疏忽极易泄露国内运营商 DNS | **天然高强度防泄露**，代理域名压根不在本地执行外部查询 |
+| **远端 CDN 与地理位置精准度** | 若本地解析出的海外 CDN IP 与实际代理节点所在国不同，会导致下载跨洲绕路降速 | 由最终海外落地代理机亲自解析，天然匹配当地最近 CDN 边缘节点 |
+| **Rule 规则匹配严谨度** | 允许后续依托真实的 `GEOIP` 做兜底判断 | 部分未命中域名规则又走假 IP 的请求需靠 `respect-rules` 或配合 `GeoSite` 提高精准度 |
+| **内网/特殊软件兼容性** | **极佳**，返回的永远是真实可见 IP，与所有软件、BT、游戏完全兼容 | **需要维护 `fake-ip-filter`**，极少数需本地拿到真实 IP 的软件（NTP/校园网/STUN）需要加入过滤白名单 |
+| **软路由断点重启后遗症** | 无需维持额外状态，客户端重启后无残留缓存影响 | 客户端或路由器重启清空内存映射表后，浏览器旧标签页可能短期缓存着失效假 IP 需刷新页面 |
+
+---
+
+## 三、标准防 DNS 泄露 Mihomo (Clash.Meta) YAML 配置范例
+
+无论你在用 Clash Verge Rev 还是 FlClash（可以通过[全局覆写脚本 Merge](/articles/cli-03/) 本地注入），下面这份遵循现代 Mihomo 核心最佳实践的 `dns:` 区块配置兼顾了**国内高速直连解析**、**Fake-IP 零延迟防泄露**与**常用特殊服务白名单过滤**：
+
+```yaml
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  ipv6: false
+  # 优先推荐使用 fake-ip，兼容绝大多数桌面与移动场景
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  # 核心防护：配置域名直连过滤清单，使以下基础服务永远拿真实 IP，不进假 IP 池
+  fake-ip-filter:
+    - "*.lan"
+    - "*.local"
+    - "+.stun.*.*"
+    - "+.stun.*.*.*"
+    - "time.*.com"
+    - "time.*.gov"
+    - "ntp.*.com"
+    - "*.ntp.org.cn"
+    - "+.pool.ntp.org"
+    - "localhost.ptlogin2.qq.com"
+    - "localhost.sec.qq.com"
+    - "+.msftconnecttest.com"
+    - "+.msftncsi.com"
+  # 用于解析代理节点域名自身及国内直连的干净国内 DNS
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+  # 对非国内站点强制指定远程加密 DoH 且不落入国内默认解析器
+  nameserver-policy:
+    "geosite:cn,private":
+      - https://dns.alidns.com/dns-query
+      - https://doh.pub/dns-query
+    "geosite:geolocation-!cn":
+      - "https://1.1.1.1/dns-query#Proxy"
+      - "https://dns.google/dns-query#Proxy"
+  # 遵循规则（确保代理节点或特殊直连域名按预期路由解析）
+  respect-rules: true
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+```
+
+> **架构细节解析**：
+> - `proxy-server-nameserver` 的作用是专门用于解析你机场配置文件里那些节点域名本身（如 `hk1.example.invalid`）。它必须走干净可靠的国内加密 DoH，防止代理还没建立之前，节点域名被当地运营商污染导致全线 `Timeout`。
+> - `nameserver-policy` 里 `"geosite:geolocation-!cn"` 末尾带有的 `#Proxy` 标识，是指示 Mihomo 连发起远程 DoH DNS 查询动作本身都必须强制走代理隧道出站，物理截断本地宽带接触海外域名的任何可能。
+
+---
+
+## 四、实用检验指南：30 秒确认你是否完全消除 DNS 泄露
+
+配置完成后（无论用的是 Fake-IP 还是严密调校的 Redir-Host），请执行以下完整闭环测试（更多排障也可参照 [IP 与 DNS 泄露排查专题](/articles/faq-19/)）：
+
+1. **浏览器防污染/泄露测试**：
+   - 关闭手机或浏览器内置的所谓“安全 DNS / 异步 DNS”冲突项，或者将其保持默认（在开启 Clash TUN 模式且 `dns-hijack` 劫持 UDP 53 与 TCP 853 生效时即可统一接管）。
+   - 打开 `https://browserleaks.com/dns` 或 `https://dnsleaktest.com`（点击 `Extended Test`）。
+   - **合规通过判据**：页面最终吐出的几十台 DNS Resolver IP 归属国应当**仅包含你的海外节点所在地（或 Cloudflare / Google 全球节点）**，若列表中夹杂着任何国内省份的电信/联通/移动 IP，说明存在泄露或国内域名误落并发请求。
+2. **排查浏览器隐藏的“直连 DoH”旁路（极高频踩坑）**：
+   - 现代 Chrome、Edge、Firefox 往往自带“使用安全 DNS（DoH）”功能。如果浏览器配置了走系统的或特定国内 DoH 提供商且绕过代理端口（常见于只开“系统代理”而没开 TUN 模式下，Chrome 自己的 DoH 请求没走 HTTP 代理或用了 QUIC HTTP/3 UDP 直发），就可能导致网页打不开或隐私泄露。
+   - **解决**：在开启代理客户端（尤其是依赖 Fake-IP）时，建议**关闭浏览器自带的安全 DNS 开关**，或者确认已开启客户端的 TUN 虚拟网卡模式让内核在底层全盘统一管控 53/853 端口。
+
+3. **排查 IPv6 旁路泄露**：
+   - 如果你家宽带分配了原生公网 IPv6，但你选择的机场节点只转发 IPv4（或客户端配置文件中写着 `ipv6: false` 却没拦截系统原生 IPv6 流量），部分同时拥有 AAAA 记录的海外服务（如 Google、Netflix）会跳过代理隧道直接用你本地物理 IPv6 发出访问请求，瞬间被识别出国内真实定位甚至拉黑！
+   - **预防**：在客户端网络或配置文件中若机场不支持完整 IPv6 双栈代理，务必将系统代理或 TUN 堆栈的 IPv6 处理设为屏蔽丢弃或统一代理接管。

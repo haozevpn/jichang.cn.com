@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import FilteredProviderList from '../components/providers/FilteredProviderList.astro';
+import { activeProviders } from '../utils/data';
+
+// 筛选稳定定位：老牌专线、SLA保障、Anycast负载均衡及多线BGP架构
+const stableProviders = activeProviders.filter(
+  (p) =>
+    p.isFeatured ||
+    p.lineCategory === 'dedicated' ||
+    p.refundPolicy.includes('SLA') ||
+    p.refundPolicy.includes('退款')
+);
+---
+
+<BaseLayout
+  title="稳定机场推荐 - 晚高峰低丢包与高可用专线机场指南 | 机场索引"
+  description="稳定机场推荐专题：聚焦 IEPL/IPLC 物理专线、Anycast 多入口负载均衡、99.9% SLA 承诺及长期老牌机场，解析晚高峰稳定连接的判断方法。"
+  canonicalPath="/stable/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '稳定机场' }]} />
+      <span class="badge-lime">稳定机场推荐专题</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        稳定机场推荐：长期主力、晚高峰抗压与专线架构指南
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        判断一家机场是否“稳定”，不能只看白天的峰值速度，核心看三件事：<strong>1）跨境是否绕开公网阻塞段（优先 IEPL / IPLC 物理专线或 Anycast 多入口）；2）是否坚持 1.0x 透明倍率不暗扣；3）是否具备清晰的异常应急与容灾通道</strong>。以下筛出全库物理专线与老牌稳健架构品牌（共 {stableProviders.length} 家在营收录）。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)]">
+    <div class="container-directory">
+      <FilteredProviderList providers={stableProviders} />
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory grid gap-4 md:grid-cols-2">
+      <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-2">
+        <h2 class="text-lg font-black">如何进一步防止“单家故障导致断网”？</h2>
+        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+          即便是长期口碑最稳的专线机场，也可能遇到上游海缆施工、面板被攻击或临时域名阻断。工程级稳妥策略永远是：<strong>1 家月付主力专线（如极连云、大佬云或花云） + 1 家不限时一次性备用包（用完为止）</strong>。
+        </p>
+        <a href="/traffic/" class="inline-block text-xs font-bold text-[var(--accent-primary)] hover:underline">查看不限时备用机场专题 →</a>
+      </div>
+      <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-2">
+        <h2 class="text-lg font-black">警惕导致“假不稳定”的本地客户端原因</h2>
+        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+          系统时钟误差超过 90 秒会导致 Trojan/VLESS 握手失败；同时开启多家代理工具或国内软件全局模式，也会拖垮整个连接体验。遇到波动时请先对照排障文档核查。
+        </p>
+        <a href="/articles/faq-01/" class="inline-block text-xs font-bold text-[var(--accent-primary)] hover:underline">阅读节点全红/超时排障手册 →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

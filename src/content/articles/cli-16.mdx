@@ -1,0 +1,205 @@
+---
+id: "cli-16"
+title: "v2rayN 最新跨平台版教程：安装、Xray/sing-box 核心选择与路由分流"
+description: "v2rayN 7.x 跨平台版（Avalonia）完整使用指南：对比 Windows、macOS、Linux 安装包选型与 SHA256 校验方法，详解 Xray-core 与 sing-box 核心切换逻辑、路由规则 JSON 编写及 TUN 虚拟网卡模式排障。"
+cluster: "clients"
+primaryKeyword: "v2rayN教程"
+secondaryKeywords:
+  - "v2rayN跨平台版"
+  - "v2rayN核心选择"
+  - "v2rayN路由分流"
+  - "v2rayN TUN模式"
+searchIntent: "informational"
+directAnswer: "新版 v2rayN 已基于 .NET 与 Avalonia UI 实现 Windows、macOS 与 Linux 跨平台支持，安装时务必从 GitHub 2dust/v2rayN 官方 Releases 下载对应架构压缩包并校验 SHA256；实际使用时建议由 v2rayN 自动调度 Xray-core 承载 VLESS/VMess/Trojan 节点，并将 Hysteria2、TUIC 或 Clash 订阅节点交由 sing-box 内核处理，同时配合国内绕过路由规则与按需开启 EnableTun 接管终端及全局软件流量。"
+applicableConditions: "适用于 Windows 10/11 (x64/ARM64)、macOS (Intel/Apple Silicon) 及常见 Linux 桌面发行版用户；需从 GitHub 获取最新跨平台构建版，并持有合规机场提供的通用 Base64、VLESS/Trojan/SS URI 或 sing-box/Clash 订阅。"
+relatedProviders:
+  - "shenxingjiasu"
+  - "jilianyun"
+  - "lumina"
+relatedClients:
+  - "v2rayn"
+  - "sing-box"
+  - "clash-verge-rev"
+relatedTools:
+  - "latency-logger"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: true
+draft: false
+canonicalPath: "/articles/cli-16/"
+faqItems:
+  - question: "v2rayN 下载页面里的 SelfContained 版和普通版有什么区别？"
+    answer: "v2rayN-windows-64-SelfContained.zip 内置了完整 .NET 运行时与常用代理内核，体积稍大但解压即用；不带 SelfContained 的包则要求本机已预装对应版本的 .NET Desktop Runtime 且可能需要手动补全 Core 二进制核心，新手及跨系统迁移推荐优先使用包含完整依赖的发行包。"
+  - question: "为什么导入机场订阅后，Hysteria2 或 AnyTLS 节点在 Xray 核心下无法连接或报错？"
+    answer: "Xray-core 与 sing-box 各自的协议栈实现重点不同，例如 Hysteria2、TUIC v5 或 AnyTLS 等现代隧道协议在 sing-box 中支持最为完整。v2rayN 支持在“设置 -> 核心类型设置”中按协议自动映射内核，将 Hysteria2/TUIC/Clash 节点默认路由给 sing_box 核心执行即可恢复正常。"
+  - question: "开启 v2rayN 系统代理后，浏览器能翻墙但 Git、PowerShell 或 Docker 仍连接超时怎么办？"
+    answer: "常规“系统代理”仅修改操作系统的 HTTP/SOCKS 代理注册表或环境接口，命令行工具与底层进程默认不遵循该设置。解决办法是在 v2rayN 底部状态栏开启“启用 Tun（EnableTun）”并以管理员/root 权限运行，或在终端临时导出 HTTP_PROXY/HTTPS_PROXY 环境变量。"
+sources:
+  - label: "2dust/v2rayN 官方 GitHub 仓库"
+    url: "https://github.com/2dust/v2rayN"
+    note: "核验跨平台 Avalonia 架构与发行版包命名规范"
+  - label: "Xray-core 官方路由与协议文档"
+    url: "https://xtls.github.io/"
+    note: "参考路由规则匹配逻辑与传输配置语法"
+  - label: "机场索引 客户端资源库"
+    url: "/download/"
+    note: "核对 v2rayN 维护状态与开源许可信息"
+---
+
+## 一、从 Windows 专属到全平台：新版 v2rayN 的架构变化
+
+长期以来，由开发者 `2dust` 维护的 **v2rayN** 一直是 Windows 平台上生命力最强、自由度最高的开源图形代理客户端之一。从 7.x 分支开始，v2rayN 正式从传统 Windows 专属 WinForms/WPF 框架重构为跨平台的 **.NET + Avalonia UI** 架构，一举打通了 **Windows（x64 / ARM64）、macOS（Apple Silicon / Intel）与 Linux（x64 / ARM64）** 三大桌面端系统。
+
+相比专注于 Clash YAML 规则体系的 [Clash Verge Rev](/download/#clash-verge-rev)，v2rayN 的核心定位是**“多协议多内核图形调度中枢”**：它不局限于单一内核，而是把订阅管理、节点列表、延迟检测与本地端口转发统一封装起来，底层按协议类型动态调用 **Xray-core**、**sing-box** 或 **Mihomo**。对于持有支持 VLESS Reality（如 [神行加速](/airport/)）、Trojan/SS（如 [极连云](/airport/jilianyun/)）或 Hysteria2（如 [Lumina](/airport/)）等多家异构机场的极客用户与开发者而言，v2rayN 具有极高的工程可控性。
+
+---
+
+## 二、官方渠道安装与安全哈希校验流程
+
+由于 v2rayN 知名度极高，搜索引擎中充斥着大量冒名镜像下载站（通常伪装成“v2rayN 中文官网”并附带被植入远控木马的魔改压缩包）。安装前必须严格履行**“官方仓库确认 + 哈希比对”**两道防线：
+
+### 1. 选对官方发行包
+请仅从唯一权威仓库 `https://github.com/2dust/v2rayN/releases` 获取安装包。常见发行包选型规则如下：
+
+| 运行平台 | 推荐安装包命名特征 | 运行前置说明 |
+| :--- | :--- | :--- |
+| **Windows 10/11 (x64)** | `v2rayN-windows-64-SelfContained.zip` 或 `v2rayN-windows-64-desktop.zip` | 优先选含核心与独立运行时的打包版，解压到非系统盘纯英文目录（如 `D:\Tools\v2rayN\`），避开桌面或 `Program Files` 权限限制。 |
+| **macOS (M1/M2/M3/M4)** | `v2rayN-macos-arm64.dmg` / `.zip` | Apple Silicon 机型务必选 `arm64`，Intel Mac 选 `x64`。首次启动若遇系统拦截“无法验证开发者”，须通过终端执行隔离属性清除或在“隐私与安全性”中手动放行。 |
+| **Linux (Ubuntu/Debian/Arch)** | `v2rayN-linux-64.AppImage` 或 `.deb` | 需具备对应桌面图形环境，若启用 TUN 模式需配合 `sudo` 或为内核二进制赋予 `cap_net_admin` 权限。 |
+
+### 2. 下载后 SHA256 哈希核验
+在 GitHub Releases 页面下方找到对应的 `sha256` 校验字符串后，在本地执行以下命令行核对（详细原理可延伸阅读 [开源客户端签名与哈希校验指南](/articles/cli-23/)）：
+
+```powershell
+# Windows PowerShell 核验压缩包 SHA256
+Get-FileHash -Path "D:\Downloads\v2rayN-windows-64-SelfContained.zip" -Algorithm SHA256
+```
+
+```bash
+# macOS / Linux 终端核验哈希值
+shasum -a 256 ~/Downloads/v2rayN-macos-arm64.dmg
+```
+
+> **安全警示**：如果核对得到的 64 位十六进制指纹与 GitHub Releases 官方记录有哪怕 1 个字符不符，请立即彻底删除安装包并中止运行。
+
+---
+
+## 三、Xray-core 与 sing-box 核心选择策略
+
+新版 v2rayN 最强大的特性之一在于**异构核心并存**。在主界面顶部菜单进入 **“设置 → Core 类型设置”**，你可以为不同代理协议指定由哪一个底层引擎执行。
+
+### 1. 常见协议的核心分配最佳实践
+- **VLESS（含 XTLS-Vision / Reality）与 VMess**：优先分配给 **`Xray`** 核心。Xray 作为 VLESS 与 Vision 流控的原生发明者，在特征抗干扰与内存占用控制上具备一手的协议适配精度。
+- **Hysteria2 / TUIC / ShadowTLS / WireGuard**：务必分配给 **`sing_box`** 核心。sing-box 原生深度集成现代 QUIC 与 UDP 拥塞控制栈，避免旧分支内核出现握手无响应或报错。
+- **Trojan 与 Shadowsocks (SS / SS-2022)**：两者在 Xray 与 sing-box 上均运行稳定；若需搭配机场提供的复杂规则集或同时混用多协议节点，统一切换由 sing-box 接管通常能获得更一致的 DNS 与分流表现。
+
+### 2. 核心缺失故障自检
+如果点击“测试真连接延迟”全部报错“核心文件不存在”或返回 `-1ms`：
+1. 打开解压目录下的 `bin/xray` 和 `bin/sing_box` 子文件夹，确认是否存在可执行文件（例如 `xray.exe`、`sing-box.exe`）。
+2. 检查 Windows Defender 或第三方杀毒软件的“隔离区”——部分安全软件误报机制会静默删掉核心二进制文件，需先确认文件来源为官方 Releases 后再将该目录加入安全白名单。
+
+---
+
+## 四、订阅导入与基础路由分流 JSON 实战
+
+### 1. 导入订阅与设置更新策略
+复制你的机场订阅链接后，在 v2rayN 顶部点击 **“订阅分组 → 订阅分组设置 → 添加”**：
+- **备注**：填写清晰易辨识的机场名称。
+- **可选地址（Url）**：粘贴机场提供的通用 Base64/节点订阅链接（关于不同订阅格式的区别，可参考 [机场订阅链接格式详解](/articles/cli-21/)）。
+- **开启“通过代理更新”选项（按需）**：若首次无网络直连更新订阅遭遇超时或被阻断，可先借助临时节点更新，或检查是否需要开启系统/全局代理拉取。
+
+点击主界面 **“订阅分组 → 更新全部订阅（不通过代理/通过代理）”** 即可拉取节点列表。
+
+### 2. 自定义路由分流规则（绕过国内与 AI 精细化隔离）
+很多新手在 v2rayN 中使用“全局”模式导致淘宝、微信等国内应用绕道海外变慢，还白白消耗订阅配额。正确做法是将底部路由模式设置为 **“绕过大陆（Bypass mainland）”** 或自己编写精准的路由规则集。
+
+在 **“设置 → 路由设置 → 新增规则集”** 中，你可以导入或修改基于域名与 IP 的分流规则（以下为标准的 Xray/v2rayN 路由规则 JSON 结构示例，演示如何强制分流国内直连并屏蔽常见广告/局域网私有地址）：
+
+```json
+{
+  "remarks": "JichangIndex_Custom_Split",
+  "rules": [
+    {
+      "port": "53",
+      "outboundTag": "proxy",
+      "enabled": false,
+      "remarks": "如需内置DNS劫持可开启"
+    },
+    {
+      "outboundTag": "block",
+      "domain": [
+        "geosite:category-ads-all"
+      ],
+      "enabled": true,
+      "remarks": "广告域名屏蔽"
+    },
+    {
+      "outboundTag": "direct",
+      "ip": [
+        "geoip:private",
+        "geoip:cn"
+      ],
+      "enabled": true,
+      "remarks": "内网与大陆IP直连"
+    },
+    {
+      "outboundTag": "direct",
+      "domain": [
+        "geosite:cn",
+        "geosite:apple-cn",
+        "geosite:steam@cn"
+      ],
+      "enabled": true,
+      "remarks": "大陆站点及国区服务直连"
+    },
+    {
+      "outboundTag": "proxy",
+      "domain": [
+        "geosite:openai",
+        "geosite:anthropic",
+        "geosite:google",
+        "geosite:github"
+      ],
+      "enabled": true,
+      "remarks": "AI与开发服务强制走代理"
+    },
+    {
+      "outboundTag": "proxy",
+      "port": "0-65535",
+      "enabled": true,
+      "remarks": "未命中上述规则的其余流量走代理"
+    }
+  ]
+}
+```
+
+> **域名策略（DomainStrategy）建议**：在 v2rayN 路由设置中，推荐将域名解析策略设为 **`IPIfNonMatch`** 或 **`AsIs`**。设为 `IPIfNonMatch` 时，未命中内置域名列表的站点会尝试查询 IP 再交由 `geoip:cn` 判断，既兼顾分流精准度，又能防止所有域名一上来就被本地运营商 DNS 查询污染。
+
+---
+
+## 五、系统代理 vs EnableTun 模式与常见连接排障
+
+v2rayN 界面底部有两处关键状态开关，初学者最容易将它们混淆：
+
+1. **系统代理（System Proxy）**：
+   - 选项为“自动配置系统代理”时，v2rayN 会向操作系统注册本地端口（默认 HTTP `10809`、SOCKS `10808`）。
+   - **优点**：几乎零额外开销，不影响系统网络栈驱动，兼容绝大多数浏览器。
+   - **缺点**：终端命令（`git`、`curl`、`pip`）、Docker 容器以及 Windows UWP 应用默认不理会系统代理，依然直连报错。
+
+2. **启用 Tun（EnableTun）虚拟网卡模式**：
+   - 启用后，v2rayN 会调用 sing-box 创建一个虚拟网卡接管三层 IP/TCP/UDP 全量流量。
+   - **优点**：完美解决终端、WSL、游戏客户端以及桌面软件不走代理的问题。
+   - **注意点**：Windows 端通常需要**右键以管理员身份运行 v2rayN**，才能成功拉起系统 TUN 网卡服务；且不要同时开启其它 VPN 或商业网游加速器，否则极易出现路由表环路死锁。
+
+### 三步快速排障路径
+当遇到打开代理却打不开网页（详见专题 [v2rayN 连接失败排查](/articles/faq-06/)）时，按以下顺序定位：
+- **第一步：核对系统时间**：检查右下角或系统设置中的日期时间，开启“自动设置时间”。Trojan/VLESS/VMess 对本地时钟极为敏感，误差超过 90 秒会导致服务端直接丢弃握手请求。
+- **第二步：查看信息窗口报错日志**：在 v2rayN 主界面底部信息面板观察日志输出。如果出现 `connection refused` 多为核心进程未启动或端口被占用；出现 `EOF` 或 `i/o timeout` 则代表本地到节点入口被阻断或节点本身异常。
+- **第三步：排查本地端口与插件冲突**：检查浏览器是否安装了 SwitchyOmega、广告拦截代理插件或其他代理工具残留；测试将监听端口（默认 `10808`）从其它软件释放，或在浏览器隐私窗口直连测试。
+
+---
+
+## 六、延伸实用建议与交叉选型
+
+如果你更习惯由机场下发整套策略组（如“AI 专选新加坡、流媒体专选香港、其余自动选择”），无需在 v2rayN 里手动折腾多节点分流，可以考虑同时安装 [Clash Verge Rev](/articles/cli-01/) 或 [Hiddify](/articles/cli-19/)；而在你希望直观查看单节点协议细节、灵活手动切换 Xray 与 sing-box 核心时，v2rayN 依然是桌面端不可替代的高效工具。完成部署后，建议配合 [网络延迟记录工具](/tools/latency-logger/) 在本地晚高峰时段（20:00-23:00）做连续数日的首屏与缓冲观察，建立起针对自己本地宽带的第一手稳定性数据。

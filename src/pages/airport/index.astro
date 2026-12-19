@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import ProvidersDirectoryIsland from '../../components/providers/ProvidersDirectoryIsland';
+import { activeProviders, allProviders, riskProviders } from '../../utils/data';
+---
+
+<BaseLayout
+  title="机场大全 - 47 家机场品牌全库索引、价格与跑路风险查询 | 机场索引"
+  description="收录并核验 47 家机场完整档案：包含 8 大核心合作品牌与 39 家随机序列机场的线路、协议、优惠码、官网入口，同时标注奈云已跑路与隐云高危预警。"
+  canonicalPath="/airport/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '机场大全' }]} />
+      <span class="badge-lime">47 家机场品牌全库</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        机场大全：47 家机场品牌目录与风险核验中心
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        本索引目录汇总全站收录的 <strong>{allProviders.length} 家</strong> 机场档案（其中 <strong>{activeProviders.length} 家</strong> 正常在营、<strong>{riskProviders.length} 家</strong> 跑路或同主体高危预警已标红拦截）。前 8 位按本站规定合作顺序排列，第 9 至第 47 位采用固定随机种子（<code class="font-mono-num">seed=20261218</code>）公平展现，支持即时按协议、价格、不限时或风险过滤。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)]">
+    <div class="container-directory">
+      <ProvidersDirectoryIsland providers={allProviders} showRiskByDefault={true} client:load />
+    </div>
+  </section>
+
+  <section id="risk-archive" class="py-10">
+    <div class="container-directory space-y-4">
+      <h2 class="text-2xl font-black text-[var(--status-danger)]">已跑路与高危预警黑名单档案（严禁充值）</h2>
+      <p class="text-sm text-[var(--text-secondary)]">
+        以下主体经核实已跑路失联或与跑路机场存在直接主体关联与支付异常，保留词条仅用于历史资料查证与提醒用户避坑，切勿尝试购买或提交个人支付信息。
+      </p>
+      <div class="grid gap-4 md:grid-cols-2">
+        {
+          riskProviders.map((rp) => (
+            <div class="rounded-2xl border-2 border-[var(--status-danger)] bg-[var(--status-danger-bg)] p-5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <a href={`/airport/${rp.slug}/`} class="text-lg font-black text-[var(--status-danger)] hover:underline">
+                  {rp.name}
+                </a>
+                <span class="badge-danger">{rp.riskStatus === 'defunct' ? '已确认跑路' : '同主体高危预警'}</span>
+              </div>
+              <p class="text-xs sm:text-sm font-semibold text-[var(--text-primary)]">{rp.riskWarning}</p>
+              <a href={`/airport/${rp.slug}/`} class="inline-block text-xs font-bold text-[var(--status-danger)] underline">
+                查看风险详情与排查止损建议 →
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

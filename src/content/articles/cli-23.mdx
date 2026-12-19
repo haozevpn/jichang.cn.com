@@ -1,0 +1,155 @@
+---
+id: "cli-23"
+title: "如何核验 GitHub 开源代理客户端的官方发布签名与 SHA256 哈希值"
+description: "跨平台网络安全必修课：教你彻底绕开搜索引擎钓鱼广告与加料网盘包，核对 GitHub 开源代理客户端（Clash Verge Rev、v2rayN、FlClash、Mihomo）官方唯一作者名、计算本地 SHA256 哈希值、检验 Android APK 签名及应对系统安全拦截。"
+cluster: "clients"
+primaryKeyword: "代理客户端防假冒验证"
+secondaryKeywords:
+  - "SHA256哈希值校验"
+  - "Clash正版下载核验"
+  - "v2rayN防假冒"
+  - "开源软件防投毒"
+searchIntent: "informational"
+directAnswer: "核验开源代理客户端防假冒的核心流程分为三步：首先认准唯一权威 GitHub 仓库的“组织名/作者名”（如 clash-verge-rev、2dust、MetaCubeX、chen08209、SagerNet），绝不从任何中文博客站、百度搜索推广链接或网盘下载现成包；其次在 GitHub Releases 页面比对官方列出的 SHA256 校验值，并在 Windows PowerShell（Get-FileHash）、macOS（shasum -a 256）或 Linux（sha256sum）计算本地文件指纹确认完全一致；最后对 Android 安装包可通过 apksigner 检查证书指纹，避免更新时混入篡改版本。"
+applicableConditions: "适用于所有在 Windows、macOS、Linux 或 Android 设备上手动下载安装开源网络代理软件的用户；iOS 用户则必须依赖官方 App Store 下载正版工具并严禁使用陌生企业描述文件安装。"
+relatedProviders:
+  - "jilianyun"
+  - "shenxingjiasu"
+relatedClients:
+  - "clash-verge-rev"
+  - "v2rayn"
+  - "v2rayng"
+  - "flclash"
+  - "mihomo"
+relatedTools:
+  - "latency-logger"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: true
+draft: false
+canonicalPath: "/articles/cli-23/"
+faqItems:
+  - question: "为什么搜索“Clash Verge 官网”或“v2rayN 下载”出来的中文网站很多都有病毒？"
+    answer: "开源软件作者几乎不会购买中文搜索引擎广告，也不会搭建花哨的中文极速下载站。不法分子利用信息差购买类似 clashverge-cn.com 等高仿域名投放 SEO 或竞价广告，专门将正常安装包重新打包并植入远控木马、浏览器密码偷窥器和加密货币剪贴板劫持程序。"
+  - question: "Windows SmartScreen 提示“Windows 已保护你的电脑”或 macOS 提示“已损坏无法打开”，是不是中病毒了？"
+    answer: "不一定。开源社区个人开发者通常难以承受每年数千美元的商业代码签名（EV Code Signing）或 Apple Developer 公证成本，因此正版原包在 Windows/macOS 上经常触发系统未签名警告。前提是只要你从官方 GitHub Releases 亲自下载且 SHA256 哈希分毫不差，就可以安全手动放行。"
+  - question: "如果已经有软件在电脑上运行了，怎么用命令行验证它是不是从 GitHub 官方出来的原包？"
+    answer: "最可靠的方法是保留当初下载的安装包或核对运行目录下核心二进制文件（如 mihomo.exe、xray.exe）的 SHA256 值，去对应 GitHub Releases 对应历史版本号页面的 Assets 下比对。如果发觉指纹对不上或来源存疑，务必立刻卸载并清理本地配置。"
+sources:
+  - label: "GitHub 官方文档：关于发行版与不可变签名"
+    url: "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases"
+    note: "理解 GitHub Releases SHA256 自动摘要与 Artifact Attestations 机制"
+  - label: "机场索引 客户端官方仓库索引"
+    url: "/download/"
+    note: "全部 16 款主流代理客户端官方仓库地址白名单"
+  - label: "OpenSSL / macOS / Windows 官方工具参考"
+    url: "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash"
+    note: "Windows Get-FileHash 命令参数权威文档"
+---
+
+## 一、为什么代理软件一旦“下错”，后果远比普通软件严重？
+
+相比普通播放器或解压缩工具，网络代理客户端处于操作系统网络堆栈的最高权限咽喉要道：
+- **接管全局明文流量与系统代理**：它不仅能看清你的所有 DNS 解析目标，一旦开启 TUN 模式或伪造安装根证书，甚至拥有对高敏感网站实施中间人捕获的能力。
+- **握有剪贴板与环境变量访问权**：高仿“破解版”“绿色汉化免配置版”或“免费机场内置包”，是恶意软件窃取密码库、劫持 Web3 钱包助记词、偷取浏览器 Cookie 及倒卖你的代理订阅 Token 的头号载体。
+
+因此，掌握 **“白名单仓库确认 + 本地 SHA256 校验”** 是每个科学上网用户最核心的自保底线（建议同步阅读 [代理隐私安全底线原则](/articles/dl-15/)）。
+
+---
+
+## 二、第一步：建立官方 GitHub 仓库“铁律白名单”
+
+打开任何下载页面前，先逐字母核对浏览器地址栏域名是否为 **`github.com`**，再核对**作者/组织名与仓库名**（千万不要看 Star 数量或者网页界面漂亮与否，很多高仿钓鱼号会刷假 Star 或直接套用开源 UI）：
+
+| 客户端名称 | 唯一官方 GitHub 路径（核对大小写） | 特别安全提示 |
+| :--- | :--- | :--- |
+| **Clash Verge Rev** | `github.com/clash-verge-rev/clash-verge-rev` | 警惕一切带 `clash-cn`、`clashverge.cc` 字样的非官方中文站。 |
+| **Clash Nyanpasu** | `github.com/libnyanpasu/clash-nyanpasu` | 认准 `libnyanpasu` 组织。 |
+| **FlClash** | `github.com/chen08209/FlClash` | 认准开发者 `chen08209`。 |
+| **Clash Mi** | `github.com/KaringX/clashmi` | 认准 `KaringX` 团队仓库。 |
+| **Mihomo 内核** | `github.com/MetaCubeX/mihomo` | 原 Clash 停更后的事实标准接棒核心。 |
+| **v2rayN** | `github.com/2dust/v2rayN` | 认准作者 **`2dust`**，市面上“v2rayn.net”等皆非官方源码仓。 |
+| **v2rayNG** | `github.com/2dust/v2rayNG` | 安卓端同认准 **`2dust`**。 |
+| **sing-box** | `github.com/SagerNet/sing-box` | 认准 **`SagerNet`** 组织。 |
+| **Hiddify** | `github.com/hiddify/hiddify-app` | 注意拼写为双 d 双 f（`hiddify`），警惕拼写相近的钓鱼仓。 |
+| **NekoBox (Android)** | `github.com/MatsuriDayo/NekoBoxForAndroid` | PC 端原 NekoRay 主仓已停更归档，勿下不明魔改包。 |
+
+（随时可在 [机场索引 官方客户端下载导航](/download/) 一键核对全部 16 款核验链接。）
+
+---
+
+## 三、第二步：实战计算与比对 SHA256 哈希值
+
+SHA256 是一种单向密码学哈希算法。哪怕安装包被黑客或下载劫持工具篡改了区区 1 个字节的恶意代码，计算出来的 64 位十六进制哈希字符串也会完全面目全非。
+
+GitHub 如今已在绝大多数项目的 **Releases → Assets** 列表右侧直接自动展示了每个安装包的 **`sha256:...`** 摘要，或者项目方会在 Assets 附件里提供一份名为 `sha256sum.txt` / `.sha256` 的校验文本。
+
+### 1. Windows PowerShell 核验命令
+不要再下什么第三方校验小工具了，Windows 10/11 原生自带 PowerShell 即可秒级校验：
+
+```powershell
+# 假设你下载的文件位于 Downloads 文件夹
+Get-FileHash -Path "$env:USERPROFILE\Downloads\Clash.Verge_2.0.0_x64-setup.exe" -Algorithm SHA256 | Format-List
+```
+
+如果官方提供了 `.sha256` 文本或你想直接在命令行自动化对比（把 `官方提供的64位哈希值` 替换掉）：
+
+```powershell
+$actual = (Get-FileHash -Path "$env:USERPROFILE\Downloads\v2rayN-windows-64-SelfContained.zip" -Algorithm SHA256).Hash
+$expected = "官方网页复制的64位十六进制哈希值".ToUpper()
+if ($actual -eq $expected) { "校验通过：文件未被篡改" } else { "高危警告：哈希值不匹配！" }
+```
+
+### 2. macOS 终端核验命令
+打开 macOS 自带的“终端（Terminal）”应用，把下载的 `.dmg` 或 `.zip` 拖进终端窗口即可自动填充路径：
+
+```bash
+# 使用 macOS 内置 shasum 计算 SHA256
+shasum -a 256 ~/Downloads/Clash.Verge_aarch64.dmg
+
+# 快速单行自动化比对（把官方哈希串贴入左侧引号中，中间保持两个空格！）
+echo "官方提供的64位SHA256字符串  $HOME/Downloads/Clash.Verge_aarch64.dmg" | shasum -a 256 -c -
+```
+终端输出 `OK` 即代表二进制完全一致。
+
+### 3. Linux / OpenWrt 核验命令
+```bash
+# 使用标准 coreutils sha256sum 校验
+sha256sum ~/Downloads/mihomo-linux-amd64-v1.18.0.gz
+
+# 若同时下载了官方的校验清单文件 checksums.txt
+sha256sum -c --ignore-missing checksums.txt
+```
+
+---
+
+## 四、第三步：Android APK 签名验证与 macOS / Windows 拦截应对
+
+### 1. Android 覆盖安装升级防“掉包”
+Android 系统有一套极强的防篡改机制：如果新下载的 APK 签名证书与手机上已经安装的正版应用证书不一致，系统会直接拒绝覆盖安装（报错 `App not installed as package conflicts`）。**切勿为了装进这个“新包”而盲目卸载旧正版！**
+如果你有电脑端 Android SDK (`build-tools`)，还能用以下命令核验 APK 开发者证书 SHA256 指纹是否前后版本一致：
+
+```bash
+apksigner verify --print-certs v2rayNG_arm64-v8a.apk
+```
+
+### 2. 面对 macOS“已损坏，无法打开”的正确处理原则
+很多初次在 Apple Silicon Mac 上安装 GitHub 开源客户端的用户，双击图标后系统弹出：“**`Clash Verge.app` 已损坏，打不开。你应该将它移到废纸篓。**”
+这并非文件真的损坏，而是因为绝大多数免费开源项目未向苹果缴纳年度公证费，macOS 的 Gatekeeper 对带 `com.apple.quarantine` 网络下载标记的未公证应用执行了隔离拦截。
+
+**前提**：仅在你确认安装包来自官方 GitHub Releases 且**已经完成 SHA256 哈希核验通过**之后，才可在终端清除隔离属性（切勿对来路不明的网盘安装包执行该命令！）：
+
+```bash
+# 先核对已拖入“应用程序”文件夹的应用确实来自官方 SHA256 校验通过的 DMG
+sudo xattr -rd com.apple.quarantine "/Applications/Clash Verge.app"
+```
+
+### 3. Windows SmartScreen 蓝色拦截框应对
+当确定是通过官方 GitHub 核验过哈希的 `.exe` 安装包触发 Microsoft Defender SmartScreen 弹出“Windows 已保护你的电脑”时，点击弹窗文字中的 **“更多信息” → “仍要运行”** 即可正常安装。而若第三方杀软突然对来源不明的“破解版”发出木马警报，请立刻删除，切忌听信网上教程随意全面关闭系统实时防病毒保护。
+
+---
+
+## 五、总结：客户端下载防坑三字诀
+
+养成 **“查仓库、核指纹、不乱点”** 的习惯，配合定期检查客户端内核升级动态（在 [下载资源库](/download/) 关注如 Clash Meta for Android 停更归档或 NekoRay 分支变动通知），你的本地系统环境安全性就足以跑赢绝大多数互联网普通用户。

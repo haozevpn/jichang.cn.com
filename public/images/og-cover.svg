@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#142D29"/>
+  <g opacity="0.24" stroke="#087F68" stroke-width="1">
+    <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200"/>
+    <path d="M120 0V630M240 0V630M360 0V630M480 0V630M600 0V630M720 0V630M840 0V630M960 0V630M1080 0V630"/>
+  </g>
+  <rect x="72" y="72" width="1056" height="486" rx="20" fill="#102421" stroke="#285049" stroke-width="2"/>
+  <rect x="116" y="118" width="76" height="76" rx="16" fill="#087F68"/>
+  <path d="M134 174L148 152L158 160L174 138" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="174" cy="138" r="6" fill="#C9F36B"/>
+  <text x="216" y="152" fill="#C9F36B" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="3">机场索引 · 专业数字目录</text>
+  <text x="216" y="186" fill="#9BB3AB" font-family="system-ui, -apple-system, sans-serif" font-size="20">https://jichang.cn.com/</text>
+  <text x="116" y="295" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800">机场索引 · 机场推荐与梯子评测</text>
+  <text x="116" y="362" fill="#D5E2DD" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="500">发现优质连接，建立自己的网络选择标准</text>
+  <rect x="116" y="424" width="210" height="54" rx="10" fill="#C9F36B"/>
+  <text x="142" y="459" fill="#142D29" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">47 家机场档案</text>
+  <rect x="348" y="424" width="220" height="54" rx="10" fill="#1B3B35" stroke="#306057" stroke-width="1.5"/>
+  <text x="376" y="459" fill="#F1F5F3" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">透明套餐与优惠</text>
+  <rect x="590" y="424" width="240" height="54" rx="10" fill="#1B3B35" stroke="#306057" stroke-width="1.5"/>
+  <text x="618" y="459" fill="#F1F5F3" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">客户端与线路百科</text>
+  <rect x="852" y="424" width="220" height="54" rx="10" fill="#1B3B35" stroke="#306057" stroke-width="1.5"/>
+  <text x="880" y="459" fill="#F1F5F3" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="600">10 款网络工具</text>
+</svg>

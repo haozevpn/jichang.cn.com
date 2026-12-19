@@ -1,0 +1,236 @@
+---
+id: "cli-18"
+title: "sing-box 通用代理引擎入门指南：为什么越来越多客户端转向 sing-box"
+description: "深度解析新一代通用代理引擎 sing-box 的核心架构优势：为什么 v2rayN、Hiddify、NekoBox 及 OpenWrt HomeProxy 纷纷转向 sing-box，并附可直接参考的 JSON 现代路由与 Rule-Set 分流配置示例。"
+cluster: "clients"
+primaryKeyword: "sing-box教程"
+secondaryKeywords:
+  - "sing-box配置文件"
+  - "sing-box和Mihomo区别"
+  - "sing-box规则集srs"
+  - "通用代理核心"
+searchIntent: "informational"
+directAnswer: "sing-box 是一套用 Go 语言重构的现代通用网络代理引擎，凭借高度统一的 JSON Schema、极低的内存占用、对 VLESS Reality、Hysteria2、TUIC、ShadowTLS、AnyTLS 及 WireGuard 的一等公民原生支持，以及高性能的二进制 .srs 规则集（Rule-Set）设计，正迅速成为跨平台客户端（v2rayN、Hiddify、NekoBox、HomeProxy）的通用底座；它并非替代 Clash YAML 的日常傻瓜配置，而是面向未来多协议与嵌入式设备的统一基础设施。"
+applicableConditions: "适用于使用 sing-box 命令行核心、官方图形客户端（SFI/SFA/SFM）或基于 sing-box 驱动的第三方客户端（Hiddify、v2rayN、HomeProxy）的用户与网络开发者；需留意 sing-box 1.8+ 与 1.11+ 版本间部分旧 DNS/Inbound 配置字段已发生语法迭代。"
+relatedProviders:
+  - "lumina"
+  - "shenxingjiasu"
+  - "jilianyun"
+relatedClients:
+  - "sing-box"
+  - "hiddify"
+  - "v2rayn"
+  - "nekobox"
+  - "mihomo"
+relatedTools:
+  - "latency-logger"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: true
+draft: false
+canonicalPath: "/articles/cli-18/"
+faqItems:
+  - question: "sing-box 和 Mihomo (Clash.Meta) 内核应该选哪一个？"
+    answer: "日常使用 Clash 订阅、习惯 Clash Verge Rev / Stash / FlClash 生态和 Merge 脚本覆写的用户，继续使用 Mihomo 体验最流畅；如果机场主打 Hysteria2/AnyTLS/ShadowTLS 等新协议，或者你在跑 OpenWrt HomeProxy、追求原生 iOS/macOS 官方轻量化 App (SFI/SFM) 及极端低内存路由环境，sing-box 往往能提供更简洁一致的性能表现。"
+  - question: "为什么机场给的 Clash 链接不能直接导入官方 sing-box 客户端？"
+    answer: "官方 sing-box 客户端仅解析严谨的 sing-box JSON Schema 配置，不内置解析 Clash YAML 语法。你需要使用机场后台专门提供的“sing-box 订阅链接”，或者选用基于 sing-box 内核但原生兼容读取 Clash YAML 的包装壳客户端（例如 Hiddify 或 v2rayN）。"
+  - question: "新版 sing-box 配置文件里为什么推荐用 rule_set 替代传统 geosite/geoip？"
+    answer: "在 sing-box 1.8 及后续现代版本中，庞大的单体 geoip.db / geosite.db 已被逐步弃用并移除，取而代之的是按需加载的轻量级二进制 .srs (sing-box rule-set) 文件。这种设计大幅削减了软路由与移动端的内存驻留，并避免了全量规则匹配带来的延迟开销。"
+sources:
+  - label: "SagerNet/sing-box 官方文档"
+    url: "https://sing-box.sagernet.org/"
+    note: "核验 JSON 配置架构、rule_set 与协议栈规范"
+  - label: "SagerNet/sing-box GitHub 仓库"
+    url: "https://github.com/SagerNet/sing-box"
+    note: "追踪官方 Releases 版本演进与平台客户端说明"
+  - label: "机场索引 客户端库"
+    url: "/download/#sing-box"
+    note: "查看 sing-box 协议支持度与客户端生态定位"
+---
+
+## 一、历史痛点终结者：为什么行业纷纷转向 sing-box？
+
+在很长一段时期里，跨境代理工具界处于“内核割裂”状态：Xray-core 擅长 VLESS 与 XTLS，Clash 原生核心专注于策略组与 YAML，Hysteria 与 TUIC 各自又有独立的服务端和客户端二进制进程。如果你想在软件中同时兼容多种新协议，旧客户端要么外挂多个核心进程（占用双倍内存、日志难以聚合），要么在插件层反复打补丁。
+
+由 `nekohasekai` 主导开源的 **sing-box（The universal proxy platform）** 彻底打破了这种碎片化局面。它从零开始用 Go 语言重新设计了一整套**协议无关、高度模块化、严格校验 JSON Schema** 的通用网络内核。如今包括 [Hiddify](/download/#hiddify)、[v2rayN](/download/#v2rayn)、[NekoBox](/download/#nekobox) 以及 OpenWrt 官方分支新锐插件 **HomeProxy**，全部选择以 sing-box 作为底层驱动核心；而官方也直接提供了覆盖 iOS / macOS / tvOS / Android 的原生图形应用（俗称 SFI / SFM / SFT / SFA）。
+
+---
+
+## 二、sing-box 的四大核心工程优势
+
+| 技术维度 | 传统多核心 / 旧架构痛点 | sing-box 现代化设计突破 |
+| :--- | :--- | :--- |
+| **协议原生整合度** | Hysteria2、TUIC、ShadowTLS 常需插件或魔改内核兼容 | 原生一等公民支持 Shadowsocks、Trojan、VMess、VLESS (Vision/Reality)、Hysteria2、TUIC、ShadowTLS v3、AnyTLS、WireGuard，统一共用路由与 DNS 栈。 |
+| **规则引擎与内存占用** | 加载完整 `GeoSite.dat` 动辄占用上百 MB 内存，极易在 iOS 或小内存路由器 OOM 崩溃 | 引入按需拉取与编译的二进制规则集 **`.srs` (rule_set)**，内存开销压缩至几 MB 到十几 MB 级别，匹配速度实现数量级提升。 |
+| **多端配置一致性** | 安卓、iOS、软路由语法五花八门，换个软件配置重写一遍 | 同一份标准 JSON 配置从 Linux 服务端、OpenWrt 软路由到 iPhone SFI 无缝复用（仅 Inbound 接口微调）。 |
+| **协议嗅探与 DNS 闭环** | TUN 模式与系统代理容易出现 DNS 泄露或循环劫持 | 在 `route` 与 `dns` 模块中深度整合 `sniff`（流量协议嗅探）与 FakeIP / 独立 DNS 服务器分流，确保域名级精准路由不穿帮。 |
+
+---
+
+## 三、sing-box 现代 JSON 配置核心模块详解
+
+即使你平时使用图形客户端不手写 JSON，理解 sing-box 配置文件的五大顶层区块，也能帮你一秒看懂报错日志并自行定制分流规则。一份标准的现代 sing-box（1.10+ / 1.11+ 兼容理念）配置包含：
+
+1. **`log`**：定义日志输出级别（如 `info`、`warn`、`error`）与时间戳格式。
+2. **`dns`**：定义多路 DNS 服务器（国内直连 DNS 如阿里/腾讯 DoH、海外加密 DNS 与 FakeIP 地址池）以及精细化的域名分流规则，彻底杜绝 [DNS 泄露](/articles/cli-28/)。
+3. **`inbounds`**：定义如何接收本机或局域网设备发来的流量。桌面端与移动端核心依靠 `tun` 虚拟网卡，辅助开放 `mixed`（HTTP+SOCKS5 混合）端口给浏览器或终端工具使用。
+4. **`outbounds`**：定义流量出口目标。包含至少一个 `direct`（直连）、至少一个 `block`（拒绝/拦截），以及具体的机场节点（`trojan`、`vless`、`hysteria2`、`shadowsocks` 等）和封装为 `selector` / `urltest` 的策略组。
+5. **`route`**：核心路由大脑！决定哪些域名、IP、进程或协议走 `proxy`、哪些走 `direct`，以及通过 `rule_set` 自动引用远程二进制规则列表。
+
+### 实战配置模板片段（桌面端 TUN + 二进制 `.srs` 规则集示例）
+
+以下展示一份去除了敏感真实服务器密码的现代 sing-box 核心结构范例（使用时替换为真实节点信息与对应版本的合规参数）：
+
+```json
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "dns_proxy",
+        "address": "https://1.1.1.1/dns-query",
+        "detour": "proxy_select"
+      },
+      {
+        "tag": "dns_direct",
+        "address": "https://223.5.5.5/dns-query",
+        "detour": "direct"
+      },
+      {
+        "tag": "dns_fakeip",
+        "address": "fakeip"
+      }
+    ],
+    "rules": [
+      {
+        "outbound": "any",
+        "server": "dns_direct"
+      },
+      {
+        "rule_set": "geosite-cn",
+        "server": "dns_direct"
+      },
+      {
+        "query_type": ["A", "AAAA"],
+        "server": "dns_fakeip"
+      }
+    ],
+    "fakeip": {
+      "enabled": true,
+      "inet4_range": "198.18.0.0/15"
+    },
+    "strategy": "ipv4_only"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "address": ["172.19.0.1/30"],
+      "auto_route": true,
+      "strict_route": true,
+      "sniff": true
+    },
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "127.0.0.1",
+      "listen_port": 7897,
+      "sniff": true
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "proxy_select",
+      "outbounds": ["auto_best", "node_example_hy2"]
+    },
+    {
+      "type": "urltest",
+      "tag": "auto_best",
+      "outbounds": ["node_example_hy2"],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "3m"
+    },
+    {
+      "type": "hysteria2",
+      "tag": "node_example_hy2",
+      "server": "example.node.invalid",
+      "server_port": 443,
+      "password": "YOUR_NODE_PASSWORD",
+      "tls": {
+        "enabled": true,
+        "server_name": "example.node.invalid"
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "auto_detect_interface": true,
+    "rules": [
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "direct"
+      },
+      {
+        "rule_set": ["geosite-cn", "geoip-cn"],
+        "outbound": "direct"
+      }
+    ],
+    "rule_set": [
+      {
+        "tag": "geosite-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs",
+        "download_detour": "proxy_select"
+      },
+      {
+        "tag": "geoip-cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs",
+        "download_detour": "proxy_select"
+      }
+    ]
+  }
+}
+```
+
+> **版本迭代提醒**：sing-box 团队对配置文件规范的演进非常积极，例如 `1.11.0` 起路由中的 `protocol: dns` 劫持正式演进为 `action: hijack-dns` 结构；而在老版本中可能使用旧版 `outbound: dns-out`。编辑本地模板前，强烈建议运行 `sing-box check -c config.json` 命令由内核直接校验语法兼容性！
+
+---
+
+## 四、如何快速验证本地 JSON 配置并运行？
+
+如果你在 Linux、macOS 终端或 Windows PowerShell 直接调用官方 `sing-box` 二进制文件，可以用极其简洁的命令完成合规检视：
+
+```bash
+# 1. 验证配置文件格式与版本字段兼容性（零报错才启动）
+sing-box check -c config.json
+
+# 2. 格式化代码缩进，确保 JSON 结构工整
+sing-box format -w -c config.json
+
+# 3. 前台启动并输出运行日志便于实时排障
+sing-box run -c config.json
+```
+
+---
+
+## 五、普通机场用户如何无痛享受 sing-box 的技术红利？
+
+并非所有人都需要自己手写几百行 JSON 文件：
+1. **选择提供原生 sing-box 订阅的机场**：如主打 Hysteria2 与 AnyTLS 新一代协议集群的 [Lumina](/airport/) 或支持多标准的现代服务商，在机场官网仪表盘直接复制 sing-box 格式链接，导入官方客户端即可用。
+2. **使用双栖兼容性包装客户端**：如果你的主力机场（如传统稳定专线 [极连云](/airport/jilianyun/) 或 [光年梯](/airport/)）下发的是标准 Clash YAML 订阅，而你希望体验 sing-box 底层调度引擎，只需在电脑和手机安装 [Hiddify](/articles/cli-19/) 或最新跨平台 [v2rayN](/articles/cli-16/)——它们会在本地自动把 Clash YAML 或 Base64 节点列表“无感编译”成标准 sing-box 运行配置，且不经过任何存在泄密风险的第三方在线订阅转换服务器。
+3. **软路由进阶部署**：对于希望全家设备无感知科学上网的用户，OpenWrt 环境下除了传统的 OpenClash（Mihomo 核心），现在也可以在 [软路由部署攻略](/articles/cli-24/) 中直接评估极其轻量原生的 **HomeProxy (luci-app-homeproxy)**，底层正是 sing-box。

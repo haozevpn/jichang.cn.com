@@ -1,0 +1,106 @@
+---
+id: "wiki-11"
+title: "Hysteria2 协议原理解析：基于 QUIC 的高速拥塞控制与 UDP QoS 应对"
+description: "解析新一代暴力加速与抗弱网协议 Hysteria2（歇斯底里 2 代）：对比基于 TCP 的 Trojan/VLESS 与基于 UDP/QUIC 的 Hysteria2 在队头阻塞、Brutal 拥塞控制、HTTP/3 伪装上的架构差异，以及如何用 Port Hopping（端口跳跃）应对运营商晚高峰 UDP QoS 断流限制。"
+cluster: "wiki"
+primaryKeyword: "Hysteria2协议科普"
+secondaryKeywords:
+  - "Hysteria2原理"
+  - "QUIC协议优缺点"
+  - "UDP QoS限速怎么办"
+  - "端口跳跃Port Hopping"
+searchIntent: "informational"
+directAnswer: "Hysteria2 是一款运行在 QUIC (HTTP/3 over UDP) 之上的现代高性能网络代理协议，专门为丢包率偏高、高延迟的普通公网跨境或移动弱网环境打造；它通过 QUIC 多路复用彻底消除了传统 TCP 代理的队头阻塞（HoL Blocking），并结合创新的 Brutal 拥塞控制算法按用户申报的真实下行/上行带宽上限维持高吞吐发包，避免遇到轻微丢包就自我降速瘫痪；但缺点在于部分省份宽带与校园网在晚高峰会对大量 UDP 流量实施严格 QoS 限速或端口阻断，此时需依靠协议内置的 Port Hopping（多端口跳跃）配合标准 HTTP/3 伪装缓解。"
+applicableConditions: "适用于使用明确主打 Hysteria2 协议机场（如 Lumina 等混合高带宽节点服务）或自建公网直连 VPS 的用户；客户端必须选用现代核心驱动（Mihomo、sing-box、Hiddify、Shadowrocket、Stash、Surge、v2rayN/NG），已停更的旧版 Clash 与老版本 Quantumult X 暂不支持或支持极其有限。"
+relatedProviders:
+  - "lumina"
+  - "jilianyun"
+relatedClients:
+  - "sing-box"
+  - "clash-verge-rev"
+  - "hiddify"
+  - "shadowrocket"
+  - "mihomo"
+relatedTools:
+  - "latency-logger"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/wiki-11/"
+faqItems:
+  - question: "为什么大家说 Hysteria2 看 4K 视频飞快，但在我的移动宽带或学校 Wi-Fi 下晚上用一会就断流？"
+    answer: "这是由于 Hysteria2 底层完全依赖 UDP 协议传输。虽然 UDP + QUIC 绕过了 TCP 拥塞降速问题，但国内部分运营商与企业/校园网防火墙为了控制 P2P 视频和防止网络洪泛，会在晚高峰针对持续高流量的单端口 UDP 会话施加严苛的 QoS 限速、丢包惩罚甚至直接封死 UDP 会话。解决办法是确认机场节点开启了“端口跳跃（Port Hopping）”，或者在晚高峰直接切换回使用 TCP/TLS 443 通道的专线节点。"
+  - question: "如果我在配置文件里把 Hysteria2 的 up/down 带宽值随便填成 10000Mbps 会怎样？"
+    answer: "千万不要虚高瞎填！Hysteria2 的 Brutal 算法是根据你填报的带宽减去实际收到确认包的丢包率来严格维持发包速率的。如果你本地宽带明明只有 100Mbps 下行却填了 1000Mbps，服务端会疯狂按 1000Mbps 速率向你的光猫狂轰滥炸发包，导致本就拥堵的光猫缓存塞爆并引发严重的本地丢包，反而把网速拖慢甚至害得机场节点封禁你的异常刷流行为。"
+  - question: "Hysteria2 和传统的 Hysteria v1 相比，为什么现在只推荐升级用 Hysteria2？"
+    answer: "初代 Hysteria v1 使用自定义基于 QUIC 的非标准握手指纹（如特定 obfs 头和明显特征协商参数），极易在严格公网防火墙下被精确识别阻断；Hysteria2 则彻底重构了握手模型，将底层伪装成完全合法标准的 HTTP/3 网页服务，不通过密码认证（Auth Header）时直接回落返回一个正常 404/伪装页面，极大提升了隐蔽性与兼容生态。"
+sources:
+  - label: "Aperture / Hysteria2 官方协议架构规范"
+    url: "https://v2.hysteria.network/docs/developers/Protocol/"
+    note: "核验基于 HTTP/3 伪装、Salamander 混淆、Brutal 拥塞算法与 Port Hopping 机制"
+  - label: "IETF RFC 9000：QUIC 传输协议标准"
+    url: "https://datatracker.ietf.org/doc/html/rfc9000"
+    note: "了解 QUIC 如何消除 TCP 多路复用队头阻塞与 0-RTT 快速重连"
+  - label: "机场索引 客户端协议兼容库"
+    url: "/download/"
+    note: "确认支持 Hysteria2 的主力客户端（Clash Verge Rev、Hiddify、Shadowrocket 等）"
+---
+
+## 一、为什么在丢包严重的网络上，TCP 代理总是跑不动？
+
+我们在 [丢包率与抖动原理](/articles/wiki-17/) 中分析过传统 TCP 协议的一个致命弱点：**把“丢包”误当成“线路彻底堵死”并自我惩罚性暴降速度。**
+
+当你在一条跨太平洋的普通公网线路上用传统 Trojan 或 VLESS (TCP) 看视频时，哪怕线路本身还有 200Mbps 的空闲物理带宽，只要因为公网路由抖动随机丢了 3% 的数据包：
+1. 传统拥塞控制算法（如 Cubic 甚至部分 BBR 场景）立刻判定发生拥塞，主动大幅缩减发送窗口（CWND），传输速度瞬间暴跌成几十 KB/s。
+2. 更糟的是 **TCP 队头阻塞（Head-of-Line Blocking）**：在同一条连接里复用多个网页文件或图片流时，只要前面一个小小字节的 TCP 包丢在半路等待重传，后面几十个已经到达你电脑的完整数据包也只能全部干等着不能交给浏览器渲染！
+
+**Hysteria2** 就是为了在“高丢包劣质公网路由或跨国远距离链路上强行压榨出极限可用速度”而生的。
+
+---
+
+## 二、技术对比表：TCP 系经典协议 vs QUIC 系 Hysteria2
+
+| 核心技术特征 | Trojan / VLESS (基于 TCP + TLS) | Hysteria2 (基于 UDP + QUIC / HTTP/3) |
+| :--- | :--- | :--- |
+| **底层传输承载** | **TCP**（依赖操作系统内核可靠有序连接） | **UDP**（在应用层实现 QUIC 独立可靠加密流） |
+| **队头阻塞 (HoL Blocking)** | 存在（单条 TCP 隧道内丢一个包卡住全部复用的子流） | **彻底消除**（QUIC 支持独立并发 Stream，一条流丢包重传完全不影响其他请求加载） |
+| **握手建连耗时** | 通常需 TCP 三次握手 + TLS 1.3 往返（至少 1–2 个 RTT） | **1-RTT / 支持 0-RTT**（在同一个 UDP 首包内即可同步商量加密与发送载荷） |
+| **拥塞控制核心哲学** | 温和探测与退让（Cubic / BBR：遇到丢包或延迟上升主动降低发包速率） | **Hysteria Brutal 算法**：用户填入真实期望速率上限，即使存在 5%-10% 丢包也自动算出补偿系数稳稳顶住发包上限 |
+| **主动探测隐蔽伪装** | 标准 HTTPS TLS 1.3 回落 Nginx（Trojan）或借用真实大站证书（Reality） | **完美拟态为标准 HTTP/3 (QUIC) Web 站点**，非法请求直接返出正常网页响应 |
+| **被运营商限制/干扰的脆弱性** | **极低**（全网任何设备都必须放行标准 TCP 443 HTTPS） | **中偏高**：国内部分宽带、校园网与企业路由对高并发 UDP 会实施夜间 **QoS 限速或直接封禁** |
+| **客户端适配覆盖面** | 几乎 100% 全新老客户端全部支持 | 现代内核原生支持（Mihomo、sing-box、Shadowrocket、Stash、Surge、Hiddify），**旧版停更客户端与部分精简软件不支持** |
+
+---
+
+## 三、深入揭秘 Hysteria2 两大杀手锏：Brutal 与 Port Hopping
+
+### 1. Brutal 拥塞控制：给丢包线路精准“打气补齐”
+Hysteria2 并不像某些劣质发包软件那样无脑狂发垃圾包搞垮网络。Brutal 算法的数学计算极其理性：
+- 假设你通过实测已知自己家宽带向该节点方向能跑的物理上限是 **200 Mbps**，此时公网随机丢包率为 **10%**。
+- 传统 TCP 这时候会自己退缩到 10 Mbps 以下慢爬。
+- 而 Brutal 会精密监测反馈信息，自动将实际发送速度精确微调设定在 `200 ÷ (1 - 0.1) ≈ 222 Mbps`。由于其中约 10% 会在公网上遗失，**刚好有完整可靠的 200 Mbps 净有效载荷稳稳到达你的设备**！既不浪费上行资源引发自身拥堵，又完美无视了常规公网的轻微随机丢包抖动。
+
+### 2. 如何用 Port Hopping（端口跳跃）反制运营商 UDP QoS？
+既然底层是 UDP，最让玩家头疼的莫过于：**某天晚上连上某个单一端口（如 UDP 443）看视频 5 分钟后，网速被家宽所在省份路由器突然死死卡在 1Mbps 甚至完全断流。** 这正是运营商防火墙针对长期高流量单端口 UDP 五元组（源IP、源端口、目标IP、目标端口、协议）触发的 QoS 惩罚！
+
+Hysteria2 内置了极度巧妙的 **Port Hopping（多端口跳跃）** 机制来破局：
+- 服务端在防火墙配置一段端口范围（例如 UDP `20000-50000`）全部映射进同一个 Hysteria2 监听核心。
+- 客户端配置文件里标明 `ports: 20000-50000` 以及切换周期（例如 `hop-interval: 30s`）。
+- 借助 QUIC 协议本身带有连接 ID（Connection ID，不靠单一端口号识别身份）的天然神技，你的客户端每隔 30 秒就主动换一个全新的随机 UDP 端口跟服务端接着刚才的视频流无缝对话，**连接绝对不断线，但在运营商 QoS 设备眼里每一秒都只是一次极短暂的普通零星小 UDP 包**，根本不会触发长连接高带宽限速门槛！
+
+---
+
+## 四、Hysteria2 的客户端支持度与实际应用场景选择
+
+虽然 Hysteria2 技术参数极为耀眼，但它并不是万灵药，在选择机场与客户端时请注意以下工程实践边界：
+
+1. **客户端生态兼容性检查**：
+   - 务必确保使用的客户端底层是 **sing-box** 或 **Mihomo (Clash.Meta)**，或者是更新到最新版的 **Shadowrocket**、**Stash**、**Surge**（例如支持 Hysteria2 与 AnyTLS 混合架构的 [Lumina](/airport/) 机场，就需要搭配 [Clash Verge Rev](/download/#clash-verge-rev)、[Hiddify](/articles/cli-19/) 或 [Shadowrocket](/shadowrocket/) 等现代软件）。
+   - 如果仍在使用早年已停更的原版 Clash 或不支持 Hysteria2 的软件，导入后只会显示节点全部消失或报错失败。
+2. **与物理专线 (IEPL/IPLC) 的场景分化**：
+   - 如果你使用的机场本身已经是纯正的 **IEPL/IPLC 物理专线**（如 [极连云](/airport/jilianyun/)、[光年梯](/airport/)、[大佬云](/airport/)），那么跨境阶段压根不丢包、也没人对你做 UDP QoS 限速，此时上纯 TCP/TLS Trojan 或轻量化 Shadowsocks 反而比启用沉重的 QUIC 加密栈更省电、在严苛公司 Wi-Fi 穿透率也更高。
+   - 相反，当你处于**普通公网直连环境（如个人自建高性价比欧洲/美国高带宽大流量机器）**，或者部分地区宽带想在相对低价预算下体验高速 4K 缓冲时，**Hysteria2 几乎是目前公网压榨吞吐速率的最优解**。
+3. **企业与高校严苛内网备用策略**：
+   - 部分科研院所、大学校园网或企业办公内网在策略上会默认一刀切关闭除 53 端口以外的所有对外 UDP 出站流量。如果你在公司发现 Hysteria2 节点永远不通，请切回基于标准 TCP 443 的 [Trojan 协议](/articles/wiki-09/) 或 [VLESS / AnyTLS 协议](/articles/wiki-12/)。

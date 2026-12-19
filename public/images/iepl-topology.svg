@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#142D29"/>
+  <g opacity="0.22" stroke="#087F68" stroke-width="1">
+    <path d="M0 75H800M0 150H800M0 225H800M0 300H800M0 375H800"/>
+    <path d="M100 0V450M200 0V450M300 0V450M400 0V450M500 0V450M600 0V450M700 0V450"/>
+  </g>
+  <!-- 专线拓扑示意图 -->
+  <rect x="48" y="48" width="704" height="354" rx="12" fill="#0F2420" stroke="#254C45" stroke-width="1.5"/>
+  <text x="80" y="96" fill="#C9F36B" font-family="system-ui, sans-serif" font-size="15" font-weight="700">机场索引 · 专线拓扑架构说明</text>
+  <text x="80" y="128" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="28" font-weight="800">IEPL / IPLC 跨境物理内网专线路由架构</text>
+  <!-- 节点流 -->
+  <rect x="80" y="176" width="144" height="76" rx="10" fill="#183832" stroke="#306057"/>
+  <text x="102" y="208" fill="#B8CCC5" font-family="system-ui, sans-serif" font-size="14">用户本地终端</text>
+  <text x="102" y="232" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">桌面与移动客户端</text>
+
+  <path d="M224 214H284" stroke="#C9F36B" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <rect x="284" y="176" width="156" height="76" rx="10" fill="#087F68"/>
+  <text x="304" y="208" fill="#E3F7F2" font-family="system-ui, sans-serif" font-size="14">国内多线入口节点</text>
+  <text x="304" y="232" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">三网优化接入</text>
+
+  <path d="M440 214H504" stroke="#C9F36B" stroke-width="3"/>
+  <rect x="504" y="166" width="216" height="96" rx="10" fill="#183832" stroke="#C9F36B" stroke-width="1.5"/>
+  <text x="524" y="198" fill="#C9F36B" font-family="system-ui, sans-serif" font-size="14" font-weight="700">IEPL / IPLC 物理专线</text>
+  <text x="524" y="222" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="700">香港 / 日本 / 新加坡 / 美国</text>
+  <text x="524" y="244" fill="#B8CCC5" font-family="system-ui, sans-serif" font-size="13">原生出口 · 避开公网堵点</text>
+
+  <rect x="80" y="294" width="640" height="74" rx="10" fill="#142D29" stroke="#234741"/>
+  <text x="104" y="324" fill="#C9F36B" font-family="system-ui, sans-serif" font-size="14" font-weight="700">核心技术核验指标</text>
+  <text x="104" y="350" fill="#D5E2DD" font-family="system-ui, sans-serif" font-size="15">默认 1.0 倍率 · 晚高峰低丢包调度 · Trojan / Shadowsocks / VLESS · 多区域流媒体及 AI 解锁</text>
+</svg>

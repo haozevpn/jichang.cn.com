@@ -1,0 +1,147 @@
+---
+id: "cli-19"
+title: "Hiddify 跨平台客户端使用教程：一键兼容 Clash 与 sing-box 订阅"
+description: "Hiddify (hiddify-app) 全平台新手及进阶使用指南：跨 Windows、macOS、Linux、Android 与 iOS 一站式部署，详解如何直接导入 Clash YAML 与 sing-box 订阅、TUN/系统代理切换、地区分流规则与避坑注意事项。"
+cluster: "clients"
+primaryKeyword: "Hiddify教程"
+secondaryKeywords:
+  - "Hiddify下载"
+  - "Hiddify导入Clash订阅"
+  - "Hiddify配置分流"
+  - "sing-box跨平台客户端"
+searchIntent: "informational"
+directAnswer: "Hiddify 是基于 Flutter UI 与 sing-box 通用内核打造的开源全平台代理客户端，最大优势在于开箱即用并原生兼容解析标准 Clash YAML、Base64 URI 与 sing-box JSON 多种订阅格式；安装时需认准 GitHub 仓库 github.com/hiddify/hiddify-app，日常在主页将 Region 地区设定为“中国 (cn)”即可实现自动绕过大陆直连分流，并按需开启系统代理或 VPN/TUN 服务模式。"
+applicableConditions: "适用于 Windows、macOS、Linux 桌面系统以及 Android、iOS（需外区 App Store）跨平台统一管理用户；尤其适合同时拥有 Clash 格式老牌专线机场与 Hysteria2/VLESS 新协议机场的多订阅玩家。"
+relatedProviders:
+  - "lumina"
+  - "jilianyun"
+  - "shenxingjiasu"
+relatedClients:
+  - "hiddify"
+  - "sing-box"
+  - "clash-mi"
+  - "flclash"
+relatedTools:
+  - "latency-logger"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-19/"
+faqItems:
+  - question: "把 Clash 订阅导入 Hiddify 后，原有的自定义规则组为什么看起来不一样？"
+    answer: "Hiddify 底层采用 sing-box 引擎而非 Mihomo。当你导入 Clash YAML 或通用订阅时，Hiddify 会提取节点信息并套用自身简洁统一的路由与 DNS 模型（通过 Region 地区预设控制国内直连），并非原封不动照搬机场自带的几十个复杂 Clash 策略组。如果你的核心刚需是完整执行机场下发的 Clash 脚本与精细分流组，推荐选用 Clash Verge Rev 或 Clash Mi。"
+  - question: "Hiddify 配置项里的 TLS 碎片 (TLS Fragment) 和 Mux 多路复用应该随便打开吗？"
+    answer: "强烈建议机场用户保持默认关闭！TLS Fragment 和激进的 Warp 叠加套娃特性主要面向极高阻断环境的直连自建 VPS；如果机场本身走的是 IEPL/IPLC 物理专线或 BGP 中转优化线路，强制开启这些抗特征分片反而会破坏专线握手效率，引发连接失败或吞吐暴跌。"
+  - question: "Windows 端打开 Hiddify 的 VPN (TUN) 模式提示权限不足或无法启用怎么办？"
+    answer: "在 Windows 中激活 VPN/TUN 虚拟网卡需要安装并启动后台系统服务（HiddifyService）。请关闭客户端后右键点击快捷方式选择“以管理员身份运行”，或在“设置 -> 配置选项”中执行一次服务安装动作，此后即可普通权限无感切换 TUN 模式。"
+sources:
+  - label: "hiddify/hiddify-app 官方 GitHub 仓库"
+    url: "https://github.com/hiddify/hiddify-app"
+    note: "核验开源协议 (GPL-3.0) 与跨平台发行版下载路径"
+  - label: "Hiddify 官方帮助文档"
+    url: "https://hiddify.com/app/"
+    note: "参考 Region 地区分流预设与多订阅导入说明"
+  - label: "机场索引 客户端库"
+    url: "/download/#hiddify"
+    note: "查看 Hiddify 安全校验提示与适用人群分析"
+---
+
+## 一、定位剖析：为什么 Hiddify 备受跨平台极客欢迎？
+
+很多初次接触机场的用户会遇到一个头疼问题：不同的机场下发的订阅格式并不统一。老牌专线机场（如 [极连云](/airport/jilianyun/)、[光年梯](/airport/)）默认主推 Clash YAML 和通用 Base64；而采用前沿协议（如 Hysteria2、AnyTLS、VLESS Reality）的新兴架构机场（如 [Lumina](/airport/)、[神行加速](/airport/)），往往需要新一代 sing-box 内核才能跑满特征抗干扰性能。
+
+**Hiddify（官方仓库 `hiddify/hiddify-app`）** 正是解决“格式分裂 + 跨平台界面割裂”的利器：
+- **底层硬核**：内置全功能 **sing-box** 通用引擎，对现代传输协议零门槛通吃。
+- **格式通吃**：直接把 Clash 订阅、V2Ray Base64 订阅或 sing-box JSON 链接复制进来，Hiddify 会全自动识别转换并解析成可用的节点列表，彻底免去寻找未知第三方[在线订阅转换](/articles/cli-22/)带来的账号泄露隐患。
+- **五端统一**：一套极简的 Material Design 交互逻辑覆盖 Windows、macOS、Linux、Android 与 iOS。
+
+---
+
+## 二、安全下载指南与防钓鱼核验
+
+由于 Hiddify 在国际互联网技术圈极为流行，市面上存在大量名称高度近似的“李鬼域名”（拼写错一两个字母诱导下载加料安装包）。下载时请死守唯一权威来源：
+
+1. **桌面端及 Android**：仅通过 `https://github.com/hiddify/hiddify-app/releases` 下载对应安装包：
+   - **Windows**：`Hiddify-Windows-Setup-x64.exe`（安装版）或 `Hiddify-Windows-Portable-x64.zip`（便携免安装版）。
+   - **macOS**：`Hiddify-MacOS.dmg`（通用架构，支持 Apple Silicon 与 Intel）。
+   - **Android**：优先选择 `Hiddify-Android-arm64.apk` 或通过 [Google Play 官方商店](https://play.google.com/store/apps/details?id=app.hiddify.com) 安装。
+2. **iOS / iPadOS**：务必使用自行注册的外区 Apple ID（参见 [外区 Apple ID 安全注册流程](/articles/dl-04/)）在 App Store 搜索 **`Hiddify`** 正版安装，警惕任何网页描述文件或第三方签名企业证书版。
+
+下载完成后，建议对安装文件核对官方 Release 页面提供的 SHA256 哈希值：
+
+```bash
+# macOS / Linux 验证 Hiddify 安装包 SHA256 哈希
+shasum -a 256 ~/Downloads/Hiddify-MacOS.dmg
+```
+
+```powershell
+# Windows PowerShell 验证安装包 SHA256 哈希
+Get-FileHash -Path "$env:USERPROFILE\Downloads\Hiddify-Windows-Setup-x64.exe" -Algorithm SHA256
+```
+
+---
+
+## 三、开箱即用：三步导入订阅并开启正确国内分流
+
+Hiddify 的界面极度精简，但新手首次打开有一个极关键的“地区分流预设”如果不改，会导致所有国内网站也一起走代理：
+
+### 第一步：必须先设定“地区 (Region)”实现自动分流
+1. 打开 Hiddify 主页，点击右上角（或左侧边栏）的 **“设置（Settings）”**。
+2. 找到 **“地区（Region）”** 选项，将其从默认的 `Other` 更改为 **`中国（China / cn）`**。
+3. **底层原理**：选中 `cn` 后，Hiddify 会自动激活内置基于 sing-box `.srs` 的大陆域名和 IP 直连规则，确保微信、淘宝、支付宝、国内视频站全部走本地直连带宽，只有海外流量才进入机场隧道。
+
+### 第二步：粘贴机场订阅链接
+1. 点击主界面的 **`+ 新的配置文件（New Profile）`**。
+2. 选择 **“从剪贴板添加（Add from clipboard）”**，或者手动填写名称并粘贴你的机场订阅 URL（无论是 Clash 还是 sing-box 订阅均可）。
+3. 返回首页顶部，在下拉菜单确认刚才添加的配置已经处于激活选中状态，并且可以看到订阅剩余流量与到期日期（源自 HTTP `Subscription-Userinfo` 响应头）。
+
+### 第三步：连接模式选择与节点切换
+在首页点击 **“配置选项（Config Options）”** 或主页连接按钮下方的运行模式开关：
+- **System Proxy（系统代理）**：桌面端推荐日常开启，对浏览网页、日常软件最友好、低开销。
+- **VPN（即 TUN 虚拟网卡模式）**：手机端默认即走系统 VPN 接管；桌面端需要代理命令行工具（Terminal/Git）、WSL 或大型游戏更新时切换为 VPN 模式（Windows 需以管理员权限激活服务）。
+
+点击大圆按钮连接后，点击左侧 **“代理（Proxies）”** 选项卡即可展开全部机场节点列表，选择具体区域节点（如香港看剧、新加坡/美国跑 AI）或启用自带的测速选优（URLTest）。
+
+---
+
+## 四、进阶避坑：Hiddify 配置选项里的“千万别乱开”清单
+
+由于 Hiddify 的初始面向人群包含中东等极端网络审查地区自建服务器的用户，其 **“高级配置选项（Config Options）”** 中内置了不少强抗干扰工具开关。但在配合商用机场（尤其是 IEPL/IPLC 专线或 BGP 中转线路）使用时，**乱开以下开关反而会导致全线断网或延迟暴增**：
+
+| 设置选项名称 | 商用机场场景建议设定 | 错误开启后的常见后果 |
+| :--- | :--- | :--- |
+| **启用 TLS Fragment / 混合分片** | **保持关闭 (Off)** | 专线入口通常采用标准高效 TLS 或 SS，人为拆包分片会导致服务端握手校验异常或触发中转防火墙丢弃。 |
+| **启用 Mux (多路复用)** | **保持关闭 (Off)** | 若服务端未开启相同 Mux 协议或开启了冲突的传输层流控，会造成断流或连接假死。 |
+| **启用 WARP (Cloudflare)** | **按需谨慎，默认关闭** | 若强行给整个配置文件套上 WARP 二级转发，所有流量在机场落地后还要再绕一次 Cloudflare 边缘节点，不仅增加无谓延迟，还可能因为共享 WARP IP 触发 Google/AI 疯狂弹滑块验证。 |
+| **IPv6 路由模式** | **建议设为 Disable / 仅 IPv4** | 当本地宽带或机场节点尚未完美闭环 IPv6 链路时，开启双栈反而可能诱发部分流媒体或网页通过直连 IPv6 发生地址泄露。 |
+
+如果你需要对特定开发域名（例如 `github.com`、`openai.com`）强行走特定配置，可在导出或备份 Hiddify 参数 JSON 时查看其标准化的 `Config Options` 导出文件（结构示例如下，可通过“设置 → 导出配置选项”跨设备同步）：
+
+```json
+{
+  "region": "cn",
+  "block-ads": true,
+  "bypass-lan": true,
+  "resolve-destination": false,
+  "ipv6-mode": "disable",
+  "remote-dns-address": "https://1.1.1.1/dns-query",
+  "direct-dns-address": "https://223.5.5.5/dns-query",
+  "enable-tls-fragment": false,
+  "enable-mux": false,
+  "strict-route": true
+}
+```
+
+---
+
+## 五、常见问题排障与生态替代对比
+
+### 1. 遇到订阅更新提示超时或解析为空
+- **排障第一步**：在无代理直连下，部分地区的 ISP 会阻断机场默认订阅域名。可先借助手机热点测试拉取，或在浏览器直接登录机场官网复制最新备用订阅域名。
+- **排障第二步**：确认机场订阅未过期且流量余额大于零；如果机场仅对 `Clash` 或 `v2rayN` 的 User-Agent 下发节点，可在 Hiddify 添加配置的高级选项中检查是否被面板识别屏蔽。
+
+### 2. Hiddify vs FlClash vs Clash Verge Rev 怎么选？
+- 如果你**只想傻瓜式一键导入各种格式订阅、同时混用多种新兴协议**（例如同时有 Hysteria2 机场和传统 Trojan 机场），**Hiddify** 省心程度名列前茅。
+- 如果你**只用标准 Clash YAML 订阅、非常依赖机场精心编排的十几个策略分流组**（如“OpenAI 分流组”、“Netflix 分流组”、“Emby 专选组”）以及自定义脚本覆写，那么基于 Mihomo 内核的 [Clash Verge Rev](/articles/cli-01/)（桌面端）或 [FlClash](/articles/cli-07/)（桌面+Android）会更符合你的使用习惯。

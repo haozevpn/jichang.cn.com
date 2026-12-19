@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import { TOOLS_CATALOG } from '../../utils/tools-catalog';
+---
+
+<BaseLayout
+  title="网络工具中心 - 10 款机场成本计算器、智能选购与延迟诊断工具 | 机场索引"
+  description="提供 10 款真实可用的在线网络辅助工具：机场智能选购器、套餐横向对比器、每GB成本计算器、月流量估算、优惠码计算、年度预算、带宽换算、延迟记录及IP/DNS检查。"
+  canonicalPath="/tools/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '网络工具' }]} />
+      <span class="badge-lime">10 款真实在线实用工具</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        网络工具与机场成本计算中心
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        全套 10 款工具均具备独立 URL、公开算术公式与零延迟客户端交互，帮助你在订阅前准确算清每 GB 有效成本、月流量配额、优惠码实际立减金额与代理出口状态；凡纯静态网页受限于浏览器沙盒无法直采的系统级数据，均予以诚实说明。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory grid gap-4 md:grid-cols-2">
+      {
+        TOOLS_CATALOG.map((tool) => (
+          <article class="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 hover:border-[var(--accent-primary)] transition-colors shadow-[var(--shadow-sm)]">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="badge-emerald">{tool.shortName}</span>
+                <span class="text-xs text-[var(--text-muted)]">在线实用工具</span>
+              </div>
+              <h2 class="text-xl font-black text-[var(--text-primary)]">
+                <a href={`/tools/${tool.slug}/`} class="hover:text-[var(--accent-primary)] no-underline text-inherit">
+                  {tool.name}
+                </a>
+              </h2>
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">{tool.description}</p>
+              <div class="rounded-lg bg-[var(--bg-surface-subtle)] px-3 py-2 text-xs font-mono-num text-[var(--text-muted)]">
+                算术/逻辑依据：{tool.formulaSummary}
+              </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between">
+              <span class="text-xs text-[var(--text-muted)]">纯前端即时运算</span>
+              <a href={`/tools/${tool.slug}/`} class="btn-primary text-xs px-4 py-1.5 min-h-[34px] no-underline">
+                打开使用 →
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

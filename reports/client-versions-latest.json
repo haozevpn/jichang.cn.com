@@ -1,0 +1,185 @@
+{
+  "checkedAt": "2026-12-18T15:59:23.001Z",
+  "offlineMode": false,
+  "totalClients": 16,
+  "verifiedOnlineReleases": 11,
+  "skippedOrRateLimited": 0,
+  "items": [
+    {
+      "slug": "clash-verge-rev",
+      "name": "Clash Verge Rev",
+      "maintenanceStatus": "active",
+      "sourceType": "github_release",
+      "officialDownloadUrl": "https://github.com/clash-verge-rev/clash-verge-rev/releases",
+      "checkStatus": "verified_release",
+      "latestTag": "v2.6.0",
+      "publishedAt": "2026-12-15T10:03:04Z",
+      "detail": "已核验最新官方 Release: v2.6.0"
+    },
+    {
+      "slug": "clash-nyanpasu",
+      "name": "Clash Nyanpasu",
+      "maintenanceStatus": "active",
+      "sourceType": "github_release",
+      "officialDownloadUrl": "https://github.com/libnyanpasu/clash-nyanpasu/releases",
+      "checkStatus": "verified_release",
+      "latestTag": "v2.0.1",
+      "publishedAt": "2026-10-31T07:45:15Z",
+      "detail": "已核验最新官方 Release: v2.0.1"
+    },
+    {
+      "slug": "clash-mi",
+      "name": "Clash Mi",
+      "maintenanceStatus": "active",
+      "sourceType": "github_release",
+      "officialDownloadUrl": "https://github.com/KaringX/clashmi/releases",
+      "checkStatus": "verified_release",
+      "latestTag": "v1.0.34.2003",
+      "publishedAt": "2026-12-07T05:34:48Z",
+      "detail": "已核验最新官方 Release: v1.0.34.2003"
+    },
+    {
+      "slug": "mihomo",
+      "name": "Mihomo (Clash.Meta 内核)",
+      "maintenanceStatus": "active",
+      "sourceType": "github_release",
+      "officialDownloadUrl": "https://github.com/MetaCubeX/mihomo/releases",
+      "checkStatus": "verified_release",
+      "latestTag": "v1.19.35",
+      "publishedAt": "2026-12-12T09:47:27Z",
+      "detail": "已核验最新官方 Release: v1.19.35"
+    },
+    {
+      "slug": "flclash",
+      "name": "FlClash",
+      "maintenanceStatus": "active",
+      "sourceType": "github_release",
+      "officialDownloadUrl": "https://github.com/chen08209/FlClash/releases",
+      "checkStatus": "verified_release",
+      "latestTag": "v0.9.6",
+      "publishedAt": "2026-12-15T10:39:25Z",
+      "detail": "已核验最新官方 Release: v0.9.6"
+    },
+    {
+      "slug": "clash-meta-for-android",
+      "name": "Clash Meta for Android",
+      "maintenanceStatus": "archived",
+      "sourceType": "github_release",
+      "officialDownloadUrl": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases",
+      "checkStatus": "verified_release",
+      "latestTag": "v2.11.38",
+      "publishedAt": "2026-12-12T09:38:44Z",
+      "detail": "已核验最新官方 Release: v2.11.38"
+    },
+    {
+      "slug": "shadowrocket",
+      "name": "Shadowrocket (小火箭)",
+      "maintenanceStatus": "active",
+      "sourceType": "official_store_or_site",
+      "officialDownloadUrl": "https://apps.apple.com/us/app/shadowrocket/id932747118",
+      "checkStatus": "non_github_skipped",
+      "latestTag": null,
+      "publishedAt": null,
+      "detail": "非 GitHub 托管客户端（App Store 或商业官网发布），已核验官方 HTTPS 入口格式"
+    },
+    {
+      "slug": "quantumult-x",
+      "name": "Quantumult X (圈X)",
+      "maintenanceStatus": "active",
+      "sourceType": "official_store_or_site",
+      "officialDownloadUrl": "https://apps.apple.com/us/app/quantumult-x/id1443988620",
+      "checkStatus": "non_github_skipped",
+      "latestTag": null,
+      "publishedAt": null,
+      "detail": "非 GitHub 托管客户端（App Store 或商业官网发布），已核验官方 HTTPS 入口格式"
+    },
+    {
+      "slug": "surge",
+      "name": "Surge",
+      "maintenanceStatus": "active",
+      "sourceType": "official_store_or_site",
+      "officialDownloadUrl": "https://nssurge.com/",
+      "checkStatus": "non_github_skipped",
+      "latestTag": null,
+      "publishedAt": null,
+      "detail": "非 GitHub 托管客户端（App Store 或商业官网发布），已核验官方 HTTPS 入口格式"
+    },
+    {
+      "slug": "stash",
+      "name": "Stash",
+      "maintenanceStatus": "active",
+      "sourceType": "official_store_or_site",
+      "officialDownloadUrl": "https://apps.apple.com/us/app/stash-rule-based-proxy/id1596063349",
+      "checkStatus": "non_github_skipped",
+      "latestTag": null,
+      "publishedAt": null,
+      "detail": "非 GitHub 托管客户端（App Store 或商业官网发布），已核验官方 HTTPS 入口格式"
+    },
+    {
+      "slug": "loon",
+      "name": "Loon",
+      "maintenanceStatus": "active",
+      "sourceType": "official_store_or_site",
+      "officialDownloadUrl": "https://apps.apple.com/us/app/loon/id1373567447",
+      "checkStatus": "non_github_skipped",
+      "latestTag": null,
+      "publishedAt": null,
+      "detail": "非 GitHub 托管客户端（App Store 或商业官网发布），已核验官方 HTTPS 入口格式"
+    },
+    {
+      "slug": "v2rayn",
+      "name": "v2rayN",
+      "maintenanceStatus": "active",
+      "sourceType": "github_release",
+      "officialDownloadUrl": "https://github.com/2dust/v2rayN/releases",
+      "checkStatus": "verified_release",
+      "latestTag": "7.25.6",
+      "publishedAt": "2026-10-11T05:59:58Z",
+      "detail": "已核验最新官方 Release: 7.25.6"
+    },
+    {
+      "slug": "v2rayng",
+      "name": "v2rayNG",
+      "maintenanceStatus": "active",
+      "sourceType": "github_release",
+      "officialDownloadUrl": "https://github.com/2dust/v2rayNG/releases",
+      "checkStatus": "verified_release",
+      "latestTag": "2.3.15",
+      "publishedAt": "2026-11-01T06:59:32Z",
+      "detail": "已核验最新官方 Release: 2.3.15"
+    },
+    {
+      "slug": "sing-box",
+      "name": "sing-box",
+      "maintenanceStatus": "active",
+      "sourceType": "github_release",
+      "officialDownloadUrl": "https://github.com/SagerNet/sing-box/releases",
+      "checkStatus": "verified_release",
+      "latestTag": "v1.14.10",
+      "publishedAt": "2026-12-18T08:28:58Z",
+      "detail": "已核验最新官方 Release: v1.14.10"
+    },
+    {
+      "slug": "hiddify",
+      "name": "Hiddify (Hiddify-app)",
+      "maintenanceStatus": "active",
+      "sourceType": "github_release",
+      "officialDownloadUrl": "https://github.com/hiddify/hiddify-app/releases",
+      "checkStatus": "verified_release",
+      "latestTag": "v5.9.15",
+      "publishedAt": "2026-11-19T07:44:59Z",
+      "detail": "已核验最新官方 Release: v5.9.15"
+    },
+    {
+      "slug": "nekobox",
+      "name": "NekoBox / NekoRay",
+      "maintenanceStatus": "caution",
+      "sourceType": "github_release",
+      "officialDownloadUrl": "https://github.com/MatsuriDayo/NekoBoxForAndroid/releases",
+      "checkStatus": "verified_release",
+      "latestTag": "1.4.2",
+      "publishedAt": "2026-02-09T03:55:00Z",
+      "detail": "已核验最新官方 Release: 1.4.2"
+    }
+  ]
+}

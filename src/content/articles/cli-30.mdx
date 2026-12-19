@@ -1,0 +1,132 @@
+---
+id: "cli-30"
+title: "苹果 Apple TV tvOS 科学上网方案汇总：Stash、Surge、Shadowrocket tvOS 对比"
+description: "客厅 4K 大屏无痛方案解析：全面对比 tvOS 17+ 原生时代三大主流苹果电视客户端——Stash for tvOS、Surge for tvOS 与 Shadowrocket tvOS 的价格授权、配置同步（iCloud/局域网扫描）、硬件性能以及 Netflix/Disney+/YouTube 解锁防泄露设置。"
+cluster: "clients"
+primaryKeyword: "Apple TV科学上网教程"
+secondaryKeywords:
+  - "Stash tvOS教程"
+  - "Shadowrocket tvOS"
+  - "Surge Apple TV"
+  - "tvOS看Netflix 4K"
+searchIntent: "informational"
+directAnswer: "自 tvOS 17 开放系统原生 VPN NetworkExtension API 后，Apple TV 已经不再依赖繁琐的电脑网关或硬件旁路由即可直接运行原生代理客户端。当前主流选择有三款：Shadowrocket tvOS（外区买断最平价且生态广，支持 iPhone 一键同步节点与配置文件）、Stash for tvOS（完美原生支持 Clash YAML 订阅且可经由 iCloud 多端自动同步覆写规则）以及 Surge for tvOS（专业极客首选，借助 Mac/iPhone 联动授权与 Ponte 实现高稳定调度）；无论选用哪款，均务必开启按区域分流并排查路由器原生 IPv6 旁路泄露。"
+applicableConditions: "适用于运行 tvOS 17 及以上系统版本的 Apple TV 4K / HD 用户；需持有外区（如美区、港区、日区）Apple ID 用于在 tvOS App Store 购买或同步下载对应正版客户端，并具备兼容标准订阅的合规机场服务。"
+relatedProviders:
+  - "huanqiuti"
+  - "xundavpn"
+  - "jilianyun"
+  - "dalaoyun"
+relatedClients:
+  - "stash"
+  - "surge"
+  - "shadowrocket"
+  - "loon"
+relatedTools:
+  - "traffic-calculator"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-30/"
+faqItems:
+  - question: "已经在 iPhone 上买过 Shadowrocket 或 Stash，在 Apple TV 上还需要再买一次吗？"
+    answer: "取决于开发商策略。Shadowrocket 与 Stash 通常属于同一 App Store 购买体系内的通用/关联版本或按商店页面说明分发（部分版本在已购同一外区 Apple ID 的“已购项目”中可直接免费安装 tvOS 版，或以极低成本升级）；Surge 则实行独立商业授权分级，但官方同样提供包含 Mac/iOS/tvOS 的多端联动策略。安装前请以你登录的外区 Apple ID 在 tvOS App Store 实际显示为准。"
+  - question: "为什么 Apple TV 用电视遥控器那么难输入几十个字符的机场订阅链接，怎么优雅导入？"
+    answer: "完全不需要用电视遥控器逐个字母戳屏幕！三大现代 tvOS 客户端均已彻底解决了这个痛点：方法一是使用同一 Apple ID 的 iPhone/iPad 开启 iCloud 同步（iPhone 端导入订阅后电视端秒级自动出现）；方法二是使用客户端自带的“局域网网页控制台”或手机 App 扫码一键推送配置到电视。"
+  - question: "电视上已经显示成功连上新加坡或美国节点，为什么打开 Netflix 还是提示“您似乎正在使用解锁工具或代理”？"
+    answer: "大概率原因有两个：第一，你连接的机场出口节点本身不是原生/流媒体解锁 IP（例如被 Netflix 识别为普通数据中心广播 IP，可切换该机场标注“原生/流媒体/解锁”或专门的高清观影机场测试）；第二，本地家庭路由器开启了原生态 IPv6，tvOS 下的 Netflix App 尝试通过 IPv6 直连探出你的国内地理位置！排查办法是在客户端设置或路由器中禁用无效 IPv6 旁路。"
+sources:
+  - label: "Apple Developer：tvOS NetworkExtension VPN 规范"
+    url: "https://developer.apple.com/documentation/networkextension"
+    note: "确认 tvOS 17 起原生支持第三方 Packet Tunnel 协议扩展"
+  - label: "Stash 官方文档 (tvOS 部署)"
+    url: "https://stash.ws/"
+    note: "核对 Stash tvOS Clash 兼容与 iCloud 配置同步机制"
+  - label: "机场索引 客户端库"
+    url: "/download/#stash"
+    note: "查阅 Shadowrocket、Stash、Surge、Loon 的 tvOS 适配信息"
+---
+
+## 一、告别旁路由折腾：tvOS 17+ 原生代理时代到来
+
+在很长一段时间里，想让一台画质极佳、无开机广告的 **Apple TV 4K** 畅看 YouTube 4K 60fps、Netflix 杜比视界或 Disney+，用户不得不额外买一台软路由，或者在每次看电视前打开 Mac 设成局域网网关。
+
+从 **tvOS 17** 系统更新起，苹果正式向第三方应用开放了 `NEPacketTunnelProvider` 网络扩展接口，彻底解放了 Apple TV：只要升级系统并拥有外区 Apple ID（注册方法可参考 [外区 Apple ID 安全注册教程](/articles/dl-04/)），直接打开电视自带的 App Store，就可以像装视频 App 一样安装**全功能原生科学上网客户端**！
+
+---
+
+## 二、三大主流 Apple TV 客户端横向技术对比
+
+除了早期探索的电脑网关模式，目前 tvOS 商店生态最成熟的四款工具（含近年同样迅速发力 tvOS 的 [Loon](/articles/cli-15/)）中，前三甲在功能侧重与价格体系上各有千秋：
+
+| 对比维度 | Shadowrocket (小火箭 tvOS) | Stash for tvOS | Surge for tvOS |
+| :--- | :--- | :--- | :--- |
+| **配置生态兼容性** | 原生通用节点协议 + 自主 `.conf` 规则模块（完美吃进 Base64 及通用订阅） | **100% 原生复用 Clash YAML 订阅及覆写脚本（Override）** | 自有企业级高精度 `.conf` 与模块化分流引擎 |
+| **核心协议支持度** | 极全（SS、Trojan、VMess、VLESS、Hysteria2、TUIC、WireGuard） | 全现代协议（继承 Clash/Mihomo 规则生态，支持 Hysteria2/VLESS 等） | 稳健高效（SS、Trojan、VMess、Hysteria2、TUIC、Snell、WireGuard） |
+| **配置传输（免遥控器输入）** | **极简扫码 + 局域网管理页面 + iCloud 备份恢复** | **全自动 iCloud 同步**（iPhone/Mac 端改好，电视零操作同步）+ 局域网导入 | **Surge Ponte / iCloud Drive / 局域网远程 Web Dashboard** |
+| **典型硬件与内存表现** | 极其轻量，A12/A15 芯片 Apple TV 运行丝滑毫无压力 | Swift 原生渲染流畅，带有现代统计图表；规则极度庞大时需精简规则集防止内存压力 | 极其稳健的高并发企业级网络内核，长时间持续播 4K 高码率串流稳定性口碑极佳 |
+| **授权与预算门槛** | 外区 App Store 经典买断（通常仅需 $2.99 档次关联生态，性价比极高） | 外区付费买断/升级体系（针对 Clash 玩家最省心） | 商业高价定位，面向已经入手 Surge Mac/iOS 生态的专业与重度家庭用户 |
+
+*(说明：官方商店实时定价可能随苹果区域汇率或开发者版本政策微调，请以你所登录的外区 App Store 实时页面显示为准。)*
+
+---
+
+## 三、手把手避坑配置流程：免遥控器优雅搞定 Apple TV
+
+千万别试图用 Siri Remote 遥控器在屏幕上挨个敲击一长串机场订阅链接！按你的选择采用对应“零敲字”同步流程：
+
+### 路径一：如果你选择 Stash for tvOS（Clash 机场用户首选）
+1. 先在你的 **iPhone 或 Mac**（登录同一个外区 Apple ID 并确保手机和电视都开启了 iCloud Drive 中的 Stash 同步权限）打开 Stash。
+2. 在手机上从机场官网（如提供标准 Clash 配置的 [极连云](/airport/jilianyun/)、[环球梯](/airport/)）导入你的机场订阅链接，并把策略组“Netflix / 流媒体”选到可用的原生解锁节点。
+3. 打开 Apple TV 上的 **Stash**，进入配置页面即可直接看见刚才在手机端同步过来的全套 YAML 档案，点击启动即可完成。你甚至可以在手机上随时修改[局部规则覆写](/articles/cli-14/)，电视端秒级联动更新！
+
+### 路径二：如果你选择 Shadowrocket tvOS（性价比最高、新手首选）
+1. 确保 iPhone 上的小火箭和 Apple TV 连在**同一个家庭 Wi-Fi 局域网**中。
+2. 在 Apple TV 打开 Shadowrocket → 进入设置或配置页面开启 **`局域网配置 / 远程导入`**，屏幕会显示一个二维码或局域网 IP 网页控制台地址（如 `http://192.168.1.123:8080`）。
+3. 直接用 iPhone 上已经导入好机场节点的小火箭右上角扫一扫（或者在电脑浏览器打开屏幕显示的局域网地址把订阅地址粘贴进去），一键“Sync”同步全部节点、分流规则与去广告模块，**全程不用摸电视遥控器键盘**。
+
+### 路径三：如果你选择 Surge for tvOS（配合多端或极客用户）
+- 开启 iCloud 同步后直接在电视读取 Mac/iPhone 里的 `.conf` 配置文件，或配合 Mac 端 Surge 远程开启 Web Dashboard 实时监控 Apple TV 当前每一个流媒体域名究竟走了哪个地区策略组，排障效率一骑绝尘。
+
+---
+
+## 四、4K HDR 观影与解锁排障实战细节
+
+在 Apple TV 上装完客户端并连上节点，并不代表万事大吉。客厅大屏观影最容易卡在以下三个细节上：
+
+### 1. 必须按平台分流，避开“单一节点看全球”误区
+不要在 Apple TV 客户端直接无脑点“自动测速最低延迟”然后把整个电视永远钉死在一个节点上：
+- **YouTube 4K/8K 60fps 与港台剧**：适合切给离国内近、延迟最低且带宽极其充沛的 **香港 (HK)** 或 **台湾 (TW)** 专线节点（注意提前核算流量消耗，1 小时 4K HDR 码率可达 7–12GB，建议结合 [流量计算器](/tools/traffic-calculator/) 挑选大流量或全 1.0x 倍率机场如 [环球梯](/airport/)、[迅达VPN](/airport/)）。
+- **Netflix 非自制版权剧 / Disney+ / Hulu**：香港、新加坡、台湾、日本与美国各有不同的片库（且某些纯中转节点未必能解全非自制剧，详请参照 [Netflix 解锁原理科普](/articles/dl-09/)）。在策略组里务必为 `Netflix` 和 `Disney+` 独立指定你所使用的机场里明确标注 **“原生 IP / 流媒体解锁”** 的节点组。
+- **Apple TV+ / 国区国内平台（B站云视听、爱奇艺等）**：务必确保在规则列表中将国内常见域名设为 **`DIRECT` 直连**，防止电视盒子里装的国产应用卡顿或浪费宝贵的机场流量。
+
+### 2. 彻底排查 IPv6 导致的“解锁失效”幽灵故障
+在客厅电视端，**IPv6 泄露**是导致 Netflix 莫名其妙提示报错或反复切回港区/无法加载的头号隐形杀手：
+- 现代中国家庭光纤猫与主路由往往默认下发公网 IPv6。如果你的机场节点只支持转发 IPv4（未启用隧道双栈接管），tvOS 在尝试连接双栈 CDN 时，会优先用物理直连 IPv6 绕过 VPN 隧道，瞬间被海外流媒体识别为非合法区请求！
+- **解决建议**：在 Stash for tvOS 的 Clash 配置覆写中，建议明确将底层 `ipv6` 设为 `false`，并显式为 Netflix 与 Disney+ 锁定对应流媒体解锁策略组（配置参考片段如下）：
+
+```yaml
+# Stash / Clash YAML 适配 Apple TV 观影防 IPv6 泄露关键片段
+ipv6: false
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+
+rules:
+  - GEOSITE,netflix,Netflix解锁组
+  - GEOSITE,disney,Disney解锁组
+  - GEOSITE,youtube,YouTube节点组
+  - GEOSITE,apple-cn,DIRECT
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT,no-resolve
+  - MATCH,节点选择
+```
+
+如果完成上述覆写后仍旧存在系统级双栈泄露，建议登录家庭主路由器后台，暂时关闭针对内网设备的 IPv6 DHCPv6 分配做交叉验证。
+
+### 3. 合理精简去广告规则体积，防止 tvOS 后台内存溢出断开
+Apple TV 虽供电充沛，但苹果系统对第三方 `NetworkExtension` 隧道进程依然设置了严格的内存上限（一旦规则正则表和脚本塞进十几万条冗余去广告列表，很容易在连续播放几小时电影后触发系统 OOM 强杀代理进程造成画面卡死转圈）。
+- **建议**：在 tvOS 上仅保留核心精简的 `GeoSite` 国内直连、流媒体分流及几十条核心广告拦截（如 YouTube / 常见追踪器），关闭手机端那些动辄几十万行的庞大去广告合集和重型 MITM 重写脚本。

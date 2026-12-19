@@ -1,0 +1,175 @@
+---
+id: "cli-26"
+title: "Windows WSL2 与 Docker Desktop 如何优雅共享 Clash 代理端口"
+description: "Windows 开发者网络实战指南：深度对比 WSL2 传统 NAT 模式与 Win11 Mirrored 镜像网络模式在共享宿主机 Clash Verge Rev / v2rayN 代理时的本质区别，附 .wslconfig 配置、PowerShell 安全防火墙放行规则及 Docker daemon/build 代理设置。"
+cluster: "clients"
+primaryKeyword: "WSL2走Clash代理"
+secondaryKeywords:
+  - "WSL2 mirrored模式代理"
+  - "Docker Desktop代理设置"
+  - "Clash允许局域网连接"
+  - "Windows开发者代理"
+searchIntent: "informational"
+directAnswer: "让 Windows WSL2 与 Docker Desktop 优雅走代理主要有两种方案：最省心的现代方案是在 Windows 11 (22H2+) 的用户目录 .wslconfig 中启用 networkingMode=mirrored 与 autoProxy=true 并配合 Clash Verge Rev 的 TUN 模式，即可让 WSL2 直接通过 127.0.0.1 复用宿主机代理与虚拟网卡；若是 Win10 或传统 NAT 模式，则须在客户端打开“允许局域网连接 (Allow LAN)”，在 WSL2 内通过默认网关 IP 读取宿主机端口，并用防火墙精确放行 vEthernet (WSL) 网卡入站。"
+applicableConditions: "适用于 Windows 10/11 环境下使用 WSL2 (Ubuntu/Debian 等发行版) 与 Docker Desktop 的全栈开发者；涉及客户端为 Clash Verge Rev、Clash Nyanpasu 或 v2rayN。"
+relatedProviders:
+  - "jilianyun"
+  - "shenxingjiasu"
+  - "dalaoyun"
+relatedClients:
+  - "clash-verge-rev"
+  - "v2rayn"
+  - "clash-nyanpasu"
+relatedTools:
+  - "latency-logger"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-26/"
+faqItems:
+  - question: "为什么在 WSL2 终端里直接写 export http_proxy=http://127.0.0.1:7897 还是报 Connection refused？"
+    answer: "在默认 NAT 网络架构下，WSL2 本质是一台拥有独立虚拟网卡（172.x.x.x）的轻量级 Hyper-V 虚拟机，WSL2 里的 127.0.0.1 指向的是 Linux 子系统自己，而不是运行着 Clash 的 Windows 宿主机！只有 Windows 11 开启 Mirrored（镜像网络）模式时，127.0.0.1 才会直通宿主机，否则必须使用宿主机在 WSL 虚拟网桥上的网关 IP。"
+  - question: "开启 Clash 的“允许局域网连接 (Allow LAN)”会不会导致我连公共 Wi-Fi 时被别人白嫖流量？"
+    answer: "会有潜在风险！当你勾选 Allow LAN 时，代理软件监听地址从 127.0.0.1 变成 0.0.0.0，同一局域网下的其他设备若知道你的 IP 和端口就能连上来。务必不要直接暴力关闭整个 Windows 防火墙，而应当在 Windows 防火墙高级安全规则里设置“仅放行 vEthernet (WSL) 接口或本地私有回环”，并在公共场合关掉 Allow LAN。"
+  - question: "已经在系统开了代理且终端能 curl 通 Google，为什么 docker pull 或 docker build 时依然卡死拉不动镜像？"
+    answer: "Docker 命令分为客户端 CLI 和后台守护进程 Docker Engine (Docker Desktop Daemon)。CLI 本身设置 HTTP_PROXY 不会自动传递到负责真正拉取镜像的 Docker 后台服务，容器内部 build 构建步骤也不会继承宿主机系统代理。必须在 Docker Desktop 的 Settings -> Resources -> Proxies 填入代理，且 build 时显式传 --build-arg。"
+sources:
+  - label: "Microsoft Learn：WSL2 高级网络配置（Mirrored Mode）"
+    url: "https://learn.microsoft.com/en-us/windows/wsl/wsl-config"
+    note: "核验 networkingMode=mirrored 与 autoProxy 参数行为"
+  - label: "Docker Desktop 官方代理配置文档"
+    url: "https://docs.docker.com/desktop/settings-and-maintenance/settings/#proxies"
+    note: "明确 Daemon Proxies 与容器 Build 代理传递机制"
+  - label: "Clash Verge Rev TUN 最佳实践"
+    url: "https://www.clashverge.dev/"
+    note: "核验 Clash TUN 对 WSL2 及 Docker 虚拟网络接口的路由处理"
+---
+
+## 一、核心痛点溯源：为什么 WSL2 和 Docker 看不到 Windows 的代理？
+
+Windows 开发者最常遭遇的崩溃瞬间莫过于：宿主机浏览器刷 GitHub 飞快，但打开 Ubuntu (WSL2) 运行 `apt update`、`git clone` 或 `docker pull` 却反复弹出 `Timeout` 或 `TLS handshake timeout`。
+
+导致这一现象有两个物理网络隔离原因：
+1. **WSL2 的虚拟机网络边界**：与早期 WSL1 共用 Windows 内核网络栈不同，WSL2 运行在真正的轻量级 Hyper-V 虚拟机中。在默认的 NAT 模式下，Windows 为它单独创建了一块名为 `vEthernet (WSL)` 的虚拟交换机，拥有独立的 `172.x.x.x` 网段。因此你在 WSL2 里请求 `127.0.0.1:7897` 根本碰不到 Windows 宿主机。
+2. **Windows Defender 防火墙默认拦截入站**：即便你在 WSL2 里找到了 Windows 宿主机的网关 IP，Windows 默认会将来自 `vEthernet (WSL)` 子网的主动端口访问（如连接宿主机的 `7897` 端口）作为外网“入站请求”默默丢弃，直到你明确放行防火墙。
+
+---
+
+## 二、方案 A（强烈推荐 Win11 22H2+）：开启 Mirrored 镜像网络模式
+
+如果你使用的是较新版本的 Windows 11，微软已经通过 **Mirrored Mode（镜像网络模式）** 从根源上消除了隔离墙。开启后，WSL2 与 Windows 共享本机回环和网络接口，你在 Linux 里面直接用 `127.0.0.1` 就能连上 Windows 的代理端口，且 Windows 修改的系统代理还能自动同步进去。
+
+### 1. 编辑用户根目录 `.wslconfig`
+打开 Windows 资源管理器地址栏输入 `%UserProfile%` 回车，新建或编辑名为 `.wslconfig` 的无后缀文件（注意不要隐藏成 `.wslconfig.txt`！），写入如下内容：
+
+```ini
+[wsl2]
+# 开启镜像网络模式（支持 127.0.0.1 直通宿主机，且完美兼容 Clash TUN）
+networkingMode=mirrored
+# 自动将 Windows 系统代理同步注入 WSL2 环境变量
+autoProxy=true
+# 允许在 DNS 隧道中正确走宿主机的解析（配合 TUN/Fake-IP 极佳）
+dnsTunneling=true
+# 启用宿主机防火墙规则镜像同步
+firewall=true
+```
+
+### 2. 重启 WSL 使其生效
+打开 Windows PowerShell 执行强制彻底关闭 WSL 后重新打开 Ubuntu：
+
+```powershell
+wsl --shutdown
+```
+
+重新进入 WSL2 终端后，直接检查 `env | grep -i proxy`，你会惊喜地发现如果 Clash 已打开系统代理，环境变量往往已经被微软自动接管设置好了；哪怕没有开启系统代理，你也能在 `~/.bashrc` 或 `~/.zshrc` 中直接指向 `http://127.0.0.1:7897` 立即生效！
+
+---
+
+## 三、方案 B（Win10 / 传统 NAT 模式）：精确网关映射与防火墙安全放行
+
+如果系统尚停留在 Windows 10 或不便启用 Mirrored 模式，就需要走标准 NAT 跨网段互通：
+
+### 1. 客户端设置：打开“允许局域网连接”
+打开 **Clash Verge Rev**（或 v2rayN / Clash Nyanpasu），在左侧“设置”中将 **`允许局域网连接 (Allow LAN)`** 开关拨到开启状态，并记下本地混合端口（Clash Verge Rev 默认 `7897`，Clash 系列老习惯 `7890`）。
+
+### 2. 安全放行 Windows 防火墙（切勿粗暴直接关停防火墙！）
+网上很多低质量教程动不动叫人“关闭 Windows 防火墙”，这是非常危险的错误做法。请以**管理员身份**打开 Windows PowerShell，仅针对 `vEthernet (WSL)` 这张虚拟网卡和代理程序放行入站流量：
+
+```powershell
+# 仅放行来自 WSL 虚拟网口（vEthernet (WSL)）的入站请求，不影响公共 Wi-Fi 防护
+New-NetFirewallRule -DisplayName "Allow WSL2 Inbound to Local Proxy" -Direction Inbound -InterfaceAlias "vEthernet (WSL*" -Action Allow
+```
+
+### 3. 在 WSL2 中动态获取宿主机 IP 并配置 Shell 函数
+在传统 NAT 模式下，每次电脑重启后宿主机分配给 WSL 的网关 IP 都可能变化，不要在配置文件里写死某个 `172.x.x.x`，而应当动态读取默认路由网关：
+
+编辑 WSL2 中的 `~/.bashrc`（若用 zsh 则为 `~/.zshrc`）：
+
+```bash
+# 动态读取 Windows 宿主机在 NAT 网桥上的真实 IP
+export WIN_HOST_IP=$(ip route show | grep -i default | awk '{ print $3}')
+export PROXY_PORT=7897
+
+function wsl_proxy_on() {
+  export HTTP_PROXY="http://${WIN_HOST_IP}:${PROXY_PORT}"
+  export HTTPS_PROXY="http://${WIN_HOST_IP}:${PROXY_PORT}"
+  export ALL_PROXY="socks5://${WIN_HOST_IP}:${PROXY_PORT}"
+  export http_proxy="$HTTP_PROXY"
+  export https_proxy="$HTTPS_PROXY"
+  export all_proxy="$ALL_PROXY"
+  export NO_PROXY="localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+  echo "WSL2 代理已激活 -> ${WIN_HOST_IP}:${PROXY_PORT}"
+}
+
+function wsl_proxy_off() {
+  unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy NO_PROXY
+  echo "WSL2 代理已关闭"
+}
+```
+
+保存后运行 `source ~/.bashrc`，输入 `wsl_proxy_on` 并执行 `curl -I https://github.com` 即可测试连通性。
+
+---
+
+## 四、进阶：Clash TUN 模式下 WSL2 的真·无感接管与 MTU 注意事项
+
+如果你不想在每个命令行工具里到处配环境变量，其实直接在 Clash Verge Rev（管理员模式安装好 Service Mode）开启 **TUN 虚拟网卡模式**，在配合 Win11 `mirrored` 模式或现代内核转发时，能够直接以三层虚拟网卡无感接管大部分 TCP/UDP 请求。
+
+但在 TUN + WSL2 组合下，如果你遇到了**“能连通、小包没问题，但一到 `git clone` 大仓库或下载大文件就卡死在 0% 进度”**，极有可能是 **MTU（最大传输单元）分片异常** 或 Hyper-V 与虚拟网卡间的包头开销碰撞。
+- **排障思路**：在 Clash Verge Rev 的配置覆写中，将 `tun.mtu` 从默认的超大值微调降为 `1500` 或 `1400`；或者干脆针对大型 CLI 研发动作保持开启系统代理 + 前文的命令行环境变量（跑在应用层 HTTP 代理上不会触发三层隧道分片问题）。
+
+---
+
+## 五、Docker Desktop 优雅配置代理全攻略
+
+即使 WSL2 已经配置好代理，Docker 容器拉取镜像（`docker pull`）和镜像构建（`docker build`）仍常常纹丝不动，必须按以下两处分别配置：
+
+### 1. Docker Daemon 拉取镜像代理（解决 `docker pull`）
+打开 **Docker Desktop** 桌面软件，点击右上角齿轮 **`Settings` → `Resources` → `Proxies`**：
+- 打开 **`Manual proxy configuration`** 开关。
+- **Web Server (HTTP)** 填入：`http://host.docker.internal:7897`（或 `http://127.0.0.1:7897`，Docker Desktop 原生识别 `host.docker.internal` 并将其稳定解析至宿主机）。
+- **Secure Web Server (HTTPS)** 填入：`http://host.docker.internal:7897`。
+- **Bypass proxy settings for these hosts & domains** 填入内网例外：`localhost,127.0.0.1,.docker.internal,192.168.0.0/16,10.0.0.0/8`。
+- 点击底部 **`Apply & restart`** 重启 Docker 引擎生效。
+
+### 2. 解决 `docker build` 与容器内部联网（解决 `apt`/`npm`/`pip` 卡在容器构建中）
+在终端运行 `docker build` 时，使用 Docker 预设的内置环境变量传递参数，将宿主机代理注入构建上下文（且**不把代理配置固化写进最终产出的镜像层里**）：
+
+```bash
+docker build \
+  --build-arg HTTP_PROXY=http://host.docker.internal:7897 \
+  --build-arg HTTPS_PROXY=http://host.docker.internal:7897 \
+  --build-arg NO_PROXY=localhost,127.0.0.1 \
+  -t my-app:latest .
+```
+
+如果你需要频繁运行内部也要访问 GitHub 或 OpenAI API 的临时容器（以配合如 [极连云](/airport/jilianyun/) 等稳定低丢包开发者线路），可以在启动 `docker run` 时同样动态挂载，防止硬编码死内网 IP：
+
+```bash
+docker run --rm -it \
+  -e HTTP_PROXY=http://host.docker.internal:7897 \
+  -e HTTPS_PROXY=http://host.docker.internal:7897 \
+  ubuntu:24.04 bash
+```

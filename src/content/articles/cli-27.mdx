@@ -1,0 +1,134 @@
+---
+id: "cli-27"
+title: "局域网共享代理功能教程：让电视、Switch、PS5 通过电脑加速"
+description: "零成本无软路由实现客厅设备科学上网：详尽教学如何通过 Windows/Mac 电脑上的 Clash Verge Rev、v2rayN 或 Surge 开启局域网共享，对比“HTTP 代理端口模式”与“TUN 软网关模式”对智能电视、Nintendo Switch 与 PlayStation 5 (TCP+UDP) 的实质支持差异与防火墙/NAT 排障。"
+cluster: "clients"
+primaryKeyword: "局域网共享代理教程"
+secondaryKeywords:
+  - "Switch怎么连电脑代理"
+  - "PS5局域网代理教程"
+  - "电视共享电脑Clash"
+  - "Allow LAN配置"
+searchIntent: "informational"
+directAnswer: "让客厅电视、Switch 或 PS5 共享电脑代理分为两种方案：若仅需更新系统、下载游戏、登录 eShop/PS Store 或电视看 YouTube/Netflix，在电脑端 Clash Verge Rev/v2rayN 打开“允许局域网连接 (Allow LAN)”并放行防火墙，随后在电视或游戏机网络设置填入电脑局域网 IP 和代理端口即可；但若需要为 Switch/PS5 改善海外联机游戏 NAT 类型与 UDP 联机包加速，则必须采用开启客户端 TUN 模式的“电脑软网关方案”，将主机的网关与 DNS 全部指向电脑内网 IP。"
+applicableConditions: "适用于没有购买 OpenWrt 软路由或 Apple TV、但希望用现有 Windows 电脑或 Mac（接通网线/稳定 Wi-Fi）临时为客厅智能电视、安卓盒子、Nintendo Switch、PS5 或 Xbox 加速的家庭用户。"
+relatedProviders:
+  - "jilianyun"
+  - "duolaameng"
+  - "huayun"
+relatedClients:
+  - "clash-verge-rev"
+  - "v2rayn"
+  - "surge"
+  - "stash"
+relatedTools:
+  - "latency-logger"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-27/"
+faqItems:
+  - question: "我已经按教程在 Switch / PS5 上填了电脑 IP 和 7897 端口，为什么下游戏飞快但玩联机对战还是显示 NAT 类型 D/F 甚至连不上大厅？"
+    answer: "因为主机自带网络界面填入的“Proxy Server (代理服务器)”本质上是一个 HTTP 代理，HTTP 协议只能封装传输网页、商店和下载的 TCP 流量，完全无法转发在线多人对战所需的 UDP 实时数据包！需要加速 UDP 对战，必须改用开启 TUN 网关模式（或 Mac Surge 网关模式），并在网关策略中确保支持 UDP 转发的机场节点。"
+  - question: "为什么电脑改好 Allow LAN 了，电视或手机输入同一 IP 和端口后还是死活连不上网？"
+    answer: "90% 发生在 Windows 上，元凶有两个：第一是 Windows 当前连接的 Wi-Fi 网络配置被设为了“公用网络”，防火墙彻底封杀了局域网其他设备向 7897 端口发出的入站连接（须切换为“专用网络”并在防火墙放行内核程序）；第二是电脑本身没有设置静态内网 IP，昨天是 .105 今天重连路由器变成了 .108 导致游戏机指向失效。"
+  - question: "电脑开了局域网共享后一旦睡眠或合上盖子，电视是不是就立刻断网了？"
+    answer: "是的。作为代理宿主机的电脑必须全程保持开机且处于非睡眠状态（需在电源设置中关闭自动休眠）。如果你需要全天候、不受电脑关机影响的客厅电视加速体验，长期还是推荐在 Apple TV 上装原生 Stash/Shadowrocket，或添置一台低功耗软路由旁网关。"
+sources:
+  - label: "Surge macOS 网关模式官方手册"
+    url: "https://manual.nssurge.com/others/gateway.html"
+    note: "了解 Mac 作为局域网软网关转发全量 TCP/UDP 流量的原理"
+  - label: "Clash Verge Rev Allow LAN 与局域网说明"
+    url: "https://www.clashverge.dev/"
+    note: "核验混合端口与服务模式防火墙要求"
+  - label: "机场索引 游戏与机场差异分析"
+    url: "/articles/rec-23/"
+    note: "解析主机 UDP 转发、NAT 类型与物理专线波动关系"
+---
+
+## 一、先理清原理：HTTP 代理共享 vs 软网关（TUN 转发）
+
+很多新手教程把“共享代理”一概而论，结果导致游戏玩家按步骤填完后，发现**下游戏很快但进不去联机房间**。原因在于局域网共享其实存在两套完全不同层级的机制：
+
+| 共享方式 | 核心技术原理 | 能转发 UDP 联机吗？ | 适用设备与场景 | 电脑端门槛 |
+| :--- | :--- | :--- | :--- | :--- |
+| **方案一：HTTP 代理端口共享 (`Allow LAN`)** | 电脑开放 `0.0.0.0:7897` 监听端口，电视/主机在系统网络界面主动填入该代理。 | **不能！** 仅支持 HTTP/HTTPS TCP 请求。 | 智能电视/安卓盒子看 YouTube/Netflix、Switch/PS5 **下载更新游戏、访问商店 (eShop/PSN)**、手机同局域网蹭网。 | 极低：点一下开启 `Allow LAN` 并放行防火墙即可。 |
+| **方案二：电脑软网关模式 (TUN + IP 转发)** | 电脑开启 TUN 虚拟网卡与系统路由转发，其他设备将电脑当成路由器“默认网关”。 | **完全支持 TCP + UDP**（前提是机场节点本身支持 UDP 转发且无严格对称防火墙）。 | **Switch / PS5 / Xbox 联机对战加速（如改善 NAT 类型）**、根本不支持设置 HTTP 代理的纯智能设备（如部分 Chromecast/电视机顶盒）。 | 偏高：需电脑固定静态 IP，并在系统层面打开 IP 转发或使用 Mac Surge 网关模式。 |
+
+---
+
+## 二、准备条件：让你的电脑先成为一个“靠谱的锚点”
+
+不管选方案一还是方案二，电脑端以下两步必做，否则隔天重启一切白费：
+
+1. **查看并固定电脑的局域网内网 IP**：
+   - Windows：运行 `ipconfig`，记下当前网卡的 IPv4 地址（常见如 `192.168.1.100`）与默认网关（即主路由器地址，常见如 `192.168.1.1`）。建议登录路由器后台，在 DHCP 静态分配中将电脑网卡 MAC 与当前 IP 绑定，避免过两天 IP 漂移。
+   - macOS：系统设置 → 网络 → 详细信息 → TCP/IP，记下 IP 地址与路由器地址。
+2. **确保 Windows 防火墙正确放行（极其重要）**：
+   - 打开 Windows **“设置 → 网络和 Internet → 属性”**，将当前家庭网络的“网络配置文件类型”从 **公用网络** 切换为 **专用网络（Private）**。
+   - 在 Windows Defender 防火墙入站规则中，允许你的代理内核在专用网络下接受 TCP 入站连接。你可以用管理员 PowerShell 查看内网 IP 与一键放行指定代理端口（以 `7897` 为例，仅针对专用网络 `Private` 配置文件生效，不向公共 Wi-Fi 敞开）：
+
+```powershell
+# 查看当前活动网卡的局域网 IPv4 地址（记下供主机填入）
+Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.InterfaceAlias -notmatch "Loopback" } | Format-Table InterfaceAlias, IPAddress
+
+# 仅在家庭“专用网络”下放行 7897 代理端口入站连接
+New-NetFirewallRule -DisplayName "Allow LAN Proxy Port 7897" -Direction Inbound -Protocol TCP -LocalPort 7897 -Profile Private -Action Allow
+```
+
+---
+
+## 三、方案一实战：快速 HTTP 代理端口共享（下载与观影首选）
+
+### 第 1 步：打开电脑端代理软件局域网共享开关
+- **Clash Verge Rev**：点击左侧“设置” → 找到 **`允许局域网连接 (Allow LAN)`** 并开启；确认顶部或系统设置中混杂端口（`Mixed Port`）为 **`7897`**（若被修改过请以实际数字为准）。
+- **v2rayN**：顶部点击 `设置 → 参数设置 → v2rayN 设置` → 勾选 **`允许来自局域网的连接`**，记住新开启的局域网 HTTP 监听端口（v2rayN 局域网默认往往是本地 HTTP 端口 + 1，例如本地为 `10809` 时局域网开放端口可能是 `10811` 或直接在状态栏鼠标悬停端口处核对准确数字！）。
+- **Mac Surge / Stash**：开启设置里的 **`Allow Wi-Fi Access` / `允许局域网连接`**，Surge 默认监听 HTTP 端口 `6152`，Stash 默认 `7890`。
+
+### 第 2 步：在电视 / Switch / PS5 上填入代理
+
+#### 1. Nintendo Switch 操作流程
+进入 Switch 主界面 **`系统设置（System Settings） → 互联网（Internet） → 互联网设置（Internet Settings）`**：
+- 选择当前已连上的家用 Wi-Fi（或有线网卡）→ 点击 **`更改设置（Change Settings）`**。
+- 向下滚动找到 **`代理服务器（Proxy Settings）`**，由“关闭”改为 **`开启`**。
+- **`服务器（Server）`**：填入电脑的局域网 IP（如 `192.168.1.100`）。
+- **`端口（Port）`**：填入电脑端混合端口（如 `7897`）。
+- **保存设置并点击连接测试**。此时再打开 eShop 逛商店与下载数 GB 游戏更新包，速度将直接跑满电脑当前选定机场节点的带宽极限！
+
+#### 2. PlayStation 5 (PS5) 操作流程
+进入 PS5 主界面 **`设定 → 网络 → 设定 → 设定互联网连接`**：
+- 找到正在连接的网络按手柄 **`Options 键` → `高级设定`**：
+- 下拉至 **`Proxy 服务器`** 设为 **`使用`**，输入电脑内网 IP 与端口（如 `192.168.1.100` / `7897`）后保存测试即可加速 PSN 商店及游戏本体下载。
+
+#### 3. 安卓智能电视 / 电视盒子（如索尼电视、Shield TV、当贝/小米盒子）
+- 如果系统自带 Wi-Fi 高级选项：长按当前 Wi-Fi → 修改网络 → 高级选项 → 代理选择“手动” → 填入电脑 IP 与端口保存。
+- 注：部分电视端 YouTube/Netflix App 并不完全尊重安卓系统的手动 HTTP 代理。若遇到填完代理却依然转圈，可改用下方的“软网关接管方案”，或在安卓电视直接安装原生的 [FlClash](/articles/cli-07/) / [v2rayNG](/articles/cli-17/) TV 适配 APK。
+
+---
+
+## 四、方案二实战：电脑变身全协议局域网软网关（解决联机 UDP）
+
+如果你有一台 **macOS 电脑配合 Surge**，这是体验最顺滑的“一键软网关”；如果你用 **Windows + Clash Verge Rev**，也可通过启用网卡路由转发实现。
+
+### 1. macOS 配合 Surge 网关模式（极客零折腾首选）
+1. 在 Mac 上打开正版 **Surge** → 点击顶部菜单栏 **`增强模式（Enhanced Mode）`** 与 **`网关模式（Gateway Mode）`**（若提示安装辅助组件请授权）。
+2. 在 Switch / PS5 / 电视的网络高级设置里：**不要开 Proxy 代理服务器（保持关闭！）**，而是把 IP 设置改为 **“手动（Manual）”**：
+   - **IP 地址**：填入一个未被占用的同网段地址（如 `192.168.1.220`）。
+   - **子网掩码**：`255.255.255.0`。
+   - **网关（Router / Gateway）**：填入 **Mac 电脑的内网 IP**（如 `192.168.1.100`）。
+   - **主 DNS**：同样填入 **Mac 电脑的内网 IP**（如 `192.168.1.100`），次 DNS 留空或同填电脑 IP。
+
+此时，游戏机发出的所有 TCP 与 UDP 数据包（包括联机对战、Voice Chat、P2P STUN 探测）都会统统流向 Mac 的 Surge 虚拟网卡，经由节点策略组发往海外。**提醒**：联机玩家务必在机场选择带有游戏低延迟优化且明确支持 UDP 转发的专线节点（例如配合 [哆啦A梦](/airport/)、[极连云](/airport/jilianyun/) 等日本或香港低抖动 IEPL 专线），并提前了解[游戏加速器与普通机场的底层区别](/articles/rec-23/)。
+
+### 2. Windows 端使用网络共享软网关注意要点
+Windows 若仅用普通代理软件开 TUN 模式并不足以让其他局域网设备以它为网关上网，还需要确认开启了 Windows 系统内核的 IP 路由转发（`IPEnableRouter` 注册表项开启并在高级网络适配中正确桥接/路由 `Mihomo` TUN 虚拟网卡，部分新版 Clash 内核配置 TUN 时支持通过路由规则放行局域网入站转发）。
+- 若不愿改动 Windows 核心注册表与系统路由表导致主电脑网络不稳，建议还是遵循：**下载/看剧用方案一（HTTP 端口共享），真要长久全家低延迟联机/观影则考虑在主路由挂载旁路由或加购支持原生 tvOS 的设备方案**。
+
+---
+
+## 五、防踩坑与流量安全提醒
+
+1. **退出电脑共享别忘复原主机设置**：当电脑关机或带出门时，电视和 Switch 因为一直死指着不存在的代理 IP 或网关而出现“彻底连不上网”。只要把电视/主机的网络设回“Proxy 关闭 / 自动获取 DHCP”即可一秒恢复原生直连。
+2. **注意客厅设备消耗流量倍率**：游戏更新动辄几十上百 GB，在让 PS5/Switch 走电脑代理下游戏前，请看清当前电脑选中的是不是 **1.0x 倍率节点**（避免错选冷门 2x/5x 高倍率节点一晚扣光月度配额）。同时可以在 Clash 规则中先将任天堂/Sony 庞大的 CDN 下载域名直连或定向给大流量低倍率专线，做到精细化成本可控。

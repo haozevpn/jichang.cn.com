@@ -1,0 +1,29 @@
+---
+slug: "clash-nyanpasu"
+name: "Clash Nyanpasu"
+title: "Clash Nyanpasu 官方下载、支持协议与安装配置教程"
+description: "Clash Nyanpasu 官方正版资源档案（v2.0.1（2026-10-31 官方核验））：覆盖 Windows / macOS / Linux 平台安装指南、支持协议（Shadowsocks/Trojan/VMess/VLESS/Hysteria2/TUIC）、官方仓库安全校验与机场订阅配置教程。"
+verifiedAt: "2026-12-18"
+installSteps:
+  - "从 GitHub libnyanpasu 仓库下载对应平台与 CPU 架构（x64 或 ARM64）的最新签发版本。"
+  - "首次进入软件后，可在“内核管理”面板选择使用 Mihomo（功能最全）或实验性的 Clash-rs 内核。"
+  - "在“配置（Profiles）”栏粘贴机场标准订阅 URL 拉取节点列表并设为当前激活配置。"
+  - "借助其“链式规则（Chain）”功能独立管理个人过滤规则，实现与机场上游订阅分离维护。"
+faqItems:
+  - question: "Clash Nyanpasu 和 Clash Verge Rev 到底该选哪一个？"
+    answer: "二者同源于现代 Clash 桌面生态且均支持 Mihomo。Verge Rev 更新频次极高、对普通用户开箱配置最友好；Clash Nyanpasu 在界面交互设计（如 Material 风格）以及可切换 Rust 内核和模块化链式覆写方面更具技术玩味。"
+  - question: "切换内核后节点无法使用是怎么回事？"
+    answer: "部分极端冷门的新传输参数仅被特定版本的 Mihomo 内核支持，如切换为早期实验内核报错，切回默认最新版 Mihomo 内核并重载配置即可恢复。"
+---
+
+## 一、核心设计哲学：多内核管理与链式规则
+
+**Clash Nyanpasu** 由 `libnyanpasu` 开源社区维护，是一套极其注重界面质感与配置工程可维护性的桌面代理工具。它最大的差异化特色在于将**客户端界面与底层代理引擎彻底解耦**，用户无需替换软件就能在图形面板内切换内核并独立管理链式配置覆写。
+
+### 适用人群与典型用法
+- **多内核兼容性验证者**：可以在软件内部直接比对同一份机场订阅在 Mihomo 与 Clash-rs 下的稳定性表现与内存波动。
+- **精细化分流规则维护者**：支持将全局规则、DNS 覆写、节点过滤分成多个独立的“链（Chain）”文件依次叠加生效，彻底避免手改超长 YAML 文件出错。
+
+## 二、安全提示与系统兼容
+
+全线兼容 Windows 10/11、macOS 与常见 Linux 桌面发行版。在 Linux 环境下建议优先使用 AppImage 或官方打包的 deb/rpm 安装包，同样只在需要终端全局接管时开启 TUN 服务权限，常规浏览网页开启系统代理即可有效减少电量开销。

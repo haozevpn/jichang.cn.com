@@ -1,0 +1,99 @@
+---
+id: "rec-07"
+title: "Shadowrocket 小火箭机场推荐：iOS 用户的低功耗专线选择"
+description: "针对 iPhone 与 iPad 用户的续航、锁屏断流与 iOS 网络扩展内存限制，解析为什么轻量 SS/Trojan 专线更适合 Shadowrocket，并给出极连云、光年梯、飞猫云、快狸等适配策略与订阅导入配置。"
+cluster: "recommendations"
+primaryKeyword: "小火箭机场推荐"
+secondaryKeywords:
+  - "Shadowrocket机场"
+  - "iPhone好用的梯子"
+  - "小火箭低功耗专线"
+  - "iOS科学上网机场"
+searchIntent: "commercial"
+directAnswer: "iOS 平台给 Shadowrocket（小火箭）挑选机场，除了看跨境线路质量，还必须考虑苹果 Network Extension 严格的内存上限与移动蜂窝/Wi-Fi 切换时的续航功耗。基于标准 Shadowsocks（AEAD）与 Trojan 的物理专线机场（如光年梯、极连云、飞猫云、瞬云机场、速界）在 iOS 后台挂机时加密算力消耗最小、发热量最低，配合“按需连接（On Demand）”与规则分流能大幅减少锁屏断流与电量焦虑。"
+applicableConditions: "适用于已通过外区 Apple ID 在 App Store 正版购买 Shadowrocket（$2.99）或 Stash 的 iPhone / iPad 用户；切勿使用来源不明的公共共享苹果账号登录 iCloud。"
+relatedProviders:
+  - "guangnianti"
+  - "jilianyun"
+  - "feimaoyun"
+  - "shunyun"
+  - "sujie"
+  - "huanyuyun"
+relatedClients:
+  - "shadowrocket"
+  - "stash"
+  - "loon"
+  - "quantumult-x"
+relatedTools:
+  - "latency-logger"
+  - "traffic-calculator"
+sources:
+  - label: "Shadowrocket App Store 官方产品页"
+    url: "https://apps.apple.com/us/app/shadowrocket/id932747118"
+    note: "支持全协议及 Clash YAML 配置转换导入"
+  - label: "机场索引 小火箭下载与教程专题"
+    url: "/shadowrocket/"
+    note: "iOS 端正版购买、规则配置与省电优化手册"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/rec-07/"
+faqItems:
+  - question: "为什么有些机场在电脑上很快，连上 iPhone 小火箭锁屏十分钟后再亮屏就没网了？"
+    answer: "iOS 系统为了省电，会对后台 PacketTunnel 进程（VPN 扩展）分配极其严苛的内存红线（通常仅几十 MB）并主动挂起闲置长连接。如果机场下发了几十万条冗余规则、或者节点采用重度高频握手协议在蜂窝网波动下反复重连，就会触发内存溢出或连接假死。精简规则文件并选用低开销的专线协议是解决这一痛点的关键。"
+  - question: "小火箭是不是一定要用带自研客户端的机场，才不用自己折腾？"
+    answer: "完全不需要。很多机场所谓的“iOS 自研客户端”往往需要使用企业签名或 TestFlight 掉签风险极高的方案。Shadowrocket 本身在 App Store 稳定合规上架，且像极连云、光年梯、瞬云、飞猫云等均支持“一键跳转导入小火箭”或直接复制订阅 URL 添加，稳定性远胜掉签封装壳。"
+  - question: "用小火箭配合专线机场，日常在外面用手机流量会不会因为开启分流而耗费双倍流量？"
+    answer: "不会。只要在 Shadowrocket 全局路由选择“配置（Config）”模式并勾选绕过中国大陆规则，国内软件（微信视频、抖音、淘宝、地图）全部走本地直连 `DIRECT`，根本不消耗机场流量也不多走一跳延迟，只有海外请求才进入代理通道。"
+---
+
+**核心结论：** 手机端的使用习惯与桌面电脑截然不同——电脑插着电源且内存动辄 16GB–32GB，而 iPhone 的 `NEPacketTunnelProvider` 网络扩展进程受到 iOS 系统严格的内存限额（极易因规则膨胀而被杀后台）和电池续航约束。因此，**Shadowrocket（小火箭）的最佳拍档并不是协议花哨、节点塞满上百个垃圾测试服的杂牌机场，而是协议精简低功耗、通道稳健少重连的 IEPL/IPLC 物理专线机场**。其中，纯 SS 老牌专线 **光年梯**、双协议全专线主力 **[极连云](/airport/jilianyun/)**、多端同步 **飞猫云**、以及 Anycast 多入口 **瞬云机场** 都是 iOS 生态下极为省心的选择。
+
+---
+
+## 一、从 iOS 底层机制看“小火箭机场”的三个选型标准
+
+在 [小火箭专题指导](/shadowrocket/) 的日常答疑中，绝大多数 iOS 卡顿和发热投诉源于没选对后端架构：
+
+### 1. 加密开销与重连频率决定手机发热量
+在 5G 蜂窝网络与地铁 Wi-Fi 频繁切换的场景下，如果机场走的是高丢包公网直连，TCP/QUIC 连接每隔几分钟就断裂重连一次，iPhone 调制解调器和 CPU 会频繁被唤醒进行 TLS 握手，手机背面立刻发烫、半天掉电 30%。
+而像 **光年梯**（纯正 Shadowsocks 协议 + 全线 IPLC）、**极连云**（IEPL/IPLC 专线 + Trojan/SS 双协议）、**飞猫云**（全物理 IPLC）、**环宇梯** 等物理专线机场，在跨境段极少发生异常断流，同时 AEAD Shadowsocks 加密针对 ARM64 指令集硬件加速极佳，全天挂机后台电量感知极低。
+
+### 2. 机场下发的分流规则体积不能“臃肿”
+某些机场给小火箭下发包含五万多条细碎正则匹配的庞大配置文件，或者内置几百个根本不用的地区测速节点，导致 Shadowrocket 每次亮屏拉起规则时直接触及 iOS 内存上限被系统强杀（表现就是右上角 VPN 图标闪烁消失、断网）。
+优选节点数量精炼、分组清晰（如香港/日本/台湾/新加坡/美国 40–60 个高质量实打实节点）的专线机场，例如 **极连云**、**大佬云** 或 **瞬云机场**，小火箭加载速度快且常驻内存极为稳健。
+
+### 3. 全节点 1.0x 倍率 + 不限设备数对苹果生态的意义
+许多果粉同时拥有 iPhone、iPad 与搭载 M 系列芯片的 MacBook，甚至家里还有 Apple TV。像 **极连云**、**速界**、**光年梯**、**飞猫云** 这类明确**不限制并发设备数**且保持 **1.0x 倍率** 的机场，意味着你只需把同一条订阅码同时同步进手机小火箭、iPad Stash 与 Mac Clash Verge Rev，出门用 5G、回家连 Wi-Fi 全家人设备同时在线也不用担心互踢掉线。
+
+---
+
+## 二、典型 iOS 用户场景与专线匹配建议
+
+| 苹果生态使用需求 | 优先关注的机场特性 | 适配代表参考 |
+| :--- | :--- | :--- |
+| **极度追求手机续航、全天微信/TG 常驻与轻量办公** | 纯正 Shadowsocks 极简协议、IPLC 物理低抖动、无冗余测速开销 | **光年梯**、**极连云**（SS 节点组）、**青云梯**（低价轻量向） |
+| **需要用手机高频登录 ChatGPT App / Claude / Gemini** | 具备纯净出口 IP（降低 App 端频发人机校验）且支持非香港低延迟地区切换 | **寰宇云**（IEPL + 原生住宅 IP）、**极连云**（新加坡/美国专线）、**Nice加速** |
+| **手机 + iPad + Mac 多设备且偶尔外出当热点共享** | 明确不限制同时在线设备数，多周期或大流量冗余充足 | **速界**、**飞猫云**、**大佬云**、**瞬云机场** |
+| **已经习惯极简操作、不想从零配复杂规则** | 机场提供清晰的一键导入 URL Scheme 或自研通用兼容优化 | **快狸**、**极连云**、**环球梯** |
+
+---
+
+## 三、Shadowrocket 上手核心配置清单（解决“断流”与“错走流量”）
+
+选好机场并在面板复制订阅链接（或点击面板里的“一键导入到 Shadowrocket”）后，千万不要直接连上默认全局代理就完事。请按以下四步做好本地小火箭调校：
+
+1. **正确购买来源安全警告**：请务必使用自己注册的美区、港区或日区 Apple ID 在 App Store 购买正版 Shadowrocket（$2.99）。**绝对不要在任何免费账号网站上登录陌生共享 Apple ID 到手机系统“设置 → iCloud”中**，否则极易遭遇锁机勒索；即便临时下载 App，也只能仅在 App Store 商店右上角切换登录，下载完毕立刻退出。
+2. **全局路由切换为“配置（Config）”**：
+   打开小火箭首页 → 找到 **“全局路由”** → 务必选择 **“配置”**（千万不要长期停留在“代理”或“场景”，否则淘宝、微信朋友圈、高德导航全部绕道香港，既慢又白白烧光流量）。
+3. **开启“按需连接”与 Wi-Fi/蜂窝无缝切换**：
+   进入底部 **“设置” → “按需连接”**：
+   - 勾选 **“启用按需连接”**；
+   - 默认规则保持系统网络变化时自动维系通道；
+   - 如果家里路由器本身已经跑了软路由透明代理（比如 OpenWrt），可以在“不启用按需连接的 Wi-Fi 列表（SSID）”里填入自家 Wi-Fi 名称，这样回家连 Wi-Fi 自动断开小火箭、出门切 5G 一秒自动连上专线，彻底告别手动开关。
+4. **启用标准精简分流模块（兼容 AI 与流媒体）**：
+   如果机场下发的是纯节点 List 而没有自带完善规则，可在 Shadowrocket 的“配置”页签中使用官方社区广泛验证的精简白名单/黑名单远程配置（如 `default.conf` 配合内置绕过规则），并将 `OpenAI` / `Claude` / `Gemini` 相关域名分流策略单独指向你选好的**新加坡或美国节点**，避免误走香港节点导致 App 闪退报错。
+
+想了解关于分流重写、去广告模块或测速延迟设置（建议设置为 `TCP` 或 `HTTP 204` 测速而非单纯 ICMP Ping）的更多细节，可继续阅读 [Shadowrocket 完整新手教程](/articles/cli-09/) 与 [小火箭自动化分流规则教程](/articles/cli-10/)。

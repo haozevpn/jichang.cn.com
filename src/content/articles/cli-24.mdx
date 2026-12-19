@@ -1,0 +1,138 @@
+---
+id: "cli-24"
+title: "OpenWrt 软路由 OpenClash 与 HomeProxy 基础部署思路与常见坑"
+description: "家庭软路由 OpenWrt 透明代理实战指南：对比传统 OpenClash (Mihomo) 与新锐官方插件 HomeProxy (sing-box) 的架构、内存消耗及防火墙（fw3/fw4）适配差异，详解旁路由单臂网关拓扑、DNS 闭环配置思路及常见回环断网避坑要点。"
+cluster: "clients"
+primaryKeyword: "OpenWrt科学上网教程"
+secondaryKeywords:
+  - "OpenClash配置思路"
+  - "HomeProxy教程"
+  - "旁路由透明代理设置"
+  - "OpenWrt fw4 nftables"
+searchIntent: "informational"
+directAnswer: "在 OpenWrt 上部署透明代理主要有 OpenClash（基于 Mihomo 内核，生态成熟、支持多机场 Clash 规则直接导入）与 HomeProxy（基于 sing-box 内核，原生契合 OpenWrt 22.03+ 的 fw4 nftables 防火墙与极低内存占用）两大方案；对于新手与普通家庭网络，最稳妥不易搞瘫全家主网的架构是采用“旁路由单臂网关模式”，只将需要代理的设备网关手动指向软路由，并在插件内严格闭合 DNS 劫持链路避免 dnsmasq 死循环及内存溢出（OOM）。"
+applicableConditions: "适用于运行 OpenWrt 22.03 / 23.05 / 24.10（推荐具备至少 256MB-512MB RAM 与 128MB 可用存储空间的 x86 软路由、ARM64 路由器或树莓派/NanoPi）；需知晓原生硬路由若闪存与内存过小（如仅 16MB Flash/64MB RAM）无法平稳运行现代分流规则库。"
+relatedProviders:
+  - "jilianyun"
+  - "dalaoyun"
+  - "lumina"
+relatedClients:
+  - "mihomo"
+  - "sing-box"
+  - "clash-verge-rev"
+relatedTools:
+  - "latency-logger"
+  - "traffic-calculator"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-24/"
+faqItems:
+  - question: "OpenClash 和 HomeProxy 到底应该选哪个？"
+    answer: "如果你的软路由内存充裕（如 512MB 及以上 x86/ARM 盒子）且希望零门槛直接把机场的 Clash YAML 订阅填进去就能用上完整面板与策略组，选 OpenClash 省心度更高；如果你运行在官方纯净版 OpenWrt 23.05/24.10、偏好轻量化、使用 Hysteria2/AnyTLS 等新协议且厌恶各种复杂内核依赖冲突，基于 sing-box 且原生支持 fw4 nftables 的 HomeProxy 架构更加干脆优雅。"
+  - question: "为什么配置成旁路由透明代理后，全家网络变慢甚至彻底打不开国内外网页？"
+    answer: "绝大多数家庭断网事故源于三大经典错误：1. 在同一个路由器或局域网内同时打开了两个 DHCP 服务器导致 IP 分配紊乱；2. dnsmasq 与 OpenClash/HomeProxy 争夺 53 端口或相互转发形成 DNS 解析死循环；3. 忽略关闭旁路由防火墙的“IP 动态伪装（Masquerading）”或未配置 SYN-flood/Flow Offloading 导致数据包校验异常丢包。"
+  - question: "我的小米/华硕/TP-Link 普通家用硬路由刷了 OpenWrt 只有 128MB 内存，能跑 OpenClash 吗？"
+    answer: "极其吃力甚至会频繁崩溃。完整加载 GeoSite 与 GeoIP 数据库加上 Mihomo 进程本身在路由高峰期峰值内存极易突破 100MB，极易触发 Linux OOM Killer 强杀进程导致断网。低内存设备建议严格精简规则集、或选用内存仅占用约十余 MB 的 HomeProxy 配合轻量远程 .srs 规则集，甚至改用闲置旧电脑/N1/迷你主机跑旁路由。"
+sources:
+  - label: "vernesong/OpenClash 官方 Wiki"
+    url: "https://github.com/vernesong/OpenClash/wiki"
+    note: "参考 Mihomo 内核在 OpenWrt 下的 Fake-IP、Redir-Host 与 DNS 设置架构"
+  - label: "immortalwrt/homeproxy 官方仓库"
+    url: "https://github.com/immortalwrt/homeproxy"
+    note: "了解原生 LuCI-app-homeproxy 对 OpenWrt fw4 nftables 与 sing-box 的支持规范"
+  - label: "OpenWrt 防火墙 fw4 (nftables) 官方指南"
+    url: "https://openwrt.org/docs/guide-user/firewall/firewall_configuration"
+    note: "核对 OpenWrt 22.03+ 网络转发与 Flow Offloading 注意事项"
+---
+
+## 一、主路由 vs 旁路由（单臂网关）：新手选错架构满盘皆输
+
+在动手安装任何插件之前，必须先明确软路由在家里的物理位置。在家庭网络工程实践中，**强烈推荐非网络专业折腾党采用“旁路由（单臂网关）”而非直接“一锅端主路由”**。
+
+### 为什么旁路由容错率高得多？
+- **主路由模式**：光猫桥接 → 软路由拨号兼管全家 DHCP、Wi-Fi、透明代理。一旦你改错一行规则或核心内存崩溃，全家所有人的微信、网课、智能家居甚至电视立刻彻底断网，家庭成员投诉压力极大。
+- **旁路由模式**：原有的硬路由（如华硕/小米）照常负责拨号、DHCP 分配 IP（如主路由 `192.168.1.1`）和 Wi-Fi；软路由（如 `192.168.1.2`）用一根网线插在主路由 LAN 口上作为局域网内一台普通网关设备，并**关闭旁路由自己的 DHCP 服务**。
+  - 谁需要科学上网（比如你自己的电脑、Apple TV、PS5/Switch），就在那台设备的静态 IP 设置里把**默认网关和 DNS 填为 `192.168.1.2`**。
+  - 父母手机、智能扫地机、智能门锁维持主路由默认 `192.168.1.1`，物理隔离出代理路径。即使哪天旁路由崩溃或停机重启，主网照样稳如泰山。
+
+---
+
+## 二、OpenClash vs HomeProxy：两大主流方案技术对比
+
+OpenWrt 生态近年发生了核心级架构迁移：22.03 及之后版本彻底将防火墙从传统的 `iptables (fw3)` 切换到了现代 **`nftables (fw4)`**，这也造就了两大核心路线的分化：
+
+| 对比维度 | OpenClash (`luci-app-openclash`) | HomeProxy (`luci-app-homeproxy`) |
+| :--- | :--- | :--- |
+| **底层核心引擎** | **Mihomo (Clash.Meta)** | **sing-box** |
+| **界面与操作习惯** | 高度丰富复杂的图形化页签，原生兼容绝大多数机场的 Clash YAML 订阅 | 风格极简原汁原味，与 OpenWrt 原生 LuCI 界面和 UCI 语法深度融合 |
+| **防火墙适配性** | 历史沿革兼容 `fw3` 与 `fw4`，支持 Redir-Host、TUN 及 TProxy 多模式 | 天生仅面向现代 OpenWrt `fw4` (`nftables`) 打造，直连 TProxy/TUN 规则极干净 |
+| **内存与硬件门槛** | 启动与常规运行内存占用相对偏高，复杂规则集建议 **256MB-512MB+ RAM** | 利用 sing-box 二进制 `.srs` 规则集，内存占用极省，小内存设备更友好 |
+| **适合机场订阅类型** | 老牌/主流全专线机场（如提供完整 Clash 策略组 YAML 的 [极连云](/airport/jilianyun/)、[大佬云](/airport/)） | 提供 sing-box 订阅或 Hysteria2 / AnyTLS 新协议机场（或希望手搓纯净路由规则的极客） |
+
+---
+
+## 三、基础部署逻辑与核心网络参数建议
+
+无论你选用哪款插件，透明代理本质是在路由器内核态拦截局域网转发流量并送入用户态代理内核，配置时必须打通以下三道关卡：
+
+### 1. 网络接口设置（旁路由基本配置，以 `/etc/config/network` 逻辑为例）
+旁路由只需配置单网口（LAN 口），千万不要错配成双网口混用：
+
+```text
+# 旁路由 LAN 接口典型静态设置思路
+协议 (Protocol): 静态地址 (Static address)
+IPv4 地址: 192.168.1.2 (与主路由同网段但避开主路由 DHCP 池)
+IPv4 子网掩码: 255.255.255.0
+IPv4 网关: 192.168.1.1 (指向主路由！)
+使用自定义的 DNS 服务器: 223.5.5.5 (确保软路由自身未连代理前能正常解析时间与更新)
+DHCP 服务器: 务必勾选“忽略此接口 (Ignore interface)”，交由主路由统一分配
+```
+
+### 2. 防火墙与硬件加速坑（必看）
+- **OpenWrt 防火墙常规选项**：进入 `网络 -> 防火墙 -> 区域设置`，旁路由通常只需一个 `lan` 区域。关于“IP 动态伪装（Masquerading）”：若采用旁路由模式下主路由直接将网关指向旁路由且遇到部分设备无法访问外网/返回数据包被丢弃时，需视对称路由情况决定是否仅对非同网段包开启伪装或关闭 SYN-flood 防御。
+- **严禁同时开启不兼容的软件/硬件 Flow Offloading**：在 `网络 -> 防火墙 -> 常规设置` 中，如果开启了 **Routing/NAT Offloading（软加速或硬件卸载）**，内核数据包会直接绕过 `nftables` / `iptables` 规则转发链，导致透明代理完全失效或出现“部分网页能开部分彻底超时”的灵异故障！部署初期务必保持该选项**关闭**。
+
+### 3. DNS 闭环：避免“本地 dnsmasq 与代理内核踢皮球”
+路由器故障 70% 出在 DNS 死循环（`dnsmasq` 把解析请求发给代理，代理内核自己解析机场节点域名时又发回给了 `dnsmasq`）。
+- **OpenClash 模式建议**：
+  - 家庭全透明代理推荐首选 **`Fake-IP（增强模式）`**。原因在于 Fake-IP 下局域网设备查询国外域名瞬间返回 `198.18.0.1/16` 虚拟 IP，彻底绕过本地 DNS 污染，无需二次验证真实 IP 归属，且对设备延迟体感最好；若局域网有某些 NAS、游戏主机或金融系统不兼容假 IP，需在 `fake-ip-filter` 清单中加入白名单放行（参见 [Fake-IP 与 Redir-Host 对比](/articles/cli-28/)）。
+  - 在 OpenClash “DNS 设置”中确认开启了“本地 DNS 劫持（使用 Dnsmasq 转发或防火墙重定向至内核监听端口如 `7874`）”，并配置可信国内 `nameserver`（如 `223.5.5.5`）专门应对域名解析直连和机场节点域名本身的 Bootstrap 解析。
+- **HomeProxy 思路**：
+  - HomeProxy 会自动接管路由器 `dnsmasq` 上游或设置 `nftables` 劫持规则交由 `sing-box` 统一执行基于 `.srs` 规则集的域名分流 DNS。只需在 HomeProxy 的“路由设置”里正确填写好“中国大陆域名服务器（如 `223.5.5.5`）”与“远程代理 DNS（如 `https://1.1.1.1/dns-query`）”，切记“远程代理 DNS”的出站必须走 `proxy` 而非直连，否则将遭遇 DNS 污染。
+
+---
+
+## 四、软路由常见大坑清单与快速诊断命令
+
+如果你已经配置好插件并启动了内核，但发现终端依旧连不上或者国内网站也变慢，可通过 SSH 连入 OpenWrt 后台执行以下排障命令：
+
+```bash
+# 1. 检查内核进程是否真的在运行（没有因为内存不足 OOM 被系统干掉）
+ps | grep -E "mihomo|clash|sing-box"
+
+# 2. 查看内核实时日志与端口监听状况（检查 53 / 7874 / 7890 / TProxy 端口）
+netstat -tulnp | grep -E "53|7874|789"
+
+# 3. 检查是否发生系统时间偏差（路由器硬件通常无纽扣电池，断电重启时间归零会导致 TLS/Trojan 全灭！）
+date
+# 若发现年份还是 1970 或偏差过大，立刻同步 NTP 时间
+ntpd -n -q -p ntp.aliyun.com
+
+# 4. 测试路由器本机走代理出口连通性（以开放了 7890 混合端口为例）
+curl -I -x http://127.0.0.1:7890 https://www.google.com/generate_204
+```
+
+### 重点提醒：路由器无 CMOS 电池引发的“断电全红”惨案
+大量无内置时钟电池的 ARM 开发板或路由器在断电重启后，系统时间会回退到固件编译日期或 `1970 年`。此时你的家庭软路由虽然通了电，但 Trojan、VLESS 和 SS-2022 握手会因时间偏差过大被机场服务器直接拒绝；且此时连 NTP 时间服务器（若走了代理域）也会陷入“没网同步时间 ↔ 没时间连不上代理”的死锁！
+**预防方案**：在 OpenWrt `系统 -> 系统 -> 时间同步` 中启用 NTP 客户端并填上纯国内直连 NTP 池（如 `ntp.aliyun.com`、`ntp.tencent.com`），并在插件的规则/绕过列表中**务必直连放行上述 NTP 域名**。
+
+---
+
+## 五、不想折腾全家网络？这些替代选择更稳妥
+
+如果你只是希望家里的 Apple TV 看流媒体、Switch/PS5 联机更新，并不想因为调试软路由 `nftables` 规则而牺牲书房电脑稳定，不妨评估以下两种替代架构：
+1. **Apple TV 无需软路由**：升级至 tvOS 17+ 后直接安装原生 [Stash / Surge / Shadowrocket tvOS](/articles/cli-30/) 即可独立直连机场。
+2. **客厅设备临时加速**：直接用日常工作的电脑或 Mac 开启 [局域网共享代理](/articles/cli-27/)，用完即关，零硬件折腾成本。

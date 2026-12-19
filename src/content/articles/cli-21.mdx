@@ -1,0 +1,182 @@
+---
+id: "cli-21"
+title: "机场订阅链接是什么？格式差异（Base64 / Clash YAML / sing-box JSON）详解"
+description: "全面拆解机场订阅链接（Subscription URL）的工作原理与技术结构：解析 User-Agent 动态响应、HTTP Subscription-Userinfo 流量余量头字段，以及 Base64 URI、Clash YAML 与 sing-box JSON 三大核心格式的实战结构对比。"
+cluster: "clients"
+primaryKeyword: "机场订阅链接是什么"
+secondaryKeywords:
+  - "Base64订阅和Clash区别"
+  - "sing-box订阅格式"
+  - "Subscription-Userinfo"
+  - "机场订阅原理"
+searchIntent: "informational"
+directAnswer: "机场订阅链接本质上是一个包含个人专属鉴权 Token 的 HTTPS 接口 URL，代理客户端通过发送特定 User-Agent 或查询参数（如 flag）向该接口拉取动态下发的节点集群与分流规则文本；常见返回格式分为通用 Base64 URI 节点列表（适配 v2rayNG/小火箭）、含策略组与规则集的 Clash YAML（适配 Clash Verge Rev/Stash/FlClash）及全栈规范化的 sing-box JSON（适配 sing-box/SFI），格式不匹配正是导入报错 Invalid YAML 或节点为空的主要原因。"
+applicableConditions: "适用于所有使用第三方通用代理客户端（Clash Verge Rev、v2rayN、v2rayNG、Shadowrocket、Stash、sing-box、Hiddify）的新手与进阶用户；不适用于仅依赖机场自研闭源一键客户端登录账号的用户。"
+relatedProviders:
+  - "jilianyun"
+  - "shenxingjiasu"
+  - "lumina"
+relatedClients:
+  - "clash-verge-rev"
+  - "v2rayn"
+  - "shadowrocket"
+  - "sing-box"
+  - "stash"
+relatedTools:
+  - "traffic-calculator"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-21/"
+faqItems:
+  - question: "为什么同一个机场后台点“复制订阅链接”，导进 Clash 能用、导进 v2rayN 却报错？"
+    answer: "许多机场面板默认仅根据客户端请求时的 HTTP User-Agent 头部动态下发格式；若你在浏览器复制了带有 ?flag=clash 参数的专用地址或后台默认直出 YAML，不支持解析 Clash 策略组语法的旧版客户端就会报错。解决方式是在机场控制台找到对应的“通用/V2Ray 订阅”或“Clash 订阅”分支，或者直接使用能同时兼容多格式的客户端（如 Hiddify 或新版 v2rayN）。"
+  - question: "客户端里显示的“已用流量”和“到期时间”是如何从一条链接里获取的？"
+    answer: "这是通过机场服务端在返回订阅文本时附加的 HTTP 响应头 Subscription-Userinfo 实现的。响应头内通常包含 upload（已用上行字节）、download（已用下行字节）、total（套餐总字节配额）与 expire（Unix 秒级时间戳），客户端解析后即可在界面直接绘出流量进度条。"
+  - question: "订阅链接能直接用浏览器打开查看内容吗？会不会不安全？"
+    answer: "可以在自己可信的本地浏览器中打开核验返回格式（例如确认是否返回了正常文本而非 403/502 报错页）。但务必切记：订阅链接中的 Token 或 UUID 就是你消费流量的明文钥匙，绝对不要将完整订阅链接发给他人、截图贴到公共论坛，或随便丢进陌生在线订阅转换站。"
+sources:
+  - label: "MetaCubeX Mihomo 官方订阅与配置规范"
+    url: "https://wiki.metacubex.one/"
+    note: "核验 Clash YAML 订阅标准与 Subscription-Userinfo 字段定义"
+  - label: "SagerNet/sing-box 配置规范"
+    url: "https://sing-box.sagernet.org/"
+    note: "对照 sing-box JSON 订阅结构与 Outbound Schema"
+  - label: "机场索引 常见排障库"
+    url: "/faq/"
+    note: "汇整订阅更新失败与格式不兼容高频案例"
+---
+
+## 一、底层技术揭秘：一条订阅链接究竟在干什么？
+
+新手第一次购买机场服务时，往往会困惑为什么不是拿一个账号密码登录软件，而是要去面板复制一长串 `https://.../api/v1/client/subscribe?token=...` 网址。
+
+从网络工程角度看，**机场订阅链接本质是一个 RESTful HTTPS 端点（Endpoint）**。相比早年需要手工逐个粘贴服务器 IP、端口、加密方式和密码的痛点，订阅机制解决了三大问题：
+1. **动态节点调度**：当机场因线路维护、中转入口防御切换而变更服务器域名或端口时，用户只需在客户端点击“更新订阅”或等待定时自动刷新，新节点便会自动覆盖旧配置。
+2. **携带流量与账期元数据**：机场面板（如 V2Board、Xboard、SSPanel-Uim，详见 [主流面板系统科普](/articles/wiki-19/)）在响应订阅请求时，同时在 HTTP Header 下发账户实时状态。
+3. **跨客户端格式自适应**：服务端通过检查 HTTP 请求头里的 `User-Agent`（例如 `ClashMeta/1.18`、`Shadowrocket/2100`、`v2rayNG/1.8`）或 URL 中的查询参数（例如 `&flag=clash`），即时渲染出对应格式的纯文本配置。
+
+### 看懂 HTTP 响应头中的流量账本
+你可以用本地 `curl` 测试一条测试订阅或面板返回的 Header（注意不要在公共环境泄露个人真实 Token）：
+
+```bash
+curl -I -A "ClashMeta/1.18.0" "https://example-panel.invalid/api/v1/client/subscribe?token=YOUR_SECRET_TOKEN"
+```
+
+正常返回的响应头中常包含类似如下两行关键字段：
+
+```text
+Subscription-Userinfo: upload=1073741824; download=5368709120; total=107374182400; expire=1797552000
+Profile-Update-Interval: 24
+```
+
+- `upload` 与 `download` 之和除以 `1073741824`（`1024^3`）即为已消耗 GB 数（双向计费口径详见 [流量统计口径科普](/articles/wiki-20/)）。
+- `total` 为当期总可用字节，`expire` 为过期时间 Unix 时间戳（`0` 常代表不限时永久包）。
+- `Profile-Update-Interval` 建议客户端每隔多少小时自动拉取刷新一次。
+
+---
+
+## 二、三大主流订阅格式结构与实战代码对照
+
+市面上超过 95% 的客户端围绕以下三种主流格式展开：
+
+| 订阅格式 | 核心载体与编码 | 包含规则与策略组吗？ | 典型原生兼容客户端 |
+| :--- | :--- | :--- | :--- |
+| **Base64 通用订阅** | 纯节点分享链接（`ss://`、`trojan://`、`vless://`）换行后经 Base64 编码 | **不包含**规则集与策略组，仅传节点凭证，路由分流完全靠客户端自身预设 | v2rayNG、v2rayN、Shadowrocket（小火箭）、NekoBox |
+| **Clash YAML** | 结构化 YAML 文本（含 `proxies`、`proxy-groups`、`rules`） | **完整包含**机场预设好的地区选择、AI/流媒体分流组与去广告/绕过大陆规则 | Clash Verge Rev、Mihomo、FlClash、Clash Mi、Stash、Clash Nyanpasu |
+| **sing-box JSON** | 严格校验 Schema 的标准 JSON 文件（含 `inbounds`/`outbounds`/`route`） | **完整包含**二进制 `.srs` 规则集及全套协议出站定义 | sing-box 官方客户端 (SFI/SFA/SFM)、Hiddify、OpenWrt HomeProxy |
+
+### 1. Base64 通用节点订阅（解码前与解码后示例）
+机场服务器返回的原始响应往往是一大段字母数字混合字符串（例如 `dmxlc3M6Ly8...`）。在本地用 `base64 -d` 解码后，其实只是一行行节点 URI 链接：
+
+```text
+ss://YWVzLTEyOC1nY206cGFzc3dvcmQ@hk1.example.invalid:443#香港-IEPL-01
+trojan://YOUR_PASSWORD@jp1.example.invalid:443?sni=jp1.example.invalid#日本-专线-01
+vless://YOUR_UUID@us1.example.invalid:443?encryption=none&security=tls&type=tcp#美国-AI-01
+```
+
+*工程特点*：极其精简、不掺杂复杂的路由逻辑，但这也意味着当你把 Base64 订阅导入 `v2rayNG` 或 `Shadowrocket` 后，必须手动在客户端内开启“绕过大陆”或“规则模式”，否则默认可能全部走直连或全部全局。
+
+### 2. Clash YAML 订阅（Mihomo 标准示例）
+在请求头 `User-Agent` 为 Clash 系列或 URL 带有 Clash 标识时，机场面板会直接吐出包含完整规则树的 YAML 文件：
+
+```yaml
+mixed-port: 7890
+mode: rule
+proxies:
+  - name: "香港-IEPL-01"
+    type: trojan
+    server: hk1.example.invalid
+    port: 443
+    password: "YOUR_PASSWORD"
+    sni: hk1.example.invalid
+  - name: "新加坡-AI-01"
+    type: vless
+    server: sg1.example.invalid
+    port: 443
+    uuid: "YOUR_UUID"
+    tls: true
+    network: tcp
+
+proxy-groups:
+  - name: "节点选择"
+    type: select
+    proxies:
+      - "自动选择"
+      - "香港-IEPL-01"
+      - "新加坡-AI-01"
+  - name: "OpenAI & AI服务"
+    type: select
+    proxies:
+      - "新加坡-AI-01"
+      - "节点选择"
+
+rules:
+  - GEOSITE,openai,OpenAI & AI服务
+  - GEOSITE,cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,节点选择
+```
+
+*工程特点*：不仅下发节点，连“哪个域名走哪个国家”都由机场运维在服务端一次性编排好了，导入即享精细化分流；若需要在此基础上补充自己的个性化分流，可使用 [Clash 全局覆写脚本 Merge/Script](/articles/cli-03/) 本地覆盖而不改动原始订阅结构。
+
+### 3. sing-box JSON 订阅
+以统一 JSON Schema 驱动的格式结构严谨，越来越受到 Hysteria2 / AnyTLS 新兴协议机场重视（结构深度解读可参考 [sing-box 入门指南](/articles/cli-18/)）：
+
+```json
+{
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "Proxy",
+      "outbounds": ["SG-Hy2-01", "direct"]
+    },
+    {
+      "type": "hysteria2",
+      "tag": "SG-Hy2-01",
+      "server": "sg.example.invalid",
+      "server_port": 443,
+      "password": "YOUR_PASSWORD"
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ]
+}
+```
+
+---
+
+## 三、常见格式错配报错与安全处置原则
+
+1. **Clash 客户端提示 `Invalid YAML` 或 `missing proxies`**：
+   - **成因**：订阅地址实际返回了 Base64 字符串、HTML 登录页（被防火墙或面板 403/502 拦截）或机场域名已失效。
+   - **解决**：用浏览器无痕窗口或本地终端检查订阅接口返回正文前 10 行文本是否以 `proxies:` 开头；若返回了 Base64，请到机场后台点击“一键导入 Clash”或更换对应的 Clash 专属参数，或参阅 [Clash 订阅报错快修](/articles/faq-04/)。
+2. **老旧客户端导入后节点全空或报“不支持的协议”**：
+   - **成因**：比如用早已停止维护的原生 Clash 老版本或老旧客户端尝试解析 `vless`、`hysteria2` 或 `anytls` 节点，核心因无法识别新 `type` 而直接丢弃节点。
+   - **解决**：升级迁移至正在活跃维护的 **Mihomo 内核客户端**（Clash Verge Rev、FlClash、Clash Mi）或 **sing-box 系客户端**（Hiddify、v2rayN）。
+3. **订阅链接泄露的止损底线**：
+   - 一旦发现订阅地址被误发到公开群聊或粘贴进不明在线转换站点，请第一时间登录机场面板点击 **“重置订阅信息 / 重置链接”**（操作详述见 [订阅链接泄露紧急处理](/articles/faq-16/)），生成新 Token 后重新导入自有设备。

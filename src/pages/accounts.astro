@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import { allArticleTasks } from '../utils/data';
+
+const accountArticles = allArticleTasks.filter((a) =>
+  ['dl-04', 'dl-05', 'dl-06', 'dl-10', 'dl-11', 'dl-15', 'faq-15', 'faq-16'].includes(a.id)
+);
+---
+
+<BaseLayout
+  title="海外账号教程 - 美区 Apple ID 注册、Google 验证与 2FA 安全防盗 | 机场索引"
+  description="外区 Apple ID 免信用卡自主注册流程、App Store 礼品卡选购、Google 手机号验证解决思路、Telegram 隐私锁定及硬件级两步验证安全指南。"
+  canonicalPath="/accounts/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '账号教程' }]} />
+      <span class="badge-lime">账号注册与防盗安全</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        账号教程：外区 Apple ID、Google 与数字身份安全手册
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        跨境数字生活的第一步往往不是配置机场，而是拥有一组<strong>完全掌握在自己手中、不依赖高危共享号、开启硬件/令牌两步验证的独立海外账号</strong>。本专题汇集了 Apple ID 注册、礼品卡支付、Google 验证排查及 Telegram 安全加固的核心流程。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="container-directory grid gap-5 md:grid-cols-3">
+      <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 space-y-2">
+        <span class="badge-emerald">步骤一</span>
+        <h2 class="text-lg font-black">自建美区/港区 Apple ID</h2>
+        <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+          使用未注册过 Apple 的邮箱与国内真实手机号即可直接注册免税州美区 ID（选俄勒冈、特拉华等免消费税地区），下载小火箭只需在官方电商购买正版 Apple 礼品卡充值即可，安全零锁机风险。
+        </p>
+        <a href="/articles/dl-04/" class="inline-block text-xs font-bold text-[var(--accent-primary)] hover:underline">查看完整注册步骤 →</a>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 space-y-2">
+        <span class="badge-emerald">步骤二</span>
+        <h2 class="text-lg font-black">Google 注册手机号验证</h2>
+        <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+          若国内浏览器提示“此电话号码无法用于验证”，请检查：1）将浏览器语言与代理节点设为非过度滥用的洁净美国/新加坡 IP；2）使用英文环境尝试或通过移动端 Gmail App 引导流程完成验证。
+        </p>
+        <a href="/articles/dl-06/" class="inline-block text-xs font-bold text-[var(--accent-primary)] hover:underline">查看验证排障详情 →</a>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 space-y-2">
+        <span class="badge-lime">核心安全准则</span>
+        <h2 class="text-lg font-black">Telegram 与密码隔离</h2>
+        <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+          绝不安装来历不明的“第三方汉化版 Telegram 安装包”；从官网安装后马上在 Privacy 中隐藏手机号，并设置独立的 Two-Step Verification（两步验证密码）。
+        </p>
+        <a href="/articles/dl-10/" class="inline-block text-xs font-bold text-[var(--accent-primary)] hover:underline">查看 Telegram 加固清单 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory space-y-4">
+      <h2 class="text-2xl font-black">账号注册、支付与订阅隐私教程精选</h2>
+      <div class="grid gap-2.5 md:grid-cols-2">
+        {
+          accountArticles.map((art) => (
+            <a href={art.canonicalUrl} class="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs sm:text-sm hover:border-[var(--accent-primary)] no-underline">
+              <span class="font-bold text-[var(--text-primary)]">{art.title}</span>
+              <span class="text-xs font-semibold text-[var(--accent-primary)] shrink-0">阅读 →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

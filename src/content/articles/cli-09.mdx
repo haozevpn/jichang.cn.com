@@ -1,0 +1,60 @@
+---
+id: "cli-09"
+title: "Shadowrocket (小火箭) 从下载安装到机场订阅导入完整新手教程"
+description: "在 iPhone 或 iPad 上配置 Shadowrocket（小火箭）只需四步：第一，使用自建的非中国大陆区 Apple ID 在 App Store 正版购买安装（绝不登录共享号进系统 iCloud）；第二，从机场后台复制订阅网址点击小火箭“一键导入”或在软件内手动添加类型 Subscribe"
+cluster: "clients"
+primaryKeyword: "Shadowrocket教程"
+secondaryKeywords:
+  - "Shadowrocket教程"
+  - "客户端教程及下载"
+searchIntent: "informational"
+directAnswer: "在 iPhone 或 iPad 上配置 Shadowrocket（小火箭）只需四步：第一，使用自建的非中国大陆区 Apple ID 在 App Store 正版购买安装（绝不登录共享号进系统 iCloud）；第二，从机场后台复制订阅网址点击小火箭“一键导入”或在软件内手动添加类型 Subscribe；第三，将首页“全局路由”保持为“配置”模式；第四，批准系统添加 VPN 配置并打开连接开关。"
+applicableConditions: "使用 iPhone、iPad 或搭载 M 系列芯片 Mac 的苹果生态用户。"
+relatedProviders:
+  - "jilianyun"
+  - "guangnianti"
+  - "huanqiuti"
+relatedClients:
+  - "shadowrocket"
+  - "stash"
+relatedTools: []
+sources:
+  - label: "机场索引数据库与公开文档"
+    url: "/airport/"
+    note: "基于公开套餐与客户端官方仓库参数整理"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-09/"
+faqItems:
+  - question: "小火箭打开开关以后提示“连接超时”或完全打不开网页怎么办？"
+    answer: "先点击软件内的“连通性测试”，如果全红无数字，第一步核对手机系统的“日期与时间”是不是开启了自动设置（时间偏差会导致 TLS 握手拒绝）；第二步检查订阅是否过期或机场更换了备用地址，尝试点击“更新订阅”。"
+  - question: "为什么开启了小火箭，国内很多常用 App 反而变卡了？"
+    answer: "查看首页第二行“全局路由”设置。如果误选了“代理（Proxy）”，所有国内流量也会发去海外再绕回来！请务必切换为“配置（Config）”使国内请求直连。"
+---
+
+**核心结论：** 在 iPhone 或 iPad 上配置 Shadowrocket（小火箭）只需四步：第一，使用自建的非中国大陆区 Apple ID 在 App Store 正版购买安装（绝不登录共享号进系统 iCloud）；第二，从机场后台复制订阅网址点击小火箭“一键导入”或在软件内手动添加类型 Subscribe；第三，将首页“全局路由”保持为“配置”模式；第四，批准系统添加 VPN 配置并打开连接开关。
+
+---
+
+## 一、获取正版小火箭唯一安全的道路
+
+Shadowrocket 在非国区 App Store 定价 $2.99（一次性买断）。**绝对不要图省事在淘宝或网页上借别人公用的 Apple ID 登录到你手机“设置”最顶部的头像！** 一旦对方后台激活丢失模式锁机，你的个人数据与手机都会陷入极大麻烦。花十分钟注册一个属于自己的美区 Apple ID（详细流程见 [账号教程](/accounts/)），是唯一零隐患的做法。
+
+## 二、图文结构拆解四步导入过程
+
+1. **拷贝订阅网址**：用手机 Safari 打开你的机场控制面板，复制“通用/Shadowrocket 订阅地址”。
+2. **添加至节点池**：打开 Shadowrocket → 点击右上角 `+` 号 → “类型”点选 **Subscribe** → 把链接粘贴进 URL 一栏 → 备注机场名字后点右上角“完成”。
+3. **测试可用节点**：回到首页可以看到批量拉下来的香港、日本、美国等地区节点。点击“连通性测试”，出现绿色毫秒数字即代表链路通畅。
+4. **选好路由策略并打开**：点击勾选你需要的地区节点，确认全局路由为 **配置（Config）**，打开最上方总开关，系统首次弹窗验证指纹或面容后即刻连通。
+## 三、iPhone 上小火箭的实用进阶开关：延迟测速方法与节点分组
+
+刚装好 **Shadowrocket（小火箭）** 并导入几十个机场节点后，往往面对长长的节点列表无从下手。掌握两个自带功能能大幅提升日常体感：
+1. **合理设置测速方式（Ping vs Connect）**：在底部“设置 → 测速方法”中，默认的 TCP Connect 测试比单纯 ICMP 更贴近实际握手状态，但最能体现看视频顺不顺畅的其实是开启 **URL 测试**。测完选延迟稳定在绿色的香港/日本或美国节点即可。
+2. **利用分流组实现自动避开香港限制**：如果在日常用小火箭的同时还要使用 ChatGPT 或 Gemini，千万不要傻傻地每天手动点来点去切地区。打开目前使用的配置规则编辑器，直接把几大 AI 域名指向一个固定的美国或新加坡节点，就能做到全天候丝滑“国内直连 + 普通外网走港/日 + AI 自动走美国”的三路齐下。
+
+## 四、长久保管自建美区账号的关键
+
+购买了正版小火箭后，切记用记事本或密码管理器把注册时使用的美区 Apple ID 邮箱、安全密码以及绑定的验证手机号记录稳妥，绝不要因为一时心软将个人绑定账号任意借给不熟的网友多人登陆，防止触发苹果异地风控导致账号锁定影响日后软件更新。

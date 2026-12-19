@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import PlanComparatorIsland from '../components/comparison/PlanComparatorIsland';
+import PricingCenterIsland from '../components/comparison/PricingCenterIsland';
+import { allProviders, allPlans } from '../utils/data';
+---
+
+<BaseLayout
+  title="机场对比 - 主流机场套餐价格、每GB成本与线路横向对比器 | 机场索引"
+  description="专业机场横向对比器与套餐价格数据中心：自由勾选最多 4 家机场品牌，直接对比线路架构、每GB算术成本、节点倍率、设备并发数、优惠码与全档位套餐。"
+  canonicalPath="/compare/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '机场对比' }]} />
+      <span class="badge-lime">机场套餐横向对比</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        机场横向对比器与全库套餐价格中心
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        不要只看“月付最低几元”，学会把多家机场放在同一张表格中对齐比较。勾选至多 4 个在营品牌，或直接从全站任意位置点击“加入对比”，即可在这里展开全部架构参数与每 GB 单价明细。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)]">
+    <div class="container-directory">
+      <PlanComparatorIsland providers={allProviders} plans={allPlans} client:load />
+    </div>
+  </section>
+
+  <section class="py-10 bg-[var(--bg-surface)]">
+    <div class="container-directory space-y-5">
+      <h2 class="text-2xl font-black">全库公开套餐价格速查表（支持周期切换与搜索）</h2>
+      <PricingCenterIsland plans={allPlans} limit={60} client:visible />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import FilteredProviderList from '../components/providers/FilteredProviderList.astro';
+import { activeProviders, activePlans } from '../utils/data';
+
+const unlimitedProviders = activeProviders.filter((p) => p.hasUnlimitedTimePlan);
+const oneTimePlans = activePlans
+  .filter((pl) => pl.isUnlimitedTime)
+  .sort((a, b) => (a.costPerGb ?? 999) - (b.costPerGb ?? 999));
+---
+
+<BaseLayout
+  title="按量机场与不限时机场推荐 - 永久有效一次性流量包对比 | 机场索引"
+  description="按量计费与不限时机场推荐专题：汇总全部提供永久有效一次性流量包（不限时、不过期、用完为止）的机场套餐，对比每GB成本并分享防断流备用组合策略。"
+  canonicalPath="/traffic/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '按量机场' }]} />
+      <span class="badge-lime">按量与不限时流量包专题</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        按量机场与不限时流量包推荐（备用防失联首选）
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        如果你平时每月只用 5GB–15GB 查文献或回复海外消息，或者希望为已有主力机场配一条<strong>“平时不动、关键时刻秒切换”</strong>的容灾逃生通道，<strong>不限时一次性流量包</strong>（买断固定流量，不按月清零，用完为止）往往比连续包月更划算。全库共收录 <strong>{unlimitedProviders.length} 家</strong>提供此类套餐的品牌。
+      </p>
+    </div>
+  </section>
+
+  <section id="unlimited" class="py-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="container-directory space-y-5">
+      <h2 class="text-2xl font-black">一、全库不限时一次性流量包横向价格表（按每 GB 单价升序）</h2>
+      <div class="data-table-wrap" tabindex="0" role="region" aria-label="不限时一次性流量包全部套餐表">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">机场品牌</th>
+              <th scope="col">套餐名称</th>
+              <th scope="col">一次性总价</th>
+              <th scope="col">包内总流量</th>
+              <th scope="col">每 GB 单价</th>
+              <th scope="col">设备限制与备注</th>
+              <th scope="col">查看详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              oneTimePlans.map((pl) => (
+                <tr>
+                  <th scope="row">
+                    <a href={`/airport/${pl.providerSlug}/`} class="font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
+                      {pl.providerName}
+                    </a>
+                  </th>
+                  <td>{pl.name}</td>
+                  <td class="font-mono-num font-black text-[var(--accent-primary)]">¥{pl.price}</td>
+                  <td class="font-mono-num font-bold">{pl.trafficGb} GB</td>
+                  <td class="font-mono-num font-bold">{pl.costPerGb ? `¥${pl.costPerGb}/GB` : '—'}</td>
+                  <td class="text-xs text-[var(--text-secondary)]">{pl.deviceLimit} · {pl.note}</td>
+                  <td>
+                    <a href={`/airport/${pl.providerSlug}/`} class="text-xs font-bold text-[var(--accent-primary)] hover:underline">
+                      品牌评测 →
+                    </a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory space-y-5">
+      <h2 class="text-2xl font-black">二、支持不限时流量包的机场品牌详情索引</h2>
+      <FilteredProviderList providers={unlimitedProviders} highlightUnlimited={true} />
+    </div>
+  </section>
+</BaseLayout>

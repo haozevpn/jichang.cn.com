@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import { activeProviders, allArticleTasks } from '../utils/data';
+
+const aiProviders = activeProviders.filter((p) => p.aiUnlock.length >= 2).slice(0, 12);
+const aiArticles = allArticleTasks.filter((a) => a.cluster === 'digital-life' || a.title.includes('AI') || a.title.includes('ChatGPT') || a.title.includes('Claude'));
+---
+
+<BaseLayout
+  title="AI 工具节点推荐与 ChatGPT / Claude / Gemini 防风控指南 | 机场索引"
+  description="专门面向 ChatGPT、Claude Pro、Google Gemini 与 Cursor 用户的机场选路及防封号风控指南：原生住宅 IP 说明、禁区（香港IP封锁）规避及节点锁定技巧。"
+  canonicalPath="/ai/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: 'AI工具' }]} />
+      <span class="badge-lime">AI 工具与节点适配指南</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        AI 工具专栏：ChatGPT、Claude 与 Gemini 节点优化指南
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        跑 AI 大模型对节点的核心要求不再只是“速度快”，而是<strong>地区政策合规、IP 干净度与出口稳定性</strong>。记住一条铁律：绝大多数海外头部 AI 服务禁止香港 IP 接入，且极其排斥“一分钟内来回切换多国 IP”的负载均衡模式。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="container-directory space-y-4">
+      <h2 class="text-2xl font-black">一、主流 AI 平台推荐出口地区与防风控原则</h2>
+      <div class="grid gap-4 md:grid-cols-3 text-sm">
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 space-y-2">
+          <h3 class="font-black text-[var(--accent-primary)]">OpenAI ChatGPT & Sora</h3>
+          <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+            优先选择<strong>美国、新加坡或日本原生/住宅出口节点</strong>。严禁将 OpenAI 规则放到“自动测速切换”组里，建议单独建一个策略组手动锁定单节点。
+          </p>
+        </div>
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 space-y-2">
+          <h3 class="font-black text-[var(--accent-primary)]">Anthropic Claude (最严格风控)</h3>
+          <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+            Claude 对多人高度共用的数据中心 IP 极为敏感。注册与长期登录尽量挑选<strong>纯净住宅家宽 IP 节点</strong>（如 Nice加速、寰宇云、灵猫网络及极连云独立优质美/新节点）。
+          </p>
+        </div>
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 space-y-2">
+          <h3 class="font-black text-[var(--accent-primary)]">Google Gemini / AI Studio</h3>
+          <p class="text-xs text-[var(--text-secondary)] leading-relaxed">
+            部分香港与受限地区 IP 无法打开 AI Studio 或会提示地区不支持，切换至<strong>美国、新加坡、日本或台湾</strong>支持区即可顺畅调用。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)]">
+    <div class="container-directory space-y-4">
+      <h2 class="text-2xl font-black">二、标注支持主流 AI 工具解锁的机场档案</h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          aiProviders.map((p) => (
+            <a href={`/airport/${p.slug}/`} class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)] no-underline block">
+              <div class="flex items-center justify-between text-xs font-extrabold">
+                <span>{p.name}</span>
+                <span class="font-mono-num text-[var(--accent-primary)]">{p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}/月起` : ''}</span>
+              </div>
+              <p class="mt-1.5 text-xs text-[var(--text-secondary)]">AI 支持：{p.aiUnlock.join(' / ')}</p>
+              <p class="mt-1 text-[11px] text-[var(--text-muted)] truncate">{p.lineType}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory space-y-4">
+      <h2 class="text-2xl font-black">三、AI 与海外数字工作流相关文章</h2>
+      <div class="grid gap-2.5 md:grid-cols-2">
+        {
+          aiArticles.map((art) => (
+            <a href={art.canonicalUrl} class="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs sm:text-sm hover:border-[var(--accent-primary)] no-underline">
+              <span class="font-bold text-[var(--text-primary)]">{art.title}</span>
+              <span class="text-xs font-semibold text-[var(--accent-primary)] shrink-0">阅读 →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

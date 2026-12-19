@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# 禁止抓取内部搜索结果片段及临时路径
+Disallow: /pagefind/
+Disallow: /_astro/
+
+Sitemap: https://jichang.cn.com/sitemap-index.xml

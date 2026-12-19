@@ -1,0 +1,174 @@
+---
+id: "cli-17"
+title: "v2rayNG 安卓端详细使用指南：订阅导入、分应用代理与防后台被杀设置"
+description: "Android 端 v2rayNG 官方正版安装与深度设置指南：从 GitHub arm64-v8a APK 校验、订阅导入与路由规则配置，到分应用代理（Per-App Proxy）设置及小米/华为/OPPO/vivo 防系统杀后台实操。"
+cluster: "clients"
+primaryKeyword: "v2rayNG教程"
+secondaryKeywords:
+  - "v2rayNG下载安装"
+  - "v2rayNG分应用代理"
+  - "安卓梯子防杀后台"
+  - "v2rayNG自定义路由"
+searchIntent: "informational"
+directAnswer: "v2rayNG 是 Android 端装机量极高的轻量级开源代理客户端，安装时应优先从 GitHub 2dust/v2rayNG 官方 Releases 选择 arm64-v8a APK 并校验 SHA256，切勿使用第三方搜索下载站；配置完成后，务必在侧边栏启用“分应用代理”放行微信、网银及本地生活 App，并在手机系统设置中关闭电池优化与开启自启动锁定，方可彻底解决锁屏断流与消息收不到的问题。"
+applicableConditions: "适用于 Android 7.0 及以上系统的手机与平板设备；推荐现代 64 位处理器设备选用 arm64-v8a 架构安装包；适用于提供通用 Base64/URI 订阅链接或单节点二维码的合规机场服务。"
+relatedProviders:
+  - "shenxingjiasu"
+  - "jilianyun"
+  - "jiuyunjichang"
+relatedClients:
+  - "v2rayng"
+  - "flclash"
+  - "clash-mi"
+relatedTools:
+  - "latency-logger"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-17/"
+faqItems:
+  - question: "GitHub 下载界面有 universal、arm64-v8a 和 armeabi-v7a 几个 APK，应该选哪个？"
+    answer: "2018 年以后发布的绝大多数主流安卓手机均采用 64 位 ARM 处理器，下载 volume 更小、执行效率更高的 arm64-v8a 版本即可。仅当安装报错提示 ABI 不兼容或运行在极老旧 32 位安卓设备/部分安卓电视盒子上时，才需要回退选用 universal 或 armeabi-v7a 版本。"
+  - question: "为什么开了 v2rayNG 后，国内微信语音或支付宝扫码转圈，怎样解决？"
+    answer: "默认状态下未配置路由或全局代理时，部分国内 App 的推送与支付请求会被卷入 VPN 虚拟隧道甚至受海外风控拦截。最优解是在 v2rayNG 的“分应用代理”中勾选“绕过模式”并将微信、QQ、支付宝、云闪付、外卖及网银 App 加入绕过名单，同时确保路由设置选择了“绕过局域网及大陆地址”。"
+  - question: "手机熄屏十几分钟后代理就自动断开，通知栏钥匙图标消失怎么办？"
+    answer: "这是国产定制系统（HyperOS/MIUI、ColorOS、OriginOS、HarmonyOS）激进的省电后台冻结机制所致。需要在系统“应用详情 -> 省电策略”中设为“无限制”，开启“允许后台自启动”，并在最近任务多任务界面向下滑动或长按卡片将 v2rayNG 加上“锁头”锁定。"
+sources:
+  - label: "2dust/v2rayNG 官方 GitHub 仓库"
+    url: "https://github.com/2dust/v2rayNG"
+    note: "获取官方 Releases 架构对照与最新变更记录"
+  - label: "Android Developers VpnService 规范"
+    url: "https://developer.android.com/reference/android/net/VpnService"
+    note: "Android VPN 隧道保活与分应用路由机制说明"
+  - label: "机场索引 客户端库"
+    url: "/download/#v2rayng"
+    note: "核对 v2rayNG 安全下载指南与替代工具"
+---
+
+## 一、为什么 Android 用户依然推崇 v2rayNG？
+
+在移动端代理客户端百花齐放的今天，基于 Flutter 开发的 [FlClash](/download/#flclash) 和 [Clash Mi](/download/#clash-mi) 在颜值与规则策略组展示上占据优势，但由 `2dust` 长期活跃维护的 **v2rayNG** 依然是安卓老玩家与极客群体的装机常青树。它的不可替代性体现在三点：
+1. **极致的低内存与低续航消耗**：采用 Android 原生界面结合轻量化核心封装（AndroidLibXrayLite），后台常驻内存开销远低于跨平台重型 UI 框架，长途通勤开着一整天对电池压力极低。
+2. **原生支持 Android 系统级分应用代理**：可以以 App 包名为粒度精确放行或代理指定软件，不用跟复杂的域名抓包死磕。
+3. **协议覆盖广泛**：完美接管 VLESS (Reality/Vision)、VMess、Trojan、Shadowsocks 以及主流版本的 Hysteria2 / WireGuard 节点。
+
+---
+
+## 二、官方正版下载与 APK 签名/哈希校验
+
+国内安卓应用商店不上架代理工具，许多用户在百度或夸克搜索“v2rayNG 官网”，极易点进域名近似的高仿钓鱼站（例如把字母替换成数字或添加中文后缀）。一旦装上带后门的二次打包 APK，不仅机场订阅会被后台窃取，手机短信验证码与钱包数据也面临直接风险。
+
+### 1. 唯一安全获取渠道
+- **GitHub Releases**：访问 `https://github.com/2dust/v2rayNG/releases`
+- **Google Play 商店**：若设备已可访问 Google Play，可直接认准开发者 `CaptainIron` 发布的正版上架应用（注意部分地区或网络环境下 GitHub 版本迭代通常比 Play 更及时）。
+
+### 2. 架构辨别与防篡改校验
+在 Releases 资产列表中，请按设备芯片选择：
+- **现代主力手机（高通骁龙 / 天玑 / 麒麟近五年机型）**：选择 **`v2rayNG_x.x.x_arm64-v8a.apk`**
+- **不确定的电视盒子或安卓平板**：选择 **`v2rayNG_x.x.x_universal.apk`**（兼容性最全）
+
+如果你有电脑端或 Termux 终端，强烈建议先核验下载文件的哈希值或 APK 签名（详情参阅 [客户端官方签名与 SHA256 核验](/articles/cli-23/)）：
+
+```bash
+# 在 Termux 或 Linux/macOS 终端核对下载的 APK SHA256 指纹
+sha256sum v2rayNG_*_arm64-v8a.apk
+```
+
+---
+
+## 三、订阅导入与首次连通配置流程
+
+成功安装并打开 v2rayNG 后，按以下标准流程完成初始化：
+
+### 1. 导入机场订阅链接
+1. 登录你的机场面板（如支持 VLESS 协议的 [神行加速](/airport/) 或经典全专线 [极连云](/airport/jilianyun/)），复制 **通用订阅链接（Base64 / V2Ray 订阅）**。注意：v2rayNG 不直接读取带复杂 `proxy-groups` 的 Clash YAML 文件，若误拷贝了 Clash 格式链接会导致解析失败或节点为空。
+2. 点击 v2rayNG 左上角菜单图标 **`≡` → `订阅分组设置`** → 点击右上角 **`+`**。
+3. 在 **“备注”** 栏填写机场名，在 **“可选地址 (Url)”** 中粘贴订阅地址，勾选 **“启用自动更新”**（可设定如 `1440` 分钟每天自动刷新一次），点击右上角 **`✓`** 保存。
+4. 退回主界面，点击右上角 **`⋮` → `更新订阅`**，几秒后节点列表就会加载出来。
+
+### 2. 测试真连接与开启路由分流
+- 点击右上角 **`⋮` → `测试全部配置真连接`**（注意：真连接测试会发起真实 TLS/HTTP 握手，比单纯 ICMP Ping 更准确，返回绿字毫秒数即代表当前链路可用）。
+- **必须修改默认路由模式**：在左上角 **`≡` → `设置` → `路由设置` → `预定义规则`** 中，将默认值从“全局”改为 **`绕过局域网及大陆地址`**。若直接开全局，打开国内网页与网银不仅慢而且浪费订阅流量。
+
+### 3. 开启加密流量隧道
+选中一个延迟较低的目标地区节点（日常浏览可选香港，使用 ChatGPT/Claude/Gemini 请注意避开香港改选新加坡、日本或美国节点），点击右下角圆形 **`V` 字图标** 启动连接。首次开启时系统会弹出“网络连接请求”，点击“确定”授予 Android VpnService 权限，状态栏出现钥匙或 VPN 标志即代表隧道建立完成。
+
+---
+
+## 四、进阶实战：分应用代理与自定义路由
+
+相比粗放的域名分流，Android 生态最优雅的特性在于 **Per-App Proxy（分应用代理）**。
+
+### 1. 如何配置防误伤“分应用代理”？
+点击左上角 **`≡` → `设置` → `分应用代理`**，打开总开关，此时有两种主流策略：
+- **策略 A：绕过模式（推荐绝大多数用户）**：开启右侧 **“绕过模式”**，然后在列表中勾选所有**绝对不需要代理的国内 App**（例如：微信、QQ、支付宝、各大银行 App、淘宝、京东、高德地图、国内视频和外卖软件）。其余未勾选软件（Chrome、YouTube、ChatGPT、Telegram、Google Play 等）则自动走代理和既定大陆绕过规则。
+- **策略 B：白名单代理模式（适合极致省电与纯粹刚需）**：**关闭“绕过模式”**，只勾选极少数必须使用海外网络的 App（如 `Chrome`、`Telegram`、`X`、`ChatGPT`、`Google Play 商店`）。这样手机上其余上百个国产应用压根不经过 v2rayNG 虚拟网卡，既不费电也不会出现任何推送延迟。
+
+### 2. 自定义路由规则（JSON 屏蔽广告与特定域名定向）
+在 **“设置 → 路由设置 → 自定义规则”** 中，你可以添加精简的 JSON 分流逻辑。例如，将常见国内直连规则与部分严格必须走代理的海外域名固化在自定义规则集里：
+
+```json
+[
+  {
+    "type": "field",
+    "outboundTag": "block",
+    "domain": [
+      "geosite:category-ads-all"
+    ]
+  },
+  {
+    "type": "field",
+    "outboundTag": "proxy",
+    "domain": [
+      "geosite:openai",
+      "geosite:anthropic",
+      "geosite:google",
+      "geosite:telegram"
+    ]
+  },
+  {
+    "type": "field",
+    "outboundTag": "direct",
+    "ip": [
+      "geoip:private",
+      "geoip:cn"
+    ]
+  },
+  {
+    "type": "field",
+    "outboundTag": "direct",
+    "domain": [
+      "geosite:cn"
+    ]
+  }
+]
+```
+
+> **提示**：v2rayNG 自带自动更新 GeoSite / GeoIP 数据库功能（在“设置 → GeoIP 及 GeoSite 文件”中可一键更新）。若发现新域名分流不准，优先尝试更新这两个资产库文件。
+
+---
+
+## 五、解决国产安卓系统“杀后台断流”完全指南
+
+许多安卓用户反馈：“明明连得好好的，锁屏放口袋十分钟，再打开看 Telegram 一直转圈，顶部 VPN 图标也没了。”这并非机场掉线，而是 Android 厂商为了续航把后台进程休眠清理了。请务必按你的手机系统执行以下三步保活设定：
+
+1. **解除电池优化限制（全品牌通用）**：
+   - 长按桌面上的 v2rayNG 图标 → 进入 **`应用信息`** → **`耗电管理 / 省电策略`** → 改为 **`无限制`**（切勿留在“智能限制”）。
+   - 同时关闭“后台网络冻结”或“休眠省电”。
+2. **开启自启动与关联启动**：
+   - 在应用权限或手机管家 → **`应用启动管理`** 中找到 v2rayNG，关闭“自动管理”，手动开启 **`允许自启动`** 与 **`允许后台活动`**。
+3. **多任务卡片加锁与固定通知**：
+   - 打开 v2rayNG 并连接节点后，划出手机底部多任务切换界面（最近任务视图）。
+   - 长按或下拉 v2rayNG 卡片，点击 **小锁头图标（锁定）**。此后点击“一键清理内存”按钮时系统就不会误杀它。
+   - 在 v2rayNG 设置中检查 **“显示通知栏网速”** 或保持常驻前台通知开启，Android 系统对带有可见通知栏服务的前台进程赋予的保活优先级远高于静默进程。
+
+---
+
+## 六、常见异常自查与选型切换参考
+
+如果在手机端使用 v2rayNG 遇阻，可快速核对以下三点：
+- **真连接测试报错 EOF / Timeout**：检查手机系统时间是否设为“使用网络提供的时间”。若偏差大于 1 分钟，VLESS/VMess/Trojan 均会直接断联。
+- **使用原生 Clash 订阅导入报错**：部分机场默认仅输出 Clash YAML 订阅，需登录机场网页端找到“通用订阅 / V2Ray 订阅”按钮复制链接；不要轻易将明文订阅丢给网上来历不明的第三方转换器，风险说明见 [订阅转换安全警告](/articles/cli-22/)。
+- **需要同时在安卓和电脑同步策略组**：如果希望手机上也能体验和桌面端完全一致的 Clash 策略组分类分流与 WebDAV 同步，可以对比尝试 [FlClash 安卓端教程](/articles/cli-07/) 或 [Clash Mi](/articles/cli-06/)，两者基于 Mihomo 内核，同样处于积极维护状态。

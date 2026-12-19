@@ -1,0 +1,162 @@
+---
+id: "cli-25"
+title: "macOS 系统代理与增强模式冲突排障：Terminal 命令行如何走代理"
+description: "macOS 终端代理完全实战指南：解决浏览器能正常访问 Google 但 Terminal/iTerm2 中的 git、curl、brew、npm、pip 依旧连接超时的痛点；提供一键切换 ~/.zshrc 终端环境变量函数、Git SSH 443 代理配置，以及 Clash Verge Rev / Surge 系统代理与 TUN 增强模式冲突排障。"
+cluster: "clients"
+primaryKeyword: "Mac终端设置代理"
+secondaryKeywords:
+  - "macOS命令行走代理"
+  - "git clone走代理"
+  - "macOS增强模式冲突"
+  - "Surge Clash端口配置"
+searchIntent: "informational"
+directAnswer: "macOS 代理客户端开启“系统代理”后仅作用于遵守 macOS 系统网络设置（networksetup）的图形界面软件与浏览器，Terminal 中的 curl、git、brew、pip 与 npm 默认直接走直连端口因而报错超时；最优雅高效的解决方式有两种：一是在 ~/.zshrc 中添加引用客户端本地混合端口（Clash Verge Rev 默认 7897、Stash 7890、Surge 6152）的一键代理切换函数 proxy_on/proxy_off，二是在客户端内直接启用 TUN/增强模式在系统底层接管全量命令行流量（需留意与系统代理或公司 VPN 共存时的回环冲突）。"
+applicableConditions: "适用于 macOS Sequoia / Sonoma / Ventura (Apple Silicon M 系列与 Intel) 用户；默认 Shell 为 zsh；客户端涵盖 Clash Verge Rev、Stash、Surge、Clash Nyanpasu 及跨平台版 v2rayN。"
+relatedProviders:
+  - "jilianyun"
+  - "shenxingjiasu"
+  - "dalaoyun"
+relatedClients:
+  - "clash-verge-rev"
+  - "surge"
+  - "stash"
+  - "v2rayn"
+relatedTools:
+  - "latency-logger"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-25/"
+faqItems:
+  - question: "打开了 Clash Verge Rev 的 TUN 模式，为什么还要在终端写 export HTTP_PROXY 吗？"
+    answer: "如果成功启动了 TUN 虚拟网卡模式（或 Surge 的增强模式 Enhanced Mode），绝大多数命令行 HTTP/HTTPS 工具如 curl、git https、brew 会由虚拟网卡在网络三层自动拦截并按分流规则路由，此时通常不必再手动配置终端环境变量。只有当你不想长时间开着 TUN 模式、或遇到个别强校验本地路由/UDP 工具异常时，才使用命令行环境变量按需切换。"
+  - question: "为什么同时开了环境变量代理和 TUN 模式，有些脚本反而报 SSL/Connection reset 或回环死锁错误？"
+    answer: "部分不遵循局域网绕过的 CLI 工具在设置了 HTTP_PROXY=http://127.0.0.1:7897 后，如果同时还运行了配置不严谨的虚拟网卡或公司企业 VPN，数据包可能在本地回环地址与虚拟网卡间发生规则混淆或路由打架。另外常见乌龙是脚本中写了错误的端口号（例如客户端实际监听 7897 而脚本仍写旧版 Clash 的 7890）。"
+  - question: "设置好 HTTP_PROXY 后，为什么 git clone git@github.com:... (SSH 协议) 还是卡死？"
+    answer: "因为 git@github.com 走的是 SSH 22 端口 TCP 长连接，它完全不识别 HTTP_PROXY / HTTPS_PROXY 环境变量！必须单独编辑 ~/.ssh/config，借助 nc 或 connect-proxy 工具将 SSH 流量封装进客户端的 SOCKS5/HTTP 代理端口，并改用支持 443 端口的 ssh.github.com 节点以防局域网拦截 22 端口。"
+sources:
+  - label: "GitHub Docs：在 HTTPS 端口使用 SSH"
+    url: "https://docs.github.com/en/authentication/troubleshooting-ssh/using-ssh-over-the-https-port"
+    note: "官方关于 ssh.github.com:443 替代 22 端口的合规指南"
+  - label: "Clash Verge Rev 官方端口规范"
+    url: "https://www.clashverge.dev/"
+    note: "确认默认混合端口 7897 与 TUN 模式权限说明"
+  - label: "Surge macOS 官方文档"
+    url: "https://manual.nssurge.com/"
+    note: "确认 Enhanced Mode 与本地代理端口（6152/6153）标准"
+---
+
+## 一、底层原因：为什么 Mac 浏览器畅通无阻，终端却“失明”？
+
+几乎每个用 Mac 写代码的开发者都遇到过这个瞬间：Safari 和 Chrome 打开 YouTube 秒开 4K，但切到 Terminal 执行 `brew update`、`curl -I https://github.com` 或 `git pull` 时却卡在连接超时（`Failed to connect to github.com port 443`）。
+
+根本原因在于 macOS 存在两套相互独立的网络访问控制机制：
+1. **System Configuration (图形系统代理)**：你在代理软件里打开“设置为系统代理”，等价于调用 macOS 命令 `networksetup -setwebproxy` 修改了当前 Wi-Fi 或以太网口的高级代理设置。Chrome、Safari、Slack 等基于 macOS 原生网络 API（CFNetwork / NSURLSession）的软件会自动读取这一设置。
+2. **POSIX 命令行工具链**：终端里的 `curl`、`wget`、`git`、`pip`、`npm`、`go`、`docker` 属于类 Unix 命令行原生二进制进程，它们默认**直接忽略 macOS 系统代理设置**，只检查进程环境中的 `http_proxy`、`https_proxy`、`all_proxy` 变量，或由系统底层的 **TUN 虚拟网卡** 接管。
+
+---
+
+## 二、先查清你所用客户端的真实本地端口号
+
+不同主流 Mac 客户端默认的本地监听端口完全不同，抄网上旧文章盲填 `7890` 是最常见的报错源头：
+
+| macOS 主流客户端 | 默认 HTTP / 混合监听端口 | 默认 SOCKS5 监听端口 | 命令行接管建议 |
+| :--- | :--- | :--- | :--- |
+| **Clash Verge Rev** | **`7897`** (Mixed) | `7897` (Mixed) | 推荐日常配合以下 `zsh` 函数，或直接打开 `TUN 模式`。 |
+| **Clash Nyanpasu** | `7890` | `7890` | 与经典 Clash 保持一致（可在设置中查看确认）。 |
+| **Stash for macOS** | `7890` | `7891` | 支持在软件顶部菜单一键拷贝完整 Terminal Export 命令。 |
+| **Surge for macOS** | **`6152`** | **`6153`** | 菜单栏自带“复制 Shell 导出命令”；重度推荐直接用 **增强模式 (Enhanced Mode)**。 |
+| **v2rayN (macOS)** | `10809` | `10808` | 注意 HTTP 与 SOCKS 端口在 v2rayN 中是分开的！ |
+
+你随时可以在 Mac 终端运行以下命令，一眼查出此刻到底哪个端口正在被代理客户端监听：
+
+```bash
+lsof -nP -iTCP -sTCP:LISTEN | grep -E "verge|mihomo|surge|stash|xray|sing-box"
+```
+
+---
+
+## 三、方案一：在 `~/.zshrc` 写入一键开关函数（最轻量精细）
+
+如果你平时不想长时间让软件以高权限维护虚拟网卡，给终端加上快捷命令 `proxy_on` 与 `proxy_off` 是最简洁、零系统侵入的做法。
+
+打开配置文件 `nano ~/.zshrc`（或用 VS Code 打开 `~/.zshrc`），在文件末尾加入以下代码（以 **Clash Verge Rev 默认端口 `7897`** 为例，若是 Surge 可改为 HTTP `6152` 与 SOCKS `6153`）：
+
+```bash
+# ==========================================
+# macOS 终端代理快捷开关 (以端口 7897 为例)
+# ==========================================
+function proxy_on() {
+  export HTTP_PROXY="http://127.0.0.1:7897"
+  export HTTPS_PROXY="http://127.0.0.1:7897"
+  export ALL_PROXY="socks5://127.0.0.1:7897"
+  # 大小写兼顾部分只认小写环境变量的老旧 CLI 工具
+  export http_proxy="$HTTP_PROXY"
+  export https_proxy="$HTTPS_PROXY"
+  export all_proxy="$ALL_PROXY"
+  # 关键：放行内网、回环及常见本地服务域名，避免本地开发接口误走代理
+  export NO_PROXY="localhost,127.0.0.1,::1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,.local"
+  export no_proxy="$NO_PROXY"
+  echo "终端代理已开启 -> 127.0.0.1:7897"
+}
+
+function proxy_off() {
+  unset HTTP_PROXY HTTPS_PROXY ALL_PROXY http_proxy https_proxy all_proxy NO_PROXY no_proxy
+  echo "终端代理环境变量已清除"
+}
+```
+
+保存后运行 `source ~/.zshrc` 生效。随后在终端测试：
+
+```bash
+proxy_on
+curl -I https://www.google.com/generate_204
+```
+如果返回 `HTTP/2 204`（或 `HTTP/1.1 200`），说明你的终端已经顺畅接入代理；开发内网项目需要恢复直连时，只需敲一声 `proxy_off`。
+
+---
+
+## 四、方案二：彻底解决 `git clone` (SSH) 走代理的问题
+
+设置完 `HTTP_PROXY` 后，`git clone https://github.com/...` 通常已经飞快了，但执行 **`git clone git@github.com:...` (SSH 方式)** 仍可能纹丝不动。原因在于 SSH 协议不走 `HTTP_PROXY` 环境变量。
+
+只需编辑或新建 `~/.ssh/config`（若没有则 `touch ~/.ssh/config && chmod 600 ~/.ssh/config`），配置 `nc`（macOS 系统原生自带）通过本地 SOCKS5 代理隧道转发 GitHub SSH 流量，并改用 HTTPS 常用的 **443 端口**（可绕开许多校园网和企业路由对 22 端口的拦截）：
+
+```text
+Host github.com
+  Hostname ssh.github.com
+  Port 443
+  User git
+  # 注意：macOS 自带 nc 使用 -X 5 表示 SOCKS5，-x 指定本地代理端口
+  ProxyCommand nc -X 5 -x 127.0.0.1:7897 %h %p
+```
+
+> **重要避坑**：如果你经常出差切换到没有开代理的纯直连国内网络环境，记得只有当代理客户端处于运行状态且 `127.0.0.1:7897` 在监听时，上述 `ProxyCommand` 才会生效。否则应临时注释掉 `ProxyCommand` 这一行。
+
+---
+
+## 五、系统代理 vs TUN / 增强模式冲突排障
+
+另一类在 Mac 上极易踩的坑，发生在**“同时开启了增强/TUN 模式 + 遗留系统代理 + 公司内网 VPN”**的混合场景下：
+
+### 冲突现象 1：开了 TUN/增强模式后，打开某些网页报错或局域网 NAS 连不上
+- **排障步骤 A（检查软件授权与服务安装）**：在 Clash Verge Rev 中开启 TUN 模式前，必须确认已经在设置页面安装并启动了 **`Service Mode`（服务模式）** 旁边的绿色对勾，否则开关只是摆设，流量依然在系统底层飘移。
+- **排障步骤 B（释放局部内网 IP 段）**：确保客户端的 `skip-auth-prefixes` 或 `bypass` 列表以及 Surge 的 `[General] skip-proxy` 中涵盖了 `192.168.0.0/16`、`10.0.0.0/8`、`172.16.0.0/12`、`localhost` 与 `*.local`。如果缺少放行，Mac 甚至会卡死 AirDrop、隔空投送和局域网打印。
+
+### 冲突现象 2：连接公司办公 VPN（如 Pulse Secure / Cisco AnyConnect / WireGuard）后全局断网
+- **技术本质**：企业商业 VPN 与 Clash TUN / Surge 增强模式都会争夺系统的最高默认路由表（`0.0.0.0/0` 或 `utun` 网卡优先级）。
+- **最佳实践**：需要连接公司 VPN 办公时，**务必先关闭 Clash 的 TUN 模式或 Surge 的增强模式**！仅保留“系统代理”并把公司内网域名加入代理的忽略名单（Bypass List），让企业 VPN 掌控三层底层路由，代理软件退居上层应用端口接管浏览器与开发者查询，两者即可和谐共存。
+
+### 冲突现象 3：暴力强退代理软件后，整个 Mac 彻底上不了网（即使直连国内百度也不行）
+- **成因**：异常杀进程（`kill -9`）或软件闪退时，系统没有执行清理脚本，导致 macOS 的系统网络设置里依然死死挂着失效的 `127.0.0.1:7897` 代理地址。
+- **一键自救命令**：在终端执行以下命令（假设主力网卡是 Wi-Fi），立即清空残留系统代理恢复联网：
+
+```bash
+networksetup -setwebproxystate "Wi-Fi" off
+networksetup -setsecurewebproxystate "Wi-Fi" off
+networksetup -setsocksfirewallproxystate "Wi-Fi" off
+```
+
+掌握上述端口原理、Shell 环境变量切换及 `networksetup` 救急命令后，配合稳定低丢包的开发者友好专线（例如配备全节点 1.0x 倍率且不支持设备限制的 [极连云](/airport/jilianyun/) 或 [神行加速](/airport/)），Mac 终端下的包拉取、模型下载与容器编译体验将变得异常丝滑。

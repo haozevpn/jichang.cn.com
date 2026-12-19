@@ -1,0 +1,90 @@
+---
+id: "rec-18"
+title: "iPhone 与 iPad 梯子推荐：小火箭、圈X 与 Stash 生态对比"
+description: "全网最全 iOS 端科学上网工具生态横评：对比 Shadowrocket (小火箭)、Quantumult X (圈X)、Stash 与 Loon 在协议覆盖、规则难度、Apple TV 联动和购买门槛上的差异，并提供外区 ID 与安全防锁机指南。"
+cluster: "recommendations"
+primaryKeyword: "iPhone梯子推荐"
+secondaryKeywords:
+  - "iPad梯子推荐"
+  - "小火箭和圈X对比"
+  - "Stash客户端对比"
+  - "iOS科学上网工具"
+searchIntent: "commercial"
+directAnswer: "在 iPhone 与 iPad 上使用梯子，必须严格遵循“外区 App Store 自行购正版软件 + 稳健低功耗机场订阅”的分离路线。在四大主流 iOS 客户端中：Shadowrocket（小火箭 $2.99）兼容性最广、性价比最高，是 90% 用户的装机首选；Stash 适合习惯电脑端 Clash YAML 配置并希望同步到 Apple TV 的用户；Loon 以极轻的图形化插件生态见长；Quantumult X（圈X $7.99）在流量重写与脚本扩展上极强但需注意对 Hysteria2 等部分新协议的谨慎适配节奏。后端建议优先配极连云、光年梯、飞猫云、瞬云或速界等省电低重连专线。"
+applicableConditions: "适用于使用 iPhone / iPad (iOS / iPadOS) 并且愿意花 10 分钟独立注册海外（美区/港区）Apple ID、通过正版礼品卡购入正版代理客户端的用户。"
+relatedProviders:
+  - "jilianyun"
+  - "guangnianti"
+  - "feimaoyun"
+  - "shunyun"
+  - "sujie"
+  - "kuaili"
+relatedClients:
+  - "shadowrocket"
+  - "quantumult-x"
+  - "stash"
+  - "loon"
+  - "sing-box"
+relatedTools:
+  - "traffic-calculator"
+  - "latency-logger"
+sources:
+  - label: "机场索引 客户端数据库（iOS 生态）"
+    url: "/download/"
+    note: "核验 Shadowrocket、Quantumult X、Stash、Loon 定价与协议支持范围"
+  - label: "Shadowrocket 小火箭使用与下载专页"
+    url: "/shadowrocket/"
+    note: "外区 Apple ID 安全购买原则与配置指南"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/rec-18/"
+faqItems:
+  - question: "买 iPhone 梯子软件，去某宝花几块钱买一个“已购小火箭共享账号”登录下载可以吗？"
+    answer: "极度危险！每年都有大量用户为了省 20 块钱买陌生人卖的“共享成品账号”，结果一旦失手将这个号登录进了手机“设置 -> iCloud”，对方可以在后台立刻启用“丢失模式”把你价值七八千块的 iPhone 变成砖头进行勒索。正确且 100% 安全的做法永远是自己用国内手机号+双币卡/官方正版礼品卡，注册一个归属于你自己的美区或港区 Apple ID。"
+  - question: "如果我已经买了极连云或神行加速，应该选小火箭、圈X、Loon 还是 Stash？"
+    answer: "如果你用极连云（Trojan + SS），这四款客户端全部通吃！但如果你用的是带 VLESS、Hysteria2 或 AnyTLS 的机场（比如神行加速的 VLESS 或 Lumina 的 Hysteria2/AnyTLS），请直接优先选 Shadowrocket（协议覆盖极其敏捷）或 Stash / sing-box 官方版；Quantumult X（圈X）目前对极新协议的覆盖相对保守，购买前需注意机场协议与圈X版本匹配度。"
+  - question: "为什么不推荐直接安装机场提供的“iOS 自研企业签 App”？"
+    answer: "因为中国大陆 App Store 禁止上架此类应用，机场自研的 iOS 客户端要么使用随时可能被苹果吊销的“企业级开发者证书”（隔几周掉签打不开），要么依赖人数限制苛刻的 TestFlight 测试名额。相比之下，去外区 App Store 买一次正版 Shadowrocket，就能用一辈子且随着 iOS 大版本无缝升级。"
+---
+
+**核心结论：** 苹果移动生态在权限和后台内存管控上比安卓严格得多，这也是为什么 iPhone 用户绝不能依赖随时掉签的野鸡软件。一套让你未来几年彻底省心的 iPhone/iPad 梯子架构，只需花大约 ¥20 左右（$2.99）在自己名下的外区 App Store 买下正版 **Shadowrocket（小火箭）** 或 **Stash**，然后配上一条协议干净低耗电的 **IEPL/IPLC 专线订阅**（如 **极连云、光年梯、飞猫云、瞬云**），就能全天低功耗挂机不断线。
+
+---
+
+## 一、iOS 四大旗舰客户端生态深度对照
+
+基于 `clients.json` 真实资料核验，四款苹果主流 App Store 正版工具的性格截然不同：
+
+| 对比维度 | Shadowrocket (小火箭) | Quantumult X (圈X) | Stash | Loon |
+| :--- | :--- | :--- | :--- | :--- |
+| **外区定价参考** | **$2.99（性价比最高）** | **$7.99（门槛最高）** | 约 $2.99 / ¥18 起（支持全生态联动） | 外区买断制 |
+| **协议前瞻度** | **全网最快最全**：SS、Trojan、VMess、VLESS、Hysteria2、TUIC、WireGuard | 稳健经典派：SS、Trojan、VMess、VLESS；对 Hysteria2 等新协议态度极审慎 | **Mihomo / Clash 生态兼容**：支持上述主流全协议及最新扩展 | 支持 SS、Trojan、VMess、VLESS、Hysteria2、WireGuard |
+| **配置与分流风格** | 自带默认配置极易上手，直接扫码或粘贴 Clash/Base64 订阅即可 | **极致视觉与分流重写之王**：HTTP Rewrite、Task 定时脚本、策略组外观极其优雅 | **完美继承电脑 Clash YAML**，无需任何转换，支持 iCloud 多端覆写 Override | **轻量插件派（Plugin）**：用图形化开关即可一键加载去广告与特定分流插件 |
+| **tvOS / 跨端扩展** | 支持 Apple Silicon Mac 与 tvOS 生态 | 支持 iOS/iPadOS/M 系列 Mac | **iOS + Mac + Apple TV 无缝互通** | 支持 iOS/iPadOS/tvOS |
+| **适合人群** | **绝大多数新手与老鸟的首选装机标配** | 喜欢精调美观图标、写脚本与 MITM 重写的技术流 | 电脑用 Clash Verge Rev、想要一套配置全苹果通吃的效率党 | 厌倦手改代码、偏好图形化开启去广告插件的苹果发烧友 |
+
+---
+
+## 二、如何匹配最适合 iPhone/iPad 的机场服务？
+
+手机和电脑不同，每天经历从 5G 切到地铁微弱信号再到公司 Wi-Fi 的无数次网络重构。挑选配套机场时留意三点：
+
+1. **协议越轻盈，手机越不发烫**：
+   像 **光年梯**（纯正 Shadowsocks 加密）或 **[极连云](/airport/jilianyun/)**（IEPL 专线 + SS/Trojan 双协议）、**飞猫云**、**瞬云**、**速界**，在硬件加密效率与长连接抗断线上的表现都很优异，装进小火箭或 Loon 里全天开启“按需连接”也不会感觉明显掉电。
+2. **订阅数量适中，防止拉爆 iOS 内存线**：
+   苹果系统强制规定 VPN 网络扩展进程（Network Extension）内存不能超过 **50MB 左右**。那些塞进两三百个无用节点的低质量大杂烩机场，在 Stash 或圈X 加载庞大规则库时经常直接 OOM 闪退。像 **大佬云、极连云、快狸**（约 50–60+ 精品专线节点）的节点规模与 iOS 扩展内存极其合拍。
+3. **如果你选了带 VLESS 或 Hysteria2/AnyTLS 的机场**：
+   比如 **神行加速**（全线 VLESS）、**极速cloud**（Trojan/VLESS）或者 **Lumina**（Hysteria2 + AnyTLS）。在购买机场前先看一眼手机里装的是什么软件：**Shadowrocket** 与 **Stash / sing-box 官方 iOS 端**对新协议跟进非常迅速，而如果你是 **Quantumult X** 用户，请优先选取标准 Trojan/SS/VLESS 的专线（如极连云、速界、大佬云、瞬云）。
+
+---
+
+## 三、iPhone 用户安全购软件的“三条防锁机铁律”
+
+在真正下载和配置任何客户端之前，请用两分钟背下这三条安全铁律（想看详细外区注册图文步骤可前往 [账号与安全教程中心](/accounts/)）：
+
+1. **绝对自建外区 Apple ID，拒绝租用/购买共享号**：用自己的日常常用邮箱和国内手机号就能注册完全合法的美区或港区 Apple ID（选择“无支付方式”即可）。购买正版 App 时，不要相信淘宝野店代充或黑卡低价礼品卡，应通过正规亚马逊官网/Apple 官方零售渠道采购美区礼品卡兑换余额购买，避免连带封号。
+2. **即便有极特殊需求临时切别人账号，只准登录“App Store”**：切记！**绝对不能在手机“设置”最顶部的头像（iCloud）里登录他人账号！** 正确切换路径仅限打开蓝色的 App Store 应用 → 点击右上角个人头像 → 滑到底部退出自己账号 → 登录外区下载 → 立刻退回自己的日常中国区账号。
+3. **开启“按需连接（On Demand）”与自动绕过中国大陆规则**：无论用小火箭、Loon 还是 Stash，务必确保把路由模式设为 **配置 / 规则分流模式** 而不是全部流量强制代理（Proxy），这样刷小红书、微信视频、点外卖完全直接走国内直连基站，既省电又不占用机场套餐流量。

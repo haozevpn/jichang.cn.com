@@ -1,0 +1,88 @@
+---
+id: "cli-03"
+title: "Clash Verge Rev 全局覆写脚本 Merge 与 Script 进阶规则配置"
+description: "直接手改从机场下载的配置文件，在下次点击“更新订阅”时会被上游服务器下发的文本覆盖还原。Clash Verge Rev 通过“全局扩展脚本（Script）”和“全局扩展覆写配置（Merge）”功能彻底解决这个痛点：你可以用几行 JavaScript 脚本把自定义的 AI 分流、去广告规则或特定 DN"
+cluster: "clients"
+primaryKeyword: "Clash覆写脚本教程"
+secondaryKeywords:
+  - "Clash覆写脚本教程"
+  - "客户端教程及下载"
+searchIntent: "informational"
+directAnswer: "直接手改从机场下载的配置文件，在下次点击“更新订阅”时会被上游服务器下发的文本覆盖还原。Clash Verge Rev 通过“全局扩展脚本（Script）”和“全局扩展覆写配置（Merge）”功能彻底解决这个痛点：你可以用几行 JavaScript 脚本把自定义的 AI 分流、去广告规则或特定 DNS 策略动态注入任何机场的订阅中，订阅怎么更新都不会丢失。"
+applicableConditions: "已经学会正常导入订阅，希望把 OpenAI/Claude/Gemini 锁定指定节点、或自定义绕过某些本地私有内网域名的进阶用户。"
+relatedProviders:
+  - "jilianyun"
+  - "shenxingjiasu"
+relatedClients:
+  - "clash-verge-rev"
+  - "mihomo"
+relatedTools: []
+sources:
+  - label: "机场索引数据库与公开文档"
+    url: "/airport/"
+    note: "基于公开套餐与客户端官方仓库参数整理"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-03/"
+faqItems:
+  - question: "全局扩展脚本和单配置右键“覆写脚本”有什么区别？"
+    answer: "“全局扩展脚本”对你在订阅页激活的任意一家机场配置文件都会自动生效（比如你在主力极连云与备用山海机场间切换时规则同步保留）；而单配置扩展则只作用于指定那一个文件。"
+  - question: "写错脚本语法导致整份配置报错无法启动怎么办？"
+    answer: "脚本保存后 Verge Rev 会做预检，若报错在日志面板会精准提示第几行语法异常；最坏情况只要右键禁用或清空该脚本并重载配置，即可一秒恢复出厂配置。"
+---
+
+**核心结论：** 直接手改从机场下载的配置文件，在下次点击“更新订阅”时会被上游服务器下发的文本覆盖还原。Clash Verge Rev 通过“全局扩展脚本（Script）”和“全局扩展覆写配置（Merge）”功能彻底解决这个痛点：你可以用几行 JavaScript 脚本把自定义的 AI 分流、去广告规则或特定 DNS 策略动态注入任何机场的订阅中，订阅怎么更新都不会丢失。
+
+---
+
+## 一、Merge 与 Script 的工程选型
+
+在 Clash Verge Rev 左侧“订阅”栏的底部或右键菜单，你会看到两个极其好用的无痛扩展机制：
+- **Merge（YAML 合并覆写）**：适合直接修改简单的扁平键值，比如强行覆盖 `dns` 配置、修改 `external-controller`。
+- **Script（JavaScript 函数动态篡改）**：能力最强、也最不容易冲突。因为它可以安全读取上游配置对象 `config`，使用 `.unshift()` 把你的规则插入到规则数组**最前面（最高优先级）**。
+
+## 二、实战模板：永久锁定 AI 与私有内网域名分流
+
+```javascript
+// Clash Verge Rev 全局扩展脚本模板
+function main(config) {
+  // 1. 确保存在规则列表
+  config.rules = config.rules || [];
+
+  // 2. 在最顶部插入自定义规则，防止被机场上游通用规则拦截
+  // 注意：这里的策略组名称（如 "🇺🇸 美国节点"）需与你当前机场里实际的组名对应，或直接写 "DIRECT" / 组名
+  const customRules = [
+    "DOMAIN-SUFFIX,oaistatic.com,AI专用组",
+    "DOMAIN-SUFFIX,openai.com,AI专用组",
+    "DOMAIN-SUFFIX,chatgpt.com,AI专用组",
+    "DOMAIN-SUFFIX,claude.ai,AI专用组",
+    "DOMAIN-SUFFIX,anthropic.com,AI专用组",
+    // 让特定国内公司/学校私有内网域名永远直连，不走代理
+    "DOMAIN-SUFFIX,corp.internal,DIRECT",
+  ];
+
+  // 使用展开运算插在最前方，保证最高匹配优先级
+  config.rules = [...customRules, ...config.rules];
+  return config;
+}
+```
+
+## 三、如何确认自己输入的策略组名没有写错？
+
+在脚本中引用的策略组名（如上述的 `AI专用组`）必须严格匹配上游配置 `config['proxy-groups']` 中已经存在的一个 `name`。如果只是想新增一个独立的分组，也可以同时在脚本中判断并 `push` 一个包含美/日/新过滤正则的 `select` 分组进去，实现真正一次写好、换十家机场都不用重配！
+## 四、进阶技巧：用 Script 自动剔除高倍率节点与按地区建组
+
+除了在规则列表顶部塞入几条自定义 \`DOMAIN-SUFFIX\` 外，Clash Verge Rev 的全局扩展脚本还能直接清理机场订阅里你不想要的垃圾信息或高倍率陷阱！比如你可以编写一段循环逻辑，遍历 \`config.proxies\` 列表，过滤掉节点名称中带有“官网”“到期”“剩余流量”或带有 \`3x\`、\`5x\` 高倍率字样的节点，避免客户端自动测速误选进扣费大坑。
+
+## 五、调试脚本错误时的安全自检方式
+
+保存扩展 JS 脚本时，务必避免直接写入非法语法符号或未闭合括号。如果在应用脚本后发现右侧日志栏出现红字报错且节点全部失去响应，先右键关闭“使用全局扩展脚本”开关恢复基础订阅连通，然后把写好的脚本放在浏览器控制台或本地编辑器逐行核对大括号闭合及策略组名称拼写是否与机场原生配置完全一致。
+## 六、验证全局扩展脚本生效状态的直观测试法
+
+写完 Script 函数后，不要凭感觉猜测有没有注入成功。进入 Clash Verge Rev 左侧“配置”页面，右键点击当前正在使用的机场订阅配置选择“编辑规则”或直接在“日志/连接”面板访问一个原本没有专门标出分流目标的域名（例如刚加进去的 \`claude.ai\` 或公司内网地址）；观察连接列表中该请求的“规则命中项”列是否精准显示出了你定义的规则标签以及正确的走线代理组名字，即可百发百中确认覆写顺利落地。
+## 六、验证全局扩展脚本生效状态的直观测试法
+
+写完 Script 函数后，不要凭感觉猜测有没有注入成功。进入 Clash Verge Rev 左侧“配置”页面，右键点击当前正在使用的机场订阅配置选择“编辑规则”或直接在“日志/连接”面板访问一个原本没有专门标出分流目标的域名（例如刚加进去的 \`claude.ai\` 或公司内网地址）；观察连接列表中该请求的“规则命中项”列是否精准显示出了你定义的规则标签以及正确的走线代理组名字，即可百发百中确认覆写顺利落地。

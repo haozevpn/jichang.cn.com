@@ -1,0 +1,53 @@
+{
+  "name": "jichang-index",
+  "version": "1.0.0",
+  "description": "JICHANG INDEX (机场索引) - 专业机场推荐、梯子推荐、深度评测、套餐对比、客户端下载与网络技术门户",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check && tsc --noEmit",
+    "build": "astro check && astro build && pagefind --site dist",
+    "preview": "astro preview",
+    "test": "playwright test",
+    "bootstrap": "tsx scripts/bootstrap-content.ts",
+    "weekly-update": "tsx scripts/weekly-update.ts",
+    "validate": "tsx scripts/validate-content.ts",
+    "seo-audit": "tsx scripts/seo-audit.ts",
+    "check-links": "tsx scripts/check-links.ts",
+    "check-duplicates": "tsx scripts/check-duplicates.ts",
+    "verify-providers": "tsx scripts/verify-providers.ts",
+    "verify-pricing": "tsx scripts/verify-pricing.ts",
+    "check-coupons": "tsx scripts/check-coupons.ts",
+    "check-clients": "tsx scripts/check-client-versions.ts",
+    "indexnow": "tsx scripts/indexnow.ts"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@astrojs/mdx": "^4.3.0",
+    "@astrojs/react": "^4.4.0",
+    "@astrojs/sitemap": "^3.7.0",
+    "@tailwindcss/vite": "^4.1.11",
+    "astro": "^5.16.0",
+    "lucide-react": "^0.511.0",
+    "motion": "^12.18.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remark-gfm": "^4.0.1",
+    "tailwindcss": "^4.1.11",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.53.0",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "pagefind": "^1.3.0",
+    "playwright": "^1.53.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

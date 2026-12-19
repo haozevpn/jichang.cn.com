@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import FilteredProviderList from '../components/providers/FilteredProviderList.astro';
+import { activeProviders } from '../utils/data';
+
+const cheapProviders = activeProviders
+  .filter((p) => p.hasCheapPlan)
+  .sort((a, b) => (a.startingMonthlyPrice ?? 999) - (b.startingMonthlyPrice ?? 999));
+---
+
+<BaseLayout
+  title="便宜机场推荐 - 10元以内及高性价比低门槛机场汇总 | 机场索引"
+  description="便宜机场推荐与避坑指南：汇总月付低至 ¥6–¥15 以及年付 ¥84–¥99 轻量特惠包的在营机场，核算每GB算术成本并警示超低价跑路陷阱。"
+  canonicalPath="/cheap/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '便宜机场' }]} />
+      <span class="badge-lime">便宜与高性价比专题</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        便宜机场推荐：低预算入门与高性价比套餐筛查
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        低价入门主要分两类：一是<strong>纯月付 ¥6–¥15 档位</strong>（如九云机场、山海机场、锦云、青云梯、极连云基础、速界等），试错成本极低；二是<strong>年付 ¥84–¥99 轻度小包</strong>（折合每月 ¥7–¥8.25，提供 50–60GB 专线流量，如极连云轻量、光年梯、飞猫云、神行加速、云界线）。选购便宜机场务必先看清<strong>节点倍率、设备限制与避开已知跑路高危主体</strong>。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)]">
+    <div class="container-directory">
+      <FilteredProviderList providers={cheapProviders} highlightCheap={true} />
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory rounded-2xl border border-[var(--status-warning)] bg-[var(--status-warning-bg)] p-6 space-y-2">
+      <h2 class="text-lg font-black text-[var(--status-warning)]">低价入门防踩坑 3 原则</h2>
+      <ul class="space-y-1.5 text-sm text-[var(--text-primary)] list-disc pl-5">
+        <li>绝对不要贪图“永久 1 元/月不限流量”或来历不明的免费野鸡 VPN，基础设施存在刚性带宽成本。</li>
+        <li>初次使用陌生低价机场，先开单月订阅或 1 元/免费试用（如鲲鹏加速、大哥云）验证本地三网晚高峰可用性，再考虑年付。</li>
+        <li>配合本站 <a href="/tools/cost-per-gb/" class="underline font-bold">每 GB 成本计算器</a> 与 <a href="/articles/rec-02/" class="underline font-bold">便宜机场避坑深度指南</a> 核对真实性价比。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

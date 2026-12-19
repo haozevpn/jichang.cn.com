@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import { getClientBySlug, allArticleTasks, coreEightProviders } from '../utils/data';
+
+const rocket = getClientBySlug('shadowrocket')!;
+const iosArticles = allArticleTasks.filter(
+  (a) => a.title.includes('Shadowrocket') || a.title.includes('小火箭') || a.title.includes('Apple') || a.title.includes('iPhone') || a.title.includes('Stash') || a.title.includes('Quantumult') || a.title.includes('Loon')
+);
+---
+
+<BaseLayout
+  title="Shadowrocket 小火箭下载、配置教程与 iOS 机场推荐 | 机场索引"
+  description="Shadowrocket (小火箭) iOS 正版 App Store 获取安全提示、外区 Apple ID 避坑、节点订阅导入、按需自动连接与去广告分流规则完全教程。"
+  canonicalPath="/shadowrocket/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '小火箭' }]} />
+      <span class="badge-lime">小火箭官方专题</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        Shadowrocket (小火箭) 下载、订阅导入与安全使用指南
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        <strong>Shadowrocket</strong>（俗称“小火箭”）是 iPhone 与 iPad 上装机率最高、协议覆盖最全的轻量代理客户端（支持 SS、Trojan、VLESS、Hysteria2、TUIC、WireGuard）。需特别注意：该软件已从中国大陆区 App Store 下架，必须通过自行注册的非国区 Apple ID（如美区/港区）以 <strong>$2.99</strong> 正版购买。
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href={rocket.officialDownloadUrl} target="_blank" rel="noopener noreferrer" class="btn-primary text-xs sm:text-sm no-underline">
+          前往 Apple App Store 官方页面 →
+        </a>
+        <a href="/accounts/" class="btn-outline text-xs sm:text-sm no-underline">
+          查看外区 Apple ID 安全注册教程
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-8 border-b border-[var(--border-subtle)] bg-[var(--status-danger-bg)]">
+    <div class="container-directory rounded-2xl border border-[var(--status-danger)] bg-[var(--bg-surface)] p-5 space-y-2">
+      <h2 class="text-base font-black text-[var(--status-danger)]">🔒 iOS 用户最重要的 2 条账号防盗红线</h2>
+      <ul class="text-sm text-[var(--text-primary)] space-y-1.5 list-disc pl-5">
+        <li><strong>绝对不要在系统“设置”最顶部登录任何陌生人或免费公开的共享 Apple ID！</strong>一旦对方的共享号在远程激活“查找我的 iPhone”或开启双重认证，你的整台 iPhone 可能直接被远程锁机变砖。</li>
+        <li>若临时必须使用共享账号下载正版应用，也只能从 <strong>App Store 个人头像入口</strong> 切换登录，下载完成立刻退出。更长久安全的做法是花 10 分钟自建一个归属自己的美区 Apple ID 配合官方礼品卡购买。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)]">
+    <div class="container-directory grid gap-6 md:grid-cols-2">
+      <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-3">
+        <h2 class="text-xl font-black">小火箭新手 4 步开箱配置</h2>
+        <ol class="space-y-2.5 text-sm text-[var(--text-secondary)] list-decimal pl-5">
+          <li><strong>复制订阅或一键导入：</strong>在机场网站登录后台，使用 Safari 打开并点击“一键导入到 Shadowrocket”，或者复制通用/Shadowrocket 订阅地址。</li>
+          <li><strong>手动添加订阅（备用方式）：</strong>打开小火箭首页右上角 <code class="font-mono-num">+</code> 号 → 类型选 <code class="font-mono-num">Subscribe</code> → 粘贴 URL → 右上角点击完成保存。</li>
+          <li><strong>切换全局路由为“配置（Config）”：</strong>切记不要长时间放在“代理（Proxy）”全流量模式下，选择“配置”并启用自动分流可让淘宝、微信等国内 App 走本地直连，兼顾速度与省流量。</li>
+          <li><strong>连通性测试方法：</strong>点击“连通性测试”，若弹出系统 VPN 权限提示请点击“允许”并验证面容/密码，随后打开顶部总开关即可。</li>
+        </ol>
+      </div>
+
+      <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-3">
+        <h2 class="text-xl font-black">小火箭重点兼容机场精选</h2>
+        <p class="text-xs text-[var(--text-muted)]">全库 45 家在营机场均兼容小火箭标准订阅，以下为重点推荐专线档案：</p>
+        <div class="grid gap-2.5 sm:grid-cols-2">
+          {
+            coreEightProviders.slice(0, 6).map((p) => (
+              <a href={`/airport/${p.slug}/`} class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3 hover:border-[var(--accent-primary)] no-underline block">
+                <div class="flex items-center justify-between text-xs font-extrabold text-[var(--text-primary)]">
+                  <span>{p.name}</span>
+                  <span class="text-[var(--accent-primary)] font-mono-num">{p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}起` : ''}</span>
+                </div>
+                <p class="mt-1 text-[11px] text-[var(--text-muted)] truncate">{p.protocols.join('/')} · {p.multiplier}</p>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory space-y-4">
+      <h2 class="text-2xl font-black">苹果生态（小火箭 / 圈X / Stash / Apple TV）相关深入教程</h2>
+      <div class="grid gap-2.5 md:grid-cols-2">
+        {
+          iosArticles.map((art) => (
+            <a href={art.canonicalUrl} class="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs sm:text-sm hover:border-[var(--accent-primary)] no-underline">
+              <span class="font-bold text-[var(--text-primary)]">{art.title}</span>
+              <span class="text-xs font-semibold text-[var(--accent-primary)] shrink-0">阅读 →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

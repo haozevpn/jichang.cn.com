@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import { allArticleTasks } from '../utils/data';
+
+const faqArticles = allArticleTasks.filter((a) => a.cluster === 'faq');
+---
+
+<BaseLayout
+  title="机场常见问题 FAQ - 连不上、节点超时、订阅失败与倍率解答 | 机场索引"
+  description="机场常见故障排障与选购 FAQ 问答库：直答节点全红、订阅更新失败 403/404、晚高峰卡顿、100G 流量够用吗、系统时间错乱、跑路识别及风险应急处置。"
+  canonicalPath="/faq/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '常见问题' }]} />
+      <span class="badge-lime">长尾排障问答库</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        机场常见问题与排障解答中心（AEO 结构化问答）
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        遇到“节点突然全红 Timeout”、“Clash 导入订阅报错”、“流量莫名其妙少了一大截”或“官网打不开怀疑跑路”？点击下方对应具体症状文章，即可获得直接可执行的 1-2-3 排查方案。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="container-directory space-y-4">
+      <h2 class="text-xl font-black">急救排障 4 步优先检查清单</h2>
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+          <strong class="block text-sm text-[var(--accent-primary)] mb-1">1. 校对系统时钟</strong>
+          <p class="text-[var(--text-secondary)]">本地电脑/手机时间误差超过 90 秒会导致 Trojan/VLESS TLS 握手被全部拒绝，开启自动校准即刻恢复。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+          <strong class="block text-sm text-[var(--accent-primary)] mb-1">2. 更新订阅确认有效期</strong>
+          <p class="text-[var(--text-secondary)]">流量耗尽、订阅过期或机场更换了中转入口域名，必须点击“更新订阅”拉取最新节点配置文件。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+          <strong class="block text-sm text-[var(--accent-primary)] mb-1">3. 排查双开冲突</strong>
+          <p class="text-[var(--text-secondary)]">浏览器广告拦截插件、其他 VPN 客户端、公司内网安全插件常会抢占系统代理或 7890/10808 端口。</p>
+        </div>
+        <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
+          <strong class="block text-sm text-[var(--accent-primary)] mb-1">4. 核对官方跑路/公告页</strong>
+          <p class="text-[var(--text-secondary)]">若官方频道长时间失联或进入本站黑名单（如奈云），切勿盲目续费，立即改用备用不限时流量包。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory space-y-4">
+      <h2 class="text-2xl font-black">25 篇高频长尾故障与决策专题问答</h2>
+      <div class="grid gap-3 md:grid-cols-2">
+        {
+          faqArticles.map((art) => (
+            <a
+              href={art.canonicalUrl}
+              class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)] transition-colors no-underline block"
+            >
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="rounded bg-[var(--bg-surface-subtle)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent-primary)]">
+                  {art.primaryKeyword}
+                </span>
+                <span class="text-xs text-[var(--accent-primary)] font-semibold">查看解答 →</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-extrabold text-[var(--text-primary)]">{art.title}</h3>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>

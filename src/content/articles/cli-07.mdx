@@ -1,0 +1,63 @@
+---
+id: "cli-07"
+title: "FlClash 跨平台客户端指南：Android 与桌面端 WebDAV 配置同步"
+description: "FlClash 是基于 Flutter 与 Mihomo 打造的热门跨平台客户端（覆盖 Windows、macOS、Linux 与 Android），在当前安卓生态已超越停更归档的老牌旧软件成为许多用户的首选。其最大实用杀器在于自带 WebDAV 云同步配置机制，且支持直观流畅的卡片交互和安卓分应用"
+cluster: "clients"
+primaryKeyword: "FlClash教程"
+secondaryKeywords:
+  - "FlClash教程"
+  - "客户端教程及下载"
+searchIntent: "informational"
+directAnswer: "FlClash 是基于 Flutter 与 Mihomo 打造的热门跨平台客户端（覆盖 Windows、macOS、Linux 与 Android），在当前安卓生态已超越停更归档的老牌旧软件成为许多用户的首选。其最大实用杀器在于自带 WebDAV 云同步配置机制，且支持直观流畅的卡片交互和安卓分应用代理，配置只需在电脑端调校一次即可同步至手机端。"
+applicableConditions: "追求流畅跨端同步体验、特别是需要找一款靠谱活跃维护的 Android 替代端用户。"
+relatedProviders:
+  - "jilianyun"
+  - "shunyun"
+  - "shenxingjiasu"
+relatedClients:
+  - "flclash"
+  - "clash-mi"
+  - "clash-meta-for-android"
+relatedTools: []
+sources:
+  - label: "机场索引数据库与公开文档"
+    url: "/airport/"
+    note: "基于公开套餐与客户端官方仓库参数整理"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-07/"
+faqItems:
+  - question: "如何在 FlClash 中利用 WebDAV 实现多台电脑和手机的配置同步？"
+    answer: "只需找一个支持 WebDAV 协议的个人网盘服务（例如坚果云免费版或自建 Alist/Nextcloud），获取 WebDAV 服务器地址、账户与专用应用密码后填入 FlClash 的“备份与同步”页面，即可随时上传或拉取当前所有的订阅配置与偏好设置。"
+---
+
+**核心结论：** FlClash 是基于 Flutter 与 Mihomo 打造的热门跨平台客户端（覆盖 Windows、macOS、Linux 与 Android），在当前安卓生态已超越停更归档的老牌旧软件成为许多用户的首选。其最大实用杀器在于自带 WebDAV 云同步配置机制，且支持直观流畅的卡片交互和安卓分应用代理，配置只需在电脑端调校一次即可同步至手机端。
+
+---
+
+## 一、Flutter 流畅体验与 Android 主力回归
+
+早期的安卓开源 Clash 客户端界面老化且维护渐停，**FlClash** 凭借极度丝滑的 Flutter 交互逻辑和紧跟前沿的 Mihomo 核心（已核验最新 release `v0.9.6`），迅速在桌面与 Android 社区同时站稳脚跟。
+
+## 二、提升日常效率的两个设置技巧
+
+1. **开启安卓端按应用分流**：在 FlClash 安卓端设置内可以仅勾选让需要越过网络边界的浏览器、AI 工具、科研 App 与海外流媒体应用通过虚拟通道，彻底把微信、支付宝与国内音视频放回原生宽带，既省电又防风控。
+2. **善用 WebDAV 同步免重复导入**：一旦手里收藏了 1 条主力专线 + 1 条不限时备用包，换新手机或重装系统时，只需输入 WebDAV 密码点一下“恢复”，所有配置与策略偏好瞬间归位。
+## 三、FlClash 进阶联动技巧：自定义主题、流量统计与省电运行
+
+除了极具口碑的 WebDAV 跨端同步之外，**FlClash** 还有几项在日常高频使用中非常贴心的设计：
+1. **按应用白名单/黑名单分流（Android 端极度推荐）**：开启安卓手机端 FlClash 的应用过滤功能，只需选择“仅让指定海外应用走隧道”或“绕过全部国内高流量软件（微信、抖音、支付宝、高德地图）”，即可彻底打消国内网络转圈与异常封号疑虑，顺带把手机电池续航拉回常规水平。
+2. **直观的可视化流量面板与热切换**：主界面清晰列示当前活动机场套餐剩余流量与到期天数（取决于服务商面板是否输出标准订阅头），并可随时在同一窗口对比多个备用配置文件。
+
+## 四、安全校验提示
+
+无论是在手机还是 Windows 电脑上更新 FlClash（核验最新版 v0.9.6），请固定收藏开发者在 GitHub 上的官方 Releases 页面直接下载原版二进制安装文件，切勿贪图下载更快而点击未知镜像站弹窗里的所谓“高速下载器”。
+## 五、从桌面同步到手机后的最后检查细节
+
+使用 WebDAV 将电脑上精心挑选的规则或配置清单同步到 Android 手机端 FlClash 后，依然建议花十秒钟检查手机侧的两个本地开关：一是安卓电池管理策略中对 FlClash 的后台放行限制（尤其 MIUI 澎湃 OS 与 ColorOS 系统必须加锁并取消智能省电）；二是安卓版特有的“绕过/分应用代理名单”，因为电脑端的 Windows/macOS 系统软件并不存在手机 App 包名，在安卓上把常用国内高流媒体和金融软件加进绕过名单，省流又护航流畅度。
+## 五、从桌面同步到手机后的最后检查细节
+
+使用 WebDAV 将电脑上精心挑选的规则或配置清单同步到 Android 手机端 FlClash 后，依然建议花十秒钟检查手机侧的两个本地开关：一是安卓电池管理策略中对 FlClash 的后台放行限制（尤其 MIUI 澎湃 OS 与 ColorOS 系统必须加锁并取消智能省电）；二是安卓版特有的“绕过/分应用代理名单”，因为电脑端的 Windows/macOS 系统软件并不存在手机 App 包名，在安卓上把常用国内高流媒体和金融软件加进绕过名单，省流又护航流畅度。

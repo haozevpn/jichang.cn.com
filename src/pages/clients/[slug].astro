@@ -1,0 +1,149 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
+import { allClients } from '../../utils/data';
+
+export async function getStaticPaths() {
+  const clientEntries = await getCollection('clients');
+  const entryMap = new Map(clientEntries.map((e) => [e.data.slug, e]));
+  return allClients.map((client) => ({
+    params: { slug: client.slug },
+    props: {
+      client,
+      entry: entryMap.get(client.slug) || null,
+    },
+  }));
+}
+
+const { client, entry } = Astro.props;
+const rendered = entry ? await render(entry) : null;
+const Content = rendered?.Content;
+
+const title = entry?.data.title || `${client.name} 官方下载、支持协议与安装配置教程 | 机场索引`;
+const description =
+  entry?.data.description ||
+  `${client.name} 官方正版下载入口、内核(${client.coreEngine})、支持系统(${client.platforms.join('/')})、安全签名校验及机场订阅配置教程。`;
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: client.name,
+  operatingSystem: client.platforms.join(', '),
+  applicationCategory: 'NetworkingApplication',
+  offers: {
+    '@type': 'Offer',
+    price: client.pricing.includes('免费') ? '0' : undefined,
+    priceCurrency: client.pricing.includes('$') ? 'USD' : 'CNY',
+    description: client.pricing,
+  },
+  url: `https://jichang.cn.com/clients/${client.slug}/`,
+  downloadUrl: client.officialDownloadUrl,
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={`/clients/${client.slug}/`}
+  structuredData={[softwareSchema]}
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '客户端下载', href: '/download/' }, { label: client.name }]} />
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span class={client.maintenanceStatus === 'active' ? 'badge-emerald' : client.maintenanceStatus === 'archived' ? 'badge-danger' : 'badge-warning'}>
+          {client.maintenanceLabel}
+        </span>
+        <span class="badge-lime">{client.pricing}</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">{title.replace(' | 机场索引', '')}</h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">{client.summary}</p>
+
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href={client.officialDownloadUrl} target="_blank" rel="noopener noreferrer" class="btn-primary text-sm no-underline">
+          前往官方下载通道 →
+        </a>
+        <a href={client.officialRepoUrl} target="_blank" rel="noopener noreferrer" class="btn-outline text-sm no-underline">
+          查看官方项目主页
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="container-directory grid gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-5 space-y-4">
+        <div class="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] p-5 space-y-3">
+          <h2 class="text-base font-black">软件规格与官方核验参数</h2>
+          <dl class="space-y-2 text-xs">
+            <div class="flex justify-between gap-2 border-b border-[var(--border-subtle)] pb-1.5">
+              <dt class="text-[var(--text-muted)]">维护者/开发者</dt>
+              <dd class="font-bold">{client.developer}</dd>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-[var(--border-subtle)] pb-1.5">
+              <dt class="text-[var(--text-muted)]">核心代理内核</dt>
+              <dd class="font-bold">{client.coreEngine}</dd>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-[var(--border-subtle)] pb-1.5">
+              <dt class="text-[var(--text-muted)]">支持操作系统</dt>
+              <dd class="font-bold text-right">{client.platforms.join(' / ')}</dd>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-[var(--border-subtle)] pb-1.5">
+              <dt class="text-[var(--text-muted)]">芯片/架构支持</dt>
+              <dd class="font-mono-num text-right">{client.architectures.join(' / ')}</dd>
+            </div>
+            <div class="flex justify-between gap-2 border-b border-[var(--border-subtle)] pb-1.5">
+              <dt class="text-[var(--text-muted)]">协议兼容性</dt>
+              <dd class="font-mono-num text-right">{client.protocols.join(', ')}</dd>
+            </div>
+            <div class="flex justify-between gap-2">
+              <dt class="text-[var(--text-muted)]">版本检查依据</dt>
+              <dd class="font-bold text-right">{client.versionDisplay}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="rounded-2xl border border-[var(--status-warning)] bg-[var(--status-warning-bg)] p-4 text-xs text-[var(--text-primary)] space-y-1">
+          <strong class="block">🔒 官方来源安全核验提醒</strong>
+          <p>{client.securityNote}</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-5">
+        {entry && entry.data.installSteps.length > 0 && (
+          <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-3">
+            <h2 class="text-xl font-black">标准安装与订阅导入步骤</h2>
+            <ol class="space-y-2.5 text-sm text-[var(--text-secondary)] list-decimal pl-5">
+              {entry.data.installSteps.map((step) => <li>{step}</li>)}
+            </ol>
+          </div>
+        )}
+
+        {Content && (
+          <article class="prose-directory rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
+            <Content />
+          </article>
+        )}
+      </div>
+    </div>
+  </section>
+
+  {entry && entry.data.faqItems.length > 0 && (
+    <section class="py-10">
+      <div class="container-directory space-y-4">
+        <h2 class="text-2xl font-black">{client.name} 常见配置与使用问题</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          {entry.data.faqItems.map((faq) => (
+            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-2">
+              <h3 class="text-sm font-black">{faq.question}</h3>
+              <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="隐私政策与合规免责声明 | 机场索引"
+  description="机场索引隐私政策、本地存储说明、第三方跳转安全提醒及信息合规使用声明。"
+  canonicalPath="/privacy/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '隐私政策' }]} />
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">隐私政策与合规免责声明</h1>
+      <p class="text-sm text-[var(--text-muted)]">最近核验与生效日期：2026 年 12 月 18 日</p>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory max-w-4xl prose-directory space-y-6">
+      <h2>1. 数据收集与本地存储原则</h2>
+      <p>
+        机场索引（<code>https://jichang.cn.com/</code>）是一座纯静态生成（SSG）的网络技术与信息索引门户，本站本身<strong>不设用户账号系统、不收集个人身份信息、不记录用户个人订阅链接或测试密码</strong>。
+      </p>
+      <p>
+        您在网站中使用的“明暗主题偏好（<code>color-scheme</code>）”、“右侧套餐对比队列（<code>jichang_compare_slugs</code>）”以及“网络延迟记录工具日志（<code>jichang_latency_logs</code>）”均仅保存在您自己的浏览器本地 <code>localStorage</code> 中，随时可一键清除，不会回传至本站服务器。
+      </p>
+
+      <h2>2. 外部链接与第三方服务声明</h2>
+      <p>
+        本站收录的服务商注册入口与 GitHub/App Store 客户端下载地址均指向独立的第三方站点。第三方服务商的隐私政策、服务可用性及资金安全均由各自运营方负责。建议所有用户遵循“优先月付试水、保护个人隐私邮箱与独立密码、防范跑路风险”原则。
+      </p>
+
+      <h2>3. 内容合规使用说明</h2>
+      <p>
+        本站所载网络协议原理、客户端配置教学及跨境基础设施评测文章仅面向学术科研文献检索、跨境外贸办公、开源代码协同、软件调试学习及合法合规的跨国访问需求。请严格遵守所在国家与地区的法律法规，合理合规使用网络工具。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

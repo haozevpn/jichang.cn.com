@@ -1,0 +1,55 @@
+---
+id: "dl-03"
+title: "Google Gemini 与 AI Studio 地区支持清单：哪些港台节点不可用需切换日美新"
+description: "Google Gemini（网页版及 Google AI Studio）受 Google 服务政策约束，**香港和部分受限地区节点默认不可用**（会出现“Gemini currently isn’t available in your country”或 AI Studio 拒绝登录提示）。只需要在"
+cluster: "digital-life"
+primaryKeyword: "Gemini地区限制与节点"
+secondaryKeywords:
+  - "Gemini地区限制与节点"
+  - "AI工具及海外数字资源"
+searchIntent: "informational"
+directAnswer: "Google Gemini（网页版及 Google AI Studio）受 Google 服务政策约束，**香港和部分受限地区节点默认不可用**（会出现“Gemini currently isn’t available in your country”或 AI Studio 拒绝登录提示）。只需要在代理客户端中将 `gemini.google.com`、`aistudio.google.com` 与 `generativelanguage.googleapis.com` 规则切换分流至 **美国、新加坡、日本、台湾或欧洲支持地区** 即可顺畅打开与调用。"
+applicableConditions: "使用 Google Gemini 对话、Google AI Studio 调试提示词或本地开发接入 Gemini API 的用户。"
+relatedProviders:
+  - "jilianyun"
+  - "guangnianti"
+  - "jiuyunjichang"
+relatedClients:
+  - "clash-verge-rev"
+  - "shadowrocket"
+relatedTools: []
+sources:
+  - label: "机场索引 AI 与海外数字资源专题指南"
+    url: "/ai/"
+    note: "基于官方平台政策与开源安全基线整理"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/dl-03/"
+faqItems:
+  - question: "美国节点与新加坡、日本节点跑 Gemini，哪个延迟好又最不易出错？"
+    answer: "新加坡和日本在物理距离上距离国内比美国近很多（通常亚太专线仅有 60–90ms），同时均在 Google AI Studio 完整支持名单内，综合跟手性与稳定性常常优于远跨太平洋的美西节点；部分特定新内测特性仅限美区开放时，切去美国组即可。"
+---
+
+**核心结论：** Google Gemini（网页版及 Google AI Studio）受 Google 服务政策约束，**香港和部分受限地区节点默认不可用**（会出现“Gemini currently isn’t available in your country”或 AI Studio 拒绝登录提示）。只需要在代理客户端中将 `gemini.google.com`、`aistudio.google.com` 与 `generativelanguage.googleapis.com` 规则切换分流至 **美国、新加坡、日本、台湾或欧洲支持地区** 即可顺畅打开与调用。
+
+---
+
+## 一、为什么明明连着机场，Google 搜索能用而 Gemini 却提示地区不支持？
+
+因为 Google Search（常规谷歌搜索）在香港可以正常打开，但 Google 把 AI 生成式产品（Gemini 与 AI Studio）以及 API 接口排除在了香港地区白名单之外！更隐蔽的是：如果浏览器此时默认绑定的 Google 账号之前在香港 IP 下长期缓存了地区定位Cookie，即使切到美国节点也可能要等几小时或清理 Cookie 后刷新才会变更地区判定。
+
+## 二、开发者在命令行调用 Gemini API 失败怎么办？
+
+首先检查电脑端是不是只开了“系统代理”而没有开 **TUN 虚拟网卡**（Python `google-genai` SDK 或 `curl` 默认可能不走系统代理直接发出直连包）；其次核对终端里走出的出口节点属于**美国、日本或新加坡**，不能落在香港出口上。
+## 三、配合命令行与本地开发环境调通 Google Gemini API
+
+对 AI 应用全栈开发者而言，浏览器聊天畅通只是第一步，真正高频用到的是在本地 Node.js、Python 或编辑器里调用 \`generativelanguage.googleapis.com\` 接口。若发现网页版明明顺畅，一跑代码脚本就报网络超时或地域不支持报错，请顺次检查两处：其一确保已经开启客户端的 **TUN 模式**（或者已经在环境变量显式填入本机 \`HTTPS_PROXY\`），因为脚本运行时极可能没走系统浏览器代理；其二确认你所在的默认代理策略组并没有偷偷落在了香港节点上，必须把 \`googleapis.com\` 归入日本、新加坡或美国策略通道。
+## 四、Gemini 多账号与 Google Workspace 企业号地区差异补充
+
+除了常见的个人免费版 `@gmail.com` 账号在进入 Gemini 网页版和 AI Studio 时受制于出口 IP 所在地（必须避开香港）之外，部分用户持有的由公司或高校配发的 Google Workspace 账号，还会受到机构管理员控制台后台是否全局勾选开启“生成式 AI 早期接入功能权限”的限制。因此，如果确认你已经切实换上了稳定的美国、新加坡或日本节点、并且清空旧缓存用隐身窗口访问依然提示账号不具备权限，此时问题就不在代理节点身上了，需要换回普通的个人非托管海外 Gmail 账号测试验证。
+## 四、Gemini 多账号与 Google Workspace 企业号地区差异补充
+
+除了常见的个人免费版 `@gmail.com` 账号在进入 Gemini 网页版和 AI Studio 时受制于出口 IP 所在地（必须避开香港）之外，部分用户持有的由公司或高校配发的 Google Workspace 账号，还会受到机构管理员控制台后台是否全局勾选开启“生成式 AI 早期接入功能权限”的限制。因此，如果确认你已经切实换上了稳定的美国、新加坡或日本节点、并且清空旧缓存用隐身窗口访问依然提示账号不具备权限，此时问题就不在代理节点身上了，需要换回普通的个人非托管海外 Gmail 账号测试验证。

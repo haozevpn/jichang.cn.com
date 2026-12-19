@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import FilteredProviderList from '../components/providers/FilteredProviderList.astro';
+import { activeProviders } from '../utils/data';
+
+const dedicatedProviders = activeProviders.filter((p) => p.lineCategory === 'dedicated');
+---
+
+<BaseLayout
+  title="专线机场推荐 - IEPL 与 IPLC 物理内网专线机场全录 | 机场索引"
+  description="专线机场推荐专题：梳理全部 IEPL/IPLC 物理内网专线及 BGP 专线机场，深度对比其原理差异、峰值带宽规格、协议栈与适用工作场景。"
+  canonicalPath="/dedicated/"
+>
+  <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
+    <div class="container-directory space-y-4">
+      <Breadcrumbs items={[{ label: '专线机场' }]} />
+      <span class="badge-lime">IEPL / IPLC 物理内网专线专题</span>
+      <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
+        专线机场推荐：IEPL / IPLC 物理内网专线全库索引
+      </h1>
+      <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
+        与依赖公网国际出口的普通直连线路不同，<strong>IPLC（国际私用出租线路）与 IEPL（国际以太网专线）</strong>在跨国传输段走运营商企业级点对点内网通道，绕开晚高峰公网拥塞节点与主动阻断探测，是跨境办公、高频 AI 工具调用与稳定 4K 流媒体体验的核心保障。以下列出全库 {dedicatedProviders.length} 家专线定位品牌。
+      </p>
+    </div>
+  </section>
+
+  <section class="py-8 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <div class="container-directory grid gap-6 lg:grid-cols-12 items-center">
+      <div class="lg:col-span-6 space-y-3">
+        <h2 class="text-xl font-black">三段式专线流量路径原理</h2>
+        <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
+          数据先经由你的本地电脑或手机，通过国内三网优化入口（BGP 阿里云/腾讯云等机房）加密接入，随后进入跨国 IEPL/IPLC 内网专线直达香港、日本、新加坡或美国落地机房。
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <a href="/articles/wiki-02/" class="btn-outline text-xs py-1.5 min-h-[34px] no-underline">阅读 IPLC 详解 →</a>
+          <a href="/articles/wiki-03/" class="btn-outline text-xs py-1.5 min-h-[34px] no-underline">IEPL vs IPLC 区别 →</a>
+        </div>
+      </div>
+      <div class="lg:col-span-6 image-reveal-frame">
+        <img
+          src="/images/iepl-topology.svg"
+          alt="IEPL 与 IPLC 物理内网专线三段式路由拓扑架构图"
+          width="800"
+          height="450"
+          class="w-full h-auto block"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <div class="container-directory">
+      <FilteredProviderList providers={dedicatedProviders} />
+    </div>
+  </section>
+</BaseLayout>

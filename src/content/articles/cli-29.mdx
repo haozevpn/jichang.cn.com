@@ -1,0 +1,172 @@
+---
+id: "cli-29"
+title: "GeoIP 与 GeoSite 规则数据库（Rule-Set）自动更新与绕过国内 IP 设置"
+description: "现代代理规则引擎深度剖析：从庞大臃肿的传统 GeoIP.dat/GeoSite.dat 进化到 Mihomo (.mrs) 与 sing-box (.srs) 二进制 Rule-Set 架构，详解绕过国内 IP/域名的正确规则书写顺序、no-resolve 参数决定性作用及定时自动更新配置。"
+cluster: "clients"
+primaryKeyword: "Clash规则分流原理"
+secondaryKeywords:
+  - "GeoIP和GeoSite区别"
+  - "Rule-Set规则集配置"
+  - "Clash绕过国内IP"
+  - "no-resolve参数"
+searchIntent: "informational"
+directAnswer: "在 Clash (Mihomo) 与 sing-box 中，GeoSite 负责基于“域名关键字或后缀”精准识别国内网站及海外 AI/流媒体服务，而 GeoIP 则在域名未匹配时通过查询目标服务器所属“IP 地址段归属”实现最终兜底分流；现代引擎已全面推荐使用轻量高效的二进制 Rule-Set（Mihomo 为 .mrs、sing-box 为 .srs）按需替换庞大的传统全量 dat 数据库，同时在最后一行规则前必须为 GEOIP,CN,DIRECT 加上 no-resolve（仅在已有真实 IP 时匹配）或配合 Fake-IP，方可彻底杜绝访问海外服务时先在本地发出额外 DNS 查询的泄露与阻塞隐患。"
+applicableConditions: "适用于 Clash Verge Rev、FlClash、Mihomo、OpenClash、Stash、sing-box 及 v2rayN 等主流分流客户端用户；需使用正在活跃维护的现代客户端版本以获得 .mrs / .srs 二进制规则集兼容支持。"
+relatedProviders:
+  - "jilianyun"
+  - "shenxingjiasu"
+  - "huanyuyun"
+relatedClients:
+  - "mihomo"
+  - "sing-box"
+  - "clash-verge-rev"
+  - "shadowrocket"
+relatedTools:
+  - "traffic-calculator"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/cli-29/"
+faqItems:
+  - question: "为什么已经把 GEOIP,CN,DIRECT 加进去了，访问某些国内冷门网站还是走代理，或者访问国外网站卡死？"
+    answer: "首先，部分冷门国内域名可能没有收录进过时的规则集里，如果它的 CDN 解析出了海外节点或遭遇本地代理错配就会走错通道；其次，若你在 rules 顶部误将 GEOIP 放在未加 no-resolve 且前面没有覆盖完全的规则之上，会导致每一个海外域名刚进来就被逼着在本地发起 DNS 解析以获取 IP 去对比 GeoIP，瞬间触发卡顿与 DNS 泄露！正确做法是尽量先用 GEOSITE 做域名判定，把 GEOIP 放末尾并确保配置正确。"
+  - question: "传统 geoip.dat / geosite.dat 和现在的 Rule-Set (.mrs / .srs) 有什么区别？"
+    answer: "传统的 GeoIP.dat / GeoSite.dat 把全球几百个国家地区的海量路由表打包在一个大文件里，客户端每次启动哪怕只用到中国规则也必须全量加载进内存，耗费数十上百 MB RAM 且热更新麻烦。而 Rule-Set 允许按需仅拉取你真正需要的极少数规则集（如 cn、private、openai、netflix），编译为体积仅几百 KB 的 .mrs 或 .srs 二进制文件，匹配速度更快且几乎不吃内存。"
+  - question: "为什么有些规则集写了 GEOSITE,cn 还要在后面补一句 GEOIP,CN？难道域名库还不够吗？"
+    answer: "纯域名库永远不可能穷尽互联网上每天新诞生的千万个国内服务器域名和直连 IP（比如国内游戏 P2P 联机包、微信音视频点对点直连传输、企业自建 IP 接口等压根不走域名）。因此“GeoSite（先凭域名秒判）+ GeoIP（再用 IP 段把纯 IP 连接和漏网之鱼捞回来）”是兼顾性能与完备性的双保险。"
+sources:
+  - label: "MetaCubeX Mihomo Rule-Providers 文档"
+    url: "https://wiki.metacubex.one/config/rule-providers/"
+    note: "核验 .mrs 二进制规则集格式与自动定时更新参数 interval"
+  - label: "SagerNet/sing-box Rule-Set 规范"
+    url: "https://sing-box.sagernet.org/configuration/route/rule_set/"
+    note: "参考 .srs 二进制规则集的远程更新与路由匹配逻辑"
+  - label: "Loyalsoldier/v2ray-rules-dat 开源项目"
+    url: "https://github.com/Loyalsoldier/v2ray-rules-dat"
+    note: "了解主流开源规则资产库的构成与自动化同步机制"
+---
+
+## 一、分流引擎的“双保险”：GeoSite 与 GeoIP 各司其职
+
+使用科学上网工具时，没有任何人希望看到所有流量一刀切全走代理——那样既会导致淘宝、微信、网银变慢，也会让机场流量余额飞速蒸发（详见 [开代理后国内网站变慢排查](/articles/faq-18/)）。实现精准的“国内直连、海外走代理、AI 定向特定地区”，背后依靠两大基础数据库协同配合：
+
+1. **GeoSite（域名级规则库）**：
+   - **判断依据**：请求的域名特征（例如 `taobao.com`、`bilibili.com` 属于 `geosite:cn`；`openai.com`、`chatgpt.com` 属于 `geosite:openai`）。
+   - **工程优势**：**不需要发起任何 DNS 查询**！客户端截获请求拿到域名字符串的一瞬间就能直接完成毫秒级路由决策，直接跳过污染风险。
+2. **GeoIP（IP 地址段规则库）**：
+   - **判断依据**：目标 IPv4 / IPv6 网段归属于哪一个国家或 ASN 自治系统（源自全球五大区域互联网注册管理机构 APNIC/ARIN 等实时分配数据，例如 `114.114.114.114` 属于 `CN`，`192.168.1.1` 属于 `PRIVATE`）。
+   - **工程优势**：专门解决“没有域名直接连 IP”的请求（如微信视频通话直连打洞、国内网游 P2P 服务器、BT 下载、远程 SSH IP），以及填补少数漏网冷门国内站点。
+
+---
+
+## 二、为什么现代代理内核淘汰单体 `.dat` 拥抱 `.mrs` / `.srs` Rule-Set？
+
+早期 Clash Premium 和 V2Ray 用户都要定期去下载动辄 10MB 以上的 `GeoIP.dat` 和 `GeoSite.dat`。随着移动端与嵌入式软路由内存瓶颈日益凸显，两大主流核心 **Mihomo** 与 **sing-box** 相继转向了模块化二进制规则集（Rule-Set）：
+
+| 对比特性 | 传统全量 `GeoIP.dat / GeoSite.dat` | 现代模块化 `Rule-Set`（`.mrs` / `.srs`） |
+| :--- | :--- | :--- |
+| **加载方式** | 一股脑把包含全球几百个国家的数据全塞进 RAM | **按需精准按组订阅**（需要哪国、哪个 AI 服务才拉取对应轻量小文件） |
+| **内存与加载耗费** | 极高，在 Apple iOS NetworkExtension (仅约 15–50MB 上限) 上极易诱发内存溢出断流 | 极低，单个核心二进制规则文件仅数十至数百 KB，大幅延长手机保活稳定性 |
+| **更新灵活性** | 更换整体大文件需重启核心且容易拉取卡死 | 支持细粒度 `interval` 定时静默后台增量热更新，不影响正在进行的网络连接 |
+| **匹配数据结构** | 早期树形解析，数万行文本 YAML 规则启动缓慢 | 采用优化过的紧凑 Radix Tree / 二进制结构，数万条 CIDR/域名几乎瞬间检索完成 |
+
+---
+
+## 三、绕过国内 IP 的核心配置文件范例（Mihomo `.mrs` 标准）
+
+如果你觉得机场自带的规则太过简单或已经老旧，可以在 [Clash Verge Rev 覆写脚本](/articles/cli-03/) 中植入如下现代 Mihomo `rule-providers` 与 `rules` 配置，打造一套既超低内存消耗、又支持定时自动更新的精准绕过大陆规则：
+
+```yaml
+# 配置基础 GeoX 数据库拉取镜像（供极少数内置指令兜底，并设定自动更新周期）
+geodata-mode: true
+geo-auto-update: true
+geo-update-interval: 24
+geox-url:
+  geoip: "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geoip.dat"
+  geosite: "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/geosite.dat"
+  mmdb: "https://github.com/MetaCubeX/meta-rules-dat/releases/latest/download/country.mmdb"
+
+# 现代二进制 Rule-Set 规则集定义（内存开销极低且秒级更新）
+rule-providers:
+  private_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.mrs"
+    path: ./ruleset/private_domain.mrs
+    interval: 86400
+
+  cn_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/cn.mrs"
+    path: ./ruleset/cn_domain.mrs
+    interval: 86400
+
+  cn_ip:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs"
+    path: ./ruleset/cn_ip.mrs
+    interval: 86400
+
+  openai_domain:
+    type: http
+    behavior: domain
+    format: mrs
+    url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.mrs"
+    path: ./ruleset/openai_domain.mrs
+    interval: 86400
+
+# 严格由上至下的规则匹配流水线
+rules:
+  # 1. 局域网私有域名及回环IP直接放行
+  - RULE-SET,private_domain,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+
+  # 2. 定向高风控业务（AI 等）独立分配固定洁净地区组（严禁走自动测速！）
+  - RULE-SET,openai_domain,AI专用组
+
+  # 3. 大陆主流域名直接放行，零 DNS 往返判定
+  - RULE-SET,cn_domain,DIRECT
+
+  # 4. 大陆 IP 段兜底直连：注意在仅靠 IP 判断或处于 Fake-IP 环境下的技巧
+  - RULE-SET,cn_ip,DIRECT,no-resolve
+
+  # 5. 其余所有海外未命中域名统统交由主力代理组转发
+  - MATCH,节点选择
+```
+
+---
+
+## 四、深入理解决定性的隐形开关：`no-resolve` 与规则书写顺序
+
+很多玩家自己抄了一段规则贴进去，结果发现打开网页突然变得慢如蜗牛，或者在日志里看见本该走远端代理的 Google/ChatGPT 请求竟然在本地疯狂向国内 ISP DNS 发查询。问题往往出在以下两个技术细节：
+
+### 1. 规则匹配的“从上到下短路机制”
+代理引擎处理连接时就像走楼梯一样**严格从第一行匹配到最后一行，只要命中某条规则就立即执行并跳出，绝不回头**。
+- 如果你把 `RULE-SET,cn_domain,DIRECT` 放在了 `RULE-SET,openai_domain,AI专用组` 下面一般没问题，但如果你错误地把一个涵盖宽泛的 `MATCH` 放在了中间，后面的规则永远没有执行机会！
+- 特定高优先级需求（如屏蔽广告 `REJECT`、指定 AI 节点组、特定直连公司域名）一定要写在泛用 `cn_domain` 和 `MATCH` **最前面**。
+
+### 2. `no-resolve` 到底做了什么？（极其关键）
+当你写了 `RULE-SET,cn_ip,DIRECT` 或 `GEOIP,CN,DIRECT`（但没有加 `,no-resolve`）时：
+- 当一个纯域名请求（假设是一个新出的国外冷门博客 `new-blog.io`）穿过上面的域名列表没被命中、一路掉到了这行 `GEOIP` 规则时，**内核不得不停下来喊：“我不知道这个域名背后的 IP 是不是中国大陆的，快先做一次本地 DNS 解析告诉我它的 IP！”**
+- 这一步会导致两个灾难性后果：
+  1. 在 Redir-Host 模式下，本地电脑会直接拿着国外域名问国内 DNS，产生延迟甚至被返回污染后的假 IP；
+  2. 在 [Fake-IP 模式](/articles/cli-28/) 下，虽然客户端本来不想解析，但如果不加 `no-resolve` 依然可能强制触发解析流程拖慢整条隧道建立，甚至影响部分国外非标连接。
+- **加上 `,no-resolve` 后的正确行为**：引擎遇到域名连接走到这一步时，**如果本来就是直连 IP 请求，就立刻查 GeoIP 决定；如果是一个尚未被域名规则吃掉的纯域名，则直接跳过这行 IP 规则，不再额外触发本地 DNS 查询，顺利落入最末尾的 `MATCH,节点选择` 交给海外服务器去纯净解析！**（当然，若某国内冷门站点没被收进 `cn_domain`，你可以把它补进自己的域名直连自定义表里，而不要牺牲全网的防泄露与响应速度。）
+
+---
+
+## 五、确保规则库长期自动更新的实用检查
+
+一个几个月没更新的静态规则库，很容易让新上线的国内大厂 CDN 域名（被当作海外流量狂扣订阅配额）或刚更新域名后缀的 AI 接口（如各种新子域）失效。
+- 在 **Clash Verge Rev / Stash / FlClash**：配置完成后可以在“订阅/规则集（Rule Providers）”页面看到每条规则的更新时间戳和规则条目数，点击一键更新即可实时拉取最新 `.mrs`。
+- 如果发现本地网络直接请求 `raw.githubusercontent.com` 拉取更新超时，可以在客户端设置“规则更新走代理”，或者将 `url` 替换为稳定加速镜像；日常配套如 [极连云](/airport/jilianyun/) 等全 1.0x 倍率透明机场配合精准规则集使用，既不必担忧海外小流量误扣倍率，也能将宝贵配额 100% 留给真正的跨境刚需。

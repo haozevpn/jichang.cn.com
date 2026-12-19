@@ -1,0 +1,78 @@
+---
+import BrandMark from '../common/BrandMark.astro';
+import { PRIMARY_NAV_ITEMS } from '../../utils/navigation';
+---
+
+<footer class="mt-16 border-t border-[var(--border-ink)] bg-[var(--bg-ink-block)] text-[var(--text-on-ink)]">
+  <div class="container-directory py-12">
+    <div class="grid gap-10 lg:grid-cols-12">
+      <!-- 左侧品牌介绍与商业披露 -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="flex items-center gap-3">
+          <BrandMark size={40} />
+          <div>
+            <div class="text-lg font-black tracking-tight text-white">机场索引</div>
+            <p class="text-xs text-[var(--accent-highlight)] font-semibold">发现优质连接，建立自己的网络选择标准</p>
+          </div>
+        </div>
+
+        <p class="text-sm text-[var(--text-on-ink-muted)] leading-relaxed">
+          机场索引（jichang.cn.com）致力于构建中文互联网透明、结构化的跨境代理基础设施目录与技术评测门户。我们把重点放在架构透明、每 GB 算术成本核算、客户端安全校验以及问题排障实操，帮助用户摆脱信息差与虚假跑分误导。
+        </p>
+
+        <div class="rounded-xl border border-[var(--border-ink)] bg-[var(--bg-ink-block-elevated)] p-4 text-xs text-[var(--text-on-ink-muted)] space-y-1.5">
+          <p class="font-bold text-[var(--accent-highlight)]">编辑原则与商业合作披露</p>
+          <p>
+            本站部分推荐服务商包含推广邀请链接（均标注赞助披露属性），核心合作品牌拥有固定展示位次；但客观算术参数、每 GB 单价排序与风险预警名单（如已跑路/高危警告）绝不受任何商业合作干扰。缺乏长期真实三网测速样本时，本站坚持不捏造综合评分。
+          </p>
+        </div>
+      </div>
+
+      <!-- 中部 20 项快速目录矩阵 -->
+      <div class="lg:col-span-4">
+        <h2 class="text-xs font-bold tracking-wider text-[var(--accent-highlight)] mb-4">
+          全站目录索引（20 频道直达）
+        </h2>
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-2 text-xs list-none p-0 m-0">
+          {
+            PRIMARY_NAV_ITEMS.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="text-[var(--text-on-ink-muted)] hover:text-[var(--accent-highlight)] transition-colors no-underline"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- 右侧治理、规范与技术合规 -->
+      <div class="lg:col-span-3 space-y-4">
+        <h2 class="text-xs font-bold tracking-wider text-[var(--accent-highlight)]">
+          评测方法与站点治理
+        </h2>
+        <ul class="space-y-2 text-xs list-none p-0 m-0 text-[var(--text-on-ink-muted)]">
+          <li><a href="/about/" class="hover:text-[var(--accent-highlight)] no-underline text-inherit">关于本站与评测方法论</a></li>
+          <li><a href="/airport/jilianyun/" class="hover:text-[var(--accent-highlight)] no-underline text-inherit">极连云核心深度评测专题</a></li>
+          <li><a href="/ranking/" class="hover:text-[var(--accent-highlight)] no-underline text-inherit">透明评估排行榜与计算口径</a></li>
+          <li><a href="/privacy/" class="hover:text-[var(--accent-highlight)] no-underline text-inherit">隐私政策与免责声明</a></li>
+          <li><a href="/sitemap/" class="hover:text-[var(--accent-highlight)] no-underline text-inherit">网站地图索引</a></li>
+          <li><a href="/sitemap-index.xml" class="hover:text-[var(--accent-highlight)] no-underline text-inherit font-mono-num">网站地图标准文件</a></li>
+        </ul>
+
+        <div class="pt-2 border-t border-[var(--border-ink)] text-xs text-[var(--text-on-ink-muted)] space-y-1">
+          <p>联系与勘误：<span class="font-mono-num text-white">ops@jichang.cn.com</span></p>
+          <p>构建架构：纯静态生成 · 搜索引擎友好索引</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-t border-[var(--border-ink)] pt-6 text-xs text-[var(--text-on-ink-muted)]">
+      <p>© 2026 机场索引 (jichang.cn.com) · 全站技术目录</p>
+      <p>内容仅供网络技术研究、软件配置学习及合法合规跨境办公参考</p>
+    </div>
+  </div>
+</footer>

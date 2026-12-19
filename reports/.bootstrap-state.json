@@ -1,0 +1,1161 @@
+{
+  "lastRunAt": "2026-12-18T15:59:21.348Z",
+  "aiConfigured": false,
+  "tasks": {
+    "rec-01": {
+      "code": "ART-001",
+      "id": "rec-01",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-02": {
+      "code": "ART-002",
+      "id": "rec-02",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-03": {
+      "code": "ART-003",
+      "id": "rec-03",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-04": {
+      "code": "ART-004",
+      "id": "rec-04",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-05": {
+      "code": "ART-005",
+      "id": "rec-05",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-06": {
+      "code": "ART-006",
+      "id": "rec-06",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-07": {
+      "code": "ART-007",
+      "id": "rec-07",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-08": {
+      "code": "ART-008",
+      "id": "rec-08",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-09": {
+      "code": "ART-009",
+      "id": "rec-09",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-10": {
+      "code": "ART-010",
+      "id": "rec-10",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-11": {
+      "code": "ART-011",
+      "id": "rec-11",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-12": {
+      "code": "ART-012",
+      "id": "rec-12",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-13": {
+      "code": "ART-013",
+      "id": "rec-13",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-14": {
+      "code": "ART-014",
+      "id": "rec-14",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-15": {
+      "code": "ART-015",
+      "id": "rec-15",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-16": {
+      "code": "ART-016",
+      "id": "rec-16",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-17": {
+      "code": "ART-017",
+      "id": "rec-17",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-18": {
+      "code": "ART-018",
+      "id": "rec-18",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-19": {
+      "code": "ART-019",
+      "id": "rec-19",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-20": {
+      "code": "ART-020",
+      "id": "rec-20",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-21": {
+      "code": "ART-021",
+      "id": "rec-21",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-22": {
+      "code": "ART-022",
+      "id": "rec-22",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-23": {
+      "code": "ART-023",
+      "id": "rec-23",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-24": {
+      "code": "ART-024",
+      "id": "rec-24",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-25": {
+      "code": "ART-025",
+      "id": "rec-25",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-16": {
+      "code": "ART-076",
+      "id": "cli-16",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-17": {
+      "code": "ART-077",
+      "id": "cli-17",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-18": {
+      "code": "ART-078",
+      "id": "cli-18",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-19": {
+      "code": "ART-079",
+      "id": "cli-19",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-20": {
+      "code": "ART-080",
+      "id": "cli-20",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-21": {
+      "code": "ART-081",
+      "id": "cli-21",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-22": {
+      "code": "ART-082",
+      "id": "cli-22",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-23": {
+      "code": "ART-083",
+      "id": "cli-23",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-24": {
+      "code": "ART-084",
+      "id": "cli-24",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-25": {
+      "code": "ART-085",
+      "id": "cli-25",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-26": {
+      "code": "ART-086",
+      "id": "cli-26",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-27": {
+      "code": "ART-087",
+      "id": "cli-27",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-28": {
+      "code": "ART-088",
+      "id": "cli-28",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-29": {
+      "code": "ART-089",
+      "id": "cli-29",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-30": {
+      "code": "ART-090",
+      "id": "cli-30",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-01": {
+      "code": "ART-091",
+      "id": "wiki-01",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-02": {
+      "code": "ART-092",
+      "id": "wiki-02",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-03": {
+      "code": "ART-093",
+      "id": "wiki-03",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-04": {
+      "code": "ART-094",
+      "id": "wiki-04",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-05": {
+      "code": "ART-095",
+      "id": "wiki-05",
+      "status": "completed_verified",
+      "attempts": 0,
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-26": {
+      "code": "ART-026",
+      "id": "rec-26",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-27": {
+      "code": "ART-027",
+      "id": "rec-27",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-28": {
+      "code": "ART-028",
+      "id": "rec-28",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-29": {
+      "code": "ART-029",
+      "id": "rec-29",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rec-30": {
+      "code": "ART-030",
+      "id": "rec-30",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-01": {
+      "code": "ART-031",
+      "id": "rev-01",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-02": {
+      "code": "ART-032",
+      "id": "rev-02",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-03": {
+      "code": "ART-033",
+      "id": "rev-03",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-04": {
+      "code": "ART-034",
+      "id": "rev-04",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-05": {
+      "code": "ART-035",
+      "id": "rev-05",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-06": {
+      "code": "ART-036",
+      "id": "rev-06",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-07": {
+      "code": "ART-037",
+      "id": "rev-07",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-08": {
+      "code": "ART-038",
+      "id": "rev-08",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-09": {
+      "code": "ART-039",
+      "id": "rev-09",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-10": {
+      "code": "ART-040",
+      "id": "rev-10",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-11": {
+      "code": "ART-041",
+      "id": "rev-11",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-12": {
+      "code": "ART-042",
+      "id": "rev-12",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-13": {
+      "code": "ART-043",
+      "id": "rev-13",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-14": {
+      "code": "ART-044",
+      "id": "rev-14",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-15": {
+      "code": "ART-045",
+      "id": "rev-15",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-16": {
+      "code": "ART-046",
+      "id": "rev-16",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-17": {
+      "code": "ART-047",
+      "id": "rev-17",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-18": {
+      "code": "ART-048",
+      "id": "rev-18",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-19": {
+      "code": "ART-049",
+      "id": "rev-19",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-20": {
+      "code": "ART-050",
+      "id": "rev-20",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-21": {
+      "code": "ART-051",
+      "id": "rev-21",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-22": {
+      "code": "ART-052",
+      "id": "rev-22",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-23": {
+      "code": "ART-053",
+      "id": "rev-23",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-24": {
+      "code": "ART-054",
+      "id": "rev-24",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-25": {
+      "code": "ART-055",
+      "id": "rev-25",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-26": {
+      "code": "ART-056",
+      "id": "rev-26",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-27": {
+      "code": "ART-057",
+      "id": "rev-27",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-28": {
+      "code": "ART-058",
+      "id": "rev-28",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-29": {
+      "code": "ART-059",
+      "id": "rev-29",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "rev-30": {
+      "code": "ART-060",
+      "id": "rev-30",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-01": {
+      "code": "ART-061",
+      "id": "cli-01",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-02": {
+      "code": "ART-062",
+      "id": "cli-02",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-03": {
+      "code": "ART-063",
+      "id": "cli-03",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-04": {
+      "code": "ART-064",
+      "id": "cli-04",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-05": {
+      "code": "ART-065",
+      "id": "cli-05",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-06": {
+      "code": "ART-066",
+      "id": "cli-06",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-07": {
+      "code": "ART-067",
+      "id": "cli-07",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-08": {
+      "code": "ART-068",
+      "id": "cli-08",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-09": {
+      "code": "ART-069",
+      "id": "cli-09",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-10": {
+      "code": "ART-070",
+      "id": "cli-10",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-11": {
+      "code": "ART-071",
+      "id": "cli-11",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-12": {
+      "code": "ART-072",
+      "id": "cli-12",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-13": {
+      "code": "ART-073",
+      "id": "cli-13",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-14": {
+      "code": "ART-074",
+      "id": "cli-14",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "cli-15": {
+      "code": "ART-075",
+      "id": "cli-15",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-06": {
+      "code": "ART-096",
+      "id": "wiki-06",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-07": {
+      "code": "ART-097",
+      "id": "wiki-07",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-08": {
+      "code": "ART-098",
+      "id": "wiki-08",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-09": {
+      "code": "ART-099",
+      "id": "wiki-09",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-10": {
+      "code": "ART-100",
+      "id": "wiki-10",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-11": {
+      "code": "ART-101",
+      "id": "wiki-11",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-12": {
+      "code": "ART-102",
+      "id": "wiki-12",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-13": {
+      "code": "ART-103",
+      "id": "wiki-13",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-14": {
+      "code": "ART-104",
+      "id": "wiki-14",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-15": {
+      "code": "ART-105",
+      "id": "wiki-15",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-16": {
+      "code": "ART-106",
+      "id": "wiki-16",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-17": {
+      "code": "ART-107",
+      "id": "wiki-17",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-18": {
+      "code": "ART-108",
+      "id": "wiki-18",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-19": {
+      "code": "ART-109",
+      "id": "wiki-19",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "wiki-20": {
+      "code": "ART-110",
+      "id": "wiki-20",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-01": {
+      "code": "ART-111",
+      "id": "faq-01",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-02": {
+      "code": "ART-112",
+      "id": "faq-02",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-03": {
+      "code": "ART-113",
+      "id": "faq-03",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-04": {
+      "code": "ART-114",
+      "id": "faq-04",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-05": {
+      "code": "ART-115",
+      "id": "faq-05",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-06": {
+      "code": "ART-116",
+      "id": "faq-06",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-07": {
+      "code": "ART-117",
+      "id": "faq-07",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-08": {
+      "code": "ART-118",
+      "id": "faq-08",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-09": {
+      "code": "ART-119",
+      "id": "faq-09",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-10": {
+      "code": "ART-120",
+      "id": "faq-10",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-11": {
+      "code": "ART-121",
+      "id": "faq-11",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-12": {
+      "code": "ART-122",
+      "id": "faq-12",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-13": {
+      "code": "ART-123",
+      "id": "faq-13",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-14": {
+      "code": "ART-124",
+      "id": "faq-14",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-15": {
+      "code": "ART-125",
+      "id": "faq-15",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-16": {
+      "code": "ART-126",
+      "id": "faq-16",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-17": {
+      "code": "ART-127",
+      "id": "faq-17",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-18": {
+      "code": "ART-128",
+      "id": "faq-18",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-19": {
+      "code": "ART-129",
+      "id": "faq-19",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-20": {
+      "code": "ART-130",
+      "id": "faq-20",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-21": {
+      "code": "ART-131",
+      "id": "faq-21",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-22": {
+      "code": "ART-132",
+      "id": "faq-22",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-23": {
+      "code": "ART-133",
+      "id": "faq-23",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-24": {
+      "code": "ART-134",
+      "id": "faq-24",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "faq-25": {
+      "code": "ART-135",
+      "id": "faq-25",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-01": {
+      "code": "ART-136",
+      "id": "dl-01",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-02": {
+      "code": "ART-137",
+      "id": "dl-02",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-03": {
+      "code": "ART-138",
+      "id": "dl-03",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-04": {
+      "code": "ART-139",
+      "id": "dl-04",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-05": {
+      "code": "ART-140",
+      "id": "dl-05",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-06": {
+      "code": "ART-141",
+      "id": "dl-06",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-07": {
+      "code": "ART-142",
+      "id": "dl-07",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-08": {
+      "code": "ART-143",
+      "id": "dl-08",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-09": {
+      "code": "ART-144",
+      "id": "dl-09",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-10": {
+      "code": "ART-145",
+      "id": "dl-10",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-11": {
+      "code": "ART-146",
+      "id": "dl-11",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-12": {
+      "code": "ART-147",
+      "id": "dl-12",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-13": {
+      "code": "ART-148",
+      "id": "dl-13",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-14": {
+      "code": "ART-149",
+      "id": "dl-14",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    },
+    "dl-15": {
+      "code": "ART-150",
+      "id": "dl-15",
+      "status": "blocked_missing_ai_key",
+      "attempts": 0,
+      "lastError": "未配置 OPENAI_API_KEY 或 GEMINI_API_KEY",
+      "updatedAt": "2026-12-18T15:59:21.348Z"
+    }
+  }
+}

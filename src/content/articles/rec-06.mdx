@@ -1,0 +1,127 @@
+---
+id: "rec-06"
+title: "Clash 机场推荐与规则兼容挑选：支持 Mihomo 全协议标准"
+description: "聚焦 Clash Verge Rev、FlClash、Clash Mi 等 Mihomo 内核客户端的协议兼容与 YAML 订阅标准，对比极连云、神行加速、Lumina、瞬云与飞鸟机场等对新老协议的适配要点。"
+cluster: "recommendations"
+primaryKeyword: "Clash机场推荐"
+secondaryKeywords:
+  - "Mihomo支持机场"
+  - "Clash订阅兼容"
+  - "Clash Verge Rev机场"
+  - "Clash规则分流机场"
+searchIntent: "commercial"
+directAnswer: "挑选完美适配现代 Clash（基于 Mihomo / Clash.Meta 内核）的机场，核心标准在于机场后端是否原生输出标准的 Clash YAML 配置，且节点协议能被开源客户端直接解析而无需依赖可疑第三方订阅转换。主打 Trojan 与 Shadowsocks 的极连云、瞬云机场、飞鸟机场开箱即兼容几乎所有 Clash 分支；而采用 VLESS 的神行加速、极速cloud 或部署 Hysteria2/AnyTLS 的 Lumina，则必须配合 Clash Verge Rev、FlClash、Clash Mi 等内置 Mihomo 新内核的客户端方能正常导入与分流。"
+applicableConditions: "适用于在 Windows、macOS、Linux、Android 或 OpenWrt 上使用 Clash Verge Rev、Clash Nyanpasu、FlClash、Clash Mi 或 OpenClash 等 Mihomo 生态客户端的用户。"
+relatedProviders:
+  - "jilianyun"
+  - "shenxingjiasu"
+  - "lumina"
+  - "shunyun"
+  - "feiniaojichang"
+  - "jisucloud"
+  - "dalaoyun"
+relatedClients:
+  - "clash-verge-rev"
+  - "mihomo"
+  - "flclash"
+  - "clash-mi"
+  - "clash-nyanpasu"
+relatedTools:
+  - "latency-logger"
+  - "cost-per-gb"
+sources:
+  - label: "MetaCubeX Mihomo 官方内核技术文档"
+    url: "https://github.com/MetaCubeX/mihomo"
+    note: "支持协议标准、Rule-Providers 与 DNS Sniffer 规范"
+  - label: "机场索引 Clash 专题与客户端下载中心"
+    url: "/clash/"
+    note: "现代 Clash 衍生客户端与停更分支迁移清单"
+publishedAt: "2026-12-18"
+updatedAt: "2026-12-18"
+isSubstantiveUpdate: false
+featured: false
+draft: false
+canonicalPath: "/articles/rec-06/"
+faqItems:
+  - question: "为什么有些机场的节点导入老版 Clash for Windows 或旧版 Clash Android 会直接报错或显示为空白？"
+    answer: "因为原版 Clash 内核早已停更归档，它完全不支持 VLESS、Hysteria2、TUIC、AnyTLS 等现代协议。只要机场订阅里包含 VLESS（如神行加速、九云机场）或 Hysteria2/AnyTLS（如 Lumina），旧客户端在解析 YAML `proxies:` 段落时就会触发格式校验失败。更换为内置 Mihomo 内核的 Clash Verge Rev、FlClash 或 Clash Mi 即可解决。"
+  - question: "机场原生支持 Clash YAML 订阅，和用“在线订阅转换网站”转成 Clash 格式有什么安全差别？"
+    answer: "第三方在线订阅转换后端在工作时，需要明文拉取你的原始机场订阅链接，这意味着转换服务器理论上能看到你所有的节点地址、认证 UUID 与密码凭据。因此首选原生下发标准 Clash YAML 订阅的机场；如果必须转换，应尽量使用客户端自带的本地转换引擎或自己搭建私有后端。"
+  - question: "导入机场自带的 Clash 规则配置文件后，还需要用 Verge Rev 覆写功能吗？"
+    answer: "很有必要。部分机场自带的下发配置为了省事，分流规则更新缓慢或缺少对 Claude、Cursor、GitHub API 等精细规则分组，甚至直接下发全局高污染 DNS。通过 Clash Verge Rev 的 Merge/Script 覆写锁定远程 `rule-providers` 与 Fake-IP DNS 策略，可以在不影响机场订阅更新的前提下大幅提升隐私与分流体验。"
+---
+
+**核心结论：** 2026 年讨论“Clash 机场推荐”，事实上讨论的是**机场协议栈与 Mihomo（Clash.Meta）开源内核的匹配程度**。由于原版 Clash 与 Clash Meta for Android 已停止迭代，现代桌面与安卓端全面转向 [Clash Verge Rev](/download/#clash-verge-rev)、[FlClash](/download/#flclash)、[Clash Mi](/download/#clash-mi) 与 [Clash Nyanpasu](/download/#clash-nyanpasu)。选购时，**极连云、瞬云机场、飞鸟机场、大佬云** 等采用标准 Trojan/SS 协议的物理专线具备 100% 跨版本全兼容优势；而 **神行加速（VLESS）、极速cloud（Trojan/VLESS）、Lumina（Hysteria2/AnyTLS）** 等则能充分发挥 Mihomo 新内核的抗干扰与多路复用特性。
+
+---
+
+## 一、从“协议栈”反向挑选：不同协议在 Clash 里的真实表现
+
+在 [Clash 教程聚合页](/clash/) 的长期反馈中，用户遇到“导入失败”“测速全 Timeout”“无法打开某项业务”时，往往不是机场坏了，而是**机场协议与你本地安装的 Clash 客户端版本脱节**：
+
+| 协议类型 | 代表机场举例 | Clash / Mihomo 客户端兼容度 | 实际工程优势与注意事项 |
+| :--- | :--- | :--- | :--- |
+| **Shadowsocks + Trojan** | 极连云、光年梯、大佬云、瞬云、飞鸟、龙猫云、花云 | **全代际 100% 兼容**（哪怕陈旧内核或 iOS Stash 也能流畅导入） | 搭配 IEPL/IPLC 专线时传输损耗低、长连接稳定；Shadowsocks AEAD 硬件加密快，Trojan 走标准 TLS 443 易穿透企业内网。 |
+| **VLESS（含 Vision 等扩展）** | 神行加速、极速cloud、九云机场 | **仅 Mihomo（Clash.Meta）系列与 Clash-rs 核心支持** | 必须使用 Clash Verge Rev、FlClash、Clash Mi 等现代客户端；老版原版 Clash 会直接报错 `unsupported proxy type`。 |
+| **Hysteria2 + AnyTLS** | Lumina | **需最新分支 Mihomo 内核或 Clash Mi / sing-box** | Hysteria2 基于 QUIC 应对公网高丢包表现极佳；注意部分极旧版本图形壳尚未内置对 AnyTLS 的 YAML 解析字段，请保持客户端为 GitHub 官方最新 Release。 |
+
+---
+
+## 二、衡量“Clash 友好型机场”的四项细节指标
+
+除了底层线路稳健之外，真正对 Clash 玩家友好的机场还应在以下四个面板细节上做到规范：
+
+1. **订阅链接原生适配 Clash User-Agent**：面板下发的订阅接口应能自动识别客户端请求头（如 `clash-verge`、`mihomo`），直接吐出完整的 `proxies` 和 `proxy-groups` YAML 结构，避免用户再冒着节点 Token 泄露的风险去寻找公共在线转换接口。
+2. **携带标准化 `subscription-userinfo` 响应头**：正规现代化面板（如 V2Board、Xboard 或规范定制后端）会在订阅 HTTP 响应头里附带 `upload`、`download`、`total` 与 `expire` 字段。这样你在 Clash Verge Rev 卡片界面无需打开网页登录后台，就能实时看清剩余流量和到期时间。
+3. **预设清晰的地区策略组与倍率标注**：对于像 **极连云**、**瞬云机场**、**大佬云** 这类全节点 **1.0x 倍率** 的专线机场，机场下发的 `proxy-groups` 不会暗藏“混入 3 倍率节点导致自动选择偷跑流量”的坑；同时地区命名清晰（HK/TW/JP/SG/US）也能让你在客户端更快完成 AI 节点手动锁定。
+4. **支持按 `Rule-Set` 覆写且不强制锁死本地软件**：部分主打自有封装壳的机场在协议导出时对第三方客户端有所保留。相比之下，不绑死专属软件的公开标准机场（如极连云、神行加速、光年梯、瞬云、Lumina 等）更符合 Clash 高阶用户通过 `Merge` / `Script` 自由接管分流的习惯。
+
+---
+
+## 三、给 Clash 玩家的通用 YAML 覆写护航片段（防 AI 跳区与国内分流纠偏）
+
+即便选择了优质的专线或 BGP 机场，很多机场下发的默认 Clash 配置仍存在两个共性毛病：**一是没有将 OpenAI/Claude 单独分离策略组导致混用香港节点被封；二是 `rule-providers` 更新周期过长。**
+
+在 **Clash Verge Rev** 中，你可以右键目标订阅 → 选择 **“编辑全局扩展配置（Merge）”** 或 **“全局扩展脚本（Script）”**，通过几行轻量配置解决核心隐患。下面是一份安全且通用于任何 Mihomo 机场订阅的 **DNS 与 Sniffer 增强 Merge 示例片段**：
+
+```yaml
+# Clash Verge Rev 全局扩展配置 (Merge) 关键保护段示例
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  # 防 DNS 污染与泄露关键：国内域名走国内加密 DNS，国外域名交由代理远端解析
+  nameserver:
+    - https://223.5.5.5/dns-query
+    - https://1.12.12.12/dns-query
+  fallback:
+    - https://1.1.1.1/dns-query
+    - https://8.8.8.8/dns-query
+  fallback-filter:
+    geoip: true
+    geoip-code: CN
+    ipcidr:
+      - 240.0.0.0/4
+
+sniffer:
+  enable: true
+  override-destination: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443]
+```
+
+> **为什么加入 `sniffer` 域名嗅探至关重要？** 当你在开启 **TUN 虚拟网卡模式** 运行 Docker、游戏客户端或部分 P2P 软件时，客户端抓到的是裸 IP 连接而非域名。Mihomo 开启 TLS/HTTP 嗅探后，能从握手 SNI 中识别出真实访问域名（例如精准认出 `api.anthropic.com` 或 `github.com`），从而避免误走直连或误落入香港节点触发风控。
+
+---
+
+## 四、按 Clash 使用习惯的精准挑选清单
+
+- **零折腾跨版本通吃 + 物理专线主力**：首选 **极连云**、**瞬云机场**（Anycast 多入口）或 **飞鸟机场**。Trojan + SS 协议无论是在笔记本 Clash Verge Rev 还是路由端 OpenClash 均无需排查协议兼容问题，且全线 1.0x 倍率让自动测速分组毫无后顾之忧。
+- **需要 VLESS 协议 + BGP 三网优化**：重点对比 **神行加速**（全节点 VLESS 原生 IP，支持季/半年/年阶梯折扣）与 **极速cloud**（Trojan/VLESS 双线低门槛）。配合 Clash Verge Rev 或 FlClash，能充分发挥 XTLS/VLESS 抗压特性。
+- **大带宽极客尝鲜 QUIC 与新混淆**：评估 **Lumina**（Hysteria2 + AnyTLS），建议搭配最新版本的 **Clash Mi** 或 **Clash Verge Rev** 使用，并注意检查本地网络是否存在极端 UDP 限速。
+- **安全警告再确认**：切忌在任何第三方下载站搜索所谓“Clash 汉化破解版”或“Clash for Windows 复活版”，所有桌面端及安卓 Mihomo 客户端请务必只从官方 GitHub Releases 核验安装（详见 [客户端官方下载中心](/download/)）。

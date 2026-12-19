@@ -1,0 +1,93 @@
+---
+import CompareButton from './CompareButton';
+import CopyBadge from '../common/CopyBadge';
+import type { ProviderRecord } from '../../utils/data';
+import { getPlansByProvider } from '../../utils/data';
+
+interface Props {
+  providers: ProviderRecord[];
+  highlightUnlimited?: boolean;
+  highlightCheap?: boolean;
+}
+
+const { providers, highlightUnlimited = false, highlightCheap = false } = Astro.props;
+---
+
+<div class="space-y-3">
+  {
+    providers.map((p) => {
+      const pPlans = getPlansByProvider(p.slug);
+      const targetPlan = highlightUnlimited
+        ? pPlans.find((pl) => pl.isUnlimitedTime) || pPlans[0]
+        : highlightCheap
+          ? [...pPlans].filter((pl) => pl.cycle !== 'trial').sort((a, b) => (a.monthlyEquiv ?? a.price) - (b.monthlyEquiv ?? b.price))[0]
+          : pPlans.find((pl) => pl.cycle === 'monthly') || pPlans[0];
+
+      return (
+        <article class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--accent-primary)] shadow-[var(--shadow-sm)]">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-2 flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <a href={`/airport/${p.slug}/`} class="text-lg font-black text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
+                  {p.name}
+                </a>
+                {p.isFlagship && <span class="badge-lime">核心专题</span>}
+                {!p.isFlagship && p.isFeatured && <span class="badge-emerald">重点评测</span>}
+                <span class="rounded bg-[var(--bg-surface-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--text-secondary)]">
+                  {p.lineType}
+                </span>
+              </div>
+
+              <p class="text-sm text-[var(--text-secondary)] leading-relaxed">{p.summary}</p>
+
+              <div class="flex flex-wrap gap-3 text-xs text-[var(--text-muted)]">
+                <span>协议：{p.protocols.join(' / ')}</span>
+                <span>倍率：{p.multiplier}</span>
+                <span>并发：{p.deviceLimit}</span>
+                {p.streamingUnlock.length > 0 && <span>解锁：{p.streamingUnlock.slice(0, 3).join(', ')}</span>}
+              </div>
+            </div>
+
+            <div class="lg:w-72 shrink-0 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3.5 space-y-3">
+              {targetPlan && (
+                <div class="flex items-baseline justify-between gap-2">
+                  <div>
+                    <div class="text-xs font-bold text-[var(--text-primary)]">{targetPlan.name}</div>
+                    <div class="text-[11px] text-[var(--text-muted)]">
+                      {targetPlan.trafficGb}GB · {targetPlan.isUnlimitedTime ? '永久不限时' : targetPlan.cycle === 'yearly' ? '年付折算' : '月付重置'}
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-mono-num text-lg font-black text-[var(--accent-primary)]">¥{targetPlan.price}</div>
+                    {targetPlan.costPerGb && (
+                      <div class="font-mono-num text-[10px] text-[var(--text-muted)]">¥{targetPlan.costPerGb}/GB</div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              <div class="flex flex-wrap items-center gap-2">
+                {p.couponCode && <CopyBadge value={p.couponCode} compact variant="lime" client:visible />}
+                <CompareButton slug={p.slug} name={p.name} compact client:visible />
+              </div>
+
+              <div class="flex gap-2">
+                <a href={`/airport/${p.slug}/`} class="btn-outline flex-1 py-1.5 text-xs min-h-[34px] no-underline">
+                  查看评测
+                </a>
+                <a
+                  href={p.registerUrl}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  class="btn-primary flex-1 py-1.5 text-xs min-h-[34px] no-underline"
+                >
+                  官网注册
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      );
+    })
+  }
+</div>

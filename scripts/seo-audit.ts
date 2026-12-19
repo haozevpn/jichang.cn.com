@@ -197,7 +197,7 @@ function checkDistHtmlSeo(issues: CheckIssue[]): {
     }
   }
 
-  // 6. Sitemap 检查（禁止含草稿 / 404，要求 trailingSlash）
+  // 6. Sitemap 检查（禁止含草稿 / 404，要求 trailingSlash 与真实 lastmod）
   let sitemapUrlsChecked = 0;
   const sitemapFiles = walkFiles('dist', ['.xml']).filter((f) =>
     path.basename(f).startsWith('sitemap')
@@ -212,10 +212,27 @@ function checkDistHtmlSeo(issues: CheckIssue[]): {
   } else {
     for (const sm of sitemapFiles) {
       const xml = readTextFile(sm);
+      const isUrlSet = xml.includes('<urlset');
+      if (isUrlSet) {
+        const urlBlocks = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/gi)];
+        for (const block of urlBlocks) {
+          const entryXml = block[1] ?? '';
+          if (!/<lastmod>\d{4}-\d{2}-\d{2}/.test(entryXml)) {
+            const locM = entryXml.match(/<loc>([^<]+)<\/loc>/i);
+            issues.push({
+              level: 'error',
+              code: 'SITEMAP_MISSING_LASTMOD',
+              target: sm,
+              message: `Sitemap URL 缺少有效 <lastmod>: ${locM?.[1] ?? '(unknown)'}`,
+            });
+          }
+        }
+      }
+
       for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/gi)) {
         const loc = (m[1] ?? '').trim();
         sitemapUrlsChecked += 1;
-        if (loc.includes('/404/') || loc.includes('/draft/')) {
+        if (loc.includes('/404/') || loc.includes('/404.html') || loc.includes('/draft/')) {
           issues.push({
             level: 'error',
             code: 'SITEMAP_CONTAINS_FORBIDDEN_URL',
@@ -288,6 +305,14 @@ export function runSeoAudit(options?: { strictDist?: boolean }): ScriptCheckRepo
         code: 'ROBOTS_MISSING_SITEMAP',
         target: 'public/robots.txt',
         message: 'robots.txt 未正确声明 Sitemap: https://jichang.cn.com/sitemap-index.xml',
+      });
+    }
+    if (/^\s*Disallow:\s*\/_astro\//im.test(robots)) {
+      issues.push({
+        level: 'error',
+        code: 'ROBOTS_BLOCKS_ASTRO_ASSETS',
+        target: 'public/robots.txt',
+        message: 'robots.txt 错误屏蔽了 /_astro/ 静态 CSS/JS 目录，会阻断搜索引擎渲染网页',
       });
     }
   }

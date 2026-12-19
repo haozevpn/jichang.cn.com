@@ -120,4 +120,27 @@ test.describe('机场索引核心全栈验收测试', () => {
     await page.goto('/articles/wiki-02/');
     await expect(page.locator('h1')).toBeVisible();
   });
+
+  test('网站地图、robots.txt 放行静态渲染资源与 AI 搜索支持', async ({ request }) => {
+    const robotsRes = await request.get('/robots.txt');
+    expect(robotsRes.status()).toBe(200);
+    const robotsTxt = await robotsRes.text();
+    expect(robotsTxt).toContain('Sitemap: https://jichang.cn.com/sitemap-index.xml');
+    expect(robotsTxt).not.toMatch(/^\s*Disallow:\s*\/_astro\//im);
+    for (const bot of ['Bingbot', 'Googlebot', 'Google-Extended', 'OAI-SearchBot', 'PerplexityBot', 'ClaudeBot']) {
+      expect(robotsTxt).toContain(`User-agent: ${bot}`);
+    }
+
+    const indexRes = await request.get('/sitemap-index.xml');
+    expect(indexRes.status()).toBe(200);
+    const indexXml = await indexRes.text();
+    expect(indexXml).toContain('https://jichang.cn.com/sitemap-0.xml');
+
+    const sm0Res = await request.get('/sitemap-0.xml');
+    expect(sm0Res.status()).toBe(200);
+    const sm0Xml = await sm0Res.text();
+    expect(sm0Xml).toContain('https://jichang.cn.com/airport/jilianyun/');
+    expect(sm0Xml).toContain('<lastmod>');
+    expect(sm0Xml).not.toContain('/404');
+  });
 });

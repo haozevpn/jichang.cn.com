@@ -1,8 +1,95 @@
+# JICHANG INDEX (机场索引) Robots Exclusion Protocol
+# Canonical Host: https://jichang.cn.com
+# Note: Do NOT disallow /_astro/ because CSS/JS assets are required for Googlebot & Bingbot rendering.
+
 User-agent: *
 Allow: /
-
-# 禁止抓取内部搜索结果片段及临时路径
 Disallow: /pagefind/
-Disallow: /_astro/
+Disallow: /cdn-cgi/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: msnbot
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: GoogleOther
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: Applebot
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /pagefind/
+Disallow: /cdn-cgi/
 
 Sitemap: https://jichang.cn.com/sitemap-index.xml

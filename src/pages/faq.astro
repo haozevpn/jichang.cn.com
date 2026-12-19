@@ -6,9 +6,9 @@ import { allArticleTasks } from '../utils/data';
 import { buildCollectionPageSchema, buildFaqPageSchema } from '../utils/seo';
 
 const faqArticles = allArticleTasks.filter((a) => a.cluster === 'faq');
-const faqTitle = '2026 机场常见问题 FAQ：连不上、节点超时、订阅失败与倍率避坑解答 | 机场索引';
+const faqTitle = '2026-2027 机场常见问题 FAQ：2027 连不上、节点超时、订阅失败与倍率避坑解答 | 机场索引';
 const faqDesc =
-  '2026 机场常见故障排障与选购 FAQ 问答库：直答节点全红 Timeout、Clash 订阅失败 403/404、晚高峰卡顿、100G 流量够用吗、系统时钟错误、跑路识别及风险应急止损。';
+  '2026-2027 机场常见故障排障与选购 FAQ 问答库（适用 2027 排障）：直答节点全红 Timeout、Clash 订阅失败 403/404、晚高峰卡顿、100G 流量够用吗、系统时钟错误、跑路识别及风险应急止损。';
 
 const faqQuickItems = [
   {
@@ -31,7 +31,7 @@ const faqQuickItems = [
 
 const faqSchemas = [
   buildCollectionPageSchema({
-    name: '2026 机场常见问题与排障解答中心',
+    name: '2026-2027 机场常见问题与排障解答中心',
     description: faqDesc,
     path: '/faq/',
   }),
@@ -42,6 +42,7 @@ const faqSchemas = [
 <BaseLayout
   title={faqTitle}
   description={faqDesc}
+  keywords="2027机场常见问题,2026-2027机场节点超时,Clash订阅失败怎么办,机场连不上排查,梯子FAQ"
   canonicalPath="/faq/"
   structuredData={faqSchemas}
 >

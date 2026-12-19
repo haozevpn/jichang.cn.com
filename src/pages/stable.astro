@@ -14,13 +14,13 @@ const stableProviders = activeProviders.filter(
     p.refundPolicy.includes('退款')
 );
 
-const stableTitle = '2026 稳定机场推荐：晚高峰不卡顿 IEPL/IPLC 物理专线梯子精选指南 | 机场索引';
+const stableTitle = '2026-2027 稳定机场推荐与 2027 不卡顿 IEPL/IPLC 物理专线梯子精选指南 | 机场索引';
 const stableDesc =
-  '2026 稳定机场推荐专题：聚焦 IEPL/IPLC 物理内网专线、99.9% 高可用 SLA 承诺与 Anycast 多入口均衡架构（极连云、大佬云、花云、光年梯、瞬云等），附极连云三网测速参考。';
+  '2026-2027 稳定机场推荐专题（适用 2027 长期稳定办公与主力需求）：聚焦 IEPL/IPLC 物理内网专线、99.9% 高可用 SLA 承诺与 Anycast 多入口均衡架构（极连云、大佬云、花云、光年梯、瞬云等），附极连云三网测速参考。';
 
 const stableSchemas = [
   buildCollectionPageSchema({
-    name: '2026 稳定好用专线机场推荐',
+    name: '2026-2027 稳定好用专线机场推荐（2027 长期主力榜）',
     description: stableDesc,
     path: '/stable/',
   }),
@@ -35,6 +35,7 @@ const stableSchemas = [
 <BaseLayout
   title={stableTitle}
   description={stableDesc}
+  keywords="2027稳定机场推荐,2026-2027稳定机场,2027不卡顿梯子,2027专线机场推荐,晚高峰稳定机场,IEPL专线机场"
   canonicalPath="/stable/"
   structuredData={stableSchemas}
 >

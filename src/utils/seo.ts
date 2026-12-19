@@ -2,9 +2,11 @@ import { SITE_METRICS, type ProviderRecord } from './data';
 
 export const SITE_ORIGIN = 'https://jichang.cn.com';
 export const SITE_NAME = '机场索引';
-export const SITE_TAGLINE_SHORT = '2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜';
+export const SITE_TAGLINE_SHORT = '2026-2027 稳定好用、便宜性价比专线机场推荐与梯子排行榜';
 export const SITE_TAGLINE_FULL =
-  `2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜（${SITE_METRICS.totalProviders}家价格对比与三网测速）`;
+  `2026-2027 稳定好用、便宜性价比专线机场推荐与梯子排行榜（${SITE_METRICS.totalProviders}家价格对比与三网测速）`;
+export const DEFAULT_SEO_KEYWORDS =
+  '2027机场推荐,2026-2027机场推荐,2027梯子推荐,2027机场排行榜,2027好用的机场,便宜性价比机场,IEPL专线机场,科学上网梯子,Clash客户端,Shadowrocket小火箭';
 
 export interface FaqEntry {
   question: string;

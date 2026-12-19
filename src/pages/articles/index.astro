@@ -14,9 +14,9 @@ const groups = [
 ];
 
 const articlesDesc =
-  '机场索引 150 篇结构化内容归档总目录：涵盖 2026 机场推荐、品牌对比、Clash/小火箭客户端教程、IEPL/IPLC 线路百科、排障FAQ 与 AI 海外工具指南。';
+  '机场索引 150 篇结构化内容归档总目录：涵盖 2026-2027 机场推荐与 2027 梯子指南、品牌对比、Clash/小火箭客户端教程、IEPL/IPLC 线路百科、排障FAQ 与 AI 海外工具指南。';
 const articlesSchema = buildCollectionPageSchema({
-  name: '机场索引全部 150 篇深度文章归档',
+  name: '2026-2027 机场索引全部 150 篇深度文章归档',
   description: articlesDesc,
   path: '/articles/',
   itemList: allArticleTasks.slice(0, 30).map((a) => ({ name: a.title, url: a.canonicalUrl })),
@@ -24,8 +24,9 @@ const articlesSchema = buildCollectionPageSchema({
 ---
 
 <BaseLayout
-  title="全站 150 篇深度文章与技术专题归档 | 机场索引"
+  title="2026-2027 全站 150 篇深度文章与 2027 机场技术专题归档 | 机场索引"
   description={articlesDesc}
+  keywords="2027机场推荐文章,2026-2027机场评测大全,机场对比指南,梯子使用教程归档"
   canonicalPath="/articles/"
   structuredData={[articlesSchema]}
 >

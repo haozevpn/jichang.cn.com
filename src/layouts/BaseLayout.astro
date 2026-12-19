@@ -6,11 +6,13 @@ import SearchModalIsland from '../components/search/SearchModalIsland';
 import CompareDrawerIsland from '../components/comparison/CompareDrawerIsland';
 import { allProviders, allClients, allArticleTasks, SITE_METRICS } from '../utils/data';
 import { TOOLS_CATALOG } from '../utils/tools-catalog';
+import { DEFAULT_SEO_KEYWORDS } from '../utils/seo';
 import type { SearchFallbackItem } from '../components/search/SearchModalIsland';
 
 interface Props {
   title: string;
   description: string;
+  keywords?: string;
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
@@ -22,6 +24,7 @@ interface Props {
 const {
   title,
   description,
+  keywords = DEFAULT_SEO_KEYWORDS,
   canonicalPath,
   ogType = 'website',
   ogImage = '/images/og-cover.svg',
@@ -48,8 +51,8 @@ const baseSchemas: Array<Record<string, unknown>> = [
     name: '机场索引',
     url: 'https://jichang.cn.com/',
     logo: 'https://jichang.cn.com/favicon.svg',
-    description: `2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜，提供 ${SITE_METRICS.totalProviders} 家机场对比（${SITE_METRICS.activeProviders} 家在营）、三网实测、每 GB 算术成本与 Clash/小火箭教程。`,
-    knowsAbout: ['机场推荐', '梯子推荐', '机场排行榜', 'IEPL专线', 'IPLC专线', 'Clash Verge Rev', 'Shadowrocket'],
+    description: `2026-2027 稳定好用、便宜性价比专线机场推荐与梯子排行榜（含 2027 机场推荐总榜），提供 ${SITE_METRICS.totalProviders} 家机场对比（${SITE_METRICS.activeProviders} 家在营）、三网实测、每 GB 算术成本与 Clash/小火箭教程。`,
+    knowsAbout: ['2026-2027机场推荐', '2027机场推荐', '2027梯子推荐', '2027机场排行榜', '机场推荐', '梯子推荐', '机场排行榜', 'IEPL专线', 'IPLC专线', 'Clash Verge Rev', 'Shadowrocket'],
   },
   {
     '@context': 'https://schema.org',
@@ -141,6 +144,7 @@ const compareLiteProviders = allProviders
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />

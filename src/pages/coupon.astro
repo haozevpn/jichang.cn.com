@@ -8,9 +8,9 @@ import NetworkToolsSuite from '../components/calculators/NetworkToolsSuite';
 import { activeCoupons, allProviders, allPlans, providerLogoMap } from '../utils/data';
 import { buildCollectionPageSchema, buildFaqPageSchema } from '../utils/seo';
 
-const couponTitle = '2026 机场优惠码大全：闪电鼠 sd88 / 大佬云 dly88 / 云界线 7折与极连云 JLY888 | 机场索引';
+const couponTitle = '2026-2027 机场优惠码大全（2027 可用）：闪电鼠 sd88 / 大佬云 dly88 与极连云 JLY888 | 机场索引';
 const couponDesc =
-  '2026 年 12 月最新机场优惠码汇总：涵盖闪电鼠 sd88、大佬云 dly88、神行加速 sx0077、环球梯 hq66、榴莲云 ll88、云界线 yjx888 等 7 折券及极连云 JLY888、光年梯 GNT80 8折码与实付计算器。';
+  '2026-2027 跨年最新机场优惠码汇总（2026 年 12 月实测核验）：涵盖闪电鼠 sd88、大佬云 dly88、神行加速 sx0077、环球梯 hq66、榴莲云 ll88、云界线 yjx888 等 7 折券及极连云 JLY888、光年梯 GNT80 8折码与实付计算器。';
 
 const couponFaqs = [
   {
@@ -25,7 +25,7 @@ const couponFaqs = [
 
 const couponSchemas = [
   buildCollectionPageSchema({
-    name: '2026 机场优惠码与阶梯折扣汇总中心',
+    name: '2026-2027 机场优惠码与阶梯折扣汇总中心',
     description: couponDesc,
     path: '/coupon/',
     itemList: activeCoupons.map((c) => ({
@@ -40,6 +40,7 @@ const couponSchemas = [
 <BaseLayout
   title={couponTitle}
   description={couponDesc}
+  keywords="2027机场优惠码,2026-2027梯子折扣码,机场7折优惠券,极连云优惠码,大佬云优惠码,闪电鼠优惠码"
   canonicalPath="/coupon/"
   structuredData={couponSchemas}
 >

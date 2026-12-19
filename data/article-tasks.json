@@ -3,7 +3,7 @@
     "number": 1,
     "code": "ART-001",
     "id": "rec-01",
-    "title": "2026 年稳定机场推荐评测：IEPL 与 BGP 线路实操挑选基准",
+    "title": "2026-2027 稳定机场推荐评测：2027 IEPL 与 BGP 线路实操挑选基准",
     "cluster": "recommendations",
     "clusterLabel": "机场推荐与梯子推荐",
     "primaryKeyword": "稳定机场推荐",
@@ -18,7 +18,7 @@
     "canonicalUrl": "/articles/rec-01/",
     "pillarUrl": "/ladder/",
     "publishedAt": "2026-12-18",
-    "updatedAt": "2026-12-18"
+    "updatedAt": "2026-12-19"
   },
   {
     "number": 2,
@@ -612,7 +612,7 @@
     "number": 30,
     "code": "ART-030",
     "id": "rec-30",
-    "title": "2026 机场排行榜评测维度解析：怎样辨别榜单水分与真实参数",
+    "title": "2026-2027 机场排行榜评测维度解析：怎样辨别 2027 榜单水分与真实参数",
     "cluster": "recommendations",
     "clusterLabel": "机场推荐与梯子推荐",
     "primaryKeyword": "机场排行榜靠谱吗",
@@ -627,7 +627,7 @@
     "canonicalUrl": "/articles/rec-30/",
     "pillarUrl": "/ladder/",
     "publishedAt": "2026-12-18",
-    "updatedAt": "2026-12-18"
+    "updatedAt": "2026-12-19"
   },
   {
     "number": 31,
@@ -1200,7 +1200,7 @@
     "number": 58,
     "code": "ART-058",
     "id": "rev-28",
-    "title": "2026 年主流机场优惠码实效盘点：JLY888、GNT80、yjx888 等抵扣规则",
+    "title": "2026-2027 主流机场优惠码实效盘点：2027 JLY888、GNT80、yjx888 抵扣规则",
     "cluster": "reviews",
     "clusterLabel": "机场品牌深度评测及套餐对比",
     "primaryKeyword": "机场优惠码怎么用",
@@ -1215,7 +1215,7 @@
     "canonicalUrl": "/articles/rev-28/",
     "pillarUrl": "/airport/",
     "publishedAt": "2026-12-18",
-    "updatedAt": "2026-12-18"
+    "updatedAt": "2026-12-19"
   },
   {
     "number": 59,
@@ -1242,7 +1242,7 @@
     "number": 60,
     "code": "ART-060",
     "id": "rev-30",
-    "title": "2026 机场不限时流量包横向对比：¥45 到 ¥399 哪个每 GB 最划算",
+    "title": "2026-2027 机场不限时流量包横向对比：¥45 到 ¥399 哪个每 GB 最划算",
     "cluster": "reviews",
     "clusterLabel": "机场品牌深度评测及套餐对比",
     "primaryKeyword": "不限时机场套餐对比",
@@ -1257,7 +1257,7 @@
     "canonicalUrl": "/articles/rev-30/",
     "pillarUrl": "/airport/",
     "publishedAt": "2026-12-18",
-    "updatedAt": "2026-12-18"
+    "updatedAt": "2026-12-19"
   },
   {
     "number": 61,

@@ -5,9 +5,9 @@ import { TOOLS_CATALOG } from '../../utils/tools-catalog';
 import { buildCollectionPageSchema } from '../../utils/seo';
 
 const toolsDesc =
-  '2026 提供 10 款真实可用的在线网络辅助工具：机场智能选购器、套餐横向对比器、每GB成本计算器、月流量估算、优惠码计算、年度预算、带宽换算、延迟记录及IP/DNS检查。';
+  '2026-2027 提供 10 款真实可用的在线网络辅助工具（2027 选型算账必备）：机场智能选购器、套餐横向对比器、每GB成本计算器、月流量估算、优惠码计算、年度预算、带宽换算、延迟记录及IP/DNS检查。';
 const toolsSchema = buildCollectionPageSchema({
-  name: '网络工具与机场成本计算中心',
+  name: '2026-2027 网络工具与机场成本计算中心',
   description: toolsDesc,
   path: '/tools/',
   itemList: TOOLS_CATALOG.map((t) => ({ name: t.name, url: `/tools/${t.slug}/` })),
@@ -15,8 +15,9 @@ const toolsSchema = buildCollectionPageSchema({
 ---
 
 <BaseLayout
-  title="2026 网络工具中心 - 10 款机场成本计算器、智能选购与延迟诊断工具 | 机场索引"
+  title="2026-2027 网络工具中心 - 10 款 2027 机场成本计算器与智能选购工具 | 机场索引"
   description={toolsDesc}
+  keywords="2027机场计算器,2026-2027机场智能选购器,每GB流量成本计算,梯子优惠码计算器,机场套餐对比工具"
   canonicalPath="/tools/"
   structuredData={[toolsSchema]}
 >

@@ -11,13 +11,13 @@ const oneTimePlans = activePlans
   .filter((pl) => pl.isUnlimitedTime)
   .sort((a, b) => (a.costPerGb ?? 999) - (b.costPerGb ?? 999));
 
-const trafficTitle = '2026 按量付费与不限时机场推荐：永久有效一次性流量包防失联首选 | 机场索引';
+const trafficTitle = '2026-2027 按量付费与 2027 不限时机场推荐：永久有效流量包防失联首选 | 机场索引';
 const trafficDesc =
-  '2026 按量机场与不限时机场推荐：对比全库提供永久有效不过期流量包的机场（山海¥45、极速cloud ¥69/150G、极连云600G、Edge-X、云图等），算清每 GB 单价打造备用容灾线路。';
+  '2026-2027 按量机场与 2027 永久不限时机场推荐：对比全库提供永久有效不过期流量包的机场（山海¥45、极速cloud ¥69/150G、极连云600G、Edge-X、云图等），算清每 GB 单价打造备用容灾线路。';
 
 const trafficSchemas = [
   buildCollectionPageSchema({
-    name: '2026 按量计费与永久不限时流量包机场推荐',
+    name: '2026-2027 按量计费与永久不限时流量包机场推荐',
     description: trafficDesc,
     path: '/traffic/',
   }),
@@ -32,6 +32,7 @@ const trafficSchemas = [
 <BaseLayout
   title={trafficTitle}
   description={trafficDesc}
+  keywords="2027按量机场推荐,2026-2027不限时机场,2027永久有效流量包机场,一次性流量梯子,备用机场推荐"
   canonicalPath="/traffic/"
   structuredData={trafficSchemas}
 >

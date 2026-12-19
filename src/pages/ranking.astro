@@ -19,9 +19,9 @@ const rankedByCost = [...activeProviders].sort(
   (a, b) => (a.minCostPerGbMonthly ?? 999) - (b.minCostPerGbMonthly ?? 999)
 );
 
-const rankingTitle = `2026 机场排行榜与梯子天梯榜(12月)：${SITE_METRICS.activeProviders}家机场每GB单价与路线客观排名 | 机场索引`;
+const rankingTitle = `2026-2027 机场排行榜与 2027 梯子天梯榜：${SITE_METRICS.activeProviders}家机场每GB单价与路线客观排名 | 机场索引`;
 const rankingDesc =
-  `2026 年 12 月最新客观机场排行榜与机场天梯榜：收录 ${SITE_METRICS.activeProviders} 家在营机场（${SITE_METRICS.activePlans} 档公开套餐），依据每 GB 算术成本、月付起步价（最低 ¥${SITE_METRICS.lowestMonthlyPackagePrice}/月起）、最大配额（最高 1TB）与线路架构客观排名，永久剔除跑路与高危品牌。`;
+  `2026-2027 客观机场排行榜与 2027 机场天梯榜：收录 ${SITE_METRICS.activeProviders} 家在营机场（${SITE_METRICS.activePlans} 档公开套餐），依据每 GB 算术成本、月付起步价（最低 ¥${SITE_METRICS.lowestMonthlyPackagePrice}/月起）、最大配额（最高 1TB）与线路架构客观排名，永久剔除跑路与高危品牌。`;
 
 const rankingFaqs = [
   {
@@ -36,12 +36,12 @@ const rankingFaqs = [
 
 const rankingSchemas = [
   buildCollectionPageSchema({
-    name: '2026 机场排行榜与透明评价天梯榜',
+    name: '2026-2027 机场排行榜与 2027 透明评价天梯榜',
     description: rankingDesc,
     path: '/ranking/',
   }),
   buildProviderItemListSchema({
-    name: '2026 机场每 GB 算术成本排行榜',
+    name: '2026-2027 机场每 GB 算术成本排行榜',
     path: '/ranking/',
     providers: rankedByCost,
     limit: 20,
@@ -53,6 +53,7 @@ const rankingSchemas = [
 <BaseLayout
   title={rankingTitle}
   description={rankingDesc}
+  keywords="2027机场排行榜,2026-2027机场排行榜,2027机场天梯榜,2027机场推荐,每GB算术成本排名"
   canonicalPath="/ranking/"
   structuredData={rankingSchemas}
 >

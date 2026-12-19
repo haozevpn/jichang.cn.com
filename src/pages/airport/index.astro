@@ -6,13 +6,13 @@ import ProvidersDirectoryIsland from '../../components/providers/ProvidersDirect
 import { activeProviders, allProviders, riskProviders, SITE_METRICS } from '../../utils/data';
 import { buildCollectionPageSchema, buildProviderItemListSchema } from '../../utils/seo';
 
-const dirTitle = `2026 机场推荐大全：${SITE_METRICS.totalProviders} 家机场官网入口、价格测速、优惠码与跑路查询 | 机场索引`;
+const dirTitle = `2026-2027 机场推荐大全（2027全库索引）：${SITE_METRICS.totalProviders} 家机场官网入口、测速、优惠码与跑路查询 | 机场索引`;
 const dirDesc =
-  `2026 最新收录并核验 ${SITE_METRICS.totalProviders} 家机场完整档案（${SITE_METRICS.activeProviders} 家在营、${SITE_METRICS.riskProviders} 家跑路高危预警）：涵盖极连云（含三网测速图）、光年梯、大佬云、快狸、瞬云、鲲鹏加速等官网入口、7折/8折优惠码、${SITE_METRICS.activePlans} 档套餐与协议过滤。`;
+  `2026-2027 最新收录并核验 ${SITE_METRICS.totalProviders} 家机场完整档案（${SITE_METRICS.activeProviders} 家在营、${SITE_METRICS.riskProviders} 家跑路高危预警）：涵盖 2027 机场推荐官网入口（极连云、光年梯、云镜、瞬云、鲲鹏加速、云图、大佬云、闪电鼠）、7折/8折优惠码、${SITE_METRICS.activePlans} 档套餐与协议过滤。`;
 
 const dirSchemas = [
   buildCollectionPageSchema({
-    name: `2026 机场大全：${SITE_METRICS.totalProviders} 家机场品牌全库索引`,
+    name: `2026-2027 机场大全：${SITE_METRICS.totalProviders} 家机场品牌全库索引`,
     description: dirDesc,
     path: '/airport/',
   }),
@@ -27,6 +27,7 @@ const dirSchemas = [
 <BaseLayout
   title={dirTitle}
   description={dirDesc}
+  keywords="2027机场大全,2026-2027机场推荐,2027机场官网入口,机场跑路查询,48家机场目录"
   canonicalPath="/airport/"
   structuredData={dirSchemas}
 >

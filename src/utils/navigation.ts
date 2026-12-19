@@ -9,7 +9,7 @@ export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
   { label: '机场推荐', href: '/', group: 'core', description: '机场索引首页与核心推荐指南' },
   { label: '梯子推荐', href: '/ladder/', group: 'core', description: '全平台网络梯子工具选购指南' },
   { label: '机场排行榜', href: '/ranking/', group: 'core', description: '透明评价体系与多维机场天梯榜' },
-  { label: '机场大全', href: '/airport/', group: 'core', description: '47+ 机场品牌全库检索与风险档案' },
+  { label: '机场大全', href: '/airport/', group: 'core', description: '48 家机场品牌全库检索与风险档案' },
   { label: '稳定机场', href: '/stable/', group: 'category', description: '晚高峰低波动与老牌 SLA 稳定机场' },
   { label: '便宜机场', href: '/cheap/', group: 'category', description: '10元以内及超高性价比入门机场' },
   { label: '专线机场', href: '/dedicated/', group: 'category', description: 'IPLC / IEPL 物理内网专线机场索引' },

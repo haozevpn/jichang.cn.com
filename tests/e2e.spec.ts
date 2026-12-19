@@ -248,6 +248,7 @@ test.describe('机场索引核心全栈验收测试', () => {
     const llmsText = await llmsRes.text();
     expect(llmsText).toContain('sd88');
     expect(llmsText).toContain('dly88');
+    expect(llmsText).toContain('2027 机场推荐');
 
     await page.goto('/coupon/');
     for (const code of ['sd88', 'dly88', 'sx0077', 'hq66', 'll88', 'yjx888', 'JLY888', 'GNT80', 'xk808', 'kl888', 'sujie888', 'kxy80']) {
@@ -255,7 +256,12 @@ test.describe('机场索引核心全栈验收测试', () => {
     }
 
     await page.goto('/');
-    await expect(page.locator('header')).toContainText('2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜');
+    await expect(page.locator('header')).toContainText('2026-2027 稳定好用、便宜性价比专线机场推荐与梯子排行榜');
+    await expect(page.locator('header')).toContainText('2026-2027 机场推荐总榜');
+    await expect(page.locator('h1')).toContainText('2026-2027');
+    await expect(page.locator('h1')).toContainText('2027');
+    const metaKeywords = await page.locator('meta[name="keywords"]').getAttribute('content');
+    expect(metaKeywords).toContain('2027机场推荐');
     const faqLdJson = (await page.locator('script[type="application/ld+json"]').allInnerTexts()).join('\n');
     expect(faqLdJson).toContain('FAQPage');
     expect(faqLdJson).toContain('SearchAction');

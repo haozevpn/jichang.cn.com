@@ -1,4 +1,5 @@
 import {
+  fileExists,
   finalizeStatus,
   isMainModule,
   loadDotEnv,
@@ -180,8 +181,23 @@ export function runVerifyProviders(): ScriptCheckReport {
   let inviteParamCount = 0;
   let activeCount = 0;
   let riskCount = 0;
+  let logoCount = 0;
 
   for (const p of providers) {
+    if (p.logo) {
+      logoCount += 1;
+      if (p.logo.startsWith('/')) {
+        const publicRel = `public${p.logo}`;
+        if (!fileExists(publicRel)) {
+          issues.push({
+            level: 'error',
+            code: 'MISSING_PROVIDER_LOGO_FILE',
+            target: p.slug,
+            message: `配置的本地 Logo 文件不存在: ${publicRel}`,
+          });
+        }
+      }
+    }
     let parsedUrl: URL | null = null;
     try {
       parsedUrl = new URL(p.registerUrl);
@@ -317,6 +333,7 @@ export function runVerifyProviders(): ScriptCheckReport {
       tailDeterministicCount: tail39.length,
       sponsoredFlaggedCount: sponsoredCount,
       inviteParamUrlsCount: inviteParamCount,
+      logoConfiguredCount: logoCount,
       credentialLeakCount: credentialHits.length,
     },
     issues,

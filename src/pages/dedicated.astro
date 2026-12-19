@@ -3,14 +3,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import FilteredProviderList from '../components/providers/FilteredProviderList.astro';
 import { activeProviders } from '../utils/data';
+import { buildCollectionPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 const dedicatedProviders = activeProviders.filter((p) => p.lineCategory === 'dedicated');
+
+const dedicatedTitle = '2026 专线机场推荐：IEPL/IPLC 物理内网专线机场评测与低延迟线路汇总 | 机场索引';
+const dedicatedDesc =
+  '2026 专线机场推荐全录：汇总全部 IEPL/IPLC 物理内网专线机场（极连云、光年梯、大佬云、闪电鼠、榴莲云、花云、可信云等），深度拆解三段式专线架构、2.5Gbps 集群规格与每 GB 成本。';
+
+const dedicatedSchemas = [
+  buildCollectionPageSchema({
+    name: '2026 IEPL / IPLC 专线机场推荐全库',
+    description: dedicatedDesc,
+    path: '/dedicated/',
+  }),
+  buildProviderItemListSchema({
+    name: 'IEPL / IPLC 物理内网专线机场名录',
+    path: '/dedicated/',
+    providers: dedicatedProviders,
+  }),
+];
 ---
 
 <BaseLayout
-  title="专线机场推荐 - IEPL 与 IPLC 物理内网专线机场全录 | 机场索引"
-  description="专线机场推荐专题：梳理全部 IEPL/IPLC 物理内网专线及 BGP 专线机场，深度对比其原理差异、峰值带宽规格、协议栈与适用工作场景。"
+  title={dedicatedTitle}
+  description={dedicatedDesc}
   canonicalPath="/dedicated/"
+  structuredData={dedicatedSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">

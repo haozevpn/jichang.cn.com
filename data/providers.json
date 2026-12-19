@@ -54,7 +54,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/jilianyun.jpg"
   },
   {
     "slug": "guangnianti",
@@ -110,7 +111,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/guangnianti.jpg"
   },
   {
     "slug": "kuaili",
@@ -165,7 +167,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "dalaoyun",
@@ -214,16 +217,17 @@
     "startingMonthlyPrice": 8,
     "lowestMonthlyPackagePrice": 19.99,
     "minCostPerGbMonthly": 0.167,
-    "couponCode": null,
-    "couponDiscountRate": null,
-    "couponNote": "无",
+    "couponCode": "dly88",
+    "couponDiscountRate": 0.7,
+    "couponNote": "7 折优惠码 dly88（具体适用套餐与实时有效期以官网下单结算页核验为准）",
     "registerUrl": "https://haozevpn01.dalaoyunaff.com/#/?code=xA9jCleY",
     "isSponsored": true,
     "disclosure": "本站含合作推广链接（已标注 rel=\"sponsored noopener noreferrer\"）；套餐价格与特性均按公开资料核验，排序不受独立客观算术指标干扰。",
     "riskStatus": "active",
     "riskWarning": null,
-    "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verifiedAt": "2026-12-19",
+    "verificationStatus": "公开资料、套餐与优惠码已核验（2026-12-19）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "sujie",
@@ -279,7 +283,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "shunyun",
@@ -334,7 +339,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/shunyun.png"
   },
   {
     "slug": "huanqiuti",
@@ -383,16 +389,17 @@
     "startingMonthlyPrice": 8,
     "lowestMonthlyPackagePrice": 19,
     "minCostPerGbMonthly": 0.145,
-    "couponCode": null,
-    "couponDiscountRate": null,
-    "couponNote": "无",
+    "couponCode": "hq66",
+    "couponDiscountRate": 0.7,
+    "couponNote": "7 折优惠码 hq66（具体适用套餐与实时有效期以官网下单结算页核验为准）",
     "registerUrl": "https://haozevpn01.huanqiutiaff.com/#/?code=2xpedcFa",
     "isSponsored": true,
     "disclosure": "本站含合作推广链接（已标注 rel=\"sponsored noopener noreferrer\"）；套餐价格与特性均按公开资料核验，排序不受独立客观算术指标干扰。",
     "riskStatus": "active",
     "riskWarning": null,
-    "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verifiedAt": "2026-12-19",
+    "verificationStatus": "公开资料、套餐与优惠码已核验（2026-12-19）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "shenxingjiasu",
@@ -439,16 +446,17 @@
     "startingMonthlyPrice": 8,
     "lowestMonthlyPackagePrice": 19.88,
     "minCostPerGbMonthly": 0.166,
-    "couponCode": null,
-    "couponDiscountRate": null,
-    "couponNote": "无优惠码（自带多周期阶梯折扣：季付9折/半年8.5折/年付8折）",
+    "couponCode": "sx0077",
+    "couponDiscountRate": 0.7,
+    "couponNote": "7 折优惠码 sx0077（另支持季付9折/半年8.5折/年付8折阶梯折扣，叠加规则以结算页为准）",
     "registerUrl": "https://haozevpn01.shenxingaff.com/#/?code=c2XNz7jn",
     "isSponsored": true,
     "disclosure": "本站含合作推广链接（已标注 rel=\"sponsored noopener noreferrer\"）；套餐价格与特性均按公开资料核验，排序不受独立客观算术指标干扰。",
     "riskStatus": "active",
     "riskWarning": null,
-    "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verifiedAt": "2026-12-19",
+    "verificationStatus": "公开资料、套餐与优惠码已核验（2026-12-19）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "dageyun",
@@ -502,7 +510,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "pinhaolian",
@@ -555,7 +564,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "liulianyun",
@@ -602,16 +612,17 @@
     "startingMonthlyPrice": 8,
     "lowestMonthlyPackagePrice": 24,
     "minCostPerGbMonthly": 0.143,
-    "couponCode": null,
-    "couponDiscountRate": null,
-    "couponNote": "无优惠码（自带多周期阶梯折扣：季付9折/半年8.5折/年付8折）",
+    "couponCode": "ll88",
+    "couponDiscountRate": 0.7,
+    "couponNote": "7 折优惠码 ll88（另支持季付9折/半年8.5折/年付8折阶梯折扣，叠加规则以结算页为准）",
     "registerUrl": "https://haibing01.liulianyunaff.com/#/?code=0lnqSPF9",
     "isSponsored": true,
     "disclosure": "本站含合作推广链接（已标注 rel=\"sponsored noopener noreferrer\"）；套餐价格与特性均按公开资料核验，排序不受独立客观算术指标干扰。",
     "riskStatus": "active",
     "riskWarning": null,
-    "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verifiedAt": "2026-12-19",
+    "verificationStatus": "公开资料、套餐与优惠码已核验（2026-12-19）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "kedajiasuqi",
@@ -663,7 +674,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/kedajiasuqi.jpg"
   },
   {
     "slug": "longmaoyun",
@@ -719,7 +731,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "jinyun",
@@ -772,7 +785,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "feiniaojichang",
@@ -827,7 +841,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "lizione",
@@ -882,7 +897,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/lizione.jpg"
   },
   {
     "slug": "jiuyunjichang",
@@ -935,7 +951,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "yinyun",
@@ -979,7 +996,8 @@
     "riskStatus": "high_risk",
     "riskWarning": "⚠️ 与已跑路“奈云”为同一运营主体，官网及支付通道严重异常，请勿充值！",
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "风险状态已核验并标红隔离"
+    "verificationStatus": "风险状态已核验并标红隔离",
+    "logo": "/images/logos/yinyun.webp"
   },
   {
     "slug": "xundavpn",
@@ -1034,7 +1052,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/xundavpn.jpg"
   },
   {
     "slug": "duolaameng",
@@ -1088,7 +1107,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "lingmaowangluo",
@@ -1142,7 +1162,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "kunpengjiasu",
@@ -1196,7 +1217,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "huayun",
@@ -1252,7 +1274,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "guangsuyun",
@@ -1306,7 +1329,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/guangsuyun.jpg"
   },
   {
     "slug": "yuntujichang",
@@ -1361,7 +1385,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "shanshuiyun",
@@ -1416,7 +1441,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/shanshuiyun.jpg"
   },
   {
     "slug": "naiyun",
@@ -1460,7 +1486,8 @@
     "riskStatus": "defunct",
     "riskWarning": "⚠️ 已于 2026 年 6 月确诊彻底跑路失联，节点全灭，切勿点击付费或充值！",
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "风险状态已核验并标红隔离"
+    "verificationStatus": "风险状态已核验并标红隔离",
+    "logo": "/images/logos/naiyun.png"
   },
   {
     "slug": "huanyuyun",
@@ -1516,7 +1543,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/huanyuyun.png"
   },
   {
     "slug": "xingdaomeng",
@@ -1570,7 +1598,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "bianyuanjiedian",
@@ -1623,7 +1652,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "jisucloud",
@@ -1677,7 +1707,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "99ba",
@@ -1729,7 +1760,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "lumina",
@@ -1782,7 +1814,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "qingyunti",
@@ -1835,7 +1868,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "bianjieyun",
@@ -1889,7 +1923,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/bianjieyun.jpg"
   },
   {
     "slug": "kexinyun",
@@ -1945,7 +1980,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "dengtajichang",
@@ -1999,7 +2035,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "quanqiuyun",
@@ -2053,7 +2090,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/quanqiuyun.png"
   },
   {
     "slug": "nicejiasu",
@@ -2109,7 +2147,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "shanhaijichang",
@@ -2162,7 +2201,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/shanhaijichang.png"
   },
   {
     "slug": "yunjiexian",
@@ -2211,15 +2251,16 @@
     "lowestMonthlyPackagePrice": 19.88,
     "minCostPerGbMonthly": 0.13,
     "couponCode": "yjx888",
-    "couponDiscountRate": 0.8,
-    "couponNote": "首单8折专享折扣",
+    "couponDiscountRate": 0.7,
+    "couponNote": "首单7折专享折扣",
     "registerUrl": "https://yiyige163.yunjiexianaff.com/#/?code=cTclFZc7",
     "isSponsored": true,
     "disclosure": "本站含合作推广链接（已标注 rel=\"sponsored noopener noreferrer\"）；套餐价格与特性均按公开资料核验，排序不受独立客观算术指标干扰。",
     "riskStatus": "active",
     "riskWarning": null,
-    "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verifiedAt": "2026-12-19",
+    "verificationStatus": "公开资料、套餐与优惠码已核验（2026-12-19）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "yingzi",
@@ -2275,7 +2316,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "shandianshu",
@@ -2325,16 +2367,17 @@
     "startingMonthlyPrice": 8,
     "lowestMonthlyPackagePrice": 19.88,
     "minCostPerGbMonthly": 0.166,
-    "couponCode": null,
-    "couponDiscountRate": null,
-    "couponNote": "无",
+    "couponCode": "sd88",
+    "couponDiscountRate": 0.7,
+    "couponNote": "7 折优惠码 sd88（具体适用套餐与实时有效期以官网下单结算页核验为准）",
     "registerUrl": "https://haozevpn.shandianshuaff.com/#/?code=htqQLwdu",
     "isSponsored": true,
     "disclosure": "本站含合作推广链接（已标注 rel=\"sponsored noopener noreferrer\"）；套餐价格与特性均按公开资料核验，排序不受独立客观算术指标干扰。",
     "riskStatus": "active",
     "riskWarning": null,
-    "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verifiedAt": "2026-12-19",
+    "verificationStatus": "公开资料、套餐与优惠码已核验（2026-12-19）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "edgex",
@@ -2390,7 +2433,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/edgex.jpg"
   },
   {
     "slug": "feimaoyun",
@@ -2447,7 +2491,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   },
   {
     "slug": "jisuyunjichang",
@@ -2500,7 +2545,8 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": "/images/logos/jisuyunjichang.png"
   },
   {
     "slug": "miaomiaoyun",
@@ -2553,6 +2599,7 @@
     "riskStatus": "active",
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验"
+    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "logo": null
   }
 ]

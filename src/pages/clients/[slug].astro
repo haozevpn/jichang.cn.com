@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
 import { allClients } from '../../utils/data';
+import { buildFaqPageSchema } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const clientEntries = await getCollection('clients');
@@ -40,13 +41,18 @@ const softwareSchema = {
   url: `https://jichang.cn.com/clients/${client.slug}/`,
   downloadUrl: client.officialDownloadUrl,
 };
+
+const clientSchemas: Array<Record<string, unknown>> = [softwareSchema];
+if (entry && entry.data.faqItems.length > 0) {
+  clientSchemas.push(buildFaqPageSchema(entry.data.faqItems));
+}
 ---
 
 <BaseLayout
   title={title}
   description={description}
   canonicalPath={`/clients/${client.slug}/`}
-  structuredData={[softwareSchema]}
+  structuredData={clientSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">

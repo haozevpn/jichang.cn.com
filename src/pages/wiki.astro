@@ -2,14 +2,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import { allArticleTasks } from '../utils/data';
+import { buildCollectionPageSchema } from '../utils/seo';
 
 const wikiArticles = allArticleTasks.filter((a) => a.cluster === 'wiki');
+const wikiDesc =
+  '2026 系统化科学上网与机场网络技术百科：全面科普 IEPL/IPLC 物理专线、BGP 多线中转、CN2 路由、Shadowsocks、Trojan、VLESS、Hysteria2、节点倍率及原生 IP 概念。';
+const wikiSchema = buildCollectionPageSchema({
+  name: '机场线路与网络协议技术百科',
+  description: wikiDesc,
+  path: '/wiki/',
+  itemList: wikiArticles.map((a) => ({ name: a.title, url: a.canonicalUrl })),
+});
 ---
 
 <BaseLayout
-  title="机场线路与网络协议百科 - IEPL、IPLC、BGP、VLESS、Hysteria2 科普 | 机场索引"
-  description="系统化的科学上网网络技术百科：全面科普 IEPL/IPLC 物理专线、BGP 多线中转、CN2 路由、Shadowsocks、Trojan、VLESS、Hysteria2、节点倍率及原生 IP 概念。"
+  title="2026 机场线路与网络协议百科 - IEPL、IPLC、BGP、VLESS、Hysteria2 科普 | 机场索引"
+  description={wikiDesc}
   canonicalPath="/wiki/"
+  structuredData={[wikiSchema]}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">

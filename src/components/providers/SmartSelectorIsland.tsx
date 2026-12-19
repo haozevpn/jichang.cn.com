@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Filter, RotateCcw } from 'lucide-react';
 import { MotionConfig, motion } from 'motion/react';
+import ProviderLogo from '../common/ProviderLogo';
 import CompareButton from './CompareButton';
 import type { ProviderRecord, PlanRecord } from '../../utils/data';
 
@@ -244,18 +245,30 @@ export default function SmartSelectorIsland({
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <a
-                            href={`/airport/${provider.slug}/`}
-                            className="text-base font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline"
-                          >
-                            {provider.name}
-                          </a>
-                          {provider.isFlagship && <span className="badge-lime">核心专题</span>}
-                          {!provider.isFlagship && provider.isFeatured && <span className="badge-emerald">重点评测</span>}
+                      <div className="flex items-start gap-2.5 min-w-0">
+                        <a href={`/airport/${provider.slug}/`} className="shrink-0 mt-0.5" tabIndex={-1} aria-hidden="true">
+                          <ProviderLogo
+                            slug={provider.slug}
+                            name={provider.name}
+                            logo={provider.logo}
+                            size="md"
+                            isFlagship={provider.isFlagship}
+                            decorative={true}
+                          />
+                        </a>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <a
+                              href={`/airport/${provider.slug}/`}
+                              className="text-base font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline"
+                            >
+                              {provider.name}
+                            </a>
+                            {provider.isFlagship && <span className="badge-lime">核心专题</span>}
+                            {!provider.isFlagship && provider.isFeatured && <span className="badge-emerald">重点评测</span>}
+                          </div>
+                          <p className="mt-0.5 text-xs text-[var(--text-muted)]">{provider.lineType} · {provider.multiplier} 倍率</p>
                         </div>
-                        <p className="mt-0.5 text-xs text-[var(--text-muted)]">{provider.lineType} · {provider.multiplier} 倍率</p>
                       </div>
                       <div className="text-right">
                         <div className="font-mono-num text-base font-black text-[var(--accent-primary)]">

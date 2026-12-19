@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
 import { allArticleTasks } from '../../utils/data';
+import { buildCollectionPageSchema } from '../../utils/seo';
 
 const groups = [
   { id: 'recommendations', title: '一、机场推荐与梯子推荐（30 篇）' },
@@ -11,12 +12,22 @@ const groups = [
   { id: 'faq', title: '五、机场常见问题及长尾词（25 篇）' },
   { id: 'digital-life', title: '六、AI 工具及海外数字资源（15 篇）' },
 ];
+
+const articlesDesc =
+  '机场索引 150 篇结构化内容归档总目录：涵盖 2026 机场推荐、品牌对比、Clash/小火箭客户端教程、IEPL/IPLC 线路百科、排障FAQ 与 AI 海外工具指南。';
+const articlesSchema = buildCollectionPageSchema({
+  name: '机场索引全部 150 篇深度文章归档',
+  description: articlesDesc,
+  path: '/articles/',
+  itemList: allArticleTasks.slice(0, 30).map((a) => ({ name: a.title, url: a.canonicalUrl })),
+});
 ---
 
 <BaseLayout
   title="全站 150 篇深度文章与技术专题归档 | 机场索引"
-  description="机场索引 150 篇结构化内容归档总目录：涵盖机场推荐、品牌对比、Clash/小火箭客户端教程、IEPL/IPLC 线路百科、排障FAQ 与 AI 海外工具指南。"
+  description={articlesDesc}
   canonicalPath="/articles/"
+  structuredData={[articlesSchema]}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">

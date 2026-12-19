@@ -48,7 +48,8 @@ const baseSchemas: Array<Record<string, unknown>> = [
     name: '机场索引',
     url: 'https://jichang.cn.com/',
     logo: 'https://jichang.cn.com/favicon.svg',
-    description: '发现优质连接，建立自己的网络选择标准。提供机场推荐、深度评测、透明价格对比与客户端指南。',
+    description: '2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜，提供 47 家机场对比、三网实测、每 GB 算术成本与 Clash/小火箭教程。',
+    knowsAbout: ['机场推荐', '梯子推荐', '机场排行榜', 'IEPL专线', 'IPLC专线', 'Clash Verge Rev', 'Shadowrocket'],
   },
   {
     '@context': 'https://schema.org',
@@ -56,6 +57,11 @@ const baseSchemas: Array<Record<string, unknown>> = [
     name: '机场索引',
     url: 'https://jichang.cn.com/',
     inLanguage: 'zh-CN',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'https://jichang.cn.com/airport/?q={search_term_string}',
+      'query-input': 'required name=search_term_string',
+    },
   },
   ...structuredData,
 ];
@@ -101,6 +107,7 @@ const compareLiteProviders = allProviders
   .map((p) => ({
     slug: p.slug,
     name: p.name,
+    logo: p.logo ?? null,
     lineType: p.lineType,
     multiplier: p.multiplier,
     deviceLimit: p.deviceLimit,
@@ -136,6 +143,7 @@ const compareLiteProviders = allProviders
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt 全站权威索引" href="/llms.txt" />
 
     {noindex ? (
       <meta name="robots" content="noindex, nofollow" />

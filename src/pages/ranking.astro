@@ -1,8 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import ProviderLogo from '../components/common/ProviderLogo.astro';
+import FaqSection from '../components/common/FaqSection.astro';
 import RankingTableIsland from '../components/benchmarks/RankingTableIsland';
 import { allProviders, allPlans, activeProviders } from '../utils/data';
+import { buildCollectionPageSchema, buildFaqPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 const largeTrafficProviders = activeProviders
   .map((p) => {
@@ -11,12 +14,47 @@ const largeTrafficProviders = activeProviders
   })
   .filter((x) => x.maxGb >= 500)
   .sort((a, b) => b.maxGb - a.maxGb);
+
+const rankedByCost = [...activeProviders].sort(
+  (a, b) => (a.minCostPerGbMonthly ?? 999) - (b.minCostPerGbMonthly ?? 999)
+);
+
+const rankingTitle = '2026 机场排行榜与梯子天梯榜(12月)：45家机场每GB单价与路线客观排名 | 机场索引';
+const rankingDesc =
+  '2026 年 12 月最新客观机场排行榜与机场天梯榜：收录 45 家在营机场，依据每 GB 算术成本、月付起步价、最大配额（最高 1TB）与 IEPL/IPLC 专线架构客观排名，永久剔除跑路与高危品牌。';
+
+const rankingFaqs = [
+  {
+    question: '机场排行榜是按什么标准排名的，是否受推广佣金影响？',
+    answer: '本站排行榜默认严格依据官方核验的月付每 GB 算术成本、折合月入门价、单月最大流量配额与传输架构进行客观排序，即使首页合作置顶品牌也不改变客观数学位次，并永久剔除跑路（奈云）与高危（隐云）主体。',
+  },
+  {
+    question: '大流量机场排行榜中哪些品牌的单月配额最高？',
+    answer: '全库单月配额 500GB 以上的品牌包括飞猫云（1200GB）、极速云机场（1000GB 旗舰月付 / 800GB 年付）、极连云（1000GB 尊享）、Lumina（800GB）与速界/秒秒云（600GB）等。',
+  },
+];
+
+const rankingSchemas = [
+  buildCollectionPageSchema({
+    name: '2026 机场排行榜与透明评价天梯榜',
+    description: rankingDesc,
+    path: '/ranking/',
+  }),
+  buildProviderItemListSchema({
+    name: '2026 机场每 GB 算术成本排行榜',
+    path: '/ranking/',
+    providers: rankedByCost,
+    limit: 20,
+  }),
+  buildFaqPageSchema(rankingFaqs),
+];
 ---
 
 <BaseLayout
-  title="2026 机场排行榜与透明天梯榜 - 客观价格及每GB成本排序 | 机场索引"
-  description="机场索引透明机场排行榜与机场天梯榜：依据官方核验的月付每GB算术成本、起步门栏、最大流量配额与传输架构进行客观排名，拒绝虚假评分。"
+  title={rankingTitle}
+  description={rankingDesc}
   canonicalPath="/ranking/"
+  structuredData={rankingSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
@@ -55,9 +93,19 @@ const largeTrafficProviders = activeProviders
               href={`/airport/${p.slug}/`}
               class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 hover:border-[var(--accent-primary)] transition-colors no-underline block"
             >
-              <div class="flex items-center justify-between">
-                <span class="font-black text-base text-[var(--text-primary)]">{p.name}</span>
-                <span class="badge-lime font-mono-num">最高 {maxGb} GB/月</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 font-black text-base text-[var(--text-primary)]">
+                  <ProviderLogo
+                    slug={p.slug}
+                    name={p.name}
+                    logo={p.logo}
+                    size="sm"
+                    isFlagship={p.isFlagship}
+                    decorative={true}
+                  />
+                  <span>{p.name}</span>
+                </span>
+                <span class="badge-lime font-mono-num shrink-0">最高 {maxGb} GB/月</span>
               </div>
               <p class="mt-1.5 text-xs text-[var(--text-secondary)]">{p.lineType} · {p.deviceLimit}</p>
             </a>
@@ -77,4 +125,6 @@ const largeTrafficProviders = activeProviders
       </ul>
     </div>
   </section>
+
+  <FaqSection title="四、机场排行榜常见问题解答" items={rankingFaqs} />
 </BaseLayout>

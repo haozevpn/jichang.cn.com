@@ -2,17 +2,49 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import FilteredProviderList from '../components/providers/FilteredProviderList.astro';
+import FaqSection from '../components/common/FaqSection.astro';
 import { activeProviders } from '../utils/data';
+import { buildCollectionPageSchema, buildFaqPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 const cheapProviders = activeProviders
   .filter((p) => p.hasCheapPlan)
   .sort((a, b) => (a.startingMonthlyPrice ?? 999) - (b.startingMonthlyPrice ?? 999));
+
+const cheapTitle = '2026 便宜机场推荐：¥6–¥15 月付入门与 ¥84–¥99 年付高性价比梯子汇总 | 机场索引';
+const cheapDesc =
+  '2026 便宜机场推荐与低价避坑指南：精选九云机场(¥6起)、山海机场(¥6起)、极速cloud(¥8.9/100G)、青云梯及极连云/光年梯/大佬云(7折码dly88)轻量包，核算每GB算术成本远离跑路陷阱。';
+
+const cheapFaqs = [
+  {
+    question: '纯月付 10 元以内有哪些可靠在营的便宜机场？',
+    answer: '在营 ¥6–¥10 月付档包括九云机场（¥6起）、山海机场（¥6起）、锦云（¥7起）、极速cloud（¥8.9/100G）、青云梯、飞猫云与星岛梦等；若考虑约 ¥8/月的年付轻度专线包，还可对比极连云、光年梯、大佬云与闪电鼠。',
+  },
+  {
+    question: '选择便宜机场需要注意哪些踩坑陷阱？',
+    answer: '切勿贪图“1 元永久不限流”，注意看清节点倍率是否暗扣为 2x/3x、同时在线设备限制，并避开本站标注已跑路（奈云）与高危预警（隐云）主体；初次购买一律先选单月付体验本地晚高峰。',
+  },
+];
+
+const cheapSchemas = [
+  buildCollectionPageSchema({
+    name: '2026 便宜机场与高性价比梯子推荐',
+    description: cheapDesc,
+    path: '/cheap/',
+  }),
+  buildProviderItemListSchema({
+    name: '低门槛高性价比便宜机场推荐榜',
+    path: '/cheap/',
+    providers: cheapProviders,
+  }),
+  buildFaqPageSchema(cheapFaqs),
+];
 ---
 
 <BaseLayout
-  title="便宜机场推荐 - 10元以内及高性价比低门槛机场汇总 | 机场索引"
-  description="便宜机场推荐与避坑指南：汇总月付低至 ¥6–¥15 以及年付 ¥84–¥99 轻量特惠包的在营机场，核算每GB算术成本并警示超低价跑路陷阱。"
+  title={cheapTitle}
+  description={cheapDesc}
   canonicalPath="/cheap/"
+  structuredData={cheapSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
@@ -43,4 +75,6 @@ const cheapProviders = activeProviders
       </ul>
     </div>
   </section>
+
+  <FaqSection title="便宜机场选购常见问题解答" items={cheapFaqs} />
 </BaseLayout>

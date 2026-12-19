@@ -1,15 +1,49 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import FaqSection from '../components/common/FaqSection.astro';
 import { allArticleTasks } from '../utils/data';
+import { buildCollectionPageSchema, buildFaqPageSchema } from '../utils/seo';
 
 const faqArticles = allArticleTasks.filter((a) => a.cluster === 'faq');
+const faqTitle = '2026 机场常见问题 FAQ：连不上、节点超时、订阅失败与倍率避坑解答 | 机场索引';
+const faqDesc =
+  '2026 机场常见故障排障与选购 FAQ 问答库：直答节点全红 Timeout、Clash 订阅失败 403/404、晚高峰卡顿、100G 流量够用吗、系统时钟错误、跑路识别及风险应急止损。';
+
+const faqQuickItems = [
+  {
+    question: '机场节点突然全红 Timeout 连不上怎么排查？',
+    answer: '按四步优先排查：1）校对电脑或手机系统时间（误差超过 90 秒会导致 Trojan/VLESS TLS 握手全部拒绝）；2）在客户端点击更新订阅拉取最新中转入口；3）关闭浏览器广告拦截插件或其他 VPN 双开端口冲突；4）核查机场是否进入跑路预警名单（如奈云）。',
+  },
+  {
+    question: 'Clash 或小火箭更新订阅失败报错 403/404 怎么解决？',
+    answer: '常见原因是国内运营商 DNS 污染了订阅域名或机场面板更换了新地址。可先在浏览器确认面板是否正常登录获取新订阅链接，或开启代理/切换公共 DNS（如 223.5.5.5）后更新订阅。',
+  },
+  {
+    question: '每个月 100GB 流量够用吗？',
+    answer: '在 1.0x 透明倍率下，纯网页检索、GitHub 与 ChatGPT/Claude 文字编程每月通常仅消耗 15–35GB；日常兼顾 1080P 视频 100GB 足够；若每天看 2 小时以上 4K 高清流媒体建议选 200GB–500GB 档位。',
+  },
+  {
+    question: '遇到机场长时间失联或疑似跑路怎么处理？',
+    answer: '立刻停止任何渠道续费付款，若在其面板使用过常用邮箱与密码建议第一时间改密，并启用备用不限时一次性流量包保持不断网过渡。',
+  },
+];
+
+const faqSchemas = [
+  buildCollectionPageSchema({
+    name: '2026 机场常见问题与排障解答中心',
+    description: faqDesc,
+    path: '/faq/',
+  }),
+  buildFaqPageSchema(faqQuickItems),
+];
 ---
 
 <BaseLayout
-  title="机场常见问题 FAQ - 连不上、节点超时、订阅失败与倍率解答 | 机场索引"
-  description="机场常见故障排障与选购 FAQ 问答库：直答节点全红、订阅更新失败 403/404、晚高峰卡顿、100G 流量够用吗、系统时间错乱、跑路识别及风险应急处置。"
+  title={faqTitle}
+  description={faqDesc}
   canonicalPath="/faq/"
+  structuredData={faqSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
@@ -71,4 +105,6 @@ const faqArticles = allArticleTasks.filter((a) => a.cluster === 'faq');
       </div>
     </div>
   </section>
+
+  <FaqSection title="高频排障核心问题直答" items={faqQuickItems} />
 </BaseLayout>

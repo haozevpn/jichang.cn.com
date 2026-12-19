@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
 import CopyBadge from '../../components/common/CopyBadge';
+import ProviderLogo from '../../components/common/ProviderLogo.astro';
 import CompareButton from '../../components/providers/CompareButton';
 import JilianyunInteractiveSuite from '../../components/reviews/JilianyunInteractiveSuite';
 import ArticleToc from '../../components/article/ArticleToc';
@@ -13,6 +14,7 @@ import {
   coreEightProviders,
   formatCycleLabel,
 } from '../../utils/data';
+import { buildFaqPageSchema, toAbsoluteSiteUrl } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const providerEntries = await getCollection('providers');
@@ -41,6 +43,18 @@ const pageDescription =
   entry?.data.description ||
   `${provider.name}机场档案与核验评测：线路架构为${provider.lineType}，协议支持${provider.protocols.join('/')}，含全档位套餐价格、每GB成本、优缺点与适用人群建议。`;
 
+const providerImages = [
+  ...(provider.logo ? [toAbsoluteSiteUrl(provider.logo)] : []),
+  ...(provider.slug === 'jilianyun'
+    ? [
+        toAbsoluteSiteUrl('/images/benchmarks/jilianyun-gd-unicom-1g.jpg'),
+        toAbsoluteSiteUrl('/images/benchmarks/jilianyun-gx-mobile-2g.jpg'),
+        toAbsoluteSiteUrl('/images/benchmarks/jilianyun-cs-telecom-2g.jpg'),
+        toAbsoluteSiteUrl('/images/benchmarks/jilianyun-zj-unicom-1g.jpg'),
+      ]
+    : []),
+];
+
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -49,6 +63,8 @@ const articleSchema = {
   datePublished: '2026-12-18',
   dateModified: entry?.data.verifiedAt || provider.verifiedAt,
   inLanguage: 'zh-CN',
+  mainEntityOfPage: toAbsoluteSiteUrl(`/airport/${provider.slug}/`),
+  ...(providerImages.length > 0 ? { image: providerImages } : {}),
   author: {
     '@type': 'Organization',
     name: '机场索引评测编辑部',
@@ -61,6 +77,11 @@ const articleSchema = {
   },
 };
 
+const pageSchemas: Array<Record<string, unknown>> = [articleSchema];
+if (entry && entry.data.faqItems.length > 0) {
+  pageSchemas.push(buildFaqPageSchema(entry.data.faqItems));
+}
+
 const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.slug).slice(0, 4);
 ---
 
@@ -70,7 +91,7 @@ const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.sl
   canonicalPath={`/airport/${provider.slug}/`}
   ogType="article"
   showReadingProgress={true}
-  structuredData={[articleSchema]}
+  structuredData={pageSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-8 sm:py-10">
     <div class="container-directory space-y-5">
@@ -92,14 +113,20 @@ const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.sl
         <!-- 品牌主头图与核心结论 -->
         <div class="lg:col-span-8 space-y-4">
           <div class="flex flex-wrap items-center gap-3">
-            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[var(--bg-ink-block)] text-xl font-black text-[var(--accent-highlight)] border border-[var(--border-ink)]">
-              {provider.name.slice(0, 1)}
-            </div>
+            <ProviderLogo
+              slug={provider.slug}
+              name={provider.name}
+              logo={provider.logo}
+              size="xl"
+              isRisk={isRisk}
+              isFlagship={provider.isFlagship}
+              eager={true}
+            />
             <div>
               <div class="flex flex-wrap items-center gap-2">
                 {provider.isFlagship && <span class="badge-lime">核心深度专题</span>}
                 {!provider.isFlagship && provider.isFeatured && !isRisk && <span class="badge-emerald">重点评测品牌</span>}
-                <span class="text-xs text-[var(--text-muted)]">核验日期：{provider.verifiedAt}</span>
+                <span class="text-xs text-[var(--text-muted)]">核验日期：{entry?.data.verifiedAt || provider.verifiedAt}</span>
               </div>
               <h1 class="text-2xl sm:text-4xl font-black text-[var(--text-primary)] leading-tight mt-1">
                 {entry?.data.title || `${provider.name}深度评测与套餐档案`}
@@ -299,7 +326,7 @@ const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.sl
         </div>
 
         <div class="grid gap-10 lg:grid-cols-12 items-start">
-          <article class="lg:col-span-8 prose-directory">
+          <article id="provider-prose-root" class="lg:col-span-8 prose-directory">
             <Content />
           </article>
 
@@ -343,7 +370,7 @@ const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.sl
         <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-2 text-xs">
           <h2 class="text-base font-black">官方资料来源与更新记录</h2>
           <p class="text-[var(--text-secondary)]">
-            来源依据：官方公开注册门户、套餐页面与公开协议参数说明；最新核验时间：<span class="font-mono-num font-bold">{provider.verifiedAt}</span>。
+            来源依据：官方公开注册门户、套餐页面与公开协议参数说明；最新核验时间：<span class="font-mono-num font-bold">{entry?.data.verifiedAt || provider.verifiedAt}</span>。
           </p>
           {entry && entry.data.updateLogs.length > 0 && (
             <ul class="space-y-1.5 pt-2 list-none p-0 m-0 text-[var(--text-secondary)]">
@@ -359,9 +386,19 @@ const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.sl
           <div class="grid grid-cols-2 gap-2">
             {
               peerAlternatives.map((peer) => (
-                <a href={`/airport/${peer.slug}/`} class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-2.5 hover:border-[var(--accent-primary)] no-underline block">
-                  <div class="font-extrabold text-[var(--text-primary)]">{peer.name}</div>
-                  <div class="text-[11px] text-[var(--text-muted)] mt-0.5">{peer.startingMonthlyPrice ? `¥${peer.startingMonthlyPrice}/月起` : peer.lineType}</div>
+                <a href={`/airport/${peer.slug}/`} class="flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-2.5 hover:border-[var(--accent-primary)] no-underline">
+                  <ProviderLogo
+                    slug={peer.slug}
+                    name={peer.name}
+                    logo={peer.logo}
+                    size="sm"
+                    isFlagship={peer.isFlagship}
+                    decorative={true}
+                  />
+                  <div class="min-w-0">
+                    <div class="font-extrabold text-[var(--text-primary)] truncate">{peer.name}</div>
+                    <div class="text-[11px] text-[var(--text-muted)] mt-0.5 truncate">{peer.startingMonthlyPrice ? `¥${peer.startingMonthlyPrice}/月起` : peer.lineType}</div>
+                  </div>
                 </a>
               ))
             }
@@ -370,4 +407,47 @@ const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.sl
       </div>
     </div>
   </section>
+
+  <!-- 图片灯箱原生 Dialog（支持点击文内测速图或拓扑图放大预览） -->
+  <dialog id="provider-img-lightbox" closedby="any" aria-label="测评配图放大预览" class="m-auto max-w-[94vw] max-h-[92dvh] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 shadow-2xl">
+    <div class="flex items-center justify-between gap-3 mb-2">
+      <span id="provider-img-lightbox-caption" class="text-xs font-bold text-[var(--text-primary)] truncate"></span>
+      <form method="dialog">
+        <button type="submit" class="btn-outline text-xs py-1 px-3 min-h-[30px]">关闭预览 (Esc)</button>
+      </form>
+    </div>
+    <div class="overflow-auto max-h-[80dvh] rounded-lg">
+      <img id="provider-img-lightbox-target" src="" alt="" class="mx-auto max-w-full h-auto rounded-lg" />
+    </div>
+  </dialog>
+
+  <script is:inline>
+    (function () {
+      var root = document.getElementById('provider-prose-root');
+      var dlg = document.getElementById('provider-img-lightbox');
+      var target = document.getElementById('provider-img-lightbox-target');
+      var caption = document.getElementById('provider-img-lightbox-caption');
+      if (!root || !dlg || !target) return;
+
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        var pressedOutside = false;
+        var isOutside = function (e) {
+          var rect = dlg.getBoundingClientRect();
+          return e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom;
+        };
+        dlg.addEventListener('pointerdown', function (e) { pressedOutside = isOutside(e); });
+        dlg.addEventListener('pointerup', function (e) { if (pressedOutside && isOutside(e)) dlg.close(); });
+      }
+
+      root.querySelectorAll('img').forEach(function (img) {
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', function () {
+          target.src = img.currentSrc || img.src;
+          target.alt = img.alt || '测评配图放大预览';
+          if (caption) caption.textContent = img.alt || '测评配图放大预览';
+          dlg.showModal();
+        });
+      });
+    })();
+  </script>
 </BaseLayout>

@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import FilteredProviderList from '../components/providers/FilteredProviderList.astro';
 import { activeProviders } from '../utils/data';
+import { buildCollectionPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 // 筛选稳定定位：老牌专线、SLA保障、Anycast负载均衡及多线BGP架构
 const stableProviders = activeProviders.filter(
@@ -12,12 +13,30 @@ const stableProviders = activeProviders.filter(
     p.refundPolicy.includes('SLA') ||
     p.refundPolicy.includes('退款')
 );
+
+const stableTitle = '2026 稳定机场推荐：晚高峰不卡顿 IEPL/IPLC 物理专线梯子精选指南 | 机场索引';
+const stableDesc =
+  '2026 稳定机场推荐专题：聚焦 IEPL/IPLC 物理内网专线、99.9% 高可用 SLA 承诺与 Anycast 多入口均衡架构（极连云、大佬云、花云、光年梯、瞬云等），附极连云三网测速参考。';
+
+const stableSchemas = [
+  buildCollectionPageSchema({
+    name: '2026 稳定好用专线机场推荐',
+    description: stableDesc,
+    path: '/stable/',
+  }),
+  buildProviderItemListSchema({
+    name: '稳定主力机场推荐列表',
+    path: '/stable/',
+    providers: stableProviders,
+  }),
+];
 ---
 
 <BaseLayout
-  title="稳定机场推荐 - 晚高峰低丢包与高可用专线机场指南 | 机场索引"
-  description="稳定机场推荐专题：聚焦 IEPL/IPLC 物理专线、Anycast 多入口负载均衡、99.9% SLA 承诺及长期老牌机场，解析晚高峰稳定连接的判断方法。"
+  title={stableTitle}
+  description={stableDesc}
   canonicalPath="/stable/"
+  structuredData={stableSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">

@@ -1,19 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import ProviderLogo from '../components/common/ProviderLogo.astro';
 import FilteredProviderList from '../components/providers/FilteredProviderList.astro';
-import { activeProviders, activePlans } from '../utils/data';
+import { activeProviders, activePlans, providerLogoMap } from '../utils/data';
+import { buildCollectionPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 const unlimitedProviders = activeProviders.filter((p) => p.hasUnlimitedTimePlan);
 const oneTimePlans = activePlans
   .filter((pl) => pl.isUnlimitedTime)
   .sort((a, b) => (a.costPerGb ?? 999) - (b.costPerGb ?? 999));
+
+const trafficTitle = '2026 按量付费与不限时机场推荐：永久有效一次性流量包防失联首选 | 机场索引';
+const trafficDesc =
+  '2026 按量机场与不限时机场推荐：对比全库提供永久有效不过期流量包的机场（山海¥45、极速cloud ¥69/150G、极连云600G、Edge-X、云图等），算清每 GB 单价打造备用容灾线路。';
+
+const trafficSchemas = [
+  buildCollectionPageSchema({
+    name: '2026 按量计费与永久不限时流量包机场推荐',
+    description: trafficDesc,
+    path: '/traffic/',
+  }),
+  buildProviderItemListSchema({
+    name: '支持不限时一次性流量包的机场名录',
+    path: '/traffic/',
+    providers: unlimitedProviders,
+  }),
+];
 ---
 
 <BaseLayout
-  title="按量机场与不限时机场推荐 - 永久有效一次性流量包对比 | 机场索引"
-  description="按量计费与不限时机场推荐专题：汇总全部提供永久有效一次性流量包（不限时、不过期、用完为止）的机场套餐，对比每GB成本并分享防断流备用组合策略。"
+  title={trafficTitle}
+  description={trafficDesc}
   canonicalPath="/traffic/"
+  structuredData={trafficSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
@@ -49,8 +69,15 @@ const oneTimePlans = activePlans
               oneTimePlans.map((pl) => (
                 <tr>
                   <th scope="row">
-                    <a href={`/airport/${pl.providerSlug}/`} class="font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
-                      {pl.providerName}
+                    <a href={`/airport/${pl.providerSlug}/`} class="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
+                      <ProviderLogo
+                        slug={pl.providerSlug}
+                        name={pl.providerName}
+                        logo={providerLogoMap[pl.providerSlug]}
+                        size="xs"
+                        decorative={true}
+                      />
+                      <span>{pl.providerName}</span>
                     </a>
                   </th>
                   <td>{pl.name}</td>

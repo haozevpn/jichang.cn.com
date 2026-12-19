@@ -2,7 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import CopyBadge from '../components/common/CopyBadge';
+import ProviderLogo from '../components/common/ProviderLogo.astro';
 import { allClients, allArticleTasks, activeProviders } from '../utils/data';
+import { buildCollectionPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 const clashClients = allClients.filter((c) =>
   ['clash-verge-rev', 'clash-nyanpasu', 'clash-mi', 'mihomo', 'flclash', 'clash-meta-for-android', 'stash'].includes(c.slug)
@@ -11,6 +13,23 @@ const clashArticles = allArticleTasks.filter(
   (a) => a.cluster === 'clients' && (a.title.includes('Clash') || a.title.includes('Mihomo') || a.title.includes('FlClash') || a.title.includes('Stash') || a.title.includes('TUN') || a.title.includes('规则'))
 );
 const mihomoProviders = activeProviders.filter((p) => p.protocols.some((pr) => ['Shadowsocks', 'Trojan', 'VLESS'].includes(pr))).slice(0, 6);
+
+const clashDesc =
+  '2026 Clash 全系列现代客户端教程中心：梳理原版停更后的 Mihomo 内核演进、Clash Verge Rev / FlClash / Clash Mi 下载渠道、TUN 网卡模式、分流覆写与兼容机场推荐。';
+
+const clashSchemas = [
+  buildCollectionPageSchema({
+    name: '2026 Clash 与 Mihomo 教程及官方下载指南',
+    description: clashDesc,
+    path: '/clash/',
+    itemList: clashClients.map((c) => ({ name: c.name, url: `/clients/${c.slug}/` })),
+  }),
+  buildProviderItemListSchema({
+    name: '兼容 Clash / Mihomo 标准订阅的重点推荐机场',
+    path: '/clash/',
+    providers: mihomoProviders,
+  }),
+];
 
 const sampleScript = `// Clash Verge Rev 全局脚本扩展 (覆写 AI 服务分流示例)
 function main(config) {
@@ -26,9 +45,10 @@ function main(config) {
 ---
 
 <BaseLayout
-  title="Clash 教程与客户端指南 - Clash Verge Rev / Mihomo / FlClash 配置 | 机场索引"
-  description="Clash 全系列现代客户端教程中心：梳理原版停更后的 Mihomo 内核演进、Clash Verge Rev / FlClash / Clash Mi 下载渠道、TUN 网卡模式、分流覆写及排障手册。"
+  title="2026 Clash 教程与客户端下载 - Verge Rev / Mihomo / FlClash 配置 | 机场索引"
+  description={clashDesc}
   canonicalPath="/clash/"
+  structuredData={clashSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
@@ -102,11 +122,21 @@ function main(config) {
         {
           mihomoProviders.map((p) => (
             <a href={`/airport/${p.slug}/`} class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 hover:border-[var(--accent-primary)] no-underline block">
-              <div class="flex items-center justify-between">
-                <span class="font-black text-base text-[var(--text-primary)]">{p.name}</span>
-                <span class="font-mono-num text-xs font-bold text-[var(--accent-primary)]">{p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}/月起` : ''}</span>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-2 font-black text-base text-[var(--text-primary)]">
+                  <ProviderLogo
+                    slug={p.slug}
+                    name={p.name}
+                    logo={p.logo}
+                    size="sm"
+                    isFlagship={p.isFlagship}
+                    decorative={true}
+                  />
+                  <span>{p.name}</span>
+                </span>
+                <span class="font-mono-num text-xs font-bold text-[var(--accent-primary)] shrink-0">{p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}/月起` : ''}</span>
               </div>
-              <p class="mt-1 text-xs text-[var(--text-secondary)]">{p.lineType} · {p.protocols.join('/')}</p>
+              <p class="mt-1.5 text-xs text-[var(--text-secondary)]">{p.lineType} · {p.protocols.join('/')}</p>
             </a>
           ))
         }

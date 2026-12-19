@@ -1,13 +1,15 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import ProviderLogo from '../common/ProviderLogo';
 import type { PlanRecord } from '../../utils/data';
 
 interface PricingCenterIslandProps {
   plans: PlanRecord[];
+  logoMap?: Record<string, string>;
   limit?: number;
 }
 
-export default function PricingCenterIsland({ plans, limit = 24 }: PricingCenterIslandProps) {
+export default function PricingCenterIsland({ plans, logoMap = {}, limit = 24 }: PricingCenterIslandProps) {
   const [cycle, setCycle] = useState<'all' | 'monthly' | 'yearly' | 'one_time'>('monthly');
   const [search, setSearch] = useState('');
 
@@ -81,9 +83,16 @@ export default function PricingCenterIsland({ plans, limit = 24 }: PricingCenter
                 <th scope="row">
                   <a
                     href={`/airport/${pl.providerSlug}/`}
-                    className="inline-flex items-center gap-1 font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline"
+                    className="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline"
                   >
-                    {pl.providerName}
+                    <ProviderLogo
+                      slug={pl.providerSlug}
+                      name={pl.providerName}
+                      logo={logoMap[pl.providerSlug]}
+                      size="xs"
+                      decorative={true}
+                    />
+                    <span>{pl.providerName}</span>
                     <ArrowUpRight className="h-3 w-3 opacity-60" aria-hidden="true" />
                   </a>
                 </th>

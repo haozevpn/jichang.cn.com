@@ -1,16 +1,45 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import ProviderLogo from '../components/common/ProviderLogo.astro';
+import FaqSection from '../components/common/FaqSection.astro';
 import { activeProviders, allArticleTasks } from '../utils/data';
+import { buildCollectionPageSchema, buildFaqPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 const aiProviders = activeProviders.filter((p) => p.aiUnlock.length >= 2).slice(0, 12);
 const aiArticles = allArticleTasks.filter((a) => a.cluster === 'digital-life' || a.title.includes('AI') || a.title.includes('ChatGPT') || a.title.includes('Claude'));
+
+const aiTitle = '2026 ChatGPT / Claude / Gemini 专用机场推荐与原生住宅 IP 防风控指南 | 机场索引';
+const aiDesc =
+  '2026 面向 ChatGPT Plus、Claude Pro、Google Gemini 与 Cursor 的专用机场推荐：精选 Nice加速、寰宇云、灵猫网络、极连云等纯净原生出口机场，避开香港 IP 封锁与多国跳变风控。';
+
+const aiFaqs = [
+  {
+    question: '为什么用部分机场节点打开 ChatGPT、Claude 或 Gemini 会报错被封或不停弹验证？',
+    answer: '绝大多数头部 AI 服务禁止香港 IP 接入，且 Anthropic Claude 对多人高频共用的数据中心 IP 及“自动测速来回切换国家 IP”非常敏感。应在 Clash 或小火箭中单独为 AI 规则组手动锁定一个纯净的新加坡或美国原生节点。',
+  },
+];
+
+const aiSchemas = [
+  buildCollectionPageSchema({
+    name: '2026 AI 工具节点推荐与防风控指南',
+    description: aiDesc,
+    path: '/ai/',
+  }),
+  buildProviderItemListSchema({
+    name: '支持主流 AI 工具解锁的推荐机场',
+    path: '/ai/',
+    providers: aiProviders,
+  }),
+  buildFaqPageSchema(aiFaqs),
+];
 ---
 
 <BaseLayout
-  title="AI 工具节点推荐与 ChatGPT / Claude / Gemini 防风控指南 | 机场索引"
-  description="专门面向 ChatGPT、Claude Pro、Google Gemini 与 Cursor 用户的机场选路及防封号风控指南：原生住宅 IP 说明、禁区（香港IP封锁）规避及节点锁定技巧。"
+  title={aiTitle}
+  description={aiDesc}
   canonicalPath="/ai/"
+  structuredData={aiSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
@@ -58,11 +87,21 @@ const aiArticles = allArticleTasks.filter((a) => a.cluster === 'digital-life' ||
         {
           aiProviders.map((p) => (
             <a href={`/airport/${p.slug}/`} class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)] no-underline block">
-              <div class="flex items-center justify-between text-xs font-extrabold">
-                <span>{p.name}</span>
-                <span class="font-mono-num text-[var(--accent-primary)]">{p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}/月起` : ''}</span>
+              <div class="flex items-center justify-between gap-2 text-xs font-extrabold">
+                <span class="inline-flex items-center gap-2 min-w-0">
+                  <ProviderLogo
+                    slug={p.slug}
+                    name={p.name}
+                    logo={p.logo}
+                    size="sm"
+                    isFlagship={p.isFlagship}
+                    decorative={true}
+                  />
+                  <span class="truncate">{p.name}</span>
+                </span>
+                <span class="font-mono-num text-[var(--accent-primary)] shrink-0">{p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}/月起` : ''}</span>
               </div>
-              <p class="mt-1.5 text-xs text-[var(--text-secondary)]">AI 支持：{p.aiUnlock.join(' / ')}</p>
+              <p class="mt-2 text-xs text-[var(--text-secondary)]">AI 支持：{p.aiUnlock.join(' / ')}</p>
               <p class="mt-1 text-[11px] text-[var(--text-muted)] truncate">{p.lineType}</p>
             </a>
           ))
@@ -86,4 +125,6 @@ const aiArticles = allArticleTasks.filter((a) => a.cluster === 'digital-life' ||
       </div>
     </div>
   </section>
+
+  <FaqSection title="四、AI 节点防风控常见疑问" items={aiFaqs} />
 </BaseLayout>

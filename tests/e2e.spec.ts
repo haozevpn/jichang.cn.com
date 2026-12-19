@@ -143,4 +143,119 @@ test.describe('机场索引核心全栈验收测试', () => {
     expect(sm0Xml).toContain('<lastmod>');
     expect(sm0Xml).not.toContain('/404');
   });
+
+  test('16 家机场 Logo 资源可访问且在首页与详情页真实渲染', async ({ page, request }) => {
+    const logoPaths = [
+      '/images/logos/shunyun.png',
+      '/images/logos/huanyuyun.png',
+      '/images/logos/jilianyun.jpg',
+      '/images/logos/guangnianti.jpg',
+      '/images/logos/jisuyunjichang.png',
+      '/images/logos/quanqiuyun.png',
+      '/images/logos/guangsuyun.jpg',
+      '/images/logos/shanhaijichang.png',
+      '/images/logos/naiyun.png',
+      '/images/logos/yinyun.webp',
+      '/images/logos/edgex.jpg',
+      '/images/logos/lizione.jpg',
+      '/images/logos/shanshuiyun.jpg',
+      '/images/logos/kedajiasuqi.jpg',
+      '/images/logos/xundavpn.jpg',
+      '/images/logos/bianjieyun.jpg',
+    ];
+
+    for (const logoPath of logoPaths) {
+      const res = await request.get(logoPath);
+      expect(res.status(), `Logo 文件 ${logoPath} 无法加载`).toBe(200);
+      expect(res.headers()['content-type'] ?? '').toMatch(/^image\//);
+    }
+
+    await page.goto('/');
+    const homeLogos = page.locator('img[src^="/images/logos/"]');
+    const homeCount = await homeLogos.count();
+    expect(homeCount).toBeGreaterThanOrEqual(16);
+
+    const heroJilianyunLogo = page.locator('img[src="/images/logos/jilianyun.jpg"]').first();
+    await heroJilianyunLogo.scrollIntoViewIfNeeded();
+    await expect(heroJilianyunLogo).toBeVisible();
+    await expect
+      .poll(() => heroJilianyunLogo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+      .toBeTruthy();
+
+    await page.goto('/airport/');
+    const directoryLogos = page.locator('img[src^="/images/logos/"]');
+    expect(await directoryLogos.count()).toBeGreaterThanOrEqual(16);
+
+    for (const slug of ['jilianyun', 'shunyun', 'shanhaijichang', 'naiyun', 'yinyun']) {
+      await page.goto(`/airport/${slug}/`);
+      const detailLogo = page.locator('h1').locator('..').locator('..').locator('img[src^="/images/logos/"]').first();
+      await expect(detailLogo).toBeVisible();
+      await expect
+        .poll(() => detailLogo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+        .toBeTruthy();
+    }
+  });
+
+  test('极连云深度评测页 4 张三网测速图正常加载且支持交互切换与放大预览', async ({ page, request }) => {
+    const benchmarkPaths = [
+      '/images/benchmarks/jilianyun-gd-unicom-1g.jpg',
+      '/images/benchmarks/jilianyun-gx-mobile-2g.jpg',
+      '/images/benchmarks/jilianyun-cs-telecom-2g.jpg',
+      '/images/benchmarks/jilianyun-zj-unicom-1g.jpg',
+    ];
+
+    for (const imgPath of benchmarkPaths) {
+      const res = await request.get(imgPath);
+      expect(res.status(), `测速图 ${imgPath} 无法加载`).toBe(200);
+      expect(res.headers()['content-type'] ?? '').toMatch(/^image\//);
+    }
+
+    await page.goto('/airport/jilianyun/');
+    await expect(page.getByText('极连云三网多地 SpeedCentre+ 节点测速图谱')).toBeVisible();
+
+    const gxTab = page.getByRole('tab', { name: /广西移动 2Gbps/ });
+    await gxTab.scrollIntoViewIfNeeded();
+    await gxTab.click();
+    await expect(page.getByText('广西移动@2Gbps 测速档案')).toBeVisible();
+
+    const proseImgs = page.locator('#provider-prose-root img[src^="/images/benchmarks/"]');
+    await expect(proseImgs).toHaveCount(4);
+    for (let i = 0; i < 4; i++) {
+      const img = proseImgs.nth(i);
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toBeVisible();
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0))
+        .toBeTruthy();
+    }
+
+    // 点击正文第一张测速图打开放大灯箱并按 Esc 关闭
+    await proseImgs.first().click();
+    const lightbox = page.locator('#provider-img-lightbox');
+    await expect(lightbox).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(lightbox).not.toBeVisible();
+  });
+
+  test('新增 7 折优惠码、Header 机场口号、llms.txt 与全站 SEO/AEO 结构化输出', async ({ page, request }) => {
+    const llmsRes = await request.get('/llms.txt');
+    expect(llmsRes.status()).toBe(200);
+    const llmsText = await llmsRes.text();
+    expect(llmsText).toContain('sd88');
+    expect(llmsText).toContain('dly88');
+
+    await page.goto('/coupon/');
+    for (const code of ['sd88', 'dly88', 'sx0077', 'hq66', 'll88', 'yjx888', 'JLY888', 'GNT80', 'xk808', 'kl888', 'sujie888', 'kxy80']) {
+      await expect(page.getByText(code).first()).toBeVisible();
+    }
+
+    await page.goto('/');
+    await expect(page.locator('header')).toContainText('2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜');
+    const faqLdJson = (await page.locator('script[type="application/ld+json"]').allInnerTexts()).join('\n');
+    expect(faqLdJson).toContain('FAQPage');
+    expect(faqLdJson).toContain('SearchAction');
+
+    await page.goto('/airport/?q=%E6%9E%81%E8%BF%9E%E4%BA%91');
+    await expect(page.locator('#directory-search-input')).toHaveValue('极连云');
+  });
 });

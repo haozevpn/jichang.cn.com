@@ -2,16 +2,25 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import { allArticleTasks } from '../utils/data';
+import { buildCollectionPageSchema } from '../utils/seo';
 
 const accountArticles = allArticleTasks.filter((a) =>
   ['dl-04', 'dl-05', 'dl-06', 'dl-10', 'dl-11', 'dl-15', 'faq-15', 'faq-16'].includes(a.id)
 );
+const accountsDesc =
+  '外区 Apple ID 免信用卡自主注册流程、App Store 礼品卡选购、Google 手机号验证解决思路、Telegram 隐私锁定及硬件级两步验证安全指南。';
+const accountsSchema = buildCollectionPageSchema({
+  name: '账号教程：外区 Apple ID、Google 与数字身份安全手册',
+  description: accountsDesc,
+  path: '/accounts/',
+});
 ---
 
 <BaseLayout
   title="海外账号教程 - 美区 Apple ID 注册、Google 验证与 2FA 安全防盗 | 机场索引"
-  description="外区 Apple ID 免信用卡自主注册流程、App Store 礼品卡选购、Google 手机号验证解决思路、Telegram 隐私锁定及硬件级两步验证安全指南。"
+  description={accountsDesc}
   canonicalPath="/accounts/"
+  structuredData={[accountsSchema]}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">

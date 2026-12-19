@@ -3,14 +3,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import ClientResourcesIsland from '../components/clients/ClientResourcesIsland';
 import { allClients, allArticleTasks } from '../utils/data';
+import { buildCollectionPageSchema } from '../utils/seo';
 
 const clientArticles = allArticleTasks.filter((a) => a.cluster === 'clients');
+const downloadDesc =
+  '2026 代理客户端官方安全下载资源中心：收录 16 款 Windows、macOS、iOS、Android、Linux 及路由器正版客户端（Clash Verge Rev、小火箭、v2rayN、FlClash），拒绝破解改包。';
+const downloadSchema = buildCollectionPageSchema({
+  name: '2026 客户端资源中心：16 款正版代理软件官方下载',
+  description: downloadDesc,
+  path: '/download/',
+  itemList: allClients.map((c) => ({ name: c.name, url: `/clients/${c.slug}/` })),
+});
 ---
 
 <BaseLayout
-  title="客户端下载资源中心 - Clash Verge Rev、小火箭、v2rayN 官方正版索引 | 机场索引"
-  description="代理客户端官方安全下载资源中心：收录 16 款 Windows、macOS、iOS、Android、Linux 及路由器正版客户端，核验官方仓库并标注停更归档软件，拒绝破解改包。"
+  title="2026 客户端下载资源中心 - Clash Verge Rev、小火箭、v2rayN 官方正版索引 | 机场索引"
+  description={downloadDesc}
   canonicalPath="/download/"
+  structuredData={[downloadSchema]}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">

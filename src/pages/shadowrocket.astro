@@ -1,18 +1,35 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import ProviderLogo from '../components/common/ProviderLogo.astro';
 import { getClientBySlug, allArticleTasks, coreEightProviders } from '../utils/data';
+import { buildCollectionPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 const rocket = getClientBySlug('shadowrocket')!;
 const iosArticles = allArticleTasks.filter(
   (a) => a.title.includes('Shadowrocket') || a.title.includes('小火箭') || a.title.includes('Apple') || a.title.includes('iPhone') || a.title.includes('Stash') || a.title.includes('Quantumult') || a.title.includes('Loon')
 );
+const rocketDesc =
+  '2026 Shadowrocket (小火箭) iOS 正版 App Store 获取安全提示、外区 Apple ID 避坑、节点订阅导入、按需自动连接、去广告分流规则及兼容专线机场推荐。';
+const rocketSchemas = [
+  buildCollectionPageSchema({
+    name: '2026 Shadowrocket 小火箭下载、配置教程与 iOS 机场推荐',
+    description: rocketDesc,
+    path: '/shadowrocket/',
+  }),
+  buildProviderItemListSchema({
+    name: '小火箭重点兼容专线机场精选',
+    path: '/shadowrocket/',
+    providers: coreEightProviders.slice(0, 6),
+  }),
+];
 ---
 
 <BaseLayout
-  title="Shadowrocket 小火箭下载、配置教程与 iOS 机场推荐 | 机场索引"
-  description="Shadowrocket (小火箭) iOS 正版 App Store 获取安全提示、外区 Apple ID 避坑、节点订阅导入、按需自动连接与去广告分流规则完全教程。"
+  title="2026 Shadowrocket 小火箭下载、配置教程与 iOS 机场推荐 | 机场索引"
+  description={rocketDesc}
   canonicalPath="/shadowrocket/"
+  structuredData={rocketSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
@@ -64,11 +81,21 @@ const iosArticles = allArticleTasks.filter(
           {
             coreEightProviders.slice(0, 6).map((p) => (
               <a href={`/airport/${p.slug}/`} class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-3 hover:border-[var(--accent-primary)] no-underline block">
-                <div class="flex items-center justify-between text-xs font-extrabold text-[var(--text-primary)]">
-                  <span>{p.name}</span>
-                  <span class="text-[var(--accent-primary)] font-mono-num">{p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}起` : ''}</span>
+                <div class="flex items-center justify-between gap-2 text-xs font-extrabold text-[var(--text-primary)]">
+                  <span class="inline-flex items-center gap-2 min-w-0">
+                    <ProviderLogo
+                      slug={p.slug}
+                      name={p.name}
+                      logo={p.logo}
+                      size="xs"
+                      isFlagship={p.isFlagship}
+                      decorative={true}
+                    />
+                    <span class="truncate">{p.name}</span>
+                  </span>
+                  <span class="text-[var(--accent-primary)] font-mono-num shrink-0">{p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}起` : ''}</span>
                 </div>
-                <p class="mt-1 text-[11px] text-[var(--text-muted)] truncate">{p.protocols.join('/')} · {p.multiplier}</p>
+                <p class="mt-1.5 text-[11px] text-[var(--text-muted)] truncate">{p.protocols.join('/')} · {p.multiplier}</p>
               </a>
             ))
           }

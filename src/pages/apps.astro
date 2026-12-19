@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
+import { buildCollectionPageSchema } from '../utils/seo';
 
 const apps = [
   { name: 'Shadowrocket (小火箭)', os: 'iOS / macOS M芯片', channel: 'App Store 外区付费 ($2.99)', url: 'https://apps.apple.com/us/app/shadowrocket/id932747118', note: 'iPhone 主力必备代理工具，务必自建外区 ID 下载。' },
@@ -12,12 +13,20 @@ const apps = [
   { name: 'Google Play 商店 / F-Droid', os: 'Android', channel: '系统框架 / 开源商店', url: 'https://f-droid.org/', note: '安卓设备获取纯净海外应用的源头；避免随意搜索 APK 网站下载。' },
   { name: 'FlClash / v2rayNG', os: 'Android / 桌面端', channel: 'GitHub Releases / Google Play', url: '/download/', note: '安卓开源代理客户端安全优选。' },
 ];
+const appsDesc =
+  '海外实用 APP（Telegram、ChatGPT、Claude、Shadowrocket、Google Play、2FAS）官方正版下载渠道说明与防假冒安全提示。';
+const appsSchema = buildCollectionPageSchema({
+  name: '海外常用 APP 清单与官方正版下载渠道',
+  description: appsDesc,
+  path: '/apps/',
+});
 ---
 
 <BaseLayout
   title="海外 APP 资源与官方安全下载渠道指南 | 机场索引"
-  description="海外实用 APP（Telegram、ChatGPT、Claude、Shadowrocket、Google Play、2FAS）官方正版下载渠道说明与防假冒安全提示。"
+  description={appsDesc}
   canonicalPath="/apps/"
+  structuredData={[appsSchema]}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">

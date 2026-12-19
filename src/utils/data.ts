@@ -38,6 +38,7 @@ export interface ProviderRecord {
   couponDiscountRate: number | null;
   couponNote: string;
   registerUrl: string;
+  logo?: string | null;
   isSponsored: boolean;
   disclosure: string;
   riskStatus: 'active' | 'defunct' | 'high_risk';
@@ -125,6 +126,12 @@ export const allProviders: ProviderRecord[] = providersRaw as ProviderRecord[];
 export const activeProviders: ProviderRecord[] = allProviders.filter((p) => p.riskStatus === 'active');
 export const riskProviders: ProviderRecord[] = allProviders.filter((p) => p.riskStatus !== 'active');
 export const coreEightProviders: ProviderRecord[] = activeProviders.filter((p) => p.displayOrder <= 8);
+
+export const providerLogoMap: Record<string, string> = Object.fromEntries(
+  allProviders
+    .filter((p): p is ProviderRecord & { logo: string } => typeof p.logo === 'string' && p.logo.length > 0)
+    .map((p) => [p.slug, p.logo])
+);
 
 export const allPlans: PlanRecord[] = plansRaw as PlanRecord[];
 export const activePlans: PlanRecord[] = allPlans.filter((pl) => pl.riskStatus === 'active');

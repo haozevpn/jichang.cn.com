@@ -1,6 +1,7 @@
 ---
 import CompareButton from './CompareButton';
 import CopyBadge from '../common/CopyBadge';
+import ProviderLogo from '../common/ProviderLogo.astro';
 import type { ProviderRecord } from '../../utils/data';
 import { getPlansByProvider } from '../../utils/data';
 
@@ -26,11 +27,22 @@ const { providers, highlightUnlimited = false, highlightCheap = false } = Astro.
       return (
         <article class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition-colors hover:border-[var(--accent-primary)] shadow-[var(--shadow-sm)]">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div class="space-y-2 flex-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <a href={`/airport/${p.slug}/`} class="text-lg font-black text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
-                  {p.name}
-                </a>
+            <div class="flex items-start gap-3.5 flex-1 min-w-0">
+              <a href={`/airport/${p.slug}/`} class="shrink-0 mt-0.5" tabindex="-1" aria-hidden="true">
+                <ProviderLogo
+                  slug={p.slug}
+                  name={p.name}
+                  logo={p.logo}
+                  size="lg"
+                  isFlagship={p.isFlagship}
+                  decorative={true}
+                />
+              </a>
+              <div class="space-y-2 flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <a href={`/airport/${p.slug}/`} class="text-lg font-black text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
+                    {p.name}
+                  </a>
                 {p.isFlagship && <span class="badge-lime">核心专题</span>}
                 {!p.isFlagship && p.isFeatured && <span class="badge-emerald">重点评测</span>}
                 <span class="rounded bg-[var(--bg-surface-subtle)] px-2 py-0.5 text-xs font-semibold text-[var(--text-secondary)]">
@@ -45,6 +57,7 @@ const { providers, highlightUnlimited = false, highlightCheap = false } = Astro.
                 <span>倍率：{p.multiplier}</span>
                 <span>并发：{p.deviceLimit}</span>
                 {p.streamingUnlock.length > 0 && <span>解锁：{p.streamingUnlock.slice(0, 3).join(', ')}</span>}
+              </div>
               </div>
             </div>
 

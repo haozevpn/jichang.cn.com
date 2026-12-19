@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, Check, Info, Layers } from 'lucide-react';
+import ProviderLogo from '../common/ProviderLogo';
 import type { PlanRecord, ProviderRecord } from '../../utils/data';
 
 interface PlanComparatorIslandProps {
@@ -117,8 +118,16 @@ export default function PlanComparatorIsland({ providers, plans }: PlanComparato
                 <th scope="col">对比维度</th>
                 {comparedProviders.map((p) => (
                   <th scope="col" key={p.slug}>
-                    <a href={`/airport/${p.slug}/`} className="font-extrabold text-[var(--accent-primary)] hover:underline no-underline">
-                      {p.name}
+                    <a href={`/airport/${p.slug}/`} className="inline-flex items-center gap-2 font-extrabold text-[var(--accent-primary)] hover:underline no-underline">
+                      <ProviderLogo
+                        slug={p.slug}
+                        name={p.name}
+                        logo={p.logo}
+                        size="sm"
+                        isFlagship={p.isFlagship}
+                        decorative={true}
+                      />
+                      <span>{p.name}</span>
                     </a>
                   </th>
                 ))}
@@ -266,9 +275,22 @@ export default function PlanComparatorIsland({ providers, plans }: PlanComparato
               </tr>
             </thead>
             <tbody>
-              {filteredPlans.map((pl) => (
+              {filteredPlans.map((pl) => {
+                const providerLogo = activeProviders.find((p) => p.slug === pl.providerSlug)?.logo;
+                return (
                 <tr key={pl.id}>
-                  <th scope="row" className="font-bold">{pl.providerName}</th>
+                  <th scope="row" className="font-bold">
+                    <span className="inline-flex items-center gap-2">
+                      <ProviderLogo
+                        slug={pl.providerSlug}
+                        name={pl.providerName}
+                        logo={providerLogo}
+                        size="xs"
+                        decorative={true}
+                      />
+                      <span>{pl.providerName}</span>
+                    </span>
+                  </th>
                   <td>{pl.name}</td>
                   <td>
                     <span className="rounded bg-[var(--bg-surface-subtle)] px-2 py-0.5 text-xs font-semibold">
@@ -280,7 +302,8 @@ export default function PlanComparatorIsland({ providers, plans }: PlanComparato
                   <td className="font-mono-num">{pl.costPerGb ? `¥${pl.costPerGb}/GB` : '—'}</td>
                   <td className="text-xs text-[var(--text-secondary)] max-w-md">{pl.note}</td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
         </div>

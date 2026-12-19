@@ -2,14 +2,46 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import CopyBadge from '../components/common/CopyBadge';
+import ProviderLogo from '../components/common/ProviderLogo.astro';
+import FaqSection from '../components/common/FaqSection.astro';
 import NetworkToolsSuite from '../components/calculators/NetworkToolsSuite';
-import { activeCoupons, allProviders, allPlans } from '../utils/data';
+import { activeCoupons, allProviders, allPlans, providerLogoMap } from '../utils/data';
+import { buildCollectionPageSchema, buildFaqPageSchema } from '../utils/seo';
+
+const couponTitle = '2026 机场优惠码大全：闪电鼠 sd88 / 大佬云 dly88 / 云界线 7折与极连云 JLY888 | 机场索引';
+const couponDesc =
+  '2026 年 12 月最新机场优惠码汇总：涵盖闪电鼠 sd88、大佬云 dly88、神行加速 sx0077、环球梯 hq66、榴莲云 ll88、云界线 yjx888 等 7 折券及极连云 JLY888、光年梯 GNT80 8折码与实付计算器。';
+
+const couponFaqs = [
+  {
+    question: '目前有哪些已核验的 7 折和 8 折机场优惠码？',
+    answer: '最新核验 7 折优惠券包括闪电鼠 sd88、大佬云 dly88、神行加速 sx0077、环球梯 hq66、榴莲云 ll88、云界线首单 yjx888；8 折及专属折扣包括极连云 JLY888、光年梯 GNT80、Edge-X xk808、可信云 kxy80、云图机场 yt88、快狸 kl888、速界 sujie888 与 99吧 2026-99。',
+  },
+  {
+    question: '使用优惠码时需要注意哪些排除条款？',
+    answer: '部分极致让利的年付特惠小包或一次性不限时流量包可能在结算后台不参与叠加折扣，具体生效金额一概以官网结算页面实时显示为准。',
+  },
+];
+
+const couponSchemas = [
+  buildCollectionPageSchema({
+    name: '2026 机场优惠码与阶梯折扣汇总中心',
+    description: couponDesc,
+    path: '/coupon/',
+    itemList: activeCoupons.map((c) => ({
+      name: `${c.providerName} ${c.discountLabel}`,
+      url: `/airport/${c.providerSlug}/`,
+    })),
+  }),
+  buildFaqPageSchema(couponFaqs),
+];
 ---
 
 <BaseLayout
-  title="机场优惠码大全 - 极连云 JLY888 等核验折扣与抵扣计算器 | 机场索引"
-  description="机场优惠码与周期折扣汇总中心：提供极连云 JLY888、云界线 yjx888、光年梯 GNT80 等已核验优惠码一键复制、适用条件说明与折后价实时计算器。"
+  title={couponTitle}
+  description={couponDesc}
   canonicalPath="/coupon/"
+  structuredData={couponSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
@@ -33,8 +65,15 @@ import { activeCoupons, allProviders, allPlans } from '../utils/data';
             <article class="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-sm)]">
               <div class="space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
-                  <a href={`/airport/${c.providerSlug}/`} class="text-lg font-black text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
-                    {c.providerName}
+                  <a href={`/airport/${c.providerSlug}/`} class="inline-flex items-center gap-2.5 text-lg font-black text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
+                    <ProviderLogo
+                      slug={c.providerSlug}
+                      name={c.providerName}
+                      logo={providerLogoMap[c.providerSlug]}
+                      size="sm"
+                      decorative={true}
+                    />
+                    <span>{c.providerName}</span>
                   </a>
                   <span class="badge-emerald">{c.discountLabel}</span>
                 </div>
@@ -77,4 +116,6 @@ import { activeCoupons, allProviders, allPlans } from '../utils/data';
       />
     </div>
   </section>
+
+  <FaqSection title="三、机场优惠码使用常见解答" items={couponFaqs} />
 </BaseLayout>

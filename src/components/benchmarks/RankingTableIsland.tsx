@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowDownUp, ArrowUpRight, Info } from 'lucide-react';
+import ProviderLogo from '../common/ProviderLogo';
 import CompareButton from '../providers/CompareButton';
 import type { PlanRecord, ProviderRecord } from '../../utils/data';
 
@@ -118,12 +119,20 @@ export default function RankingTableIsland({
                   第 {idx + 1} 名
                 </td>
                 <th scope="row">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     <a
                       href={`/airport/${provider.slug}/`}
-                      className="font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline"
+                      className="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline"
                     >
-                      {provider.name}
+                      <ProviderLogo
+                        slug={provider.slug}
+                        name={provider.name}
+                        logo={provider.logo}
+                        size="sm"
+                        isFlagship={provider.isFlagship}
+                        decorative={true}
+                      />
+                      <span>{provider.name}</span>
                     </a>
                     {provider.couponCode && (
                       <span className="rounded bg-[var(--accent-highlight)] px-1.5 py-0.5 font-mono-num text-[10px] font-bold text-[var(--accent-highlight-text)]">

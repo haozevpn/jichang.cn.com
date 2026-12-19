@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
 import ArticleToc from '../../components/article/ArticleToc';
 import CopyBadge from '../../components/common/CopyBadge';
+import ProviderLogo from '../../components/common/ProviderLogo.astro';
 import { getProviderBySlug, getClientBySlug, allArticleTasks } from '../../utils/data';
 import { TOOLS_CATALOG } from '../../utils/tools-catalog';
 
@@ -183,11 +184,19 @@ if (data.faqItems.length > 0) {
               <div class="space-y-2.5 text-xs">
                 {relProviders.map((p) => (
                   <div class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 space-y-1.5">
-                    <div class="flex items-center justify-between">
-                      <a href={`/airport/${p.slug}/`} class="font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
-                        {p.name}
+                    <div class="flex items-center justify-between gap-2">
+                      <a href={`/airport/${p.slug}/`} class="inline-flex items-center gap-2 font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
+                        <ProviderLogo
+                          slug={p.slug}
+                          name={p.name}
+                          logo={p.logo}
+                          size="xs"
+                          isFlagship={p.isFlagship}
+                          decorative={true}
+                        />
+                        <span>{p.name}</span>
                       </a>
-                      <span class="font-mono-num text-[var(--accent-primary)] font-bold">
+                      <span class="font-mono-num text-[var(--accent-primary)] font-bold shrink-0">
                         {p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}/月起` : ''}
                       </span>
                     </div>

@@ -51,7 +51,7 @@
 | ART-036 | 瞬云机场评测：Anycast 多入口负载均衡与全节点 1.0 倍率分析 | 瞬云机场评测 | commercial | `/articles/rev-06/` | 已完成待核验 |
 | ART-037 | 环球梯评测：原生节点、按次流量重置包与 4K/8K 观影性价比 | 环球梯怎么样 | commercial | `/articles/rev-07/` | 已完成待核验 |
 | ART-038 | 神行加速评测：BGP 三网优化 VLESS 协议与阶梯年付折扣解析 | 神行加速机场评测 | commercial | `/articles/rev-08/` | 已完成待核验 |
-| ART-039 | 云界线深度分析：全专线 1.0 倍率及首单 8 折码 yjx888 成本核算 | 云界线机场评测 | commercial | `/articles/rev-09/` | 已完成待核验 |
+| ART-039 | 云界线深度分析：全专线 1.0 倍率及首单 7 折码 yjx888 成本核算 | 云界线机场评测 | commercial | `/articles/rev-09/` | 已完成待核验 |
 | ART-040 | 闪电鼠评测：2.5Gbps 峰值 IEPL 专线与 7×24 真人售后体系 | 闪电鼠机场怎么样 | commercial | `/articles/rev-10/` | 已完成待核验 |
 | ART-041 | 榴莲云深度分析：金枕小包到猫山王全线 IPLC 套餐流量性价比 | 榴莲云机场评测 | commercial | `/articles/rev-11/` | 已完成待核验 |
 | ART-042 | 花云 FlowerCloud 评测：高定价金牌 IEPL 专线贵在哪里？ | 花云机场怎么样 | commercial | `/articles/rev-12/` | 已完成待核验 |

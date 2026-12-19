@@ -3,13 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import PlanComparatorIsland from '../components/comparison/PlanComparatorIsland';
 import PricingCenterIsland from '../components/comparison/PricingCenterIsland';
-import { allProviders, allPlans } from '../utils/data';
+import { allProviders, allPlans, providerLogoMap } from '../utils/data';
+import { buildCollectionPageSchema } from '../utils/seo';
+
+const compareTitle = '2026 机场套餐价格对比器：45 家机场每 GB 算术成本与线路参数横向评测 | 机场索引';
+const compareDesc =
+  '2026 专业机场横向对比器：自由选择最多 4 家在营机场对比 IEPL/IPLC 专线架构、每 GB 算术单价、节点倍率、设备限制、7折/8折优惠码及 194 档公开套餐明细。';
+
+const compareSchema = buildCollectionPageSchema({
+  name: '2026 机场横向对比器与全库套餐价格中心',
+  description: compareDesc,
+  path: '/compare/',
+});
 ---
 
 <BaseLayout
-  title="机场对比 - 主流机场套餐价格、每GB成本与线路横向对比器 | 机场索引"
-  description="专业机场横向对比器与套餐价格数据中心：自由勾选最多 4 家机场品牌，直接对比线路架构、每GB算术成本、节点倍率、设备并发数、优惠码与全档位套餐。"
+  title={compareTitle}
+  description={compareDesc}
   canonicalPath="/compare/"
+  structuredData={[compareSchema]}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
@@ -33,7 +45,7 @@ import { allProviders, allPlans } from '../utils/data';
   <section class="py-10 bg-[var(--bg-surface)]">
     <div class="container-directory space-y-5">
       <h2 class="text-2xl font-black">全库公开套餐价格速查表（支持周期切换与搜索）</h2>
-      <PricingCenterIsland plans={allPlans} limit={60} client:visible />
+      <PricingCenterIsland plans={allPlans} logoMap={providerLogoMap} limit={60} client:visible />
     </div>
   </section>
 </BaseLayout>

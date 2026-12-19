@@ -50,7 +50,7 @@ export const TOOLS_CATALOG: readonly ToolMeta[] = [
     slug: 'coupon-calculator',
     name: '优惠码折扣计算器',
     shortName: '优惠计算',
-    description: '输入官方核验优惠码（如极连云 JLY888、云界线 yjx888、光年梯 GNT80）或周期折扣，实时核算立省金额与折后每 GB 单价。',
+    description: '输入官方核验优惠码（如闪电鼠 sd88、大佬云 dly88、云界线 yjx888 7折及极连云 JLY888 8折）或周期折扣，实时核算立省金额与折后每 GB 单价。',
     formulaSummary: '折后实付 = 标价 × 优惠系数；立省金额 = 标价 - 折后实付',
     keywords: ['优惠码计算', 'JLY888', '机场折扣'],
     relatedArticles: ['rev-28', 'rev-01', 'rev-02'],

@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, ArrowUpRight, Search } from 'lucide-react';
+import ProviderLogo from '../common/ProviderLogo';
 import CompareButton from './CompareButton';
 import type { ProviderRecord } from '../../utils/data';
 
@@ -17,6 +18,13 @@ export default function ProvidersDirectoryIsland({
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState(initialFilter);
   const [sortBy, setSortBy] = useState<'order' | 'price_asc' | 'cost_per_gb'>('order');
+
+  useEffect(() => {
+    const qParam = new URLSearchParams(window.location.search).get('q');
+    if (qParam) {
+      setQuery(qParam);
+    }
+  }, []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -123,14 +131,26 @@ export default function ProvidersDirectoryIsland({
               }`}
             >
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div className="space-y-1.5 flex-1 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <a
-                      href={`/airport/${p.slug}/`}
-                      className="text-base font-black text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline"
-                    >
-                      {p.name}
-                    </a>
+                <div className="flex items-start gap-3.5 flex-1 min-w-0">
+                  <a href={`/airport/${p.slug}/`} className="shrink-0 mt-0.5" tabIndex={-1} aria-hidden="true">
+                    <ProviderLogo
+                      slug={p.slug}
+                      name={p.name}
+                      logo={p.logo}
+                      size="lg"
+                      isRisk={isRisk}
+                      isFlagship={p.isFlagship}
+                      decorative={true}
+                    />
+                  </a>
+                  <div className="space-y-1.5 flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={`/airport/${p.slug}/`}
+                        className="text-base font-black text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline"
+                      >
+                        {p.name}
+                      </a>
                     {p.isFlagship && <span className="badge-lime">核心合作专题</span>}
                     {!p.isFlagship && p.isFeatured && !isRisk && <span className="badge-emerald">重点评测</span>}
                     {p.riskStatus === 'defunct' && (
@@ -161,6 +181,7 @@ export default function ProvidersDirectoryIsland({
                     <span>协议：{p.protocols.join(' / ')}</span>
                     <span>倍率：{p.multiplier}</span>
                     <span>设备：{p.deviceLimit}</span>
+                  </div>
                   </div>
                 </div>
 

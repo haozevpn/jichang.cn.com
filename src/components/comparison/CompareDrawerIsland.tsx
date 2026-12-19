@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { GitCompareArrows, Layers, Trash2, X } from 'lucide-react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import ProviderLogo from '../common/ProviderLogo';
 
 export interface CompareProviderLite {
   slug: string;
   name: string;
+  logo?: string | null;
   lineType: string;
   multiplier: string;
   deviceLimit: string;
@@ -156,14 +158,23 @@ export default function CompareDrawerIsland({ providers }: CompareDrawerIslandPr
                     className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <a
-                          href={`/airport/${item.slug}/`}
-                          className="text-sm font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline"
-                        >
-                          {item.name}
-                        </a>
-                        <p className="mt-0.5 text-xs text-[var(--text-muted)]">{item.lineType}</p>
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <ProviderLogo
+                          slug={item.slug}
+                          name={item.name}
+                          logo={item.logo}
+                          size="sm"
+                          decorative={true}
+                        />
+                        <div className="min-w-0">
+                          <a
+                            href={`/airport/${item.slug}/`}
+                            className="text-sm font-extrabold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline block truncate"
+                          >
+                            {item.name}
+                          </a>
+                          <p className="mt-0.5 text-xs text-[var(--text-muted)] truncate">{item.lineType}</p>
+                        </div>
                       </div>
                       <button
                         type="button"

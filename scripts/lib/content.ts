@@ -106,6 +106,7 @@ export const ProviderSchema = z.object({
   couponDiscountRate: z.number().nullable(),
   couponNote: z.string(),
   registerUrl: z.string().url(),
+  logo: z.string().nullable().optional(),
   isSponsored: z.boolean(),
   disclosure: z.string().min(1),
   riskStatus: z.enum(['active', 'defunct', 'high_risk']),

@@ -19,12 +19,12 @@ import {
 const EXPECTED_CORE_EIGHT_SLUGS = [
   'jilianyun',
   'guangnianti',
-  'kuaili',
-  'dalaoyun',
-  'sujie',
+  'yunjing',
   'shunyun',
-  'huanqiuti',
-  'shenxingjiasu',
+  'kunpengjiasu',
+  'yuntujichang',
+  'dalaoyun',
+  'shandianshu',
 ] as const;
 
 export function runVerifyProviders(): ScriptCheckReport {
@@ -35,7 +35,7 @@ export function runVerifyProviders(): ScriptCheckReport {
   if (!Array.isArray(rawList)) {
     return {
       script: 'verify-providers.ts',
-      title: '47 家机场源数据与风险隔离校验',
+      title: '48 家机场源数据与风险隔离校验',
       status: 'failed',
       executedAt,
       summary: 'data/providers.json 根节点不是数组',
@@ -68,16 +68,16 @@ export function runVerifyProviders(): ScriptCheckReport {
     }
   }
 
-  if (providers.length !== 47) {
+  if (providers.length !== 48) {
     issues.push({
       level: 'error',
       code: 'PROVIDER_COUNT_MISMATCH',
       target: 'data/providers.json',
-      message: `预期收录 47 家机场，实际解析 ${providers.length} 家`,
+      message: `预期收录 48 家机场，实际解析 ${providers.length} 家`,
     });
   }
 
-  // 校验 slug、sourceIndex 1..47 与 displayOrder 1..47 唯一连续性
+  // 校验 slug、sourceIndex 1..48 与 displayOrder 1..48 唯一连续性
   const seenSlugs = new Set<string>();
   const seenSourceIdx = new Set<number>();
   const seenOrder = new Set<number>();
@@ -114,7 +114,7 @@ export function runVerifyProviders(): ScriptCheckReport {
     seenOrder.add(p.displayOrder);
   }
 
-  for (let i = 1; i <= 47; i += 1) {
+  for (let i = 1; i <= 48; i += 1) {
     if (!seenSourceIdx.has(i)) {
       issues.push({
         level: 'error',
@@ -131,7 +131,7 @@ export function runVerifyProviders(): ScriptCheckReport {
     }
   }
 
-  // 按 displayOrder 排序后检查前 8 名固定顺序与剩余 39 家确定性排序
+  // 按 displayOrder 排序后检查前 8 名固定顺序与剩余 40 家确定性排序
   const ordered = [...providers].sort((a, b) => a.displayOrder - b.displayOrder);
   for (let i = 0; i < EXPECTED_CORE_EIGHT_SLUGS.length; i += 1) {
     const expectedSlug = EXPECTED_CORE_EIGHT_SLUGS[i];
@@ -163,15 +163,15 @@ export function runVerifyProviders(): ScriptCheckReport {
     }
   }
 
-  // 检查剩余 39 家确定性排列范围与层级隔离
-  const tail39 = ordered.slice(8);
-  for (const item of tail39) {
+  // 检查剩余 40 家确定性排列范围与层级隔离
+  const tail40 = ordered.slice(8);
+  for (const item of tail40) {
     if (item.isFeatured || item.isFlagship) {
       issues.push({
         level: 'warning',
         code: 'TAIL_FEATURED_UNEXPECTED',
         target: item.slug,
-        message: `第 9-47 家确定性列表成员不应擅自标为 Featured/Flagship`,
+        message: `第 9-48 家确定性列表成员不应擅自标为 Featured/Flagship`,
       });
     }
   }
@@ -318,19 +318,19 @@ export function runVerifyProviders(): ScriptCheckReport {
 
   return {
     script: 'verify-providers.ts',
-    title: '47 家机场源数据与风险隔离校验',
+    title: '48 家机场源数据与风险隔离校验',
     status,
     executedAt,
     summary:
       status === 'passed'
-        ? `全部 ${providers.length} 家机场校验通过（在营 ${activeCount} 家，风险隔离 ${riskCount} 家；前 8 位合作排序准确；39 家确定性排序完整；无凭据泄漏）。`
-        : `完成 47 家机场核验：发现 ${errorCount} 个错误，${warnCount} 条警告。`,
+        ? `全部 ${providers.length} 家机场校验通过（在营 ${activeCount} 家，风险隔离 ${riskCount} 家；前 8 位合作排序准确；${tail40.length} 家确定性排序完整；无凭据泄漏）。`
+        : `完成 48 家机场核验：发现 ${errorCount} 个错误，${warnCount} 条警告。`,
     metrics: {
       totalProviders: providers.length,
       activeProviders: activeCount,
       riskIsolatedProviders: riskCount,
       coreEightVerified: issues.every((i) => i.code !== 'CORE_EIGHT_ORDER_ERROR'),
-      tailDeterministicCount: tail39.length,
+      tailDeterministicCount: tail40.length,
       sponsoredFlaggedCount: sponsoredCount,
       inviteParamUrlsCount: inviteParamCount,
       logoConfiguredCount: logoCount,
@@ -345,7 +345,7 @@ if (isMainModule(import.meta.url)) {
   const args = parseCliArgs();
   const asJson = args.flags.has('json');
   if (!asJson) {
-    logInfo('正在核验 data/providers.json (47 家机场完整度、排序、推广合规与风险隔离)...');
+    logInfo('正在核验 data/providers.json (48 家机场完整度、排序、推广合规与风险隔离)...');
   }
   const report = runVerifyProviders();
   printCheckReport(report, asJson);

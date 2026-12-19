@@ -55,7 +55,9 @@ export default function SmartSelectorIsland({
         if (clientFilter === 'custom' && !provider.hasCustomClient) return null;
         if (
           (clientFilter === 'clash' || clientFilter === 'shadowrocket') &&
-          !provider.protocols.some((pr) => ['Shadowsocks', 'Trojan', 'VLESS', 'Hysteria2'].includes(pr))
+          !provider.protocols.some((pr) =>
+            ['Shadowsocks', 'Trojan', 'VLESS', 'Hysteria2', 'Mihomo'].some((k) => pr.includes(k))
+          )
         ) {
           return null;
         }

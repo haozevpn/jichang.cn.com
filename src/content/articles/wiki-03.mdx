@@ -26,8 +26,8 @@ relatedTools:
   - "latency-logger"
   - "cost-calculator"
 publishedAt: "2026-12-18"
-updatedAt: "2026-12-18"
-isSubstantiveUpdate: false
+updatedAt: "2026-12-19"
+isSubstantiveUpdate: true
 featured: true
 draft: false
 canonicalPath: "/articles/wiki-03/"
@@ -78,7 +78,7 @@ sources:
 
 ## 三、为什么现代高性能机场越来越青睐 IEPL？
 
-如果你仔细查阅 [本站 47 家机场全库](/airport/)，会发现近年来新晋中坚或迭代更新后的旗舰服务商（如极连云、大佬云、飞鸟机场、闪电鼠、可信云、Edge-X 等），绝大多数都在核心节点架构中引入了 **IEPL**，原因有三个非常现实的工程考量：
+如果你仔细查阅 [本站 48 家机场全库](/airport/)，会发现近年来新晋中坚或迭代更新后的旗舰服务商（如极连云、大佬云、飞鸟机场、闪电鼠、可信云、Edge-X 等），绝大多数都在核心节点架构中引入了 **IEPL**，原因有三个非常现实的工程考量：
 
 ### 1. 完美承接“突发大带宽”与多区域 VLAN 分发
 普通用户看网页不会持续占满带宽，但在点击一个 YouTube 4K 60fps 视频前 3 秒、或用 Cursor/Docker 拉取大型文件包时，会产生剧烈的**瞬间突发吞吐（Burst Traffic）**。IEPL 允许机场运营商只租用一条高规格主干以太网接口，就能在内部通过不同的 VLAN 标记同时精准调配去往香港、台湾、日本与新加坡不同落地机柜的带宽余量，避免老式固定点对点管道“一条闲死、一条堵死”的资源浪费。

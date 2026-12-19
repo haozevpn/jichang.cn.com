@@ -38,7 +38,7 @@ const dirSchemas = [
         机场大全：{SITE_METRICS.totalProviders} 家机场品牌目录与风险核验中心
       </h1>
       <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-        本索引目录汇总全站收录的 <strong>{allProviders.length} 家</strong> 机场档案（其中 <strong>{activeProviders.length} 家</strong> 正常在营、<strong>{riskProviders.length} 家</strong> 跑路或同主体高危预警已标红拦截，累计录入 <strong>{SITE_METRICS.activePlans} 档</strong> 在营公开套餐）。前 8 位按本站规定合作顺序排列，第 9 至第 {allProviders.length} 位采用固定随机种子（<code class="font-mono-num">seed=20261218</code>）公平展现，支持即时按协议、价格、不限时或风险过滤。
+        本索引目录汇总全站收录的 <strong>{allProviders.length} 家</strong> 机场档案（其中 <strong>{activeProviders.length} 家</strong> 正常在营、<strong>{riskProviders.length} 家</strong> 跑路或同主体高危预警已标红拦截，累计录入 <strong>{SITE_METRICS.activePlans} 档</strong> 在营公开套餐）。全库严格按 <strong>1–{allProviders.length} 名</strong> 最新核验顺位排列（含新增第 3 位「云镜」与优化重排列表），并支持即时按价格、每 GB 单价、协议、不限时或风险过滤。
       </p>
 
       <div class="flex flex-wrap gap-2 text-xs pt-1">

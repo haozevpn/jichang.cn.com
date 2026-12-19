@@ -55,7 +55,7 @@ const homeCollectionSchema = buildCollectionPageSchema({
 const homeFaqItems = [
   {
     question: '2026 年 12 月机场推荐有哪些稳定好用的专线机场？',
-    answer: '根据预算与用途推荐：综合物理 IEPL/IPLC 专线主力可优先对比极连云（¥8/月起，支持长期 8 折码 JLY888，含 4 组 SpeedCentre+ 三网测速参考）、光年梯（GNT80）、快狸（kl888）、大佬云（dly88 享 7 折，99.9% SLA）、速界（sujie888）、瞬云机场、环球梯（hq66 享 7 折）与神行加速（sx0077 享 7 折）。',
+    answer: '根据预算与用途推荐：核心推荐前八梯队包含极连云（¥8/月起，8折码 JLY888，含 4 组 SpeedCentre+ 三网测速）、光年梯（GNT80）、云镜（千兆节点与分级支持）、瞬云机场、鲲鹏加速（¥5.90/月起）、云图机场（yt88）、大佬云（dly88 享 7 折）与闪电鼠（sd88 享 7 折）；同时快狸（kl888）、速界（sujie888）、环球梯（hq66 享 7 折）与神行加速（sx0077 享 7 折）亦具备鲜明优势。',
   },
   {
     question: '预算有限找便宜高性价比机场，月付最低多少钱起步？',
@@ -290,7 +290,7 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
           </h2>
         </div>
         <p class="text-xs text-[var(--text-muted)]">
-          注：按核验合作顺序列示（光年梯 → 快狸 → 大佬云 → 速界 → 瞬云 → 环球梯 → 神行加速），均已标注推广披露。
+          注：按最新核验顺序排位（{partnerTwoToEight.map((p) => p.name).join(' → ')}），均已标注推广披露。
         </p>
       </div>
 
@@ -818,7 +818,7 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
           <ul class="space-y-2.5 text-xs text-[var(--text-secondary)] list-none p-0 m-0">
             <li class="flex gap-2">
               <span class="font-mono-num font-bold text-[var(--accent-primary)] shrink-0">12-19</span>
-              <span>补充核验鲲鹏加速新版档案（初探北冥 ¥5.90/月起至吞吐山海共 8 档周期、5–8 台设备及多国冷门原生线路），重整全站横向对比资料与 {SITE_METRICS.totalProviders} 家机场（{SITE_METRICS.activeProviders} 家在营、{SITE_METRICS.activePlans} 档套餐）统计指标；并上线极连云 4 组 SpeedCentre+ 三网测速图、16 家 Logo 与 7 折优惠。</span>
+              <span>补全第 3 位新成员【云镜】（千兆高速组 + Air/Core/Prime/Ultra）并按 1–48 名最新顺位重组全站索引；更新鲲鹏加速新版档案、极连云 4 组三网测速图与 16 家 Logo，实时同步 {SITE_METRICS.totalProviders} 家机场（{SITE_METRICS.activeProviders} 家在营、{SITE_METRICS.activePlans} 档套餐）统计指标。</span>
             </li>
             <li class="flex gap-2">
               <span class="font-mono-num font-bold text-[var(--accent-primary)] shrink-0">12-18</span>

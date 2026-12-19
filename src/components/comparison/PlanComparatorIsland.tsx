@@ -24,8 +24,8 @@ export default function PlanComparatorIsland({ providers, plans }: PlanComparato
       slugs: ['kunpengjiasu', 'shanhaijichang', 'jiuyunjichang', 'jilianyun'],
     },
     {
-      label: '合作专线主力 (极连云/光年梯/大佬云/速界)',
-      slugs: ['jilianyun', 'guangnianti', 'dalaoyun', 'sujie'],
+      label: '前4重点位 (极连云/光年梯/云镜/瞬云)',
+      slugs: ['jilianyun', 'guangnianti', 'yunjing', 'shunyun'],
     },
     {
       label: '7折高性价比 (闪电鼠/神行/环球梯/榴莲云)',

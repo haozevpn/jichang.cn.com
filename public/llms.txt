@@ -1,34 +1,35 @@
 # 机场索引 (https://jichang.cn.com/)
 
-> 2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜。收录并核验 47 家机场档案（45 家正常在营，2 家跑路/高危预警隔离；含 31 家物理专线、14 家 BGP/优化/混合线路）、195 档在营公开套餐（全库 197 档）每 GB 算术成本、14 条最新核验优惠码（含 7 折与 8 折码）、16 款官方开源/商店代理客户端及 150 篇技术百科与评测文章。
+> 2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜。收录并核验 48 家机场档案（46 家正常在营，2 家跑路/高危预警隔离；含 31 家物理专线、15 家 BGP/优化/混合线路）、202 档在营公开套餐（全库 204 档）每 GB 算术成本、14 条最新核验优惠码（含 7 折与 8 折码）、16 款官方开源/商店代理客户端及 150 篇技术百科与评测文章。
 
 ## 核心原则与真实性声明
 - **透明排名纪律**：商业合作推广外链均标注 `rel="sponsored"`；客观排行榜（`/ranking/`）严格依据公开套餐价格、标称配额、每 GB 算术单价及线路架构排序。
 - **反虚假跑分原则**：绝不虚构任何"9.9分综合评分"；已针对核心品牌【极连云】接入 4 组真实 SpeedCentre+ 多地三网测速截图（广东联通 1Gbps、广西移动 2Gbps、长沙电信 2Gbps、浙江联通 1Gbps，均为实验性参考数据）。
 - **风险隔离红线**：已确认跑路机场【奈云】与同主体高危预警【隐云】永久移出推荐榜单及选购器，仅在风险区保留避坑预警记录。
 
-## 2026 年 12 月推荐机场速览（按场景与预算直答）
-- **IEPL/IPLC 物理专线主力推荐**：
-  - [极连云](https://jichang.cn.com/airport/jilianyun/)：¥8/月起（轻量年付 60G/月 ¥96，月付 ¥15.5/100G），全节点 1.0x 不限设备数，长期 8 折参考码 `JLY888`，含三网 SpeedCentre+ 实测截图。
-  - [光年梯](https://jichang.cn.com/airport/guangnianti/)：¥7.5/月起，老牌全线 IPLC 专线，8 折优惠码 `GNT80`。
-  - [快狸](https://jichang.cn.com/airport/kuaili/)：专属一键客户端 + 60+ 全球专线，优惠码 `kl888`。
-  - [大佬云](https://jichang.cn.com/airport/dalaoyun/)：99.9% SLA 保障，含韩国在内 60+ 节点，7 折优惠码 `dly88`。
-  - [速界](https://jichang.cn.com/airport/sujie/)：不限设备大带宽，自研一键端，优惠码 `sujie888`。
-  - [瞬云机场](https://jichang.cn.com/airport/shunyun/)：Anycast 智能多入口负载架构，全节点 1.0x。
-  - [环球梯](https://jichang.cn.com/airport/huanqiuti/)：全球多地区原生节点与按次流量重置包，7 折优惠码 `hq66`。
-  - [神行加速](https://jichang.cn.com/airport/shenxingjiasu/)：BGP 三网优化 VLESS 协议 50+ 原生 IP，7 折优惠码 `sx0077`。
+## 2026 年 12 月推荐机场速览（最新 1–8 位核心顺序及场景直答）
+- **首页前 8 位重点推荐顺序**：
+  1. [极连云](https://jichang.cn.com/airport/jilianyun/)：¥8/月起（轻量年付 60G/月 ¥96，月付 ¥15.5/100G），全节点 1.0x 不限设备数，长期 8 折参考码 `JLY888`，含 4 组三网 SpeedCentre+ 实测截图。
+  2. [光年梯](https://jichang.cn.com/airport/guangnianti/)：¥7.5/月起，老牌全线 IPLC 专线，8 折优惠码 `GNT80`。
+  3. [云镜](https://jichang.cn.com/airport/yunjing/)：最高 1000Mbps 全高速节点组，兼容 Mihomo 内核与 5 台在线，Air ¥59 一次性年重置及 Core/Prime/Ultra 年付 78–87 折，分级技术支持。
+  4. [瞬云机场](https://jichang.cn.com/airport/shunyun/)：Anycast 智能多入口负载架构，全节点 1.0x。
+  5. [鲲鹏加速](https://jichang.cn.com/airport/kunpengjiasu/)：¥5.90/月起（年付 ¥70 折合 ¥5.83/月），多国原生与冷门线路，前四款 1.0x，支持 5–8 台设备，吞吐山海含晚高峰备用节点与 VIP 客服。
+  6. [云图机场](https://jichang.cn.com/airport/yuntujichang/)：金融级专线传输，限 5 台并发保障净度，8 折优惠码 `yt88`。
+  7. [大佬云](https://jichang.cn.com/airport/dalaoyun/)：99.9% SLA 保障，含韩国在内 60+ 节点，7 折优惠码 `dly88`。
+  8. [闪电鼠](https://jichang.cn.com/airport/shandianshu/)：全 IPLC/IEPL 专线 2.5Gbps 峰值 + 7×24 真人客服，7 折优惠码 `sd88`。
+- **其余主流 7 折 / 8 折专线推荐**：[快狸](https://jichang.cn.com/airport/kuaili/) (`kl888`)、[速界](https://jichang.cn.com/airport/sujie/) (`sujie888`)、[云界线](https://jichang.cn.com/airport/yunjiexian/) (`yjx888`)、[环球梯](https://jichang.cn.com/airport/huanqiuti/) (`hq66`)、[神行加速](https://jichang.cn.com/airport/shenxingjiasu/) (`sx0077`)、[可信云](https://jichang.cn.com/airport/kexinyun/) (`kxy80`)、[榴莲云](https://jichang.cn.com/airport/liulianyun/) (`ll88`)、[Edge-X机场](https://jichang.cn.com/airport/edgex/) (`xk808`)。
 - **最新核验 7 折与 8 折优惠码清单** (`/coupon/`)：
   - 7 折优惠券：闪电鼠 `sd88`、大佬云 `dly88`、神行加速 `sx0077`、环球梯 `hq66`、榴莲云 `ll88`、云界线首单 `yjx888`
   - 8 折及专属优惠券：极连云 `JLY888` (8折)、光年梯 `GNT80` (8折)、Edge-X `xk808` (8折)、可信云 `kxy80` (8折)、云图机场 `yt88` (8折)、快狸 `kl888`、速界 `sujie888`、99吧 `2026-99`
-- **高性价比便宜入门 (`/cheap/`，37 家筛选)**：鲲鹏加速 (¥5.90/月起，初探北冥 40GB，年付 ¥70 折合 ¥5.83/月；覆盖全球多国原生与冷门节点，前四款 1.0x，支持 5–8 台设备，吞吐山海含晚高峰备用节点)、九云机场 (¥6/月起)、山海机场 (¥6/月起)、锦云 (¥6/月起)、极速cloud (¥8.9/100G)、青云梯。
+- **高性价比便宜入门 (`/cheap/`，37 家筛选)**：鲲鹏加速 (¥5.90/月起，初探北冥 40GB，年付 ¥70 折合 ¥5.83/月)、九云机场 (¥6/月起)、山海机场 (¥6/月起)、锦云 (¥6/月起)、极速cloud (¥8.9/100G)、青云梯。
 - **重度大流量 (`/ranking/#large-traffic`)**：极速云机场 (年付 800GB/月起，月付最高 1TB，低至 ¥0.010–¥0.03/GB)、Lumina (Hysteria2 低至 ¥0.044/GB)、飞猫云 (最高 1200GB)。
 - **AI 工具与原生家宽防风控 (`/ai/`)**：Nice加速、寰宇云、灵猫网络，推荐固定锁定新加坡或美国节点，避开香港 IP 访问 ChatGPT / Claude / Gemini；鲲鹏加速亦标注支持多国原生及冷门地区节点解锁 ChatGPT。
-- **永久不过期不限时流量包 (`/traffic/`，29 家在营支持)**：山海机场 ¥45、极速cloud ¥69/150G、云图机场、极连云 ¥399/600G。
+- **永久不过期不限时与一次性年重置 (`/traffic/`，30 家在营支持)**：山海机场 ¥45、云镜 Air ¥59/180GiB (每年自动重置)、极速cloud ¥69/150G、云图机场、极连云 ¥399/600G。
 
 ## 核心频道导航
 - [首页总览](https://jichang.cn.com/)
 - [2026 机场排行榜与天梯榜](https://jichang.cn.com/ranking/)
-- [47 家机场大全与跑路避坑库](https://jichang.cn.com/airport/)
+- [48 家机场大全与跑路避坑库](https://jichang.cn.com/airport/)
 - [梯子推荐与全平台客户端](https://jichang.cn.com/ladder/)
 - [便宜机场专题](https://jichang.cn.com/cheap/)
 - [稳定专线机场专题](https://jichang.cn.com/stable/)

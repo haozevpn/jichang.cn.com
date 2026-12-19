@@ -1,8 +1,8 @@
 {
   "snapshotDate": "2026-12-19",
   "currency": "CNY",
-  "totalProviders": 47,
-  "totalPlans": 197,
+  "totalProviders": 48,
+  "totalPlans": 204,
   "entries": [
     {
       "planId": "jilianyun__plan_1",
@@ -113,129 +113,66 @@
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "kuaili__plan_1",
-      "providerSlug": "kuaili",
-      "planName": "轻量年付套餐",
-      "cycle": "yearly",
-      "price": 120,
-      "trafficGb": 30,
+      "planId": "yunjing__plan_1",
+      "providerSlug": "yunjing",
+      "planName": "Air",
+      "cycle": "one_time",
+      "price": 59,
+      "trafficGb": 180,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "kuaili__plan_2",
-      "providerSlug": "kuaili",
-      "planName": "入门月付套餐",
+      "planId": "yunjing__plan_2",
+      "providerSlug": "yunjing",
+      "planName": "Core(月付)",
       "cycle": "monthly",
       "price": 18,
       "trafficGb": 100,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "kuaili__plan_3",
-      "providerSlug": "kuaili",
-      "planName": "标准月付套餐",
-      "cycle": "monthly",
-      "price": 32,
-      "trafficGb": 220,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "kuaili__plan_4",
-      "providerSlug": "kuaili",
-      "planName": "旗舰月付套餐",
-      "cycle": "monthly",
-      "price": 60,
-      "trafficGb": 500,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "kuaili__plan_5",
-      "providerSlug": "kuaili",
-      "planName": "不限时流量包",
-      "cycle": "one_time",
-      "price": 110,
-      "trafficGb": 200,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "dalaoyun__plan_1",
-      "providerSlug": "dalaoyun",
-      "planName": "限时福利小包",
+      "planId": "yunjing__plan_3",
+      "providerSlug": "yunjing",
+      "planName": "Core(年付)",
       "cycle": "yearly",
-      "price": 96,
-      "trafficGb": 60,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "dalaoyun__plan_2",
-      "providerSlug": "dalaoyun",
-      "planName": "限时福利大包",
-      "cycle": "yearly",
-      "price": 180,
-      "trafficGb": 120,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "dalaoyun__plan_3",
-      "providerSlug": "dalaoyun",
-      "planName": "财云·福利版",
-      "cycle": "monthly",
-      "price": 19.99,
+      "price": 188,
       "trafficGb": 100,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "dalaoyun__plan_4",
-      "providerSlug": "dalaoyun",
-      "planName": "初云·进阶版",
+      "planId": "yunjing__plan_4",
+      "providerSlug": "yunjing",
+      "planName": "Prime(月付)",
       "cycle": "monthly",
-      "price": 25,
-      "trafficGb": 150,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "sujie__plan_1",
-      "providerSlug": "sujie",
-      "planName": "轻量年付版",
-      "cycle": "yearly",
-      "price": 90,
-      "trafficGb": 50,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "sujie__plan_2",
-      "providerSlug": "sujie",
-      "planName": "标准月付版",
-      "cycle": "monthly",
-      "price": 15,
-      "trafficGb": 120,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "sujie__plan_3",
-      "providerSlug": "sujie",
-      "planName": "进阶月付版",
-      "cycle": "monthly",
-      "price": 28,
-      "trafficGb": 260,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "sujie__plan_4",
-      "providerSlug": "sujie",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 55,
-      "trafficGb": 600,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "sujie__plan_5",
-      "providerSlug": "sujie",
-      "planName": "不限时流量包",
-      "cycle": "one_time",
-      "price": 99,
+      "price": 36,
       "trafficGb": 200,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "yunjing__plan_5",
+      "providerSlug": "yunjing",
+      "planName": "Prime(年付)",
+      "cycle": "yearly",
+      "price": 338,
+      "trafficGb": 200,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "yunjing__plan_6",
+      "providerSlug": "yunjing",
+      "planName": "Ultra(月付)",
+      "cycle": "monthly",
+      "price": 49,
+      "trafficGb": 300,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "yunjing__plan_7",
+      "providerSlug": "yunjing",
+      "planName": "Ultra(年付)",
+      "cycle": "yearly",
+      "price": 459,
+      "trafficGb": 300,
       "recordedAt": "2026-12-19"
     },
     {
@@ -280,474 +217,6 @@
       "planName": "不限时流量包",
       "cycle": "one_time",
       "price": 89,
-      "trafficGb": 180,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "huanqiuti__plan_1",
-      "providerSlug": "huanqiuti",
-      "planName": "环球学生套餐",
-      "cycle": "yearly",
-      "price": 96,
-      "trafficGb": 60,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "huanqiuti__plan_2",
-      "providerSlug": "huanqiuti",
-      "planName": "环球轻享",
-      "cycle": "monthly",
-      "price": 19,
-      "trafficGb": 110,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "huanqiuti__plan_3",
-      "providerSlug": "huanqiuti",
-      "planName": "环球畅享",
-      "cycle": "monthly",
-      "price": 29,
-      "trafficGb": 200,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shenxingjiasu__plan_1",
-      "providerSlug": "shenxingjiasu",
-      "planName": "年付特惠版",
-      "cycle": "yearly",
-      "price": 96,
-      "trafficGb": 60,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shenxingjiasu__plan_2",
-      "providerSlug": "shenxingjiasu",
-      "planName": "性价比包",
-      "cycle": "monthly",
-      "price": 19.88,
-      "trafficGb": 100,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shenxingjiasu__plan_3",
-      "providerSlug": "shenxingjiasu",
-      "planName": "基础包",
-      "cycle": "monthly",
-      "price": 24.88,
-      "trafficGb": 150,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "dageyun__plan_1",
-      "providerSlug": "dageyun",
-      "planName": "试用体验包",
-      "cycle": "trial",
-      "price": 0,
-      "trafficGb": 2,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "dageyun__plan_2",
-      "providerSlug": "dageyun",
-      "planName": "基础月付版",
-      "cycle": "monthly",
-      "price": 19.9,
-      "trafficGb": 100,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "dageyun__plan_3",
-      "providerSlug": "dageyun",
-      "planName": "进阶月付版",
-      "cycle": "monthly",
-      "price": 35,
-      "trafficGb": 220,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "dageyun__plan_4",
-      "providerSlug": "dageyun",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 68,
-      "trafficGb": 500,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "pinhaolian__plan_1",
-      "providerSlug": "pinhaolian",
-      "planName": "拼团入门版",
-      "cycle": "monthly",
-      "price": 9.9,
-      "trafficGb": 100,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "pinhaolian__plan_2",
-      "providerSlug": "pinhaolian",
-      "planName": "拼团标准版",
-      "cycle": "monthly",
-      "price": 18.9,
-      "trafficGb": 250,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "pinhaolian__plan_3",
-      "providerSlug": "pinhaolian",
-      "planName": "拼团旗舰版",
-      "cycle": "monthly",
-      "price": 35.9,
-      "trafficGb": 500,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "pinhaolian__plan_4",
-      "providerSlug": "pinhaolian",
-      "planName": "不限时流量包",
-      "cycle": "one_time",
-      "price": 79,
-      "trafficGb": 150,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "liulianyun__plan_1",
-      "providerSlug": "liulianyun",
-      "planName": "金枕小包·年付特惠",
-      "cycle": "yearly",
-      "price": 96,
-      "trafficGb": 60,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "liulianyun__plan_2",
-      "providerSlug": "liulianyun",
-      "planName": "小榴莲",
-      "cycle": "monthly",
-      "price": 24,
-      "trafficGb": 140,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "liulianyun__plan_3",
-      "providerSlug": "liulianyun",
-      "planName": "好榴莲",
-      "cycle": "monthly",
-      "price": 40,
-      "trafficGb": 260,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "liulianyun__plan_4",
-      "providerSlug": "liulianyun",
-      "planName": "猫山王",
-      "cycle": "monthly",
-      "price": 60,
-      "trafficGb": 420,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "kedajiasuqi__plan_1",
-      "providerSlug": "kedajiasuqi",
-      "planName": "轻量入门版",
-      "cycle": "monthly",
-      "price": 10,
-      "trafficGb": 100,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "kedajiasuqi__plan_2",
-      "providerSlug": "kedajiasuqi",
-      "planName": "标准月付版",
-      "cycle": "monthly",
-      "price": 18,
-      "trafficGb": 220,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "kedajiasuqi__plan_3",
-      "providerSlug": "kedajiasuqi",
-      "planName": "进阶月付版",
-      "cycle": "monthly",
-      "price": 32,
-      "trafficGb": 450,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "longmaoyun__plan_1",
-      "providerSlug": "longmaoyun",
-      "planName": "基础月付版",
-      "cycle": "monthly",
-      "price": 15,
-      "trafficGb": 150,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "longmaoyun__plan_2",
-      "providerSlug": "longmaoyun",
-      "planName": "进阶月付版",
-      "cycle": "monthly",
-      "price": 30,
-      "trafficGb": 320,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "longmaoyun__plan_3",
-      "providerSlug": "longmaoyun",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 58,
-      "trafficGb": 700,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "longmaoyun__plan_4",
-      "providerSlug": "longmaoyun",
-      "planName": "大额不限时包",
-      "cycle": "one_time",
-      "price": 128,
-      "trafficGb": 300,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "jinyun__plan_1",
-      "providerSlug": "jinyun",
-      "planName": "体验入门版",
-      "cycle": "monthly",
-      "price": 6,
-      "trafficGb": 50,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "jinyun__plan_2",
-      "providerSlug": "jinyun",
-      "planName": "标准月付版",
-      "cycle": "monthly",
-      "price": 12,
-      "trafficGb": 150,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "jinyun__plan_3",
-      "providerSlug": "jinyun",
-      "planName": "高级月付版",
-      "cycle": "monthly",
-      "price": 22,
-      "trafficGb": 350,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "feiniaojichang__plan_1",
-      "providerSlug": "feiniaojichang",
-      "planName": "基础月付版",
-      "cycle": "monthly",
-      "price": 15,
-      "trafficGb": 100,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "feiniaojichang__plan_2",
-      "providerSlug": "feiniaojichang",
-      "planName": "进阶月付版",
-      "cycle": "monthly",
-      "price": 28,
-      "trafficGb": 220,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "feiniaojichang__plan_3",
-      "providerSlug": "feiniaojichang",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 55,
-      "trafficGb": 500,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "feiniaojichang__plan_4",
-      "providerSlug": "feiniaojichang",
-      "planName": "不限时流量包",
-      "cycle": "one_time",
-      "price": 99,
-      "trafficGb": 180,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "lizione__plan_1",
-      "providerSlug": "lizione",
-      "planName": "入门月付版",
-      "cycle": "monthly",
-      "price": 10,
-      "trafficGb": 100,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "lizione__plan_2",
-      "providerSlug": "lizione",
-      "planName": "标准月付版",
-      "cycle": "monthly",
-      "price": 19,
-      "trafficGb": 220,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "lizione__plan_3",
-      "providerSlug": "lizione",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 36,
-      "trafficGb": 480,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "jiuyunjichang__plan_1",
-      "providerSlug": "jiuyunjichang",
-      "planName": "迷你版",
-      "cycle": "monthly",
-      "price": 6,
-      "trafficGb": 150,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "jiuyunjichang__plan_2",
-      "providerSlug": "jiuyunjichang",
-      "planName": "青春版",
-      "cycle": "monthly",
-      "price": 12,
-      "trafficGb": 300,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "jiuyunjichang__plan_3",
-      "providerSlug": "jiuyunjichang",
-      "planName": "旗舰版",
-      "cycle": "monthly",
-      "price": 24,
-      "trafficGb": 600,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "jiuyunjichang__plan_4",
-      "providerSlug": "jiuyunjichang",
-      "planName": "不限时流量包",
-      "cycle": "one_time",
-      "price": 50,
-      "trafficGb": 200,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "yinyun__plan_1",
-      "providerSlug": "yinyun",
-      "planName": "历史基础套餐（高危预警）",
-      "cycle": "monthly",
-      "price": 25,
-      "trafficGb": 150,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "xundavpn__plan_1",
-      "providerSlug": "xundavpn",
-      "planName": "基础月付版",
-      "cycle": "monthly",
-      "price": 15,
-      "trafficGb": 150,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "xundavpn__plan_2",
-      "providerSlug": "xundavpn",
-      "planName": "进阶月付版",
-      "cycle": "monthly",
-      "price": 28,
-      "trafficGb": 320,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "xundavpn__plan_3",
-      "providerSlug": "xundavpn",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 52,
-      "trafficGb": 680,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "duolaameng__plan_1",
-      "providerSlug": "duolaameng",
-      "planName": "轻量入门版",
-      "cycle": "monthly",
-      "price": 10,
-      "trafficGb": 100,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "duolaameng__plan_2",
-      "providerSlug": "duolaameng",
-      "planName": "标准月付版",
-      "cycle": "monthly",
-      "price": 19,
-      "trafficGb": 220,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "duolaameng__plan_3",
-      "providerSlug": "duolaameng",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 36,
-      "trafficGb": 500,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "duolaameng__plan_4",
-      "providerSlug": "duolaameng",
-      "planName": "不限时流量包",
-      "cycle": "one_time",
-      "price": 88,
-      "trafficGb": 200,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "lingmaowangluo__plan_1",
-      "providerSlug": "lingmaowangluo",
-      "planName": "特惠年付版",
-      "cycle": "yearly",
-      "price": 85,
-      "trafficGb": 45,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "lingmaowangluo__plan_2",
-      "providerSlug": "lingmaowangluo",
-      "planName": "基础月付版",
-      "cycle": "monthly",
-      "price": 15,
-      "trafficGb": 100,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "lingmaowangluo__plan_3",
-      "providerSlug": "lingmaowangluo",
-      "planName": "进阶月付版",
-      "cycle": "monthly",
-      "price": 28,
-      "trafficGb": 220,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "lingmaowangluo__plan_4",
-      "providerSlug": "lingmaowangluo",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 55,
-      "trafficGb": 500,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "lingmaowangluo__plan_5",
-      "providerSlug": "lingmaowangluo",
-      "planName": "不限时流量包",
-      "cycle": "one_time",
-      "price": 99,
       "trafficGb": 180,
       "recordedAt": "2026-12-19"
     },
@@ -824,87 +293,6 @@
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "huayun__plan_1",
-      "providerSlug": "huayun",
-      "planName": "轻量年付版",
-      "cycle": "yearly",
-      "price": 128,
-      "trafficGb": 20,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "huayun__plan_2",
-      "providerSlug": "huayun",
-      "planName": "基础月付版",
-      "cycle": "monthly",
-      "price": 39,
-      "trafficGb": 150,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "huayun__plan_3",
-      "providerSlug": "huayun",
-      "planName": "进阶月付版",
-      "cycle": "monthly",
-      "price": 69,
-      "trafficGb": 300,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "huayun__plan_4",
-      "providerSlug": "huayun",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 129,
-      "trafficGb": 600,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "guangsuyun__plan_1",
-      "providerSlug": "guangsuyun",
-      "planName": "轻量年付版",
-      "cycle": "yearly",
-      "price": 99,
-      "trafficGb": 59,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "guangsuyun__plan_2",
-      "providerSlug": "guangsuyun",
-      "planName": "基础月付版",
-      "cycle": "monthly",
-      "price": 15,
-      "trafficGb": 120,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "guangsuyun__plan_3",
-      "providerSlug": "guangsuyun",
-      "planName": "进阶月付版",
-      "cycle": "monthly",
-      "price": 28,
-      "trafficGb": 260,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "guangsuyun__plan_4",
-      "providerSlug": "guangsuyun",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 52,
-      "trafficGb": 600,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "guangsuyun__plan_5",
-      "providerSlug": "guangsuyun",
-      "planName": "不限时套餐",
-      "cycle": "one_time",
-      "price": 88,
-      "trafficGb": 180,
-      "recordedAt": "2026-12-19"
-    },
-    {
       "planId": "yuntujichang__plan_1",
       "providerSlug": "yuntujichang",
       "planName": "入门套餐",
@@ -950,129 +338,75 @@
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "shanshuiyun__plan_1",
-      "providerSlug": "shanshuiyun",
-      "planName": "基础月付版",
-      "cycle": "monthly",
-      "price": 14.99,
-      "trafficGb": 100,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shanshuiyun__plan_2",
-      "providerSlug": "shanshuiyun",
-      "planName": "进阶月付版",
-      "cycle": "monthly",
-      "price": 28.99,
-      "trafficGb": 220,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shanshuiyun__plan_3",
-      "providerSlug": "shanshuiyun",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 55.99,
-      "trafficGb": 500,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shanshuiyun__plan_4",
-      "providerSlug": "shanshuiyun",
-      "planName": "不限时流量包",
-      "cycle": "one_time",
-      "price": 99,
-      "trafficGb": 180,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "naiyun__plan_1",
-      "providerSlug": "naiyun",
-      "planName": "历史入门套餐（已作废）",
-      "cycle": "monthly",
-      "price": 10.6,
-      "trafficGb": 168,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "huanyuyun__plan_1",
-      "providerSlug": "huanyuyun",
-      "planName": "特惠年付版",
+      "planId": "dalaoyun__plan_1",
+      "providerSlug": "dalaoyun",
+      "planName": "限时福利小包",
       "cycle": "yearly",
-      "price": 89,
+      "price": 96,
       "trafficGb": 60,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "huanyuyun__plan_2",
-      "providerSlug": "huanyuyun",
-      "planName": "基础月付版",
-      "cycle": "monthly",
-      "price": 15,
+      "planId": "dalaoyun__plan_2",
+      "providerSlug": "dalaoyun",
+      "planName": "限时福利大包",
+      "cycle": "yearly",
+      "price": 180,
       "trafficGb": 120,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "huanyuyun__plan_3",
-      "providerSlug": "huanyuyun",
-      "planName": "进阶月付版",
+      "planId": "dalaoyun__plan_3",
+      "providerSlug": "dalaoyun",
+      "planName": "财云·福利版",
       "cycle": "monthly",
-      "price": 28,
-      "trafficGb": 250,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "huanyuyun__plan_4",
-      "providerSlug": "huanyuyun",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 55,
-      "trafficGb": 550,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "huanyuyun__plan_5",
-      "providerSlug": "huanyuyun",
-      "planName": "不限时套餐",
-      "cycle": "one_time",
-      "price": 99,
-      "trafficGb": 200,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "xingdaomeng__plan_1",
-      "providerSlug": "xingdaomeng",
-      "planName": "基础月付版",
-      "cycle": "monthly",
-      "price": 16,
+      "price": 19.99,
       "trafficGb": 100,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "xingdaomeng__plan_2",
-      "providerSlug": "xingdaomeng",
-      "planName": "进阶月付版",
+      "planId": "dalaoyun__plan_4",
+      "providerSlug": "dalaoyun",
+      "planName": "初云·进阶版",
       "cycle": "monthly",
-      "price": 30,
-      "trafficGb": 220,
+      "price": 25,
+      "trafficGb": 150,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "xingdaomeng__plan_3",
-      "providerSlug": "xingdaomeng",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 58,
-      "trafficGb": 500,
+      "planId": "shandianshu__plan_1",
+      "providerSlug": "shandianshu",
+      "planName": "限时钜惠小包",
+      "cycle": "yearly",
+      "price": 96,
+      "trafficGb": 60,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "xingdaomeng__plan_4",
-      "providerSlug": "xingdaomeng",
-      "planName": "不限时流量包",
-      "cycle": "one_time",
-      "price": 110,
-      "trafficGb": 200,
+      "planId": "shandianshu__plan_2",
+      "providerSlug": "shandianshu",
+      "planName": "限时钜惠大包",
+      "cycle": "yearly",
+      "price": 180,
+      "trafficGb": 120,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "shandianshu__plan_3",
+      "providerSlug": "shandianshu",
+      "planName": "性价版",
+      "cycle": "monthly",
+      "price": 19.88,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "shandianshu__plan_4",
+      "providerSlug": "shandianshu",
+      "planName": "进阶版",
+      "cycle": "monthly",
+      "price": 24.88,
+      "trafficGb": 150,
       "recordedAt": "2026-12-19"
     },
     {
@@ -1121,138 +455,264 @@
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "jisucloud__plan_1",
-      "providerSlug": "jisucloud",
-      "planName": "新人体验套餐",
+      "planId": "kuaili__plan_1",
+      "providerSlug": "kuaili",
+      "planName": "轻量年付套餐",
+      "cycle": "yearly",
+      "price": 120,
+      "trafficGb": 30,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "kuaili__plan_2",
+      "providerSlug": "kuaili",
+      "planName": "入门月付套餐",
       "cycle": "monthly",
-      "price": 8.9,
+      "price": 18,
       "trafficGb": 100,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "jisucloud__plan_2",
-      "providerSlug": "jisucloud",
+      "planId": "kuaili__plan_3",
+      "providerSlug": "kuaili",
       "planName": "标准月付套餐",
       "cycle": "monthly",
-      "price": 16.9,
-      "trafficGb": 200,
+      "price": 32,
+      "trafficGb": 220,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "jisucloud__plan_3",
-      "providerSlug": "jisucloud",
+      "planId": "kuaili__plan_4",
+      "providerSlug": "kuaili",
       "planName": "旗舰月付套餐",
       "cycle": "monthly",
-      "price": 32.9,
+      "price": 60,
       "trafficGb": 500,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "jisucloud__plan_4",
-      "providerSlug": "jisucloud",
+      "planId": "kuaili__plan_5",
+      "providerSlug": "kuaili",
       "planName": "不限时流量包",
       "cycle": "one_time",
-      "price": 69,
-      "trafficGb": 150,
+      "price": 110,
+      "trafficGb": 200,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "99ba__plan_1",
-      "providerSlug": "99ba",
+      "planId": "sujie__plan_1",
+      "providerSlug": "sujie",
       "planName": "轻量年付版",
       "cycle": "yearly",
       "price": 90,
-      "trafficGb": 66,
+      "trafficGb": 50,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "99ba__plan_2",
-      "providerSlug": "99ba",
-      "planName": "基础月付版",
+      "planId": "sujie__plan_2",
+      "providerSlug": "sujie",
+      "planName": "标准月付版",
       "cycle": "monthly",
-      "price": 14.9,
-      "trafficGb": 150,
+      "price": 15,
+      "trafficGb": 120,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "99ba__plan_3",
-      "providerSlug": "99ba",
+      "planId": "sujie__plan_3",
+      "providerSlug": "sujie",
       "planName": "进阶月付版",
       "cycle": "monthly",
-      "price": 26.9,
-      "trafficGb": 320,
+      "price": 28,
+      "trafficGb": 260,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "99ba__plan_4",
-      "providerSlug": "99ba",
+      "planId": "sujie__plan_4",
+      "providerSlug": "sujie",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 55,
+      "trafficGb": 600,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "sujie__plan_5",
+      "providerSlug": "sujie",
       "planName": "不限时流量包",
       "cycle": "one_time",
-      "price": 88,
+      "price": 99,
       "trafficGb": 200,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "lumina__plan_1",
-      "providerSlug": "lumina",
-      "planName": "入门版",
-      "cycle": "monthly",
-      "price": 10,
-      "trafficGb": 200,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "lumina__plan_2",
-      "providerSlug": "lumina",
-      "planName": "标准版",
-      "cycle": "monthly",
-      "price": 18,
-      "trafficGb": 400,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "lumina__plan_3",
-      "providerSlug": "lumina",
-      "planName": "旗舰版",
-      "cycle": "monthly",
-      "price": 35,
-      "trafficGb": 800,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "qingyunti__plan_1",
-      "providerSlug": "qingyunti",
-      "planName": "轻量入门版",
-      "cycle": "monthly",
-      "price": 8,
+      "planId": "yunjiexian__plan_1",
+      "providerSlug": "yunjiexian",
+      "planName": "年付特惠包",
+      "cycle": "yearly",
+      "price": 96,
       "trafficGb": 60,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "qingyunti__plan_2",
-      "providerSlug": "qingyunti",
-      "planName": "标准月付版",
+      "planId": "yunjiexian__plan_2",
+      "providerSlug": "yunjiexian",
+      "planName": "性价包",
       "cycle": "monthly",
-      "price": 15,
+      "price": 19.88,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "yunjiexian__plan_3",
+      "providerSlug": "yunjiexian",
+      "planName": "基础包",
+      "cycle": "monthly",
+      "price": 24.88,
       "trafficGb": 150,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "qingyunti__plan_3",
-      "providerSlug": "qingyunti",
-      "planName": "进阶月付版",
+      "planId": "yunjiexian__plan_4",
+      "providerSlug": "yunjiexian",
+      "planName": "进阶包",
       "cycle": "monthly",
-      "price": 28,
-      "trafficGb": 320,
+      "price": 38.88,
+      "trafficGb": 300,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "qingyunti__plan_4",
-      "providerSlug": "qingyunti",
-      "planName": "不限时流量包",
+      "planId": "huanqiuti__plan_1",
+      "providerSlug": "huanqiuti",
+      "planName": "环球学生套餐",
+      "cycle": "yearly",
+      "price": 96,
+      "trafficGb": 60,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "huanqiuti__plan_2",
+      "providerSlug": "huanqiuti",
+      "planName": "环球轻享",
+      "cycle": "monthly",
+      "price": 19,
+      "trafficGb": 110,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "huanqiuti__plan_3",
+      "providerSlug": "huanqiuti",
+      "planName": "环球畅享",
+      "cycle": "monthly",
+      "price": 29,
+      "trafficGb": 200,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "shenxingjiasu__plan_1",
+      "providerSlug": "shenxingjiasu",
+      "planName": "年付特惠版",
+      "cycle": "yearly",
+      "price": 96,
+      "trafficGb": 60,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "shenxingjiasu__plan_2",
+      "providerSlug": "shenxingjiasu",
+      "planName": "性价比包",
+      "cycle": "monthly",
+      "price": 19.88,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "shenxingjiasu__plan_3",
+      "providerSlug": "shenxingjiasu",
+      "planName": "基础包",
+      "cycle": "monthly",
+      "price": 24.88,
+      "trafficGb": 150,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "kexinyun__plan_1",
+      "providerSlug": "kexinyun",
+      "planName": "轻量年付套餐",
+      "cycle": "yearly",
+      "price": 96,
+      "trafficGb": 60,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "kexinyun__plan_2",
+      "providerSlug": "kexinyun",
+      "planName": "基础月付套餐",
+      "cycle": "monthly",
+      "price": 16,
+      "trafficGb": 120,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "kexinyun__plan_3",
+      "providerSlug": "kexinyun",
+      "planName": "进阶月付套餐",
+      "cycle": "monthly",
+      "price": 30,
+      "trafficGb": 250,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "kexinyun__plan_4",
+      "providerSlug": "kexinyun",
+      "planName": "旗舰月付套餐",
+      "cycle": "monthly",
+      "price": 58,
+      "trafficGb": 500,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "kexinyun__plan_5",
+      "providerSlug": "kexinyun",
+      "planName": "不限时套餐",
       "cycle": "one_time",
-      "price": 68,
-      "trafficGb": 150,
+      "price": 128,
+      "trafficGb": 200,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "liulianyun__plan_1",
+      "providerSlug": "liulianyun",
+      "planName": "金枕小包·年付特惠",
+      "cycle": "yearly",
+      "price": 96,
+      "trafficGb": 60,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "liulianyun__plan_2",
+      "providerSlug": "liulianyun",
+      "planName": "小榴莲",
+      "cycle": "monthly",
+      "price": 24,
+      "trafficGb": 140,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "liulianyun__plan_3",
+      "providerSlug": "liulianyun",
+      "planName": "好榴莲",
+      "cycle": "monthly",
+      "price": 40,
+      "trafficGb": 260,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "liulianyun__plan_4",
+      "providerSlug": "liulianyun",
+      "planName": "猫山王",
+      "cycle": "monthly",
+      "price": 60,
+      "trafficGb": 420,
       "recordedAt": "2026-12-19"
     },
     {
@@ -1301,47 +761,38 @@
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "kexinyun__plan_1",
-      "providerSlug": "kexinyun",
-      "planName": "轻量年付套餐",
-      "cycle": "yearly",
-      "price": 96,
-      "trafficGb": 60,
+      "planId": "edgex__plan_1",
+      "providerSlug": "edgex",
+      "planName": "基础专线版",
+      "cycle": "monthly",
+      "price": 16.8,
+      "trafficGb": 100,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "kexinyun__plan_2",
-      "providerSlug": "kexinyun",
-      "planName": "基础月付套餐",
+      "planId": "edgex__plan_2",
+      "providerSlug": "edgex",
+      "planName": "进阶专线版",
       "cycle": "monthly",
-      "price": 16,
-      "trafficGb": 120,
+      "price": 32,
+      "trafficGb": 220,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "kexinyun__plan_3",
-      "providerSlug": "kexinyun",
-      "planName": "进阶月付套餐",
+      "planId": "edgex__plan_3",
+      "providerSlug": "edgex",
+      "planName": "旗舰专线版",
       "cycle": "monthly",
-      "price": 30,
-      "trafficGb": 250,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "kexinyun__plan_4",
-      "providerSlug": "kexinyun",
-      "planName": "旗舰月付套餐",
-      "cycle": "monthly",
-      "price": 58,
+      "price": 62,
       "trafficGb": 500,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "kexinyun__plan_5",
-      "providerSlug": "kexinyun",
-      "planName": "不限时套餐",
+      "planId": "edgex__plan_4",
+      "providerSlug": "edgex",
+      "planName": "不限时流量包",
       "cycle": "one_time",
-      "price": 128,
+      "price": 118,
       "trafficGb": 200,
       "recordedAt": "2026-12-19"
     },
@@ -1391,156 +842,75 @@
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "quanqiuyun__plan_1",
-      "providerSlug": "quanqiuyun",
-      "planName": "外贸基础版",
+      "planId": "jisucloud__plan_1",
+      "providerSlug": "jisucloud",
+      "planName": "新人体验套餐",
       "cycle": "monthly",
-      "price": 20,
-      "trafficGb": 120,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "quanqiuyun__plan_2",
-      "providerSlug": "quanqiuyun",
-      "planName": "商务进阶版",
-      "cycle": "monthly",
-      "price": 38,
-      "trafficGb": 260,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "quanqiuyun__plan_3",
-      "providerSlug": "quanqiuyun",
-      "planName": "企业旗舰版",
-      "cycle": "monthly",
-      "price": 75,
-      "trafficGb": 600,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "quanqiuyun__plan_4",
-      "providerSlug": "quanqiuyun",
-      "planName": "不限时流量包",
-      "cycle": "one_time",
-      "price": 140,
-      "trafficGb": 250,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "nicejiasu__plan_1",
-      "providerSlug": "nicejiasu",
-      "planName": "轻量年付版",
-      "cycle": "yearly",
-      "price": 120,
-      "trafficGb": 40,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "nicejiasu__plan_2",
-      "providerSlug": "nicejiasu",
-      "planName": "标准月付版",
-      "cycle": "monthly",
-      "price": 20,
+      "price": 8.9,
       "trafficGb": 100,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "nicejiasu__plan_3",
-      "providerSlug": "nicejiasu",
-      "planName": "进阶月付版",
+      "planId": "jisucloud__plan_2",
+      "providerSlug": "jisucloud",
+      "planName": "标准月付套餐",
       "cycle": "monthly",
-      "price": 38,
-      "trafficGb": 220,
+      "price": 16.9,
+      "trafficGb": 200,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "nicejiasu__plan_4",
-      "providerSlug": "nicejiasu",
-      "planName": "旗舰月付版",
+      "planId": "jisucloud__plan_3",
+      "providerSlug": "jisucloud",
+      "planName": "旗舰月付套餐",
       "cycle": "monthly",
-      "price": 72,
+      "price": 32.9,
       "trafficGb": 500,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "nicejiasu__plan_5",
-      "providerSlug": "nicejiasu",
-      "planName": "不限时套餐",
-      "cycle": "one_time",
-      "price": 128,
-      "trafficGb": 180,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shanhaijichang__plan_1",
-      "providerSlug": "shanhaijichang",
-      "planName": "迷你入门版",
-      "cycle": "monthly",
-      "price": 6,
-      "trafficGb": 45,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shanhaijichang__plan_2",
-      "providerSlug": "shanhaijichang",
-      "planName": "标准月付版",
-      "cycle": "monthly",
-      "price": 12,
-      "trafficGb": 120,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shanhaijichang__plan_3",
-      "providerSlug": "shanhaijichang",
-      "planName": "旗舰月付版",
-      "cycle": "monthly",
-      "price": 24,
-      "trafficGb": 300,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shanhaijichang__plan_4",
-      "providerSlug": "shanhaijichang",
+      "planId": "jisucloud__plan_4",
+      "providerSlug": "jisucloud",
       "planName": "不限时流量包",
       "cycle": "one_time",
-      "price": 45,
-      "trafficGb": 100,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "yunjiexian__plan_1",
-      "providerSlug": "yunjiexian",
-      "planName": "年付特惠包",
-      "cycle": "yearly",
-      "price": 96,
-      "trafficGb": 60,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "yunjiexian__plan_2",
-      "providerSlug": "yunjiexian",
-      "planName": "性价包",
-      "cycle": "monthly",
-      "price": 19.88,
-      "trafficGb": 100,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "yunjiexian__plan_3",
-      "providerSlug": "yunjiexian",
-      "planName": "基础包",
-      "cycle": "monthly",
-      "price": 24.88,
+      "price": 69,
       "trafficGb": 150,
       "recordedAt": "2026-12-19"
     },
     {
-      "planId": "yunjiexian__plan_4",
-      "providerSlug": "yunjiexian",
-      "planName": "进阶包",
+      "planId": "jiuyunjichang__plan_1",
+      "providerSlug": "jiuyunjichang",
+      "planName": "迷你版",
       "cycle": "monthly",
-      "price": 38.88,
+      "price": 6,
+      "trafficGb": 150,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "jiuyunjichang__plan_2",
+      "providerSlug": "jiuyunjichang",
+      "planName": "青春版",
+      "cycle": "monthly",
+      "price": 12,
       "trafficGb": 300,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "jiuyunjichang__plan_3",
+      "providerSlug": "jiuyunjichang",
+      "planName": "旗舰版",
+      "cycle": "monthly",
+      "price": 24,
+      "trafficGb": 600,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "jiuyunjichang__plan_4",
+      "providerSlug": "jiuyunjichang",
+      "planName": "不限时流量包",
+      "cycle": "one_time",
+      "price": 50,
+      "trafficGb": 200,
       "recordedAt": "2026-12-19"
     },
     {
@@ -1577,78 +947,6 @@
       "cycle": "monthly",
       "price": 128,
       "trafficGb": 1200,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shandianshu__plan_1",
-      "providerSlug": "shandianshu",
-      "planName": "限时钜惠小包",
-      "cycle": "yearly",
-      "price": 96,
-      "trafficGb": 60,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shandianshu__plan_2",
-      "providerSlug": "shandianshu",
-      "planName": "限时钜惠大包",
-      "cycle": "yearly",
-      "price": 180,
-      "trafficGb": 120,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shandianshu__plan_3",
-      "providerSlug": "shandianshu",
-      "planName": "性价版",
-      "cycle": "monthly",
-      "price": 19.88,
-      "trafficGb": 100,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "shandianshu__plan_4",
-      "providerSlug": "shandianshu",
-      "planName": "进阶版",
-      "cycle": "monthly",
-      "price": 24.88,
-      "trafficGb": 150,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "edgex__plan_1",
-      "providerSlug": "edgex",
-      "planName": "基础专线版",
-      "cycle": "monthly",
-      "price": 16.8,
-      "trafficGb": 100,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "edgex__plan_2",
-      "providerSlug": "edgex",
-      "planName": "进阶专线版",
-      "cycle": "monthly",
-      "price": 32,
-      "trafficGb": 220,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "edgex__plan_3",
-      "providerSlug": "edgex",
-      "planName": "旗舰专线版",
-      "cycle": "monthly",
-      "price": 62,
-      "trafficGb": 500,
-      "recordedAt": "2026-12-19"
-    },
-    {
-      "planId": "edgex__plan_4",
-      "providerSlug": "edgex",
-      "planName": "不限时流量包",
-      "cycle": "one_time",
-      "price": 118,
-      "trafficGb": 200,
       "recordedAt": "2026-12-19"
     },
     {
@@ -1706,6 +1004,384 @@
       "recordedAt": "2026-12-19"
     },
     {
+      "planId": "guangsuyun__plan_1",
+      "providerSlug": "guangsuyun",
+      "planName": "轻量年付版",
+      "cycle": "yearly",
+      "price": 99,
+      "trafficGb": 59,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "guangsuyun__plan_2",
+      "providerSlug": "guangsuyun",
+      "planName": "基础月付版",
+      "cycle": "monthly",
+      "price": 15,
+      "trafficGb": 120,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "guangsuyun__plan_3",
+      "providerSlug": "guangsuyun",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 28,
+      "trafficGb": 260,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "guangsuyun__plan_4",
+      "providerSlug": "guangsuyun",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 52,
+      "trafficGb": 600,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "guangsuyun__plan_5",
+      "providerSlug": "guangsuyun",
+      "planName": "不限时套餐",
+      "cycle": "one_time",
+      "price": 88,
+      "trafficGb": 180,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "nicejiasu__plan_1",
+      "providerSlug": "nicejiasu",
+      "planName": "轻量年付版",
+      "cycle": "yearly",
+      "price": 120,
+      "trafficGb": 40,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "nicejiasu__plan_2",
+      "providerSlug": "nicejiasu",
+      "planName": "标准月付版",
+      "cycle": "monthly",
+      "price": 20,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "nicejiasu__plan_3",
+      "providerSlug": "nicejiasu",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 38,
+      "trafficGb": 220,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "nicejiasu__plan_4",
+      "providerSlug": "nicejiasu",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 72,
+      "trafficGb": 500,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "nicejiasu__plan_5",
+      "providerSlug": "nicejiasu",
+      "planName": "不限时套餐",
+      "cycle": "one_time",
+      "price": 128,
+      "trafficGb": 180,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "lingmaowangluo__plan_1",
+      "providerSlug": "lingmaowangluo",
+      "planName": "特惠年付版",
+      "cycle": "yearly",
+      "price": 85,
+      "trafficGb": 45,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "lingmaowangluo__plan_2",
+      "providerSlug": "lingmaowangluo",
+      "planName": "基础月付版",
+      "cycle": "monthly",
+      "price": 15,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "lingmaowangluo__plan_3",
+      "providerSlug": "lingmaowangluo",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 28,
+      "trafficGb": 220,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "lingmaowangluo__plan_4",
+      "providerSlug": "lingmaowangluo",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 55,
+      "trafficGb": 500,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "lingmaowangluo__plan_5",
+      "providerSlug": "lingmaowangluo",
+      "planName": "不限时流量包",
+      "cycle": "one_time",
+      "price": 99,
+      "trafficGb": 180,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "xingdaomeng__plan_1",
+      "providerSlug": "xingdaomeng",
+      "planName": "基础月付版",
+      "cycle": "monthly",
+      "price": 16,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "xingdaomeng__plan_2",
+      "providerSlug": "xingdaomeng",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 30,
+      "trafficGb": 220,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "xingdaomeng__plan_3",
+      "providerSlug": "xingdaomeng",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 58,
+      "trafficGb": 500,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "xingdaomeng__plan_4",
+      "providerSlug": "xingdaomeng",
+      "planName": "不限时流量包",
+      "cycle": "one_time",
+      "price": 110,
+      "trafficGb": 200,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "quanqiuyun__plan_1",
+      "providerSlug": "quanqiuyun",
+      "planName": "外贸基础版",
+      "cycle": "monthly",
+      "price": 20,
+      "trafficGb": 120,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "quanqiuyun__plan_2",
+      "providerSlug": "quanqiuyun",
+      "planName": "商务进阶版",
+      "cycle": "monthly",
+      "price": 38,
+      "trafficGb": 260,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "quanqiuyun__plan_3",
+      "providerSlug": "quanqiuyun",
+      "planName": "企业旗舰版",
+      "cycle": "monthly",
+      "price": 75,
+      "trafficGb": 600,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "quanqiuyun__plan_4",
+      "providerSlug": "quanqiuyun",
+      "planName": "不限时流量包",
+      "cycle": "one_time",
+      "price": 140,
+      "trafficGb": 250,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "huanyuyun__plan_1",
+      "providerSlug": "huanyuyun",
+      "planName": "特惠年付版",
+      "cycle": "yearly",
+      "price": 89,
+      "trafficGb": 60,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "huanyuyun__plan_2",
+      "providerSlug": "huanyuyun",
+      "planName": "基础月付版",
+      "cycle": "monthly",
+      "price": 15,
+      "trafficGb": 120,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "huanyuyun__plan_3",
+      "providerSlug": "huanyuyun",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 28,
+      "trafficGb": 250,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "huanyuyun__plan_4",
+      "providerSlug": "huanyuyun",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 55,
+      "trafficGb": 550,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "huanyuyun__plan_5",
+      "providerSlug": "huanyuyun",
+      "planName": "不限时套餐",
+      "cycle": "one_time",
+      "price": 99,
+      "trafficGb": 200,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "lumina__plan_1",
+      "providerSlug": "lumina",
+      "planName": "入门版",
+      "cycle": "monthly",
+      "price": 10,
+      "trafficGb": 200,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "lumina__plan_2",
+      "providerSlug": "lumina",
+      "planName": "标准版",
+      "cycle": "monthly",
+      "price": 18,
+      "trafficGb": 400,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "lumina__plan_3",
+      "providerSlug": "lumina",
+      "planName": "旗舰版",
+      "cycle": "monthly",
+      "price": 35,
+      "trafficGb": 800,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "pinhaolian__plan_1",
+      "providerSlug": "pinhaolian",
+      "planName": "拼团入门版",
+      "cycle": "monthly",
+      "price": 9.9,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "pinhaolian__plan_2",
+      "providerSlug": "pinhaolian",
+      "planName": "拼团标准版",
+      "cycle": "monthly",
+      "price": 18.9,
+      "trafficGb": 250,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "pinhaolian__plan_3",
+      "providerSlug": "pinhaolian",
+      "planName": "拼团旗舰版",
+      "cycle": "monthly",
+      "price": 35.9,
+      "trafficGb": 500,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "pinhaolian__plan_4",
+      "providerSlug": "pinhaolian",
+      "planName": "不限时流量包",
+      "cycle": "one_time",
+      "price": 79,
+      "trafficGb": 150,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "99ba__plan_1",
+      "providerSlug": "99ba",
+      "planName": "轻量年付版",
+      "cycle": "yearly",
+      "price": 90,
+      "trafficGb": 66,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "99ba__plan_2",
+      "providerSlug": "99ba",
+      "planName": "基础月付版",
+      "cycle": "monthly",
+      "price": 14.9,
+      "trafficGb": 150,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "99ba__plan_3",
+      "providerSlug": "99ba",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 26.9,
+      "trafficGb": 320,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "99ba__plan_4",
+      "providerSlug": "99ba",
+      "planName": "不限时流量包",
+      "cycle": "one_time",
+      "price": 88,
+      "trafficGb": 200,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "jinyun__plan_1",
+      "providerSlug": "jinyun",
+      "planName": "体验入门版",
+      "cycle": "monthly",
+      "price": 6,
+      "trafficGb": 50,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "jinyun__plan_2",
+      "providerSlug": "jinyun",
+      "planName": "标准月付版",
+      "cycle": "monthly",
+      "price": 12,
+      "trafficGb": 150,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "jinyun__plan_3",
+      "providerSlug": "jinyun",
+      "planName": "高级月付版",
+      "cycle": "monthly",
+      "price": 22,
+      "trafficGb": 350,
+      "recordedAt": "2026-12-19"
+    },
+    {
       "planId": "jisuyunjichang__plan_1",
       "providerSlug": "jisuyunjichang",
       "planName": "超值年付版",
@@ -1742,6 +1418,42 @@
       "recordedAt": "2026-12-19"
     },
     {
+      "planId": "shanshuiyun__plan_1",
+      "providerSlug": "shanshuiyun",
+      "planName": "基础月付版",
+      "cycle": "monthly",
+      "price": 14.99,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "shanshuiyun__plan_2",
+      "providerSlug": "shanshuiyun",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 28.99,
+      "trafficGb": 220,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "shanshuiyun__plan_3",
+      "providerSlug": "shanshuiyun",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 55.99,
+      "trafficGb": 500,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "shanshuiyun__plan_4",
+      "providerSlug": "shanshuiyun",
+      "planName": "不限时流量包",
+      "cycle": "one_time",
+      "price": 99,
+      "trafficGb": 180,
+      "recordedAt": "2026-12-19"
+    },
+    {
       "planId": "miaomiaoyun__plan_1",
       "providerSlug": "miaomiaoyun",
       "planName": "入门月付版",
@@ -1775,6 +1487,357 @@
       "cycle": "one_time",
       "price": 95,
       "trafficGb": 200,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "xundavpn__plan_1",
+      "providerSlug": "xundavpn",
+      "planName": "基础月付版",
+      "cycle": "monthly",
+      "price": 15,
+      "trafficGb": 150,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "xundavpn__plan_2",
+      "providerSlug": "xundavpn",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 28,
+      "trafficGb": 320,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "xundavpn__plan_3",
+      "providerSlug": "xundavpn",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 52,
+      "trafficGb": 680,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "kedajiasuqi__plan_1",
+      "providerSlug": "kedajiasuqi",
+      "planName": "轻量入门版",
+      "cycle": "monthly",
+      "price": 10,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "kedajiasuqi__plan_2",
+      "providerSlug": "kedajiasuqi",
+      "planName": "标准月付版",
+      "cycle": "monthly",
+      "price": 18,
+      "trafficGb": 220,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "kedajiasuqi__plan_3",
+      "providerSlug": "kedajiasuqi",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 32,
+      "trafficGb": 450,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "naiyun__plan_1",
+      "providerSlug": "naiyun",
+      "planName": "历史入门套餐（已作废）",
+      "cycle": "monthly",
+      "price": 10.6,
+      "trafficGb": 168,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "yinyun__plan_1",
+      "providerSlug": "yinyun",
+      "planName": "历史基础套餐（高危预警）",
+      "cycle": "monthly",
+      "price": 25,
+      "trafficGb": 150,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "shanhaijichang__plan_1",
+      "providerSlug": "shanhaijichang",
+      "planName": "迷你入门版",
+      "cycle": "monthly",
+      "price": 6,
+      "trafficGb": 45,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "shanhaijichang__plan_2",
+      "providerSlug": "shanhaijichang",
+      "planName": "标准月付版",
+      "cycle": "monthly",
+      "price": 12,
+      "trafficGb": 120,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "shanhaijichang__plan_3",
+      "providerSlug": "shanhaijichang",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 24,
+      "trafficGb": 300,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "shanhaijichang__plan_4",
+      "providerSlug": "shanhaijichang",
+      "planName": "不限时流量包",
+      "cycle": "one_time",
+      "price": 45,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "lizione__plan_1",
+      "providerSlug": "lizione",
+      "planName": "入门月付版",
+      "cycle": "monthly",
+      "price": 10,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "lizione__plan_2",
+      "providerSlug": "lizione",
+      "planName": "标准月付版",
+      "cycle": "monthly",
+      "price": 19,
+      "trafficGb": 220,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "lizione__plan_3",
+      "providerSlug": "lizione",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 36,
+      "trafficGb": 480,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "duolaameng__plan_1",
+      "providerSlug": "duolaameng",
+      "planName": "轻量入门版",
+      "cycle": "monthly",
+      "price": 10,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "duolaameng__plan_2",
+      "providerSlug": "duolaameng",
+      "planName": "标准月付版",
+      "cycle": "monthly",
+      "price": 19,
+      "trafficGb": 220,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "duolaameng__plan_3",
+      "providerSlug": "duolaameng",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 36,
+      "trafficGb": 500,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "duolaameng__plan_4",
+      "providerSlug": "duolaameng",
+      "planName": "不限时流量包",
+      "cycle": "one_time",
+      "price": 88,
+      "trafficGb": 200,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "dageyun__plan_1",
+      "providerSlug": "dageyun",
+      "planName": "试用体验包",
+      "cycle": "trial",
+      "price": 0,
+      "trafficGb": 2,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "dageyun__plan_2",
+      "providerSlug": "dageyun",
+      "planName": "基础月付版",
+      "cycle": "monthly",
+      "price": 19.9,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "dageyun__plan_3",
+      "providerSlug": "dageyun",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 35,
+      "trafficGb": 220,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "dageyun__plan_4",
+      "providerSlug": "dageyun",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 68,
+      "trafficGb": 500,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "longmaoyun__plan_1",
+      "providerSlug": "longmaoyun",
+      "planName": "基础月付版",
+      "cycle": "monthly",
+      "price": 15,
+      "trafficGb": 150,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "longmaoyun__plan_2",
+      "providerSlug": "longmaoyun",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 30,
+      "trafficGb": 320,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "longmaoyun__plan_3",
+      "providerSlug": "longmaoyun",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 58,
+      "trafficGb": 700,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "longmaoyun__plan_4",
+      "providerSlug": "longmaoyun",
+      "planName": "大额不限时包",
+      "cycle": "one_time",
+      "price": 128,
+      "trafficGb": 300,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "feiniaojichang__plan_1",
+      "providerSlug": "feiniaojichang",
+      "planName": "基础月付版",
+      "cycle": "monthly",
+      "price": 15,
+      "trafficGb": 100,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "feiniaojichang__plan_2",
+      "providerSlug": "feiniaojichang",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 28,
+      "trafficGb": 220,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "feiniaojichang__plan_3",
+      "providerSlug": "feiniaojichang",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 55,
+      "trafficGb": 500,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "feiniaojichang__plan_4",
+      "providerSlug": "feiniaojichang",
+      "planName": "不限时流量包",
+      "cycle": "one_time",
+      "price": 99,
+      "trafficGb": 180,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "qingyunti__plan_1",
+      "providerSlug": "qingyunti",
+      "planName": "轻量入门版",
+      "cycle": "monthly",
+      "price": 8,
+      "trafficGb": 60,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "qingyunti__plan_2",
+      "providerSlug": "qingyunti",
+      "planName": "标准月付版",
+      "cycle": "monthly",
+      "price": 15,
+      "trafficGb": 150,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "qingyunti__plan_3",
+      "providerSlug": "qingyunti",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 28,
+      "trafficGb": 320,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "qingyunti__plan_4",
+      "providerSlug": "qingyunti",
+      "planName": "不限时流量包",
+      "cycle": "one_time",
+      "price": 68,
+      "trafficGb": 150,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "huayun__plan_1",
+      "providerSlug": "huayun",
+      "planName": "轻量年付版",
+      "cycle": "yearly",
+      "price": 128,
+      "trafficGb": 20,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "huayun__plan_2",
+      "providerSlug": "huayun",
+      "planName": "基础月付版",
+      "cycle": "monthly",
+      "price": 39,
+      "trafficGb": 150,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "huayun__plan_3",
+      "providerSlug": "huayun",
+      "planName": "进阶月付版",
+      "cycle": "monthly",
+      "price": 69,
+      "trafficGb": 300,
+      "recordedAt": "2026-12-19"
+    },
+    {
+      "planId": "huayun__plan_4",
+      "providerSlug": "huayun",
+      "planName": "旗舰月付版",
+      "cycle": "monthly",
+      "price": 129,
+      "trafficGb": 600,
       "recordedAt": "2026-12-19"
     }
   ]

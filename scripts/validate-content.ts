@@ -188,7 +188,7 @@ export function runValidateContent(): ScriptCheckReport {
     }
   }
 
-  // 2. 校验 providers 集合 (47 家 + src/content/providers/*.mdx)
+  // 2. 校验 providers 集合 (48 家 + src/content/providers/*.mdx)
   const providersRaw = readJsonFile<unknown[]>('data/providers.json');
   const providers: ProviderEntry[] = [];
   for (const item of providersRaw) {

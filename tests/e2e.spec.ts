@@ -68,6 +68,11 @@ test.describe('机场索引核心全栈验收测试', () => {
     await expect(page.locator('h1')).toContainText('极连云机场怎么样');
     await expect(page.locator('#plans table tbody tr')).toHaveCount(6);
     await expect(page.getByText('JLY888').first()).toBeVisible();
+    const jilianyunHref = await page
+      .locator('a[href*="ydto01.jlyvipaff.com"]')
+      .first()
+      .getAttribute('href');
+    expect(jilianyunHref).toBe('https://ydto01.jlyvipaff.com#/?code=3Fwf3Y91');
   });
 
   test('跑路与高危机场风险警告正确隔离', async ({ page }) => {
@@ -274,13 +279,43 @@ test.describe('机场索引核心全栈验收测试', () => {
     expect(regHref).toBe('https://kunpengjiasu.com/#/register?code=DlQpMn0W');
 
     await page.goto('/compare/');
-    await expect(page.getByText('47 家').first()).toBeVisible();
-    await expect(page.getByText('195 档').first()).toBeVisible();
+    await expect(page.getByText('48 家').first()).toBeVisible();
+    await expect(page.getByText('202 档').first()).toBeVisible();
     await expect(page.getByText('低预算入门 (鲲鹏/山海/九云/极连云)')).toBeVisible();
     await page.getByRole('button', { name: '低预算入门 (鲲鹏/山海/九云/极连云)' }).click();
     await expect(page.getByRole('cell', { name: '5–8台设备同时在线' }).first()).toBeVisible();
 
     await page.goto('/');
     await expect(page.getByText('¥5.9 / 年约 ¥5.83').first()).toBeVisible();
+    await expect(
+      page.getByText('光年梯 → 云镜 → 瞬云机场 → 鲲鹏加速 → 云图机场 → 大佬云 → 闪电鼠')
+    ).toBeVisible();
+  });
+
+  test('云镜新入库第3位详情页及48家最新排序呈现正确', async ({ page }) => {
+    await page.goto('/airport/yunjing/');
+    await expect(page.locator('h1')).toContainText('云镜');
+    await expect(page.locator('#plans table tbody tr')).toHaveCount(7);
+    await expect(page.getByText('Air').first()).toBeVisible();
+    await expect(page.getByText('Ultra(年付)').first()).toBeVisible();
+
+    const yunjingHref = await page
+      .locator('a[href*="invite.yunjingvip.com"]')
+      .first()
+      .getAttribute('href');
+    expect(yunjingHref).toBe('https://invite.yunjingvip.com/#/register?code=8Jl9a7D4');
+
+    await page.goto('/airport/');
+    await expect(page.getByRole('button', { name: '全部收录 (48)' })).toBeVisible();
+    const listLinks = await page
+      .locator('article a.text-base[href^="/airport/"]')
+      .allInnerTexts();
+    expect(listLinks).toHaveLength(48);
+    expect(listLinks[0]).toContain('极连云');
+    expect(listLinks[1]).toContain('光年梯');
+    expect(listLinks[2]).toContain('云镜');
+    expect(listLinks[3]).toContain('瞬云机场');
+    expect(listLinks[4]).toContain('鲲鹏加速');
+    expect(listLinks[47]).toContain('花云');
   });
 });

@@ -83,7 +83,7 @@ export default function ProvidersDirectoryIsland({
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
               className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-xs font-bold text-[var(--text-primary)]"
             >
-              <option value="order">默认索引排序（核验合作序 + 固定随机）</option>
+              <option value="order">默认索引排序（按 1–{providers.length} 收录序）</option>
               <option value="price_asc">折合最低月价（从低到高）</option>
               <option value="cost_per_gb">月付每 GB 算术成本（从低到高）</option>
             </select>

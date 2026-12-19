@@ -9,8 +9,8 @@
     "note": "长期 8 折（参考优惠码，具体适用套餐与实时有效期以官网下单结算页核验为准）",
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
-    "verifiedAt": "2026-12-18",
-    "registerUrl": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW"
+    "verifiedAt": "2026-12-19",
+    "registerUrl": "https://ydto01.jlyvipaff.com#/?code=3Fwf3Y91"
   },
   {
     "id": "coupon__guangnianti",
@@ -26,17 +26,17 @@
     "registerUrl": "https://gnt001.gntvipaff.cc/#/?code=j1ufpE44"
   },
   {
-    "id": "coupon__kuaili",
-    "providerSlug": "kuaili",
-    "providerName": "快狸",
-    "code": "kl888",
-    "discountRate": null,
-    "discountLabel": "专属码 kl888",
-    "note": "专属优惠码 kl888（以结算页实时抵扣为准）",
+    "id": "coupon__yuntujichang",
+    "providerSlug": "yuntujichang",
+    "providerName": "云图机场",
+    "code": "yt88",
+    "discountRate": 0.8,
+    "discountLabel": "8折 (yt88)",
+    "note": "8 折优惠码",
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-18",
-    "registerUrl": "https://yyo649929.kuailiaff.com/#/register?code=G56QwHto"
+    "registerUrl": "https://super.yuntujc.cc/#/register?code=qPHQtI9a"
   },
   {
     "id": "coupon__dalaoyun",
@@ -52,6 +52,32 @@
     "registerUrl": "https://haozevpn01.dalaoyunaff.com/#/?code=xA9jCleY"
   },
   {
+    "id": "coupon__shandianshu",
+    "providerSlug": "shandianshu",
+    "providerName": "闪电鼠",
+    "code": "sd88",
+    "discountRate": 0.7,
+    "discountLabel": "7折 (sd88)",
+    "note": "7 折优惠码 sd88（具体适用套餐与实时有效期以官网下单结算页核验为准）",
+    "applicableScope": "以官网结算页面适用条件为准",
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "registerUrl": "https://haozevpn.shandianshuaff.com/#/?code=htqQLwdu"
+  },
+  {
+    "id": "coupon__kuaili",
+    "providerSlug": "kuaili",
+    "providerName": "快狸",
+    "code": "kl888",
+    "discountRate": null,
+    "discountLabel": "专属码 kl888",
+    "note": "专属优惠码 kl888（以结算页实时抵扣为准）",
+    "applicableScope": "以官网结算页面适用条件为准",
+    "status": "verified",
+    "verifiedAt": "2026-12-18",
+    "registerUrl": "https://yyo649929.kuailiaff.com/#/register?code=G56QwHto"
+  },
+  {
     "id": "coupon__sujie",
     "providerSlug": "sujie",
     "providerName": "速界",
@@ -63,6 +89,19 @@
     "status": "verified",
     "verifiedAt": "2026-12-18",
     "registerUrl": "https://everett7623.speedworldaff.com/#/register?code=r7IOqoY7"
+  },
+  {
+    "id": "coupon__yunjiexian",
+    "providerSlug": "yunjiexian",
+    "providerName": "云界线",
+    "code": "yjx888",
+    "discountRate": 0.7,
+    "discountLabel": "7折 (yjx888)",
+    "note": "首单7折专享折扣（以官网结算页实时抵扣为准）",
+    "applicableScope": "性价包 / 基础包 / 进阶包（首单）",
+    "status": "verified",
+    "verifiedAt": "2026-12-19",
+    "registerUrl": "https://yiyige163.yunjiexianaff.com/#/?code=cTclFZc7"
   },
   {
     "id": "coupon__huanqiuti",
@@ -91,45 +130,6 @@
     "registerUrl": "https://haozevpn01.shenxingaff.com/#/?code=c2XNz7jn"
   },
   {
-    "id": "coupon__liulianyun",
-    "providerSlug": "liulianyun",
-    "providerName": "榴莲云",
-    "code": "ll88",
-    "discountRate": 0.7,
-    "discountLabel": "7折 (ll88)",
-    "note": "7 折优惠码 ll88（另支持季付9折/半年8.5折/年付8折阶梯折扣，叠加规则以结算页为准）",
-    "applicableScope": "以官网结算页面适用条件为准",
-    "status": "verified",
-    "verifiedAt": "2026-12-19",
-    "registerUrl": "https://haibing01.liulianyunaff.com/#/?code=0lnqSPF9"
-  },
-  {
-    "id": "coupon__yuntujichang",
-    "providerSlug": "yuntujichang",
-    "providerName": "云图机场",
-    "code": "yt88",
-    "discountRate": 0.8,
-    "discountLabel": "8折 (yt88)",
-    "note": "8 折优惠码",
-    "applicableScope": "以官网结算页面适用条件为准",
-    "status": "verified",
-    "verifiedAt": "2026-12-18",
-    "registerUrl": "https://super.yuntujc.cc/#/register?code=qPHQtI9a"
-  },
-  {
-    "id": "coupon__99ba",
-    "providerSlug": "99ba",
-    "providerName": "99吧",
-    "code": "2026-99",
-    "discountRate": null,
-    "discountLabel": "专属码 2026-99",
-    "note": "优惠码 2026-99（具体抵扣以结算页面核验为准）",
-    "applicableScope": "以官网结算页面适用条件为准",
-    "status": "verified",
-    "verifiedAt": "2026-12-18",
-    "registerUrl": "https://99ba.net/register?code=Uni7IOJh"
-  },
-  {
     "id": "coupon__kexinyun",
     "providerSlug": "kexinyun",
     "providerName": "可信云",
@@ -143,30 +143,17 @@
     "registerUrl": "https://haibing822.kosingaff.com/#/register?code=zcjBlIde"
   },
   {
-    "id": "coupon__yunjiexian",
-    "providerSlug": "yunjiexian",
-    "providerName": "云界线",
-    "code": "yjx888",
+    "id": "coupon__liulianyun",
+    "providerSlug": "liulianyun",
+    "providerName": "榴莲云",
+    "code": "ll88",
     "discountRate": 0.7,
-    "discountLabel": "7折 (yjx888)",
-    "note": "首单7折专享折扣（以官网结算页实时抵扣为准）",
-    "applicableScope": "性价包 / 基础包 / 进阶包（首单）",
-    "status": "verified",
-    "verifiedAt": "2026-12-19",
-    "registerUrl": "https://yiyige163.yunjiexianaff.com/#/?code=cTclFZc7"
-  },
-  {
-    "id": "coupon__shandianshu",
-    "providerSlug": "shandianshu",
-    "providerName": "闪电鼠",
-    "code": "sd88",
-    "discountRate": 0.7,
-    "discountLabel": "7折 (sd88)",
-    "note": "7 折优惠码 sd88（具体适用套餐与实时有效期以官网下单结算页核验为准）",
+    "discountLabel": "7折 (ll88)",
+    "note": "7 折优惠码 ll88（另支持季付9折/半年8.5折/年付8折阶梯折扣，叠加规则以结算页为准）",
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-19",
-    "registerUrl": "https://haozevpn.shandianshuaff.com/#/?code=htqQLwdu"
+    "registerUrl": "https://haibing01.liulianyunaff.com/#/?code=0lnqSPF9"
   },
   {
     "id": "coupon__edgex",
@@ -180,5 +167,18 @@
     "status": "verified",
     "verifiedAt": "2026-12-18",
     "registerUrl": "https://edge-invite.net/#/register?code=73ienU2h"
+  },
+  {
+    "id": "coupon__99ba",
+    "providerSlug": "99ba",
+    "providerName": "99吧",
+    "code": "2026-99",
+    "discountRate": null,
+    "discountLabel": "专属码 2026-99",
+    "note": "优惠码 2026-99（具体抵扣以结算页面核验为准）",
+    "applicableScope": "以官网结算页面适用条件为准",
+    "status": "verified",
+    "verifiedAt": "2026-12-18",
+    "registerUrl": "https://99ba.net/register?code=Uni7IOJh"
   }
 ]

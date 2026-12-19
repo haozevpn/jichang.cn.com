@@ -335,15 +335,15 @@
       "providerSlug": "kunpengjiasu",
       "providerName": "鲲鹏加速",
       "riskStatus": "active",
-      "officialPeakBandwidth": "晚高峰流畅",
-      "lineArchitecture": "高性价比专线",
-      "multiplier": "1.0x",
-      "minCostPerGbMonthly": 0.1,
+      "officialPeakBandwidth": "普通正常 / 高阶「吞吐山海」提供晚高峰专属备用节点",
+      "lineArchitecture": "低价高性价比多国原生线路（含冷门地区）",
+      "multiplier": "前四款 1.0x",
+      "minCostPerGbMonthly": 0.092,
       "fieldTestStatus": "pending_verification",
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "2026-12-19 已更新初探北冥(¥5.90/月起)至吞吐山海(¥22.00/月)五档公开套餐、5–8台设备及全球多国原生+冷门线路特性；服务特点来自商家页面，未经独立实测。"
     },
     {
       "providerSlug": "huayun",

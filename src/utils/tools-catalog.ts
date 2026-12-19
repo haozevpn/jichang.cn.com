@@ -1,3 +1,5 @@
+import { SITE_METRICS } from './data';
+
 export interface ToolMeta {
   slug: string;
   name: string;
@@ -14,7 +16,7 @@ export const TOOLS_CATALOG: readonly ToolMeta[] = [
     slug: 'selector',
     name: '机场智能选购器',
     shortName: '智能选购',
-    description: '基于预算上限、月流量需求、付费周期、线路架构、设备数与客户端兼容，从 45 家正常在营机场全库精准筛选。',
+    description: `基于预算上限（低至 ¥${Math.floor(SITE_METRICS.lowestMonthlyPackagePrice)}）、月流量需求、付费周期、线路架构、设备数与客户端兼容，从 ${SITE_METRICS.activeProviders} 家正常在营机场与 ${SITE_METRICS.activePlans} 档有效套餐中精准筛选。`,
     formulaSummary: '多条件硬过滤 + 有效月折合成本与每 GB 单价升序匹配',
     keywords: ['智能选购', '机场筛选', '按预算选机场', '不限设备'],
     relatedArticles: ['rec-01', 'rec-05', 'rec-08'],

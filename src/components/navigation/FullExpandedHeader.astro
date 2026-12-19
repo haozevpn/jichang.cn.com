@@ -2,6 +2,7 @@
 import BrandMark from '../common/BrandMark.astro';
 import ThemeToggle from '../common/ThemeToggle';
 import { PRIMARY_NAV_ITEMS, isNavActive } from '../../utils/navigation';
+import { SITE_TAGLINE_FULL } from '../../utils/seo';
 
 interface Props {
   currentPath: string;
@@ -30,7 +31,7 @@ const { currentPath } = Astro.props;
             </span>
           </div>
           <p class="text-[11px] sm:text-xs text-[var(--text-muted)] leading-tight">
-            2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜（47家价格对比与三网测速）
+            {SITE_TAGLINE_FULL}
           </p>
         </div>
       </a>

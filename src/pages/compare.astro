@@ -3,12 +3,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import PlanComparatorIsland from '../components/comparison/PlanComparatorIsland';
 import PricingCenterIsland from '../components/comparison/PricingCenterIsland';
-import { allProviders, allPlans, providerLogoMap } from '../utils/data';
+import { allProviders, allPlans, providerLogoMap, SITE_METRICS } from '../utils/data';
 import { buildCollectionPageSchema } from '../utils/seo';
 
-const compareTitle = '2026 机场套餐价格对比器：45 家机场每 GB 算术成本与线路参数横向评测 | 机场索引';
+const compareTitle = `2026 机场套餐价格对比器：${SITE_METRICS.activeProviders} 家在营机场每 GB 算术成本与参数横向评测 | 机场索引`;
 const compareDesc =
-  '2026 专业机场横向对比器：自由选择最多 4 家在营机场对比 IEPL/IPLC 专线架构、每 GB 算术单价、节点倍率、设备限制、7折/8折优惠码及 194 档公开套餐明细。';
+  `2026 专业机场横向对比器：从 ${SITE_METRICS.totalProviders} 家品牌档案严选 ${SITE_METRICS.activeProviders} 家在营机场自由对比，覆盖 ${SITE_METRICS.dedicatedProviders} 家物理专线、${SITE_METRICS.bgpProviders + SITE_METRICS.transitProviders + SITE_METRICS.hybridProviders} 家 BGP/优化线路、最低 ¥${SITE_METRICS.lowestMonthlyPackagePrice}/月起与 ${SITE_METRICS.activePlans} 档在营公开套餐明细。`;
 
 const compareSchema = buildCollectionPageSchema({
   name: '2026 机场横向对比器与全库套餐价格中心',
@@ -24,15 +24,52 @@ const compareSchema = buildCollectionPageSchema({
   structuredData={[compareSchema]}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
-    <div class="container-directory space-y-4">
+    <div class="container-directory space-y-5">
       <Breadcrumbs items={[{ label: '机场对比' }]} />
-      <span class="badge-lime">机场套餐横向对比</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="badge-lime">机场套餐横向对比</span>
+        <span class="badge-emerald">全库 {SITE_METRICS.totalProviders} 家机场 · {SITE_METRICS.activePlans} 档在营套餐已对齐</span>
+      </div>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
         机场横向对比器与全库套餐价格中心
       </h1>
       <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-        不要只看“月付最低几元”，学会把多家机场放在同一张表格中对齐比较。勾选至多 4 个在营品牌，或直接从全站任意位置点击“加入对比”，即可在这里展开全部架构参数与每 GB 单价明细。
+        不要只看“月付最低几元”，学会把多家机场放在同一张表格中对齐比较。勾选至多 4 个在营品牌，或直接从全站任意位置点击“加入对比”，即可在这里展开<strong>线路架构、覆盖地区、AI 与流媒体解锁、设备并发、售后退款条款及全部公开套餐每 GB 单价明细</strong>。
       </p>
+
+      <!-- 全站机场数量与分类统计总览 -->
+      <dl class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-1 text-xs">
+        <div class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3">
+          <dt class="text-[var(--text-muted)]">全库收录 / 在营</dt>
+          <dd class="mt-1 font-mono-num text-base font-black text-[var(--text-primary)]">
+            {SITE_METRICS.totalProviders} 家 <span class="text-xs font-bold text-[var(--accent-primary)]">({SITE_METRICS.activeProviders} 在营)</span>
+          </dd>
+        </div>
+        <div class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3">
+          <dt class="text-[var(--text-muted)]">在营对比套餐总量</dt>
+          <dd class="mt-1 font-mono-num text-base font-black text-[var(--accent-primary)]">{SITE_METRICS.activePlans} 档</dd>
+        </div>
+        <div class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3">
+          <dt class="text-[var(--text-muted)]">物理专线 / 优化线路</dt>
+          <dd class="mt-1 font-mono-num text-base font-black text-[var(--text-primary)]">
+            {SITE_METRICS.dedicatedProviders} 专线 <span class="text-xs font-normal text-[var(--text-muted)]">/ {SITE_METRICS.bgpProviders + SITE_METRICS.transitProviders + SITE_METRICS.hybridProviders} 其他</span>
+          </dd>
+        </div>
+        <div class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3">
+          <dt class="text-[var(--text-muted)]">最低月付 / 折合起步</dt>
+          <dd class="mt-1 font-mono-num text-base font-black text-[var(--accent-primary)]">
+            ¥{SITE_METRICS.lowestMonthlyPackagePrice} <span class="text-xs font-normal text-[var(--text-muted)]">(年约 ¥{SITE_METRICS.lowestStartingMonthlyPrice})</span>
+          </dd>
+        </div>
+        <div class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3">
+          <dt class="text-[var(--text-muted)]">支持不限时流量包</dt>
+          <dd class="mt-1 font-mono-num text-base font-black text-[var(--text-primary)]">{SITE_METRICS.unlimitedProviders} 家</dd>
+        </div>
+        <div class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3">
+          <dt class="text-[var(--text-muted)]">跑路与高危隔离</dt>
+          <dd class="mt-1 font-mono-num text-base font-black text-[var(--status-danger)]">{SITE_METRICS.riskProviders} 家标红拦截</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
@@ -44,8 +81,11 @@ const compareSchema = buildCollectionPageSchema({
 
   <section class="py-10 bg-[var(--bg-surface)]">
     <div class="container-directory space-y-5">
-      <h2 class="text-2xl font-black">全库公开套餐价格速查表（支持周期切换与搜索）</h2>
-      <PricingCenterIsland plans={allPlans} logoMap={providerLogoMap} limit={60} client:visible />
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <h2 class="text-2xl font-black">全库 {SITE_METRICS.activePlans} 档在营公开套餐价格速查表（支持周期切换、排序与搜索）</h2>
+        <span class="text-xs text-[var(--text-muted)]">数据源：data/plans.json · 实时核验更新至 2026-12-19</span>
+      </div>
+      <PricingCenterIsland plans={allPlans} logoMap={providerLogoMap} client:visible />
     </div>
   </section>
 </BaseLayout>

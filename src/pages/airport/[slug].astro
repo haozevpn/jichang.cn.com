@@ -215,7 +215,7 @@ const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.sl
     <div class="container-directory space-y-5">
       <div class="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 class="text-2xl font-black">{provider.name}全档位套餐价格与每 GB 算术成本表</h2>
+          <h2 class="text-2xl font-black">{provider.name}全档位套餐价格与每 GB 算术成本表（共 {plans.length} 档）</h2>
           <p class="text-xs text-[var(--text-muted)] mt-1">
             数据来源：<code class="font-mono-num">data/plans.json</code> 统一数据库｜优惠备注：{coupon?.note || provider.couponNote}
           </p>
@@ -252,11 +252,13 @@ const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.sl
                     )}
                   </td>
                   <td class="font-mono-num">
-                    {pl.yearlyMonthlyEquiv
-                      ? `年付约 ¥${pl.yearlyMonthlyEquiv}/月`
-                      : pl.monthlyEquiv
-                        ? `¥${pl.monthlyEquiv}/月`
-                        : '—'}
+                    {pl.cycle === 'monthly' && pl.yearlyMonthlyEquiv
+                      ? `¥${pl.monthlyEquiv}/月 (年约 ¥${pl.yearlyMonthlyEquiv}/月)`
+                      : pl.cycle === 'yearly' && pl.monthlyEquiv
+                        ? `年付折合 ¥${pl.monthlyEquiv}/月`
+                        : pl.monthlyEquiv
+                          ? `¥${pl.monthlyEquiv}/月`
+                          : '—'}
                   </td>
                   <td class="font-mono-num font-bold">
                     {pl.totalYearlyGb ? `${pl.totalYearlyGb}GB/年` : `${pl.trafficGb}GB`}
@@ -270,6 +272,19 @@ const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.sl
           </tbody>
         </table>
       </div>
+
+      {provider.slug === 'kunpengjiasu' && (
+        <div class="rounded-2xl border border-[var(--status-warning)] bg-[var(--status-warning-bg)] p-5 space-y-2 text-xs sm:text-sm">
+          <div class="font-black text-[var(--status-warning)]">
+            📌 鲲鹏加速 2026-12-19 官方数据备注与核验说明
+          </div>
+          <ul class="space-y-1 text-[var(--text-primary)] list-disc pl-5 m-0">
+            <li><strong>价格与流量细节：</strong>「万里鹏程」标题标价 8.9 元，实际结算价格区显示 <strong>8.8 元</strong>，本表严格按实际结算价 8.8 元记录；「逍遥畅游」标题标称 <strong>130GB</strong>，权益详情写 <strong>99GB</strong>，实际到账流量待进一步核实（下单前请以控制台显示为准）。</li>
+            <li><strong>付款周期与年付推算：</strong>全系支持月付、半年付及年付，「逍遥畅游」与「吞吐山海」额外支持季付；表中年付价格由页面节省金额计算，其余周期（季付/半年付）具体折算价暂未公开。</li>
+            <li><strong>购买须知与边界：</strong>数字虚拟商品，<strong>售出后概不退换</strong>；服务特点整理自商家套餐页面，<strong>尚未经过独立环境三网实测</strong>。</li>
+          </ul>
+        </div>
+      )}
 
       {provider.slug === 'jilianyun' && (
         <div class="pt-4">

@@ -15,6 +15,7 @@ export interface CompareProviderLite {
   minCostPerGbMonthly: number | null;
   couponCode: string | null;
   hasUnlimitedTimePlan: boolean;
+  refundPolicy?: string;
   riskStatus: string;
 }
 
@@ -208,6 +209,18 @@ export default function CompareDrawerIsland({ providers }: CompareDrawerIslandPr
                           {item.couponCode || '无/阶梯折扣'}
                         </dd>
                       </div>
+                      <div className="col-span-2 rounded-lg bg-[var(--bg-surface)] p-2 border border-[var(--border-subtle)] flex items-center justify-between gap-2">
+                        <span className="text-[var(--text-muted)] shrink-0">并发 / 不限时</span>
+                        <span className="font-semibold truncate text-right">
+                          {item.deviceLimit} · {item.hasUnlimitedTimePlan ? '支持不限时包' : '无不限时包'}
+                        </span>
+                      </div>
+                      {item.refundPolicy && (
+                        <div className="col-span-2 rounded-lg bg-[var(--bg-surface)] p-2 border border-[var(--border-subtle)]">
+                          <dt className="text-[var(--text-muted)]">售后/退换规则</dt>
+                          <dd className="mt-0.5 text-[11px] text-[var(--text-secondary)] leading-snug">{item.refundPolicy}</dd>
+                        </div>
+                      )}
                     </dl>
                   </div>
                 ))

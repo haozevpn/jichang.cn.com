@@ -3,16 +3,16 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
 import ProviderLogo from '../../components/common/ProviderLogo.astro';
 import ProvidersDirectoryIsland from '../../components/providers/ProvidersDirectoryIsland';
-import { activeProviders, allProviders, riskProviders } from '../../utils/data';
+import { activeProviders, allProviders, riskProviders, SITE_METRICS } from '../../utils/data';
 import { buildCollectionPageSchema, buildProviderItemListSchema } from '../../utils/seo';
 
-const dirTitle = '2026 机场推荐大全：47 家机场官网入口、价格测速、优惠码与跑路查询 | 机场索引';
+const dirTitle = `2026 机场推荐大全：${SITE_METRICS.totalProviders} 家机场官网入口、价格测速、优惠码与跑路查询 | 机场索引`;
 const dirDesc =
-  '2026 最新收录并核验 47 家机场完整档案（45 家在营、2 家跑路高危预警）：涵盖极连云（含三网测速图）、光年梯、大佬云、快狸、瞬云等官网入口、7折/8折优惠码及协议过滤。';
+  `2026 最新收录并核验 ${SITE_METRICS.totalProviders} 家机场完整档案（${SITE_METRICS.activeProviders} 家在营、${SITE_METRICS.riskProviders} 家跑路高危预警）：涵盖极连云（含三网测速图）、光年梯、大佬云、快狸、瞬云、鲲鹏加速等官网入口、7折/8折优惠码、${SITE_METRICS.activePlans} 档套餐与协议过滤。`;
 
 const dirSchemas = [
   buildCollectionPageSchema({
-    name: '2026 机场大全：47 家机场品牌全库索引',
+    name: `2026 机场大全：${SITE_METRICS.totalProviders} 家机场品牌全库索引`,
     description: dirDesc,
     path: '/airport/',
   }),
@@ -33,13 +33,23 @@ const dirSchemas = [
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
       <Breadcrumbs items={[{ label: '机场大全' }]} />
-      <span class="badge-lime">47 家机场品牌全库</span>
+      <span class="badge-lime">{SITE_METRICS.totalProviders} 家机场品牌全库</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
-        机场大全：47 家机场品牌目录与风险核验中心
+        机场大全：{SITE_METRICS.totalProviders} 家机场品牌目录与风险核验中心
       </h1>
       <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-        本索引目录汇总全站收录的 <strong>{allProviders.length} 家</strong> 机场档案（其中 <strong>{activeProviders.length} 家</strong> 正常在营、<strong>{riskProviders.length} 家</strong> 跑路或同主体高危预警已标红拦截）。前 8 位按本站规定合作顺序排列，第 9 至第 47 位采用固定随机种子（<code class="font-mono-num">seed=20261218</code>）公平展现，支持即时按协议、价格、不限时或风险过滤。
+        本索引目录汇总全站收录的 <strong>{allProviders.length} 家</strong> 机场档案（其中 <strong>{activeProviders.length} 家</strong> 正常在营、<strong>{riskProviders.length} 家</strong> 跑路或同主体高危预警已标红拦截，累计录入 <strong>{SITE_METRICS.activePlans} 档</strong> 在营公开套餐）。前 8 位按本站规定合作顺序排列，第 9 至第 {allProviders.length} 位采用固定随机种子（<code class="font-mono-num">seed=20261218</code>）公平展现，支持即时按协议、价格、不限时或风险过滤。
       </p>
+
+      <div class="flex flex-wrap gap-2 text-xs pt-1">
+        <span class="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-bold">总库：{SITE_METRICS.totalProviders} 家</span>
+        <span class="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-bold text-[var(--accent-primary)]">正常在营：{SITE_METRICS.activeProviders} 家</span>
+        <span class="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold">IEPL/IPLC专线：{SITE_METRICS.dedicatedProviders} 家</span>
+        <span class="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold">BGP/优化/混合：{SITE_METRICS.bgpProviders + SITE_METRICS.transitProviders + SITE_METRICS.hybridProviders} 家</span>
+        <span class="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold">不限时包：{SITE_METRICS.unlimitedProviders} 家</span>
+        <span class="rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold">低价门槛 (≤¥15)：{SITE_METRICS.cheapProviders} 家</span>
+        <span class="rounded-lg border border-[var(--status-danger)] bg-[var(--status-danger-bg)] px-3 py-1.5 font-bold text-[var(--status-danger)]">跑路/高危拦截：{SITE_METRICS.riskProviders} 家</span>
+      </div>
     </div>
   </section>
 

@@ -143,6 +143,38 @@ export const allClients: ClientRecord[] = clientsRaw as ClientRecord[];
 export const allArticleTasks: ArticleTaskRecord[] = articleTasksRaw as ArticleTaskRecord[];
 export const benchmarkSummary = benchmarkSummaryRaw;
 
+const activeMonthlyPackagePrices = activeProviders
+  .map((p) => p.lowestMonthlyPackagePrice)
+  .filter((v): v is number => v !== null && v > 0);
+const activeStartingMonthlyPrices = activeProviders
+  .map((p) => p.startingMonthlyPrice)
+  .filter((v): v is number => v !== null && v > 0);
+const activeMinCosts = activeProviders
+  .map((p) => p.minCostPerGbMonthly)
+  .filter((v): v is number => v !== null && v > 0);
+
+export const SITE_METRICS = {
+  totalProviders: allProviders.length,
+  activeProviders: activeProviders.length,
+  riskProviders: riskProviders.length,
+  dedicatedProviders: activeProviders.filter((p) => p.lineCategory === 'dedicated').length,
+  bgpProviders: activeProviders.filter((p) => p.lineCategory === 'bgp').length,
+  transitProviders: activeProviders.filter((p) => p.lineCategory === 'transit').length,
+  hybridProviders: activeProviders.filter((p) => p.lineCategory === 'hybrid').length,
+  cheapProviders: activeProviders.filter((p) => p.hasCheapPlan).length,
+  unlimitedProviders: activeProviders.filter((p) => p.hasUnlimitedTimePlan).length,
+  trialProviders: activeProviders.filter((p) => p.hasTrialPlan).length,
+  customClientProviders: activeProviders.filter((p) => p.hasCustomClient).length,
+  totalPlans: allPlans.length,
+  activePlans: activePlans.length,
+  activeCoupons: activeCoupons.length,
+  clientsCount: allClients.length,
+  articlesCount: allArticleTasks.length,
+  lowestMonthlyPackagePrice: activeMonthlyPackagePrices.length > 0 ? Math.min(...activeMonthlyPackagePrices) : 5.9,
+  lowestStartingMonthlyPrice: activeStartingMonthlyPrices.length > 0 ? Math.min(...activeStartingMonthlyPrices) : 5.83,
+  minCostPerGbMonthly: activeMinCosts.length > 0 ? Math.min(...activeMinCosts) : 0.01,
+} as const;
+
 export function getProviderBySlug(slug: string): ProviderRecord | undefined {
   return allProviders.find((p) => p.slug === slug);
 }

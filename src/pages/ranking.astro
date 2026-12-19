@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import ProviderLogo from '../components/common/ProviderLogo.astro';
 import FaqSection from '../components/common/FaqSection.astro';
 import RankingTableIsland from '../components/benchmarks/RankingTableIsland';
-import { allProviders, allPlans, activeProviders } from '../utils/data';
+import { allProviders, allPlans, activeProviders, SITE_METRICS } from '../utils/data';
 import { buildCollectionPageSchema, buildFaqPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 const largeTrafficProviders = activeProviders
@@ -19,9 +19,9 @@ const rankedByCost = [...activeProviders].sort(
   (a, b) => (a.minCostPerGbMonthly ?? 999) - (b.minCostPerGbMonthly ?? 999)
 );
 
-const rankingTitle = '2026 机场排行榜与梯子天梯榜(12月)：45家机场每GB单价与路线客观排名 | 机场索引';
+const rankingTitle = `2026 机场排行榜与梯子天梯榜(12月)：${SITE_METRICS.activeProviders}家机场每GB单价与路线客观排名 | 机场索引`;
 const rankingDesc =
-  '2026 年 12 月最新客观机场排行榜与机场天梯榜：收录 45 家在营机场，依据每 GB 算术成本、月付起步价、最大配额（最高 1TB）与 IEPL/IPLC 专线架构客观排名，永久剔除跑路与高危品牌。';
+  `2026 年 12 月最新客观机场排行榜与机场天梯榜：收录 ${SITE_METRICS.activeProviders} 家在营机场（${SITE_METRICS.activePlans} 档公开套餐），依据每 GB 算术成本、月付起步价（最低 ¥${SITE_METRICS.lowestMonthlyPackagePrice}/月起）、最大配额（最高 1TB）与线路架构客观排名，永久剔除跑路与高危品牌。`;
 
 const rankingFaqs = [
   {

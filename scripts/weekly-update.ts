@@ -187,7 +187,7 @@ export function buildWeeklyReportMarkdown(bundle: WeeklyExecutionBundle): string
     '',
     '```mermaid',
     'flowchart LR',
-    '  A["每周一 09:00 CST (01:00 UTC)"] --> B["47家机场 / 194套餐 / 优惠码核验"]',
+    '  A["每周一 09:00 CST (01:00 UTC)"] --> B["全库机场 / 公开套餐 / 优惠码核验"]',
     '  B --> C["16款客户端版本 & 测速防伪校验"]',
     '  C --> D["BACKLOG / 集合一致性 & N-gram查重"]',
     '  D --> E["旧文复核 (<=20) & 缺口选题 (<=8)"]',

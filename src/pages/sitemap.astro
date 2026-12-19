@@ -2,13 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import { PRIMARY_NAV_ITEMS } from '../utils/navigation';
-import { allProviders, allClients, allArticleTasks } from '../utils/data';
+import { allProviders, allClients, allArticleTasks, SITE_METRICS } from '../utils/data';
 import { TOOLS_CATALOG } from '../utils/tools-catalog';
 ---
 
 <BaseLayout
   title="网站地图与全站索引目录 | 机场索引"
-  description="机场索引全站网站地图：汇总 20 个平级频道、47 家机场档案、16 款客户端资源、10 款在线工具与 150 篇文章直达链接。"
+  description={`机场索引全站网站地图：汇总 20 个平级频道、${SITE_METRICS.totalProviders} 家机场档案（${SITE_METRICS.activeProviders} 家在营）、${SITE_METRICS.clientsCount} 款客户端资源、10 款在线工具与 ${SITE_METRICS.articlesCount} 篇文章直达链接。`}
   canonicalPath="/sitemap/"
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
@@ -35,7 +35,7 @@ import { TOOLS_CATALOG } from '../utils/tools-catalog';
       </div>
 
       <div>
-        <h2 class="text-xl font-black mb-3">二、47 家机场品牌档案</h2>
+        <h2 class="text-xl font-black mb-3">二、{SITE_METRICS.totalProviders} 家机场品牌档案（{SITE_METRICS.activeProviders} 在营 / {SITE_METRICS.riskProviders} 预警）</h2>
         <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 text-xs">
           {allProviders.map((p) => (
             <a href={`/airport/${p.slug}/`} class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 font-semibold hover:border-[var(--accent-primary)] no-underline truncate">

@@ -4,7 +4,7 @@ import FullExpandedHeader from '../components/navigation/FullExpandedHeader.astr
 import SiteFooter from '../components/navigation/SiteFooter.astro';
 import SearchModalIsland from '../components/search/SearchModalIsland';
 import CompareDrawerIsland from '../components/comparison/CompareDrawerIsland';
-import { allProviders, allClients, allArticleTasks } from '../utils/data';
+import { allProviders, allClients, allArticleTasks, SITE_METRICS } from '../utils/data';
 import { TOOLS_CATALOG } from '../utils/tools-catalog';
 import type { SearchFallbackItem } from '../components/search/SearchModalIsland';
 
@@ -48,7 +48,7 @@ const baseSchemas: Array<Record<string, unknown>> = [
     name: '机场索引',
     url: 'https://jichang.cn.com/',
     logo: 'https://jichang.cn.com/favicon.svg',
-    description: '2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜，提供 47 家机场对比、三网实测、每 GB 算术成本与 Clash/小火箭教程。',
+    description: `2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜，提供 ${SITE_METRICS.totalProviders} 家机场对比（${SITE_METRICS.activeProviders} 家在营）、三网实测、每 GB 算术成本与 Clash/小火箭教程。`,
     knowsAbout: ['机场推荐', '梯子推荐', '机场排行榜', 'IEPL专线', 'IPLC专线', 'Clash Verge Rev', 'Shadowrocket'],
   },
   {
@@ -116,6 +116,7 @@ const compareLiteProviders = allProviders
     minCostPerGbMonthly: p.minCostPerGbMonthly,
     couponCode: p.couponCode,
     hasUnlimitedTimePlan: p.hasUnlimitedTimePlan,
+    refundPolicy: p.refundPolicy,
     riskStatus: p.riskStatus,
   }));
 ---

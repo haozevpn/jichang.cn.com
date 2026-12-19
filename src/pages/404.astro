@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_METRICS } from '../utils/data';
 ---
 
 <BaseLayout
@@ -17,7 +18,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </p>
       <div class="flex flex-wrap justify-center gap-3 pt-2">
         <a href="/" class="btn-primary no-underline">返回机场索引首页</a>
-        <a href="/airport/" class="btn-outline no-underline">浏览 47 家机场大全</a>
+        <a href="/airport/" class="btn-outline no-underline">浏览 {SITE_METRICS.totalProviders} 家机场大全</a>
         <a href="/download/" class="btn-outline no-underline">前往客户端下载中心</a>
       </div>
     </div>

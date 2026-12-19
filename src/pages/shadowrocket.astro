@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import ProviderLogo from '../components/common/ProviderLogo.astro';
-import { getClientBySlug, allArticleTasks, coreEightProviders } from '../utils/data';
+import { getClientBySlug, allArticleTasks, coreEightProviders, SITE_METRICS } from '../utils/data';
 import { buildCollectionPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 const rocket = getClientBySlug('shadowrocket')!;
@@ -76,7 +76,7 @@ const rocketSchemas = [
 
       <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 space-y-3">
         <h2 class="text-xl font-black">小火箭重点兼容机场精选</h2>
-        <p class="text-xs text-[var(--text-muted)]">全库 45 家在营机场均兼容小火箭标准订阅，以下为重点推荐专线档案：</p>
+        <p class="text-xs text-[var(--text-muted)]">全库 {SITE_METRICS.activeProviders} 家在营机场均兼容小火箭标准订阅，以下为重点推荐专线档案：</p>
         <div class="grid gap-2.5 sm:grid-cols-2">
           {
             coreEightProviders.slice(0, 6).map((p) => (

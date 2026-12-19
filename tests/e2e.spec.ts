@@ -258,4 +258,29 @@ test.describe('机场索引核心全栈验收测试', () => {
     await page.goto('/airport/?q=%E6%9E%81%E8%BF%9E%E4%BA%91');
     await expect(page.locator('#directory-search-input')).toHaveValue('极连云');
   });
+
+  test('鲲鹏加速新版 8 档套餐与对比中心动态机场数量统计真实呈现', async ({ page }) => {
+    await page.goto('/airport/kunpengjiasu/');
+    await expect(page.locator('h1')).toContainText('鲲鹏加速');
+    await expect(page.locator('#plans table tbody tr')).toHaveCount(8);
+    await expect(page.getByText('初探北冥(月付)').first()).toBeVisible();
+    await expect(page.getByText('吞吐山海').first()).toBeVisible();
+    await expect(page.getByText('数字虚拟商品').first()).toBeVisible();
+
+    const regHref = await page
+      .locator('a[href*="kunpengjiasu.com"]')
+      .first()
+      .getAttribute('href');
+    expect(regHref).toBe('https://kunpengjiasu.com/#/register?code=DlQpMn0W');
+
+    await page.goto('/compare/');
+    await expect(page.getByText('47 家').first()).toBeVisible();
+    await expect(page.getByText('195 档').first()).toBeVisible();
+    await expect(page.getByText('低预算入门 (鲲鹏/山海/九云/极连云)')).toBeVisible();
+    await page.getByRole('button', { name: '低预算入门 (鲲鹏/山海/九云/极连云)' }).click();
+    await expect(page.getByRole('cell', { name: '5–8台设备同时在线' }).first()).toBeVisible();
+
+    await page.goto('/');
+    await expect(page.getByText('¥5.9 / 年约 ¥5.83').first()).toBeVisible();
+  });
 });

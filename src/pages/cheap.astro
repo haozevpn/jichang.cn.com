@@ -3,25 +3,25 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import FilteredProviderList from '../components/providers/FilteredProviderList.astro';
 import FaqSection from '../components/common/FaqSection.astro';
-import { activeProviders } from '../utils/data';
+import { activeProviders, SITE_METRICS } from '../utils/data';
 import { buildCollectionPageSchema, buildFaqPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 const cheapProviders = activeProviders
   .filter((p) => p.hasCheapPlan)
   .sort((a, b) => (a.startingMonthlyPrice ?? 999) - (b.startingMonthlyPrice ?? 999));
 
-const cheapTitle = '2026 便宜机场推荐：¥6–¥15 月付入门与 ¥84–¥99 年付高性价比梯子汇总 | 机场索引';
+const cheapTitle = `2026 便宜机场推荐：¥${SITE_METRICS.lowestMonthlyPackagePrice}–¥15 月付入门与 ¥70–¥100 年付高性价比梯子汇总 | 机场索引`;
 const cheapDesc =
-  '2026 便宜机场推荐与低价避坑指南：精选九云机场(¥6起)、山海机场(¥6起)、极速cloud(¥8.9/100G)、青云梯及极连云/光年梯/大佬云(7折码dly88)轻量包，核算每GB算术成本远离跑路陷阱。';
+  `2026 便宜机场推荐与低价避坑指南：精选 ${cheapProviders.length} 家低门槛品牌，涵盖鲲鹏加速(¥5.90/月起，年付¥70)、九云机场(¥6起)、山海机场(¥6起)、极速cloud(¥8.9/100G)、青云梯及极连云/光年梯/大佬云(7折码dly88)轻量包，核算每GB算术成本远离跑路陷阱。`;
 
 const cheapFaqs = [
   {
     question: '纯月付 10 元以内有哪些可靠在营的便宜机场？',
-    answer: '在营 ¥6–¥10 月付档包括九云机场（¥6起）、山海机场（¥6起）、锦云（¥7起）、极速cloud（¥8.9/100G）、青云梯、飞猫云与星岛梦等；若考虑约 ¥8/月的年付轻度专线包，还可对比极连云、光年梯、大佬云与闪电鼠。',
+    answer: '在营 ¥5.9–¥10 月付档包括鲲鹏加速（¥5.90/月起，初探北冥 40GB）、九云机场（¥6起）、山海机场（¥6起）、锦云（¥6起）、青云梯（¥8起）、极速cloud（¥8.9/100G）、拼好连（¥9.9/100G）、可达加速器（¥10/100G）、LiZione、哆啦A梦与 Lumina 等；若考虑百元内年付轻度专线包，还可对比极连云、光年梯、大佬云与闪电鼠。',
   },
   {
     question: '选择便宜机场需要注意哪些踩坑陷阱？',
-    answer: '切勿贪图“1 元永久不限流”，注意看清节点倍率是否暗扣为 2x/3x、同时在线设备限制，并避开本站标注已跑路（奈云）与高危预警（隐云）主体；初次购买一律先选单月付体验本地晚高峰。',
+    answer: '切勿贪图“1 元永久不限流”，注意看清节点倍率是否暗扣为 2x/3x、同时在线设备限制，以及虚拟商品是否支持退换，并避开本站标注已跑路（奈云）与高危预警（隐云）主体；初次购买一律先选最低月付体验本地晚高峰。',
   },
 ];
 
@@ -49,12 +49,12 @@ const cheapSchemas = [
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
       <Breadcrumbs items={[{ label: '便宜机场' }]} />
-      <span class="badge-lime">便宜与高性价比专题</span>
+      <span class="badge-lime">便宜与高性价比专题 · 共 {cheapProviders.length} 家在营收录</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
-        便宜机场推荐：低预算入门与高性价比套餐筛查
+        便宜机场推荐：¥{SITE_METRICS.lowestMonthlyPackagePrice} 起低预算入门与高性价比套餐筛查
       </h1>
       <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-        低价入门主要分两类：一是<strong>纯月付 ¥6–¥15 档位</strong>（如九云机场、山海机场、锦云、青云梯、极连云基础、速界等），试错成本极低；二是<strong>年付 ¥84–¥99 轻度小包</strong>（折合每月 ¥7–¥8.25，提供 50–60GB 专线流量，如极连云轻量、光年梯、飞猫云、神行加速、云界线）。选购便宜机场务必先看清<strong>节点倍率、设备限制与避开已知跑路高危主体</strong>。
+        低价入门主要分两类：一是<strong>纯月付 ¥{SITE_METRICS.lowestMonthlyPackagePrice}–¥15 档位</strong>（如鲲鹏加速初探北冥 ¥5.90/月、九云机场、山海机场、锦云、青云梯、极连云基础、速界等），试错成本极低；二是<strong>年付 ¥70–¥100 轻度小包</strong>（折合每月 ¥5.83–¥8.33，如鲲鹏加速初探北冥/扶摇九万、极连云轻量、光年梯、飞猫云、神行加速、云界线）。选购便宜机场务必先看清<strong>节点倍率、设备限制、售出不退条款与避开已知跑路高危主体</strong>。
       </p>
     </div>
   </section>
@@ -70,7 +70,7 @@ const cheapSchemas = [
       <h2 class="text-lg font-black text-[var(--status-warning)]">低价入门防踩坑 3 原则</h2>
       <ul class="space-y-1.5 text-sm text-[var(--text-primary)] list-disc pl-5">
         <li>绝对不要贪图“永久 1 元/月不限流量”或来历不明的免费野鸡 VPN，基础设施存在刚性带宽成本。</li>
-        <li>初次使用陌生低价机场，先开单月订阅或 1 元/免费试用（如鲲鹏加速、大哥云）验证本地三网晚高峰可用性，再考虑年付。</li>
+        <li>初次使用陌生低价机场，先开单月最低档（如鲲鹏加速 ¥5.90/月、山海/九云 ¥6/月）或利用 2GB 试用体验包（如大哥云）验证本地三网晚高峰可用性，再考虑年付。</li>
         <li>配合本站 <a href="/tools/cost-per-gb/" class="underline font-bold">每 GB 成本计算器</a> 与 <a href="/articles/rec-02/" class="underline font-bold">便宜机场避坑深度指南</a> 核对真实性价比。</li>
       </ul>
     </div>

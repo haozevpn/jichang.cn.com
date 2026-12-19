@@ -3,13 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import ProviderLogo from '../components/common/ProviderLogo.astro';
 import SmartSelectorIsland from '../components/providers/SmartSelectorIsland';
-import { activeProviders, allPlans, allProviders, allArticleTasks, coreEightProviders } from '../utils/data';
+import { activeProviders, allPlans, allProviders, allArticleTasks, coreEightProviders, SITE_METRICS } from '../utils/data';
 import { buildCollectionPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 const recArticles = allArticleTasks.filter((a) => a.cluster === 'recommendations');
 const ladderTitle = '2026 梯子推荐排行榜：Windows/Mac/iOS小火箭/安卓全平台好用科学上网工具 | 机场索引';
 const ladderDesc =
-  '2026 专业梯子推荐指南：按 Windows、macOS、iOS Shadowrocket 小火箭、Android、Linux 软路由与小白一键端匹配优质稳定梯子，提供 45 家在营机场即时筛选与避坑手册。';
+  `2026 专业梯子推荐指南：按 Windows、macOS、iOS Shadowrocket 小火箭、Android、Linux 软路由与小白一键端匹配优质稳定梯子，提供 ${SITE_METRICS.activeProviders} 家在营机场与 ${SITE_METRICS.activePlans} 档套餐即时筛选与避坑手册。`;
 
 const ladderSchemas = [
   buildCollectionPageSchema({

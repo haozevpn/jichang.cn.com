@@ -86,7 +86,7 @@ export default function RankingTableIsland({
             onChange={(e) => setOnlyDedicated(e.target.checked)}
             className="h-4 w-4 cursor-pointer"
           />
-          <span>仅筛选 IEPL/IPLC 物理专线</span>
+          <span>仅筛选 IEPL/IPLC 物理专线（当前 {rows.length} 家）</span>
         </label>
       </div>
 

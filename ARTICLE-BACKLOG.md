@@ -68,10 +68,10 @@
 | ART-053 | Lumina 与迅达VPN对比：Hysteria2/AnyTLS 新协议 vs 流媒体原生 IP | Lumina机场评测 | commercial | `/articles/rev-23/` | 已完成待核验 |
 | ART-054 | 拼好连 (Runway Cloud) 与 99吧评测：拼团共享与 99 台设备合租场景 | 拼好连对比99吧 | commercial | `/articles/rev-24/` | 已完成待核验 |
 | ART-055 | 影子VPN、光速云与星岛梦对比：IEPL 专线与 BGP 智能选路差异 | 影子VPN对比光速云 | commercial | `/articles/rev-25/` | 已完成待核验 |
-| ART-056 | 鲲鹏加速与 LiZione、哆啦A梦评测：试用体验、游戏低延迟与流媒体分流 | 哆啦A梦机场评测 | commercial | `/articles/rev-26/` | 已完成待核验 |
+| ART-056 | 鲲鹏加速与 LiZione、哆啦A梦评测：¥5.9 低价梯队、游戏低延迟与流媒体分流 | 哆啦A梦机场评测 | commercial | `/articles/rev-26/` | 已完成待核验 |
 | ART-057 | 奈云跑路复盘与隐云高危预警通告：为什么同主体机场必须立刻避雷 | 奈云跑路隐云避雷 | informational | `/articles/rev-27/` | 已完成待核验 |
 | ART-058 | 2026 年主流机场优惠码实效盘点：JLY888、GNT80、yjx888 等抵扣规则 | 机场优惠码怎么用 | commercial | `/articles/rev-28/` | 已完成待核验 |
-| ART-059 | 年付 ¥96 档位专线小包横向大比拼：6 家主流机场条款细看 | 96元年付机场对比 | commercial | `/articles/rev-29/` | 已完成待核验 |
+| ART-059 | 年付 ¥96 档位专线小包横向大比拼：8 家主流机场条款细看 | 96元年付机场对比 | commercial | `/articles/rev-29/` | 已完成待核验 |
 | ART-060 | 2026 机场不限时流量包横向对比：¥45 到 ¥399 哪个每 GB 最划算 | 不限时机场套餐对比 | commercial | `/articles/rev-30/` | 已完成待核验 |
 
 ## 集群：客户端教程及下载（共 30 篇）

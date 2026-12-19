@@ -28,6 +28,11 @@ export default function SmartSelectorIsland({
     [providers]
   );
 
+  const activePlansCount = useMemo(
+    () => plans.filter((pl) => pl.riskStatus === 'active' && pl.cycle !== 'trial').length,
+    [plans]
+  );
+
   const matchedResults = useMemo(() => {
     return activeProviders
       .map((provider) => {
@@ -88,7 +93,7 @@ export default function SmartSelectorIsland({
                 机场智能选购与套餐实时匹配器
               </h3>
               <p className="text-xs text-[var(--text-muted)]">
-                从 45 家在营机场与 {plans.length} 条核验套餐中按真实条件筛选（自动过滤跑路与高危主体）
+                从 {activeProviders.length} 家在营机场与 {activePlansCount} 档有效套餐中按真实条件筛选（自动过滤跑路与高危主体）
               </p>
             </div>
           </div>
@@ -113,15 +118,15 @@ export default function SmartSelectorIsland({
             <input
               id="selector-budget"
               type="range"
-              min={8}
+              min={5}
               max={200}
-              step={2}
+              step={1}
               value={maxBudget}
               onChange={(e) => setMaxBudget(Number(e.target.value))}
               className="w-full cursor-pointer"
             />
             <div className="mt-1 flex justify-between text-[11px] text-[var(--text-muted)] font-mono-num">
-              <span>¥8</span>
+              <span>¥5</span>
               <span>¥50</span>
               <span>¥120</span>
               <span>¥200</span>
@@ -223,7 +228,7 @@ export default function SmartSelectorIsland({
               {matchedResults.length === maxResults ? `（展示前 ${maxResults} 个匹配结果）` : ''}
             </p>
             <a href="/airport/" className="text-xs font-semibold text-[var(--accent-primary)] hover:underline">
-              前往全库 47 家检索 →
+              前往全库 {providers.length} 家检索 →
             </a>
           </div>
 
@@ -278,6 +283,7 @@ export default function SmartSelectorIsland({
                           </span>
                         </div>
                         <div className="text-[11px] font-mono-num text-[var(--text-muted)]">
+                          {bestPlan.cycle === 'yearly' && bestPlan.monthlyEquiv ? `合¥${bestPlan.monthlyEquiv}/月 · ` : ''}
                           {bestPlan.trafficGb}GB · 约¥{bestPlan.costPerGb}/GB
                         </div>
                       </div>

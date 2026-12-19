@@ -1174,50 +1174,47 @@
     "tier": "directory-listed",
     "name": "鲲鹏加速",
     "englishName": "Kunpeng",
-    "tagline": "主打高性价比专线传输，提供 ¥1/免费试用体验",
-    "summary": "主打高性价比专线传输，提供免费/低价试用体验，支持主流流媒体与 AI 平台解锁，配备不限时流量包。",
-    "lineType": "高性价比专线",
-    "lineCategory": "dedicated",
+    "tagline": "主打低价高性价比机场，最低 ¥5.90/月起（年付折合 ¥5.83/月），覆盖多国原生与冷门线路",
+    "summary": "主打低价高性价比的机场服务商，最低5.9元/月（年付¥70/年折合¥5.83/月），覆盖全球多国原生节点及冷门地区线路，支持ChatGPT等AI工具及主流海外流媒体解锁。前四款套餐采用全站节点统一1.0倍率扣费，支持5-8台设备同时在线，普通套餐工单24小时内响应，高阶「吞吐山海」提供晚高峰专属备用节点及VIP工单优先处理服务；数字虚拟商品售出后概不退换。",
+    "lineType": "低价高性价比多国原生线路（高阶含晚高峰备用节点）",
+    "lineCategory": "transit",
     "protocols": [
       "Shadowsocks",
       "Trojan"
     ],
     "regions": [
-      "香港",
-      "日本",
-      "新加坡",
-      "美国"
+      "全球多国原生节点",
+      "冷门地区线路"
     ],
-    "nodeCountLabel": "常用地区专线节点",
-    "peakBandwidthLabel": "晚高峰流畅",
-    "multiplier": "1.0x",
-    "deviceLimit": "多设备支持（以官网实时规则为准）",
+    "nodeCountLabel": "全球多国原生及冷门地区节点",
+    "peakBandwidthLabel": "普通24h工单 / 吞吐山海含晚高峰专属备用节点",
+    "multiplier": "前四款 1.0x",
+    "deviceLimit": "5–8台设备同时在线",
     "streamingUnlock": [
-      "Netflix",
-      "YouTube"
+      "主流海外流媒体"
     ],
     "aiUnlock": [
       "ChatGPT",
-      "Gemini"
+      "主流AI工具"
     ],
     "hasCustomClient": false,
-    "hasUnlimitedTimePlan": true,
-    "hasTrialPlan": true,
+    "hasUnlimitedTimePlan": false,
+    "hasTrialPlan": false,
     "hasCheapPlan": true,
-    "refundPolicy": "提供 ¥1.00/免费试用 1GB 尝鲜",
-    "startingMonthlyPrice": 12,
-    "lowestMonthlyPackagePrice": 12,
-    "minCostPerGbMonthly": 0.1,
+    "refundPolicy": "数字虚拟商品售出概不退换；普通工单24h内响应，吞吐山海享VIP优先工单",
+    "startingMonthlyPrice": 5.83,
+    "lowestMonthlyPackagePrice": 5.9,
+    "minCostPerGbMonthly": 0.092,
     "couponCode": null,
     "couponDiscountRate": null,
-    "couponNote": "无",
-    "registerUrl": "https://kunpengjiasu.com/#/register?code=QAo8sMhc",
+    "couponNote": "暂无优惠码；全系支持月付/半年付/年付（年付享立省折价），逍遥畅游与吞吐山海额外支持季付",
+    "registerUrl": "https://kunpengjiasu.com/#/register?code=DlQpMn0W",
     "isSponsored": true,
     "disclosure": "本站含合作推广链接（已标注 rel=\"sponsored noopener noreferrer\"）；套餐价格与特性均按公开资料核验，排序不受独立客观算术指标干扰。",
     "riskStatus": "active",
     "riskWarning": null,
-    "verifiedAt": "2026-12-18",
-    "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
+    "verifiedAt": "2026-12-19",
+    "verificationStatus": "公开套餐与条款已于 2026-12-19 核验更新（特点源自商家页面，未经独立实测；逍遥畅游130GB/99GB及万里鹏程8.8元细节已标注备注）",
     "logo": null
   },
   {

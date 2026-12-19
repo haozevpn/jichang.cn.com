@@ -18,6 +18,7 @@ import {
   allClients,
   allArticleTasks,
   providerLogoMap,
+  SITE_METRICS,
   getProviderBySlug,
   getPlansByProvider,
 } from '../utils/data';
@@ -47,7 +48,7 @@ const homeItemListSchema = {
 
 const homeCollectionSchema = buildCollectionPageSchema({
   name: '2026 机场推荐与梯子排行榜（12月全库核验）',
-  description: '收录 47 家机场（45 家在营、2 家跑路/高危隔离）透明价格对比、每 GB 算术排行榜、7折/8折优惠码、三网测速参考与客户端下载教程。',
+  description: `收录 ${SITE_METRICS.totalProviders} 家机场（${SITE_METRICS.activeProviders} 家在营、${SITE_METRICS.riskProviders} 家跑路/高危隔离）与 ${SITE_METRICS.activePlans} 档公开套餐透明价格对比、每 GB 算术排行榜、7折/8折优惠码、三网测速参考与客户端下载教程。`,
   path: '/',
 });
 
@@ -58,7 +59,7 @@ const homeFaqItems = [
   },
   {
     question: '预算有限找便宜高性价比机场，月付最低多少钱起步？',
-    answer: '全库在营便宜机场低至 ¥6–¥15 月付（如九云机场 ¥6/月起、山海机场 ¥6/月起、极速cloud ¥8.9/100G、锦云、青云梯）；如确认本地宽带适配且用量在 60GB/月内，极连云、大佬云、闪电鼠（sd88 享 7 折）、榴莲云（ll88 享 7 折）均提供约 ¥8/月的年付轻量包。',
+    answer: `全库在营便宜机场月付低至 ¥${SITE_METRICS.lowestMonthlyPackagePrice} 起（如鲲鹏加速初探北冥 ¥5.90/月起、年付 ¥70 折合 ¥5.83/月，九云机场 ¥6/月起、山海机场 ¥6/月起、锦云 ¥6/月起、极速cloud ¥8.9/100G）；如确认本地宽带适配且用量在 60GB/月内，极连云、大佬云、闪电鼠（sd88 享 7 折）、榴莲云（ll88 享 7 折）均提供 ¥96/年（约 ¥8/月）的年付轻量专线包。`,
   },
   {
     question: '如何避免选到已跑路或高危机场？',
@@ -74,8 +75,8 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
 ---
 
 <BaseLayout
-  title="2026 机场推荐与梯子排行榜(12月)：45家稳定好用、便宜性价比专线机场对比与测速 | 机场索引"
-  description="机场推荐 2026（12月核验更新）：从 47 家机场中严选 45 家在营稳定好用梯子（极连云、光年梯、大佬云、快狸、瞬云、速界、环球梯、神行加速），月付¥6起含三网SpeedCentre+测速图、每GB成本排行榜、7折优惠码与Clash/小火箭教程。"
+  title={`2026 机场推荐与梯子排行榜(12月)：${SITE_METRICS.activeProviders}家稳定好用、便宜性价比专线机场对比与测速 | 机场索引`}
+  description={`机场推荐 2026（12月核验更新）：从 ${SITE_METRICS.totalProviders} 家机场中严选 ${SITE_METRICS.activeProviders} 家在营稳定好用梯子（极连云、光年梯、大佬云、快狸、瞬云、速界、环球梯、神行加速及鲲鹏加速），月付¥${SITE_METRICS.lowestMonthlyPackagePrice}起含三网SpeedCentre+测速图、${SITE_METRICS.activePlans}档套餐对比排行榜、7折优惠码与Clash/小火箭教程。`}
   canonicalPath="/"
   structuredData={[homeItemListSchema, homeCollectionSchema, homeFaqSchema]}
 >
@@ -85,16 +86,16 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
       <div class="grid gap-8 lg:grid-cols-12 items-center">
         <div class="lg:col-span-8 space-y-5">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="badge-lime">2026 机场推荐 · 45 家在营核验</span>
+            <span class="badge-lime">2026 机场推荐 · {SITE_METRICS.activeProviders} 家在营核验</span>
             <span class="badge-emerald">全站更新：2026-12-19（12 月新版）</span>
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-[var(--text-primary)] leading-[1.15]">
-            2026 机场推荐与梯子推荐指南：45家稳定、便宜、专线机场排行榜
+            2026 机场推荐与梯子推荐指南：{SITE_METRICS.activeProviders}家稳定、便宜、专线机场排行榜
           </h1>
 
           <p class="text-base sm:text-lg font-medium text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-            从 47 家品牌中实测核验 45 家正常在营机场（含极连云三网 SpeedCentre+ 测速、194 档套餐每 GB 算术排行、最新 7 折/8 折优惠码及跑路风险隔离），按预算与用途直给专业梯子选型方案。
+            从 {SITE_METRICS.totalProviders} 家品牌中实测核验 {SITE_METRICS.activeProviders} 家正常在营机场（含极连云三网 SpeedCentre+ 测速、{SITE_METRICS.activePlans} 档套餐每 GB 算术排行、{SITE_METRICS.activeCoupons} 条核验优惠码及跑路风险隔离），按预算与用途直给专业梯子选型方案。
           </p>
 
           <HeroSearchBox
@@ -113,17 +114,17 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
               <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">¥7.5–¥8/月起 · 附三网测速</div>
             </a>
             <a href="/cheap/" class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-primary)] no-underline block">
-              <div class="font-extrabold text-[var(--accent-primary)]">便宜性价比月付</div>
-              <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">九云 · 山海 · 极速cloud</div>
-              <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">月付 ¥6–¥12 起 · 低门槛入门</div>
+              <div class="font-extrabold text-[var(--accent-primary)]">便宜性价比月付 ({SITE_METRICS.cheapProviders} 家)</div>
+              <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">鲲鹏 ¥5.9 · 九云 · 山海</div>
+              <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">月付 ¥{SITE_METRICS.lowestMonthlyPackagePrice} 起 · 年付 ¥70 起</div>
             </a>
             <a href="/coupon/" class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-primary)] no-underline block">
               <div class="font-extrabold text-[var(--accent-primary)]">最新 7 折 / 8 折优惠</div>
               <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">dly88 · sd88 · yjx888</div>
-              <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">14 条核验码一键复制折算</div>
+              <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">{SITE_METRICS.activeCoupons} 条核验码一键复制折算</div>
             </a>
             <a href="/traffic/" class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-primary)] no-underline block">
-              <div class="font-extrabold text-[var(--accent-primary)]">按量不限时 / AI专用</div>
+              <div class="font-extrabold text-[var(--accent-primary)]">按量不限时 ({SITE_METRICS.unlimitedProviders} 家)</div>
               <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">山海 ¥45 · Nice加速 · 寰宇云</div>
               <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">永久不过期防失联 + 家宽 IP</div>
             </a>
@@ -136,17 +137,17 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
             <span class="text-xs font-bold tracking-wider text-[var(--accent-highlight)]">
               全库核验概览
             </span>
-            <span class="text-[11px] text-[var(--text-on-ink-muted)]">全库 {allProviders.length} 家品牌</span>
+            <span class="text-[11px] text-[var(--text-on-ink-muted)]">全库 {SITE_METRICS.totalProviders} 家 · 在营 {SITE_METRICS.activeProviders} 家</span>
           </div>
 
           <div class="space-y-3 text-xs">
             <div class="flex items-center justify-between rounded-xl bg-[var(--bg-ink-block-elevated)] p-3 border border-[var(--border-ink)]">
-              <span class="text-[var(--text-on-ink-muted)]">核验常规月付起步</span>
-              <span class="font-mono-num text-base font-black text-[var(--accent-highlight)]">¥6.00 / 月起</span>
+              <span class="text-[var(--text-on-ink-muted)]">核验月付 / 折合起步</span>
+              <span class="font-mono-num text-base font-black text-[var(--accent-highlight)]">¥{SITE_METRICS.lowestMonthlyPackagePrice} / 年约 ¥{SITE_METRICS.lowestStartingMonthlyPrice}</span>
             </div>
             <div class="flex items-center justify-between rounded-xl bg-[var(--bg-ink-block-elevated)] p-3 border border-[var(--border-ink)]">
-              <span class="text-[var(--text-on-ink-muted)]">IEPL/IPLC 专线覆盖</span>
-              <span class="font-mono-num text-base font-black text-white">30+ 家在营</span>
+              <span class="text-[var(--text-on-ink-muted)]">线路与套餐对比规模</span>
+              <span class="font-mono-num text-sm font-black text-white">{SITE_METRICS.dedicatedProviders} 专线 · {SITE_METRICS.activePlans} 档套餐</span>
             </div>
             <div class="flex items-center justify-between rounded-xl bg-[var(--bg-ink-block-elevated)] p-3 border border-[var(--border-ink)]">
               <span class="text-[var(--text-on-ink-muted)]">跑路与高危预警隔离</span>
@@ -236,7 +237,7 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
                 href="/airport/jilianyun/#plans"
                 class="btn-outline no-underline text-xs sm:text-sm bg-transparent text-white border-[var(--border-ink)] hover:bg-[var(--bg-ink-block-elevated)]"
               >
-                查看全部 6 档套餐
+                查看全部 {jilianyunPlans.length} 档套餐
               </a>
               <CompareButton slug="jilianyun" name="极连云" client:load />
             </div>
@@ -371,7 +372,7 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
             机场排行榜（按算术价格、每 GB 成本与架构排序）
           </h2>
         </div>
-        <a href="/ranking/" class="btn-outline text-xs no-underline">查看完整 45 家排行榜 →</a>
+        <a href="/ranking/" class="btn-outline text-xs no-underline">查看完整 {SITE_METRICS.activeProviders} 家排行榜 →</a>
       </div>
 
       <RankingTableIsland providers={allProviders} plans={allPlans} limit={12} client:visible />
@@ -442,9 +443,9 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
       <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {[
           { title: '稳定机场专题', href: '/stable/', desc: 'IEPL/IPLC 物理专线与高可用 SLA 保障机场', tag: '稳健主力' },
-          { title: '便宜机场专题', href: '/cheap/', desc: '¥6–¥15 月付入门及 ¥84–¥99 年付轻度套餐', tag: '低门槛入门' },
-          { title: '专线机场专题', href: '/dedicated/', desc: '不过公网堵点的 IEPL/IPLC 物理专线汇总', tag: '低丢包专线' },
-          { title: '按量/不限时机场', href: '/traffic/', desc: '永久有效一次性流量包（备用防失联首选）', tag: '永久有效' },
+          { title: '便宜机场专题', href: '/cheap/', desc: `¥${SITE_METRICS.lowestMonthlyPackagePrice}–¥15 月付入门及 ¥70–¥100 年付轻度套餐`, tag: `低门槛 (${SITE_METRICS.cheapProviders}家)` },
+          { title: '专线机场专题', href: '/dedicated/', desc: '不过公网堵点的 IEPL/IPLC 物理专线汇总', tag: `物理专线 (${SITE_METRICS.dedicatedProviders}家)` },
+          { title: '按量/不限时机场', href: '/traffic/', desc: '永久有效一次性流量包（备用防失联首选）', tag: `永久有效 (${SITE_METRICS.unlimitedProviders}家)` },
           { title: '大流量机场推荐', href: '/articles/rec-09/', desc: '月配额 500GB–1000GB 重度 4K 与下载方案', tag: '超大配额' },
           { title: '高性价比机场对比', href: '/compare/', desc: '算清 1.0x 倍率下的真实每 GB 成本拐点', tag: '精打细算' },
           { title: '机场优惠中心', href: '/coupon/', desc: '已核验优惠码与季付/半年/年付阶梯折扣', tag: '立减优惠' },
@@ -472,12 +473,12 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
     <div class="container-directory space-y-5">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <span class="badge-emerald">47 家全量索引</span>
+          <span class="badge-emerald">{SITE_METRICS.totalProviders} 家全量索引</span>
           <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
             机场品牌数据库（含全量品牌档案与风险隔离名单）
           </h2>
         </div>
-        <a href="/airport/" class="btn-primary text-xs no-underline">打开完整 47 家可筛选全库 →</a>
+        <a href="/airport/" class="btn-primary text-xs no-underline">打开完整 {SITE_METRICS.totalProviders} 家可筛选全库 →</a>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
@@ -817,11 +818,11 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
           <ul class="space-y-2.5 text-xs text-[var(--text-secondary)] list-none p-0 m-0">
             <li class="flex gap-2">
               <span class="font-mono-num font-bold text-[var(--accent-primary)] shrink-0">12-19</span>
-              <span>上线极连云 4 组 SpeedCentre+ 三网测速图（联通/移动/电信）及 16 家机场品牌 Logo；更新闪电鼠 `sd88`、大佬云 `dly88`、神行 `sx0077`、环球梯 `hq66`、榴莲云 `ll88` 与云界线 `yjx888` 7 折优惠。</span>
+              <span>补充核验鲲鹏加速新版档案（初探北冥 ¥5.90/月起至吞吐山海共 8 档周期、5–8 台设备及多国冷门原生线路），重整全站横向对比资料与 {SITE_METRICS.totalProviders} 家机场（{SITE_METRICS.activeProviders} 家在营、{SITE_METRICS.activePlans} 档套餐）统计指标；并上线极连云 4 组 SpeedCentre+ 三网测速图、16 家 Logo 与 7 折优惠。</span>
             </li>
             <li class="flex gap-2">
               <span class="font-mono-num font-bold text-[var(--accent-primary)] shrink-0">12-18</span>
-              <span>导入并核验全库 47 家机场、{activePlans.length} 档公开套餐与 {activeCoupons.length} 条优惠方案；同步建立价格历史基线。</span>
+              <span>建立全库 {SITE_METRICS.totalProviders} 家机场档案、{SITE_METRICS.activeCoupons} 条优惠方案及价格历史基线，覆盖 {SITE_METRICS.clientsCount} 款客户端与 {SITE_METRICS.articlesCount} 篇深度内容。</span>
             </li>
             <li class="flex gap-2">
               <span class="font-mono-num font-bold text-[var(--status-danger)] shrink-0">预警</span>

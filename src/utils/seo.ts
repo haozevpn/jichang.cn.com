@@ -1,10 +1,10 @@
-import type { ProviderRecord } from './data';
+import { SITE_METRICS, type ProviderRecord } from './data';
 
 export const SITE_ORIGIN = 'https://jichang.cn.com';
 export const SITE_NAME = '机场索引';
 export const SITE_TAGLINE_SHORT = '2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜';
 export const SITE_TAGLINE_FULL =
-  '2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜（47家价格对比与三网测速）';
+  `2026 稳定好用、便宜性价比专线机场推荐与梯子排行榜（${SITE_METRICS.totalProviders}家价格对比与三网测速）`;
 
 export interface FaqEntry {
   question: string;

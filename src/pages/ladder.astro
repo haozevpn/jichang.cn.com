@@ -7,13 +7,14 @@ import { activeProviders, allPlans, allProviders, allArticleTasks, coreEightProv
 import { buildCollectionPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 const recArticles = allArticleTasks.filter((a) => a.cluster === 'recommendations');
-const ladderTitle = '2026-2027 梯子推荐排行榜（2027全平台）：Windows/Mac/iOS小火箭/安卓好用科学上网工具 | 机场索引';
+const ladderTitle = '梯子推荐：全平台 Windows/Mac/iOS小火箭/安卓客户端与节点搭配指南 | 机场索引';
 const ladderDesc =
-  `2026-2027 专业 2027 梯子推荐指南：按 Windows、macOS、iOS Shadowrocket 小火箭、Android、Linux 软路由与小白一键端匹配优质稳定梯子，提供 ${SITE_METRICS.activeProviders} 家在营机场与 ${SITE_METRICS.activePlans} 档套餐即时筛选与避坑手册。`;
+  `全平台梯子推荐与选型指南：按 Windows、macOS、iOS Shadowrocket 小火箭、Android、Linux 软路由与一键端场景组合正版客户端与稳定节点，提供 ${SITE_METRICS.activeProviders} 家在营品牌与 ${SITE_METRICS.activePlans} 档套餐实时筛选。`;
+const ladderBreadcrumbs = [{ label: '梯子推荐' }];
 
 const ladderSchemas = [
   buildCollectionPageSchema({
-    name: '2026-2027 全平台梯子推荐与 2027 匹配指南',
+    name: '全平台梯子推荐与客户端匹配指南',
     description: ladderDesc,
     path: '/ladder/',
   }),
@@ -28,13 +29,14 @@ const ladderSchemas = [
 <BaseLayout
   title={ladderTitle}
   description={ladderDesc}
-  keywords="2027梯子推荐,2026-2027梯子推荐,2027科学上网推荐,2027机场推荐,全平台梯子指南"
+  keywords="梯子推荐,全平台梯子指南,Windows梯子,Mac梯子,iOS小火箭,安卓梯子"
   canonicalPath="/ladder/"
+  breadcrumbs={ladderBreadcrumbs}
   structuredData={ladderSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: '梯子推荐' }]} />
+      <Breadcrumbs items={ladderBreadcrumbs} emitSchema={false} />
       <span class="badge-lime">全平台梯子推荐</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
         梯子推荐：按操作系统与使用场景匹配优质连接

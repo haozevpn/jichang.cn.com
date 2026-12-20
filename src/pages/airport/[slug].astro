@@ -9,12 +9,17 @@ import JilianyunInteractiveSuite from '../../components/reviews/JilianyunInterac
 import ArticleToc from '../../components/article/ArticleToc';
 import {
   allProviders,
+  activeProviders,
+  allArticleTasks,
   getPlansByProvider,
   getCouponByProvider,
-  coreEightProviders,
+  getOperationalStatusBySlug,
+  getTestEvidenceByProvider,
+  getCompatibleClientsForProvider,
+  formatOperationalStatusLabel,
   formatCycleLabel,
 } from '../../utils/data';
-import { buildFaqPageSchema, toAbsoluteSiteUrl } from '../../utils/seo';
+import { buildBrandEntityRef, buildFaqPageSchema, toAbsoluteSiteUrl } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const providerEntries = await getCollection('providers');
@@ -32,29 +37,31 @@ export async function getStaticPaths() {
 const { provider, entry } = Astro.props;
 const plans = getPlansByProvider(provider.slug);
 const coupon = getCouponByProvider(provider.slug);
+const opStatus = getOperationalStatusBySlug(provider.slug);
+const testEvidence = getTestEvidenceByProvider(provider.slug);
+const compatibleClients = getCompatibleClientsForProvider(provider.slug);
 const isRisk = provider.riskStatus !== 'active';
+
+const shortName = provider.name.split('(')[0].trim();
+const relatedArticles = allArticleTasks
+  .filter((a) => a.title.includes(shortName) || a.primaryKeyword.includes(shortName))
+  .slice(0, 6);
 
 const rendered = entry ? await render(entry) : null;
 const Content = rendered?.Content;
 const headings = rendered?.headings || [];
 
-const pageTitle = entry?.data.title || `${provider.name}机场怎么样？深度评测、套餐价格与官网入口 | 机场索引`;
+const pageTitle = entry?.data.title || `${provider.name}深度评测：套餐价格与官网档案 | 机场索引`;
 const pageDescription =
   entry?.data.description ||
   `${provider.name}机场档案与核验评测：线路架构为${provider.lineType}，协议支持${provider.protocols.join('/')}，含全档位套餐价格、每GB成本、优缺点与适用人群建议。`;
 
 const providerImages = [
   ...(provider.logo ? [toAbsoluteSiteUrl(provider.logo)] : []),
-  ...(provider.slug === 'jilianyun'
-    ? [
-        toAbsoluteSiteUrl('/images/benchmarks/jilianyun-gd-unicom-1g.jpg'),
-        toAbsoluteSiteUrl('/images/benchmarks/jilianyun-gx-mobile-2g.jpg'),
-        toAbsoluteSiteUrl('/images/benchmarks/jilianyun-cs-telecom-2g.jpg'),
-        toAbsoluteSiteUrl('/images/benchmarks/jilianyun-zj-unicom-1g.jpg'),
-      ]
-    : []),
+  ...(testEvidence?.screenshots.map((s) => toAbsoluteSiteUrl(s.imageSrc)) ?? []),
 ];
 
+const brandRef = buildBrandEntityRef(provider.slug);
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -64,13 +71,16 @@ const articleSchema = {
   dateModified: entry?.data.verifiedAt || provider.verifiedAt,
   inLanguage: 'zh-CN',
   mainEntityOfPage: toAbsoluteSiteUrl(`/airport/${provider.slug}/`),
+  ...(brandRef ? { about: brandRef } : {}),
   ...(providerImages.length > 0 ? { image: providerImages } : {}),
   author: {
+    '@id': 'https://jichang.cn.com/#organization',
     '@type': 'Organization',
     name: '机场索引评测编辑部',
     url: 'https://jichang.cn.com/about/',
   },
   publisher: {
+    '@id': 'https://jichang.cn.com/#organization',
     '@type': 'Organization',
     name: '机场索引',
     url: 'https://jichang.cn.com/',
@@ -82,7 +92,22 @@ if (entry && entry.data.faqItems.length > 0) {
   pageSchemas.push(buildFaqPageSchema(entry.data.faqItems));
 }
 
-const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.slug).slice(0, 4);
+// 客观同类替代匹配：优先同线路类别 + 相近折合月价，打破所有详情页都链向相同 4 家的不均衡结构
+const basePrice = provider.startingMonthlyPrice ?? 15;
+const peerAlternatives = activeProviders
+  .filter((p) => p.slug !== provider.slug)
+  .sort((a, b) => {
+    const sameCatA = a.lineCategory === provider.lineCategory ? 0 : 1;
+    const sameCatB = b.lineCategory === provider.lineCategory ? 0 : 1;
+    if (sameCatA !== sameCatB) return sameCatA - sameCatB;
+    const priceDiffA = Math.abs((a.startingMonthlyPrice ?? 15) - basePrice);
+    const priceDiffB = Math.abs((b.startingMonthlyPrice ?? 15) - basePrice);
+    if (priceDiffA !== priceDiffB) return priceDiffA - priceDiffB;
+    return (a.minCostPerGbMonthly ?? 999) - (b.minCostPerGbMonthly ?? 999);
+  })
+  .slice(0, 4);
+
+const providerBreadcrumbs = [{ label: '机场大全', href: '/airport/' }, { label: provider.name }];
 ---
 
 <BaseLayout
@@ -90,12 +115,16 @@ const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.sl
   description={pageDescription}
   canonicalPath={`/airport/${provider.slug}/`}
   ogType="article"
+  publishedTime="2026-12-18"
+  modifiedTime={entry?.data.verifiedAt || provider.verifiedAt}
+  section="品牌测评"
+  breadcrumbs={providerBreadcrumbs}
   showReadingProgress={true}
   structuredData={pageSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-8 sm:py-10">
     <div class="container-directory space-y-5">
-      <Breadcrumbs items={[{ label: '机场大全', href: '/airport/' }, { label: provider.name }]} />
+      <Breadcrumbs items={providerBreadcrumbs} emitSchema={false} />
 
       {isRisk && (
         <div class="rounded-2xl border-2 border-[var(--status-danger)] bg-[var(--status-danger-bg)] p-5 text-[var(--status-danger)] space-y-2">
@@ -290,6 +319,7 @@ const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.sl
         <div class="pt-4">
           <JilianyunInteractiveSuite
             plans={plans}
+            speedtests={testEvidence?.screenshots ?? []}
             couponCode={provider.couponCode || 'JLY888'}
             registerUrl={provider.registerUrl}
             client:visible
@@ -382,13 +412,38 @@ const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.sl
       )}
 
       <div class="grid gap-6 md:grid-cols-2">
-        <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-2 text-xs">
-          <h2 class="text-base font-black">官方资料来源与更新记录</h2>
-          <p class="text-[var(--text-secondary)]">
-            来源依据：官方公开注册门户、套餐页面与公开协议参数说明；最新核验时间：<span class="font-mono-num font-bold">{entry?.data.verifiedAt || provider.verifiedAt}</span>。
-          </p>
+        <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3 text-xs">
+          <h2 class="text-base font-black">运营状态、测试证据与来源溯源</h2>
+          <dl class="space-y-1.5 text-[var(--text-secondary)]">
+            <div class="flex flex-wrap justify-between gap-2">
+              <dt class="font-bold text-[var(--text-primary)]">运营状态：</dt>
+              <dd>{opStatus ? `${formatOperationalStatusLabel(opStatus.status)}（核验日 ${opStatus.lastCheckedAt}）` : provider.verificationStatus}</dd>
+            </div>
+            <div class="flex flex-wrap justify-between gap-2">
+              <dt class="font-bold text-[var(--text-primary)]">测试证据等级：</dt>
+              <dd>{testEvidence?.probeStatusLabel || '仅公开参数核验'}</dd>
+            </div>
+            {provider.dataProvenance && (
+              <div>
+                <dt class="font-bold text-[var(--text-primary)] inline">数据来源说明：</dt>
+                <dd class="inline">{provider.dataProvenance.lastVerifiedSourceNote}</dd>
+              </div>
+            )}
+            {testEvidence && (
+              <div class="text-[11px] text-[var(--text-muted)] pt-1 border-t border-[var(--border-subtle)]">
+                证据边界：{testEvidence.limitationNote}
+              </div>
+            )}
+          </dl>
+          {opStatus && opStatus.incidentHistory.length > 0 && (
+            <ul class="space-y-1 pt-2 border-t border-[var(--border-subtle)] list-none p-0 m-0 text-[var(--status-danger)]">
+              {opStatus.incidentHistory.map((inc) => (
+                <li><strong class="font-mono-num">{inc.date}：</strong>{inc.event}</li>
+              ))}
+            </ul>
+          )}
           {entry && entry.data.updateLogs.length > 0 && (
-            <ul class="space-y-1.5 pt-2 list-none p-0 m-0 text-[var(--text-secondary)]">
+            <ul class="space-y-1.5 pt-2 border-t border-[var(--border-subtle)] list-none p-0 m-0 text-[var(--text-secondary)]">
               {entry.data.updateLogs.map((log) => (
                 <li><strong class="font-mono-num text-[var(--accent-primary)]">{log.date}：</strong>{log.note}</li>
               ))}
@@ -396,27 +451,57 @@ const peerAlternatives = coreEightProviders.filter((p) => p.slug !== provider.sl
           )}
         </div>
 
-        <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3 text-xs">
-          <h2 class="text-base font-black">同类机场替代参考</h2>
-          <div class="grid grid-cols-2 gap-2">
-            {
-              peerAlternatives.map((peer) => (
-                <a href={`/airport/${peer.slug}/`} class="flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-2.5 hover:border-[var(--accent-primary)] no-underline">
-                  <ProviderLogo
-                    slug={peer.slug}
-                    name={peer.name}
-                    logo={peer.logo}
-                    size="sm"
-                    isFlagship={peer.isFlagship}
-                    decorative={true}
-                  />
-                  <div class="min-w-0">
-                    <div class="font-extrabold text-[var(--text-primary)] truncate">{peer.name}</div>
-                    <div class="text-[11px] text-[var(--text-muted)] mt-0.5 truncate">{peer.startingMonthlyPrice ? `¥${peer.startingMonthlyPrice}/月起` : peer.lineType}</div>
-                  </div>
-                </a>
-              ))
-            }
+        <div class="space-y-6">
+          {compatibleClients.length > 0 && (
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3 text-xs">
+              <h2 class="text-base font-black">兼容正版客户端推荐</h2>
+              <div class="flex flex-wrap gap-2">
+                {compatibleClients.slice(0, 8).map((c) => (
+                  <a href={`/clients/${c.slug}/`} class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2.5 py-1 font-bold text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] no-underline">
+                    {c.name}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {relatedArticles.length > 0 && (
+            <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-2.5 text-xs">
+              <h2 class="text-base font-black">关联深度专题文章</h2>
+              <ul class="space-y-1.5 list-none p-0 m-0">
+                {relatedArticles.map((art) => (
+                  <li>
+                    <a href={art.canonicalUrl} class="font-semibold text-[var(--accent-primary)] hover:underline">
+                      {art.title} →
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3 text-xs">
+            <h2 class="text-base font-black">同线路价位客观替代参考</h2>
+            <div class="grid grid-cols-2 gap-2">
+              {
+                peerAlternatives.map((peer) => (
+                  <a href={`/airport/${peer.slug}/`} class="flex items-center gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-2.5 hover:border-[var(--accent-primary)] no-underline">
+                    <ProviderLogo
+                      slug={peer.slug}
+                      name={peer.name}
+                      logo={peer.logo}
+                      size="sm"
+                      isFlagship={peer.isFlagship}
+                      decorative={true}
+                    />
+                    <div class="min-w-0">
+                      <div class="font-extrabold text-[var(--text-primary)] truncate">{peer.name}</div>
+                      <div class="text-[11px] text-[var(--text-muted)] mt-0.5 truncate">{peer.startingMonthlyPrice ? `¥${peer.startingMonthlyPrice}/月起` : peer.lineType}</div>
+                    </div>
+                  </a>
+                ))
+              }
+            </div>
           </div>
         </div>
       </div>

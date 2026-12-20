@@ -46,6 +46,7 @@ const CORE_KNOWN_ROUTES = new Set<string>([
   '/apps/',
   '/accounts/',
   '/articles/',
+  '/rss.xml',
 ]);
 
 function isExternalOrIgnoredHref(href: string): boolean {

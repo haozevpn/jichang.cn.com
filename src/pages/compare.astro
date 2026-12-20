@@ -4,29 +4,30 @@ import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import PlanComparatorIsland from '../components/comparison/PlanComparatorIsland';
 import PricingCenterIsland from '../components/comparison/PricingCenterIsland';
 import { allProviders, allPlans, providerLogoMap, SITE_METRICS } from '../utils/data';
-import { buildCollectionPageSchema } from '../utils/seo';
+import { buildCollectionPageSchema, buildDatasetSchema } from '../utils/seo';
 
-const compareTitle = `2026-2027 机场套餐价格对比器：${SITE_METRICS.activeProviders} 家在营机场每 GB 算术成本与参数横向评测 | 机场索引`;
+const compareTitle = `机场对比器：${SITE_METRICS.activeProviders} 家在营机场套餐价格与每 GB 成本横向对比 | 机场索引`;
 const compareDesc =
-  `2026-2027 专业 2027 机场横向对比器：从 ${SITE_METRICS.totalProviders} 家品牌档案严选 ${SITE_METRICS.activeProviders} 家在营机场自由对比，覆盖 ${SITE_METRICS.dedicatedProviders} 家物理专线、${SITE_METRICS.bgpProviders + SITE_METRICS.transitProviders + SITE_METRICS.hybridProviders} 家 BGP/优化线路、最低 ¥${SITE_METRICS.lowestMonthlyPackagePrice}/月起与 ${SITE_METRICS.activePlans} 档在营公开套餐明细。`;
+  `机场套餐横向对比器与价格中心：支持至多 4 家在营品牌同表对齐（覆盖 ${SITE_METRICS.activeProviders} 家在营机场与 ${SITE_METRICS.activePlans} 档公开套餐），核对每 GB 单价、协议、设备并发与退款政策。`;
 
 const compareSchema = buildCollectionPageSchema({
-  name: '2026-2027 机场横向对比器与全库套餐价格中心',
+  name: '机场横向对比器与全库套餐价格中心',
   description: compareDesc,
   path: '/compare/',
 });
 ---
 
 <BaseLayout
+  breadcrumbs={[{ label: '机场对比' }]}
   title={compareTitle}
   description={compareDesc}
-  keywords="2027机场对比,2026-2027机场价格对比,机场套餐横向对比,每GB单价对比,机场推荐对比"
+  keywords="机场对比,机场套餐横向对比,每GB单价对比,多品牌对比器"
   canonicalPath="/compare/"
-  structuredData={[compareSchema]}
+  structuredData={[compareSchema, buildDatasetSchema({ name: '在营机场全档位套餐价格对照库', description: compareDesc, path: '/compare/', dateModified: '2026-12-19', variableMeasured: ['月付标价 (元)', '年付折合月均 (元)', '流量配额 (GB)', '每 GB 算术单价 (元/GB)'] })]}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-5">
-      <Breadcrumbs items={[{ label: '机场对比' }]} />
+      <Breadcrumbs items={[{ label: '机场对比' }]} emitSchema={false} />
       <div class="flex flex-wrap items-center gap-2">
         <span class="badge-lime">机场套餐横向对比</span>
         <span class="badge-emerald">全库 {SITE_METRICS.totalProviders} 家机场 · {SITE_METRICS.activePlans} 档在营套餐已对齐</span>

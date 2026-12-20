@@ -10,7 +10,11 @@
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-19",
-    "registerUrl": "https://ydto01.jlyvipaff.com#/?code=3Fwf3Y91"
+    "registerUrl": "https://ydto01.jlyvipaff.com#/?code=3Fwf3Y91",
+    "sourceType": "merchant_partner_notice",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-19",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   },
   {
     "id": "coupon__guangnianti",
@@ -23,7 +27,11 @@
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-18",
-    "registerUrl": "https://gnt001.gntvipaff.cc/#/?code=j1ufpE44"
+    "registerUrl": "https://gnt001.gntvipaff.cc/#/?code=j1ufpE44",
+    "sourceType": "merchant_partner_notice",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-18",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   },
   {
     "id": "coupon__yuntujichang",
@@ -36,7 +44,11 @@
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-18",
-    "registerUrl": "https://super.yuntujc.cc/#/register?code=qPHQtI9a"
+    "registerUrl": "https://super.yuntujc.cc/#/register?code=qPHQtI9a",
+    "sourceType": "merchant_partner_notice",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-18",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   },
   {
     "id": "coupon__dalaoyun",
@@ -49,7 +61,11 @@
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-19",
-    "registerUrl": "https://haozevpn01.dalaoyunaff.com/#/?code=xA9jCleY"
+    "registerUrl": "https://haozevpn01.dalaoyunaff.com/#/?code=xA9jCleY",
+    "sourceType": "merchant_partner_notice",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-19",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   },
   {
     "id": "coupon__shandianshu",
@@ -62,7 +78,11 @@
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-19",
-    "registerUrl": "https://haozevpn.shandianshuaff.com/#/?code=htqQLwdu"
+    "registerUrl": "https://haozevpn.shandianshuaff.com/#/?code=htqQLwdu",
+    "sourceType": "merchant_partner_notice",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-19",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   },
   {
     "id": "coupon__kuaili",
@@ -75,7 +95,11 @@
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-18",
-    "registerUrl": "https://yyo649929.kuailiaff.com/#/register?code=G56QwHto"
+    "registerUrl": "https://yyo649929.kuailiaff.com/#/register?code=G56QwHto",
+    "sourceType": "public_promo_listing",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-18",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   },
   {
     "id": "coupon__sujie",
@@ -88,7 +112,11 @@
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-18",
-    "registerUrl": "https://everett7623.speedworldaff.com/#/register?code=r7IOqoY7"
+    "registerUrl": "https://everett7623.speedworldaff.com/#/register?code=r7IOqoY7",
+    "sourceType": "public_promo_listing",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-18",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   },
   {
     "id": "coupon__yunjiexian",
@@ -101,7 +129,11 @@
     "applicableScope": "性价包 / 基础包 / 进阶包（首单）",
     "status": "verified",
     "verifiedAt": "2026-12-19",
-    "registerUrl": "https://yiyige163.yunjiexianaff.com/#/?code=cTclFZc7"
+    "registerUrl": "https://yiyige163.yunjiexianaff.com/#/?code=cTclFZc7",
+    "sourceType": "merchant_partner_notice",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-19",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   },
   {
     "id": "coupon__huanqiuti",
@@ -114,7 +146,11 @@
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-19",
-    "registerUrl": "https://haozevpn01.huanqiutiaff.com/#/?code=2xpedcFa"
+    "registerUrl": "https://haozevpn01.huanqiutiaff.com/#/?code=2xpedcFa",
+    "sourceType": "merchant_partner_notice",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-19",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   },
   {
     "id": "coupon__shenxingjiasu",
@@ -127,7 +163,11 @@
     "applicableScope": "性价比包 / 基础包（年付特惠版及叠加规则以结算页为准）",
     "status": "verified",
     "verifiedAt": "2026-12-19",
-    "registerUrl": "https://haozevpn01.shenxingaff.com/#/?code=c2XNz7jn"
+    "registerUrl": "https://haozevpn01.shenxingaff.com/#/?code=c2XNz7jn",
+    "sourceType": "merchant_partner_notice",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-19",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   },
   {
     "id": "coupon__kexinyun",
@@ -140,7 +180,11 @@
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-18",
-    "registerUrl": "https://haibing822.kosingaff.com/#/register?code=zcjBlIde"
+    "registerUrl": "https://haibing822.kosingaff.com/#/register?code=zcjBlIde",
+    "sourceType": "merchant_partner_notice",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-18",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   },
   {
     "id": "coupon__liulianyun",
@@ -153,7 +197,11 @@
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-19",
-    "registerUrl": "https://haibing01.liulianyunaff.com/#/?code=0lnqSPF9"
+    "registerUrl": "https://haibing01.liulianyunaff.com/#/?code=0lnqSPF9",
+    "sourceType": "merchant_partner_notice",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-19",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   },
   {
     "id": "coupon__edgex",
@@ -166,7 +214,11 @@
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-18",
-    "registerUrl": "https://edge-invite.net/#/register?code=73ienU2h"
+    "registerUrl": "https://edge-invite.net/#/register?code=73ienU2h",
+    "sourceType": "merchant_partner_notice",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-18",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   },
   {
     "id": "coupon__99ba",
@@ -179,6 +231,10 @@
     "applicableScope": "以官网结算页面适用条件为准",
     "status": "verified",
     "verifiedAt": "2026-12-18",
-    "registerUrl": "https://99ba.net/register?code=Uni7IOJh"
+    "registerUrl": "https://99ba.net/register?code=Uni7IOJh",
+    "sourceType": "public_promo_listing",
+    "verificationMethod": "manual_checkout_rule_check",
+    "lastCheckedAt": "2026-12-18",
+    "expiryPolicy": "长期有效（部分特惠年付或一次性流量包可能不支持叠加，实时抵扣以结算页为准）"
   }
 ]

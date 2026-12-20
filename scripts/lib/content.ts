@@ -113,6 +113,16 @@ export const ProviderSchema = z.object({
   riskWarning: z.string().nullable(),
   verifiedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   verificationStatus: z.string().min(1),
+  dataProvenance: z
+    .object({
+      priceSource: z.string().min(1),
+      lineSpecSource: z.string().min(1),
+      unlockEvidenceStatus: z.enum(['merchant_claimed', 'unavailable']),
+      lastVerifiedSourceNote: z.string().min(1),
+    })
+    .optional(),
+  supportedSubscriptionFormats: z.array(z.string()).optional(),
+  compatibleClientSlugs: z.array(z.string()).optional(),
 });
 
 export type ProviderEntry = z.infer<typeof ProviderSchema>;
@@ -138,6 +148,8 @@ export const PlanSchema = z.object({
   deviceLimit: z.string().min(1),
   note: z.string(),
   verifiedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  sourceType: z.string().optional(),
+  priceBasisNote: z.string().optional(),
 });
 
 export type PlanEntry = z.infer<typeof PlanSchema>;
@@ -154,6 +166,10 @@ export const CouponSchema = z.object({
   status: z.enum(['verified', 'expired', 'disabled']),
   verifiedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   registerUrl: z.string().url(),
+  sourceType: z.string().optional(),
+  verificationMethod: z.string().optional(),
+  lastCheckedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  expiryPolicy: z.string().optional(),
 });
 
 export type CouponEntry = z.infer<typeof CouponSchema>;
@@ -179,6 +195,63 @@ export const ClientSchema = z.object({
 });
 
 export type ClientEntry = z.infer<typeof ClientSchema>;
+
+export const OperationalStatusSchema = z.object({
+  providerSlug: z.string().min(1),
+  providerName: z.string().min(1),
+  status: z.enum(['operational', 'degraded_watch', 'high_risk_warning', 'confirmed_defunct']),
+  lastCheckedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  lastStatusChangeAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  sourceType: z.enum(['official_portal_check', 'public_incident_record', 'merchant_announcement']),
+  evidenceSummary: z.string().min(1),
+  incidentHistory: z.array(
+    z.object({
+      date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      event: z.string().min(1),
+      severity: z.enum(['info', 'warning', 'critical']),
+    })
+  ),
+  recommendedAction: z.string().min(1),
+});
+
+export type OperationalStatusEntry = z.infer<typeof OperationalStatusSchema>;
+
+export const TestEvidenceSchema = z.object({
+  generatedAt: z.string().min(1),
+  evidencePolicy: z.string().min(1),
+  records: z.array(
+    z.object({
+      providerSlug: z.string().min(1),
+      providerName: z.string().min(1),
+      evidenceGrade: z.enum(['probe_verified', 'screenshot_reference', 'public_spec_only', 'suspended_risk']),
+      evidenceCount: z.number().int().nonnegative(),
+      lastEvidenceDate: z.string().nullable(),
+      probeStatusLabel: z.string().min(1),
+      limitationNote: z.string().min(1),
+      screenshots: z.array(
+        z.object({
+          id: z.string().min(1),
+          label: z.string().min(1),
+          ispTag: z.string().min(1),
+          backend: z.string().min(1),
+          testedAt: z.string().min(1),
+          nodeSummary: z.string().min(1),
+          trafficConsumed: z.string().min(1),
+          protocol: z.string().min(1),
+          peakHighlight: z.string().min(1),
+          summaryNote: z.string().min(1),
+          imageSrc: z.string().startsWith('/'),
+          width: z.number().int().positive(),
+          height: z.number().int().positive(),
+          sourceType: z.string().min(1),
+          limitationNote: z.string().min(1),
+        })
+      ),
+    })
+  ),
+});
+
+export type TestEvidenceEntry = z.infer<typeof TestEvidenceSchema>;
 
 export const ArticleTaskSchema = z.object({
   number: z.number().int().min(1),
@@ -231,6 +304,11 @@ export const BenchmarkSummarySchema = z.object({
       multiplier: z.string(),
       minCostPerGbMonthly: z.number().nullable(),
       fieldTestStatus: z.enum(['pending_verification', 'verified', 'suspended']),
+      evidenceGrade: z
+        .enum(['probe_verified', 'screenshot_reference', 'public_spec_only', 'suspended_risk'])
+        .optional(),
+      evidenceCount: z.number().int().nonnegative().optional(),
+      sourceRef: z.string().optional(),
       measuredLatencyMs: z.number().nullable(),
       measuredDownloadMbps: z.number().nullable(),
       measuredPacketLossPct: z.number().nullable(),

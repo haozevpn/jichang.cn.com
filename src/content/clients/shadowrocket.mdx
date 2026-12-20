@@ -32,3 +32,16 @@ faqItems:
 1. 你复制的是不是被机场网站跳转页截断的不完整链接？
 2. 机场是否对某些用户代理禁止拉取？可在小火箭的“设置 → 订阅”中开启“更新时使用代理”（如已有能用的备用节点）或检查机场是否更换了新的备用官网地址。
 3. 本机系统时间有没有开启自动校准？TLS 类协议对时间错位非常敏感。
+
+## 二、协议兼容范围与订阅格式说明
+
+根据 `data/clients.json` 核验规格，**Shadowrocket (小火箭)**（内核：自研独立高性能内核）支持平台为 **iOS, iPadOS, macOS (Apple Silicon)**，芯片架构覆盖 **ARM64**，兼容协议包括：**Shadowsocks, Trojan, VMess, VLESS, Hysteria2, TUIC, WireGuard, SOCKS5**。
+
+- **与其他客户端横向对照**：如需比较 Hysteria2、VLESS、AnyTLS 或 Shadowsocks 的跨端支持度，请直接查阅 [客户端协议兼容性矩阵](/download/#compatibility-matrix)。
+- **订阅格式与安全边界**：不同服务商提供的链接可能为 Base64 通用格式、Clash/Mihomo YAML 或 sing-box JSON；导入前建议了解 [订阅链接格式差异](/articles/cli-21/)，并尽量避免把私密订阅丢给未知第三方在线转换服务（详见 [订阅转换安全风险](/articles/cli-22/)）。
+
+## 三、常见故障排查与官方来源校验
+
+1. **安装前校验官方源**：务必使用自行注册的美区/港区等非国区 Apple ID 在 App Store 正版购买下载；严禁在公共网站登录陌生共享账号并绑定 iCloud。 若从 GitHub Releases 下载桌面安装包，推荐按 [代理客户端防假冒验证教程](/articles/cli-23/) 核对 SHA256 校验值。
+2. **连接超时先查系统时间**：若导入后全部节点显示 Timeout，先同步设备系统时间（误差超过 90 秒会导致 TLS 握手失败），或参考 [节点全红超时排查手册](/articles/faq-01/)。
+3. **延伸配置教程**：推荐继续阅读 [Shadowrocket 新手完整教程](/articles/cli-09/) 与 [小火箭分流规则与按需连接](/articles/cli-10/)，需要选购适配节点时可在 [机场客观排行榜](/ranking/) 按协议与每 GB 成本筛选。

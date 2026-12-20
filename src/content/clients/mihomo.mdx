@@ -42,3 +42,16 @@ dns:
 ```
 
 > **严正安全提醒**：部署于局域网网关或云服务器时，务必将 `external-controller` 绑定到回环或内网安全地址，并设置复杂 `secret` 密钥，防止局域网扫描器恶意改写你的路由策略。
+
+## 二、协议兼容范围与订阅格式说明
+
+根据 `data/clients.json` 核验规格，**Mihomo (Clash.Meta 内核)**（内核：Mihomo 原生 Go 内核）支持平台为 **Linux, macOS, Windows, OpenWrt/路由器**，芯片架构覆盖 **amd64, arm64, armv7, 386, mips64**，兼容协议包括：**Shadowsocks, Trojan, VMess, VLESS, Hysteria2, TUIC, AnyTLS, WireGuard**。
+
+- **与其他客户端横向对照**：如需比较 Hysteria2、VLESS、AnyTLS 或 Shadowsocks 的跨端支持度，请直接查阅 [客户端协议兼容性矩阵](/download/#compatibility-matrix)。
+- **订阅格式与安全边界**：不同服务商提供的链接可能为 Base64 通用格式、Clash/Mihomo YAML 或 sing-box JSON；导入前建议了解 [订阅链接格式差异](/articles/cli-21/)，并尽量避免把私密订阅丢给未知第三方在线转换服务（详见 [订阅转换安全风险](/articles/cli-22/)）。
+
+## 三、常见故障排查与官方来源校验
+
+1. **安装前校验官方源**：纯命令行/服务端核心，配合 Metacubexd 或 Zashboard 面板可运行于软路由或服务器。 若从 GitHub Releases 下载桌面安装包，推荐按 [代理客户端防假冒验证教程](/articles/cli-23/) 核对 SHA256 校验值。
+2. **连接超时先查系统时间**：若导入后全部节点显示 Timeout，先同步设备系统时间（误差超过 90 秒会导致 TLS 握手失败），或参考 [节点全红超时排查手册](/articles/faq-01/)。
+3. **延伸配置教程**：推荐继续阅读 [Mihomo (Clash.Meta) 内核深度解析](/articles/cli-04/) 与 [GeoIP 与 GeoSite 规则分流](/articles/cli-29/)，需要选购适配节点时可在 [机场客观排行榜](/ranking/) 按协议与每 GB 成本筛选。

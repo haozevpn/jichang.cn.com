@@ -15,11 +15,11 @@ const clashArticles = allArticleTasks.filter(
 const mihomoProviders = activeProviders.filter((p) => p.protocols.some((pr) => ['Shadowsocks', 'Trojan', 'VLESS'].includes(pr))).slice(0, 6);
 
 const clashDesc =
-  '2026-2027 Clash 全系列现代客户端教程中心（含 2027 Clash Verge Rev / FlClash / Mihomo 指南）：梳理原版停更后的内核演进、官方下载渠道、TUN 网卡模式、分流覆写与兼容机场推荐。';
+  'Clash 全系列现代客户端教程中心：梳理原版停更后的 Mihomo 内核演进、Verge Rev / FlClash 官方下载、TUN 网卡模式、分流覆写脚本与协议兼容机场参考。';
 
 const clashSchemas = [
   buildCollectionPageSchema({
-    name: '2026-2027 Clash 与 Mihomo 教程及官方下载指南',
+    name: 'Clash 与 Mihomo 教程及官方下载指南',
     description: clashDesc,
     path: '/clash/',
     itemList: clashClients.map((c) => ({ name: c.name, url: `/clients/${c.slug}/` })),
@@ -45,15 +45,16 @@ function main(config) {
 ---
 
 <BaseLayout
-  title="2026-2027 Clash 教程与 2027 客户端下载 - Verge Rev / Mihomo / FlClash 配置 | 机场索引"
+  breadcrumbs={[{ label: 'Clash教程' }]}
+  title="Clash 教程中心：Verge Rev、Mihomo 与 FlClash 跨端配置指南 | 机场索引"
   description={clashDesc}
-  keywords="2027 Clash教程,2026-2027 Clash Verge Rev下载,Mihomo配置教程,FlClash下载,Clash机场推荐"
+  keywords="Clash教程,Clash Verge Rev配置,Mihomo配置教程,FlClash教程"
   canonicalPath="/clash/"
   structuredData={clashSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: 'Clash教程' }]} />
+      <Breadcrumbs items={[{ label: 'Clash教程' }]} emitSchema={false} />
       <span class="badge-lime">Clash 与 Mihomo 全系教程</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
         Clash 教程中心：Verge Rev、Mihomo 与现代跨端配置

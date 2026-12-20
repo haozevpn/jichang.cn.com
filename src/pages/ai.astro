@@ -9,9 +9,9 @@ import { buildCollectionPageSchema, buildFaqPageSchema, buildProviderItemListSch
 const aiProviders = activeProviders.filter((p) => p.aiUnlock.length >= 2).slice(0, 12);
 const aiArticles = allArticleTasks.filter((a) => a.cluster === 'digital-life' || a.title.includes('AI') || a.title.includes('ChatGPT') || a.title.includes('Claude'));
 
-const aiTitle = '2026-2027 ChatGPT / Claude / Gemini 专用机场推荐与 2027 原生 IP 防风控指南 | 机场索引';
+const aiTitle = 'AI 工具节点指南：ChatGPT、Claude 与 Gemini 防风控与地区选择 | 机场索引';
 const aiDesc =
-  '2026-2027 面向 ChatGPT Plus、Claude Pro、Google Gemini 与 Cursor 的专用机场推荐（2027 原生住宅 IP 指南）：精选 Nice加速、寰宇云、灵猫网络、极连云等纯净原生出口机场，避开香港 IP 封锁与多国跳变风控。';
+  '面向 ChatGPT、Claude、Google Gemini 与 Cursor 的节点适配与防风控指南：梳理支持地区清单、纯净原生 IP 筛选标准与香港 IP 受限规避方法。';
 
 const aiFaqs = [
   {
@@ -22,7 +22,7 @@ const aiFaqs = [
 
 const aiSchemas = [
   buildCollectionPageSchema({
-    name: '2026-2027 AI 工具节点推荐与防风控指南',
+    name: 'AI 工具节点适配与防风控指南',
     description: aiDesc,
     path: '/ai/',
   }),
@@ -36,15 +36,16 @@ const aiSchemas = [
 ---
 
 <BaseLayout
+  breadcrumbs={[{ label: 'AI工具' }]}
   title={aiTitle}
   description={aiDesc}
-  keywords="2027 ChatGPT机场推荐,2026-2027 AI专用梯子,Claude原生IP机场,Gemini稳定节点,Cursor代理推荐"
+  keywords="AI工具,ChatGPT节点,Claude防风控IP,Gemini地区节点"
   canonicalPath="/ai/"
   structuredData={aiSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: 'AI工具' }]} />
+      <Breadcrumbs items={[{ label: 'AI工具' }]} emitSchema={false} />
       <span class="badge-lime">AI 工具与节点适配指南</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
         AI 工具专栏：ChatGPT、Claude 与 Gemini 节点优化指南

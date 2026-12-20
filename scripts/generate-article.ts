@@ -7,8 +7,11 @@ import {
   logError,
   logInfo,
   parseCliArgs,
+  parseCsv,
   printCheckReport,
   readJsonFile,
+  readTextFile,
+  walkFiles,
   writeTextFile,
   type CheckIssue,
   type ScriptCheckReport,
@@ -17,7 +20,11 @@ import {
   ArticleTaskSchema,
   ClientSchema,
   ProviderSchema,
+  buildCharacterNgrams,
+  computeJaccardSimilarity,
   loadAutomationConfig,
+  parseMdxDocument,
+  stripMdxSyntax,
   type ArticleTaskEntry,
   type AutomationConfig,
   type ClientEntry,
@@ -78,7 +85,7 @@ function buildVerifiedContextPrompt(
     `- publishedAt: "${today}" | updatedAt: "${today}"`,
     ``,
     `## 强制写作与合规约束`,
-    `1. 必须输出完整合法的 MDX 文件，以 --- Frontmatter 开头，严格包含: id, title, description, cluster, primaryKeyword, secondaryKeywords, searchIntent, directAnswer, applicableConditions, relatedProviders, relatedClients, relatedTools, publishedAt, updatedAt, isSubstantiveUpdate(false), featured(false), draft(false), canonicalPath, faqItems(2-4条), sources(2-3条)。`,
+    `1. 必须输出完整合法的 MDX 文件，以 --- Frontmatter 开头，严格包含: id, title, description, cluster, primaryKeyword, secondaryKeywords, searchIntent, directAnswer, applicableConditions, relatedProviders, relatedClients, relatedTools, publishedAt, updatedAt, isSubstantiveUpdate(false), featured(false), draft(true), canonicalPath, faqItems(2-4条), sources(2-3条)。注：新增 AI 稿件默认保持 draft: true，须通过事实/原创性/意图人工复核后再改为 false 发布。`,
     `2. directAnswer 字段必须 60-280 字，第一句话直击问题核心答案，禁止废话铺垫。`,
     `3. 正文结构必须清晰包含至少 3 个二级标题 (##)，可读字数至少 1600 字，包含具体操作步骤/对比表格/决策清单。`,
     `4. 严禁虚构三网晚高峰测速延迟数字、严禁编造 "综合评分 9.8/10" 等假评分，必须明确标明本地带宽实测需读者自行结合 /tools/latency-logger/ 校验。`,
@@ -143,7 +150,13 @@ export async function generateSingleArticle(options: {
     maxTokens: 4800,
   });
 
-  const mdxContent = `${stripCodeFences(aiResp.content)}\n`;
+  let mdxContent = `${stripCodeFences(aiResp.content)}\n`;
+  // 强制所有新增 AI 生成稿件以 draft: true 落盘，须经事实/原创性/意图复核后才可发布
+  mdxContent = mdxContent.replace(/^(draft:\s*)false\b/m, '$1true');
+  if (!/^draft:\s*true\b/m.test(mdxContent)) {
+    mdxContent = mdxContent.replace(/^---\r?\n/, '---\ndraft: true\n');
+  }
+
   const review = reviewSingleArticleMdx(filePath, mdxContent, options.config);
   const errors = review.issues.filter((i) => i.level === 'error');
   if (errors.length > 0) {
@@ -156,12 +169,78 @@ export async function generateSingleArticle(options: {
     };
   }
 
+  // 原创性查重门禁：与现有文章比较正文 3-gram / 标题 2-gram Jaccard 相似度
+  try {
+    const parsedNew = parseMdxDocument(mdxContent);
+    const newTitle = String(parsedNew.frontmatter.title ?? options.task.title);
+    const newTitleNg = buildCharacterNgrams(newTitle, 2);
+    const newBodyNg = buildCharacterNgrams(stripMdxSyntax(parsedNew.body), 3);
+    for (const existingPath of walkFiles('src/content/articles', ['.md', '.mdx'])) {
+      if (existingPath === filePath) continue;
+      const existingParsed = parseMdxDocument(readTextFile(existingPath));
+      const exTitle = String(existingParsed.frontmatter.title ?? '');
+      const tSim = computeJaccardSimilarity(newTitleNg, buildCharacterNgrams(exTitle, 2));
+      const bSim = computeJaccardSimilarity(
+        newBodyNg,
+        buildCharacterNgrams(stripMdxSyntax(existingParsed.body), 3)
+      );
+      if (bSim >= options.config.qualityThresholds.bodyJaccardWarnThreshold) {
+        return {
+          id: options.task.id,
+          status: 'failed',
+          filePath,
+          message: `原创性门禁拦截：与 ${existingPath} 正文 3-gram 相似度 ${(bSim * 100).toFixed(1)}% >= ${(options.config.qualityThresholds.bodyJaccardWarnThreshold * 100).toFixed(0)}%`,
+          costUsd: aiResp.estimatedCostUsd,
+        };
+      }
+      if (tSim >= options.config.qualityThresholds.titleJaccardWarnThreshold) {
+        return {
+          id: options.task.id,
+          status: 'failed',
+          filePath,
+          message: `原创性门禁拦截：与 ${existingPath} 标题 2-gram 相似度 ${(tSim * 100).toFixed(1)}% >= ${(options.config.qualityThresholds.titleJaccardWarnThreshold * 100).toFixed(0)}%`,
+          costUsd: aiResp.estimatedCostUsd,
+        };
+      }
+    }
+
+    // 搜索意图/主关键词冲突门禁：校验 primaryKeyword 不与 data/keyword-map.csv 其他 URL 冲突
+    const newKw = String(parsedNew.frontmatter.primaryKeyword ?? options.task.primaryKeyword)
+      .trim()
+      .toLowerCase();
+    if (fileExists('data/keyword-map.csv') && newKw) {
+      const kmRows = parseCsv(readTextFile('data/keyword-map.csv'));
+      const conflict = kmRows.find(
+        (r) =>
+          (r.keyword ?? '').trim().toLowerCase() === newKw &&
+          (r.canonical_url ?? '').trim() !== options.task.canonicalUrl
+      );
+      if (conflict) {
+        return {
+          id: options.task.id,
+          status: 'failed',
+          filePath,
+          message: `搜索意图门禁拦截：主关键词 "${newKw}" 已被 ${conflict.canonical_url} 占用`,
+          costUsd: aiResp.estimatedCostUsd,
+        };
+      }
+    }
+  } catch (err) {
+    return {
+      id: options.task.id,
+      status: 'failed',
+      filePath,
+      message: `发布前门禁校验异常: ${err instanceof Error ? err.message : String(err)}`,
+      costUsd: aiResp.estimatedCostUsd,
+    };
+  }
+
   writeTextFile(filePath, mdxContent);
   return {
     id: options.task.id,
     status: 'generated',
     filePath,
-    message: `成功生成并通过审查 (${review.readableChars} 字, 模型 ${aiResp.model}, 预估 $${aiResp.estimatedCostUsd.toFixed(4)})`,
+    message: `成功生成草稿并通过原创性/意图门禁 (draft: true, ${review.readableChars} 字, 模型 ${aiResp.model}, 预估 $${aiResp.estimatedCostUsd.toFixed(4)})`,
     costUsd: aiResp.estimatedCostUsd,
   };
 }

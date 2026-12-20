@@ -1,25 +1,42 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_METRICS } from '../utils/data';
+import { CONTENT_CLUSTERS } from '../utils/clusters';
 ---
 
 <BaseLayout
   title="页面未找到 (404) | 机场索引"
-  description="抱歉，您访问的页面不存在或已迁移至新地址。"
-  canonicalPath="/404/"
+  description="抱歉，您访问的页面不存在或已迁移至新地址。可通过站内检索或下方六大内容集群入口继续查询。"
   noindex={true}
+  omitCanonical={true}
+  robots="noindex, follow"
 >
-  <section class="py-20">
-    <div class="container-directory max-w-2xl text-center space-y-6">
-      <span class="badge-danger font-mono-num text-sm">404 · 页面未找到</span>
-      <h1 class="text-3xl sm:text-5xl font-black text-[var(--text-primary)]">未找到您访问的页面</h1>
-      <p class="text-base text-[var(--text-secondary)]">
-        该页面可能已被整合到权威专题页或路径已调整。您可以使用顶部“全站检索”搜索全站内容，或通过下方核心入口直达。
-      </p>
-      <div class="flex flex-wrap justify-center gap-3 pt-2">
-        <a href="/" class="btn-primary no-underline">返回机场索引首页</a>
-        <a href="/airport/" class="btn-outline no-underline">浏览 {SITE_METRICS.totalProviders} 家机场大全</a>
-        <a href="/download/" class="btn-outline no-underline">前往客户端下载中心</a>
+  <section class="py-16 sm:py-20">
+    <div class="container-directory max-w-4xl space-y-8">
+      <div class="text-center space-y-4">
+        <span class="badge-danger font-mono-num text-sm">404 · 页面未找到</span>
+        <h1 class="text-3xl sm:text-5xl font-black text-[var(--text-primary)]">未找到您访问的页面</h1>
+        <p class="text-base text-[var(--text-secondary)] max-w-2xl mx-auto">
+          该页面可能已被整合到权威专题页或路径已调整。您可以使用顶部“全站检索”快速查找，或从下方核心入口与六大内容集群直达。
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <a href="/" class="btn-primary no-underline">返回机场索引首页</a>
+          <a href="/ranking/" class="btn-outline no-underline">查看客观排行榜</a>
+          <a href="/airport/" class="btn-outline no-underline">浏览 {SITE_METRICS.totalProviders} 家机场大全</a>
+          <a href="/download/" class="btn-outline no-underline">客户端兼容性矩阵</a>
+        </div>
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 text-xs pt-4">
+        {CONTENT_CLUSTERS.map((c) => (
+          <a
+            href={c.pillarHref}
+            class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)] no-underline block space-y-1"
+          >
+            <div class="font-black text-sm text-[var(--text-primary)]">{c.name}</div>
+            <p class="text-[var(--text-secondary)]">{c.description}</p>
+          </a>
+        ))}
       </div>
     </div>
   </section>

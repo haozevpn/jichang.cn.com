@@ -8,10 +8,10 @@
 
 | 编号 | 候选标题 | 主关键词 | 搜索意图 | 规范 URL | 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| ART-001 | 2026-2027 稳定机场推荐评测：2027 IEPL 与 BGP 线路实操挑选基准 | 稳定机场推荐 | commercial | `/articles/rec-01/` | 已完成待核验 |
-| ART-002 | 便宜机场推荐避坑指南：¥6-¥15 档位性价比筛选法则 | 便宜机场推荐 | commercial | `/articles/rec-02/` | 已完成待核验 |
-| ART-003 | 专线机场推荐汇总：什么是真正的 IPLC / IEPL 物理内网 | 专线机场推荐 | commercial | `/articles/rec-03/` | 已完成待核验 |
-| ART-004 | 按量付费与不限时机场推荐：低频备用用户怎么买最省钱 | 按量付费机场推荐 | commercial | `/articles/rec-04/` | 已完成待核验 |
+| ART-001 | 稳定机场挑选评测基准：IEPL 与 BGP 线路晚高峰核验指南 | 稳定机场挑选评测基准 | commercial | `/articles/rec-01/` | 已完成待核验 |
+| ART-002 | 便宜机场推荐避坑指南：¥6-¥15 档位性价比筛选法则 | 便宜机场避坑筛选法则 | commercial | `/articles/rec-02/` | 已完成待核验 |
+| ART-003 | 专线机场推荐汇总：什么是真正的 IPLC / IEPL 物理内网 | IEPL与IPLC物理专线解读 | commercial | `/articles/rec-03/` | 已完成待核验 |
+| ART-004 | 按量付费与不限时流量包选购方案：低频备用用户怎么买最省钱 | 按量付费低频备用方案 | commercial | `/articles/rec-04/` | 已完成待核验 |
 | ART-005 | 高性价比机场判断标准：不要只看月付价格，必须算清每GB成本 | 高性价比机场 | commercial | `/articles/rec-05/` | 已完成待核验 |
 | ART-006 | Clash 机场推荐与规则兼容挑选：支持 Mihomo 全协议标准 | Clash机场推荐 | commercial | `/articles/rec-06/` | 已完成待核验 |
 | ART-007 | Shadowrocket 小火箭机场推荐：iOS 用户的低功耗专线选择 | 小火箭机场推荐 | commercial | `/articles/rec-07/` | 已完成待核验 |
@@ -37,24 +37,24 @@
 | ART-027 | 机场带自研一键客户端好不好？适合纯小白 vs 通用客户端对比 | 一键客户端机场 | informational | `/articles/rec-27/` | 已完成待核验 |
 | ART-028 | 三网用户怎么挑机场入口：电信 CN2、联通与移动宽带各自适配要点 | 三网优化机场推荐 | informational | `/articles/rec-28/` | 已完成待核验 |
 | ART-029 | 机场跑路风险规避手册：为什么建议主用月付+备用不限时流量包 | 怎么降低机场跑路风险 | informational | `/articles/rec-29/` | 已完成待核验 |
-| ART-030 | 2026-2027 机场排行榜评测维度解析：怎样辨别 2027 榜单水分与真实参数 | 机场排行榜靠谱吗 | informational | `/articles/rec-30/` | 已完成待核验 |
+| ART-030 | 机场排行榜评测维度解析：怎样辨别榜单水分与真实参数 | 机场排行榜靠谱吗 | informational | `/articles/rec-30/` | 已完成待核验 |
 
 ## 集群：机场品牌深度评测及套餐对比（共 30 篇）
 
 | 编号 | 候选标题 | 主关键词 | 搜索意图 | 规范 URL | 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| ART-031 | 极连云深度评测补完：不同地区节点场景分工与三网调度策略分析 | 极连云评测 | commercial | `/articles/rev-01/` | 已完成待核验 |
-| ART-032 | 光年梯深度分析：老牌全 IPLC 专线与独享公网 IP 适合哪类用户 | 光年梯怎么样 | commercial | `/articles/rev-02/` | 已完成待核验 |
-| ART-033 | 快狸机场评测：自研傻瓜客户端 + 60+ 专线节点的优缺点拆解 | 快狸机场怎么样 | commercial | `/articles/rev-03/` | 已完成待核验 |
-| ART-034 | 大佬云深度评测：99.9% SLA 与旗舰 IEPL/IPLC 套餐档位对比 | 大佬云机场评测 | commercial | `/articles/rev-04/` | 已完成待核验 |
-| ART-035 | 速界 SpeedWorld 评测：不限设备大带宽与专属客户端实际定位 | 速界机场怎么样 | commercial | `/articles/rev-05/` | 已完成待核验 |
-| ART-036 | 瞬云机场评测：Anycast 多入口负载均衡与全节点 1.0 倍率分析 | 瞬云机场评测 | commercial | `/articles/rev-06/` | 已完成待核验 |
-| ART-037 | 环球梯评测：原生节点、按次流量重置包与 4K/8K 观影性价比 | 环球梯怎么样 | commercial | `/articles/rev-07/` | 已完成待核验 |
-| ART-038 | 神行加速评测：BGP 三网优化 VLESS 协议与阶梯年付折扣解析 | 神行加速机场评测 | commercial | `/articles/rev-08/` | 已完成待核验 |
-| ART-039 | 云界线深度分析：全专线 1.0 倍率及首单 7 折码 yjx888 成本核算 | 云界线机场评测 | commercial | `/articles/rev-09/` | 已完成待核验 |
-| ART-040 | 闪电鼠评测：2.5Gbps 峰值 IEPL 专线与 7×24 真人售后体系 | 闪电鼠机场怎么样 | commercial | `/articles/rev-10/` | 已完成待核验 |
-| ART-041 | 榴莲云深度分析：金枕小包到猫山王全线 IPLC 套餐流量性价比 | 榴莲云机场评测 | commercial | `/articles/rev-11/` | 已完成待核验 |
-| ART-042 | 花云 FlowerCloud 评测：高定价金牌 IEPL 专线贵在哪里？ | 花云机场怎么样 | commercial | `/articles/rev-12/` | 已完成待核验 |
+| ART-031 | 极连云节点分工与三网调度策略：五区专线与 Clash 分流配置补完 | 极连云节点分工与三网调度 | commercial | `/articles/rev-01/` | 已完成待核验 |
+| ART-032 | 光年梯纯 Shadowsocks 协议与独享公网 IP 定位深度解析 | 光年梯纯SS协议与独享IP分析 | commercial | `/articles/rev-02/` | 已完成待核验 |
+| ART-033 | 快狸自研客户端与 60+ 专线节点优缺点工程拆解 | 快狸自研客户端与节点拆解 | commercial | `/articles/rev-03/` | 已完成待核验 |
+| ART-034 | 大佬云 99.9% SLA 保障与旗舰 IEPL/IPLC 套餐档位对比 | 大佬云SLA与旗舰档位对比 | commercial | `/articles/rev-04/` | 已完成待核验 |
+| ART-035 | 速界 SpeedWorld 不限设备大带宽与专属客户端定位解析 | 速界不限设备与专属端定位 | commercial | `/articles/rev-05/` | 已完成待核验 |
+| ART-036 | 瞬云机场 Anycast 智能多入口负载均衡与 1.0x 倍率解析 | 瞬云Anycast多入口分析 | commercial | `/articles/rev-06/` | 已完成待核验 |
+| ART-037 | 环球梯原生节点、按次流量重置包与 4K/8K 成本解析 | 环球梯原生节点与重置包分析 | commercial | `/articles/rev-07/` | 已完成待核验 |
+| ART-038 | 神行加速 BGP 三网优化、VLESS 协议与阶梯年付折扣解析 | 神行加速BGP与VLESS年付分析 | commercial | `/articles/rev-08/` | 已完成待核验 |
+| ART-039 | 云界线全专线 1.0x 倍率与首单 7 折码 yjx888 成本核算 | 云界线全专线与首单折扣核算 | commercial | `/articles/rev-09/` | 已完成待核验 |
+| ART-040 | 闪电鼠 2.5Gbps 峰值 IEPL 专线与 7×24 真人售后体系分析 | 闪电鼠2.5G专线与售后分析 | commercial | `/articles/rev-10/` | 已完成待核验 |
+| ART-041 | 榴莲云全线 IPLC 套餐从金枕小包到猫山王性价比解析 | 榴莲云IPLC阶梯性价比分析 | commercial | `/articles/rev-11/` | 已完成待核验 |
+| ART-042 | 花云 FlowerCloud 高定价金牌 IEPL 专线架构成本解析 | 花云金牌IEPL专线定价分析 | commercial | `/articles/rev-12/` | 已完成待核验 |
 | ART-043 | 飞猫云与龙猫云对比分析：高带宽 IPLC 物理专线与不限时包差异 | 飞猫云对比龙猫云 | commercial | `/articles/rev-13/` | 已完成待核验 |
 | ART-044 | 大哥云与边缘节点对比：主打自研傻瓜化一键客户端的两家老牌机场 | 大哥云对比边缘节点 | commercial | `/articles/rev-14/` | 已完成待核验 |
 | ART-045 | Nice加速与寰宇云评测：纯净住宅家宽 IP 与 Claude/GPT 防风控 | Nice加速对比寰宇云 | commercial | `/articles/rev-15/` | 已完成待核验 |
@@ -70,9 +70,9 @@
 | ART-055 | 影子VPN、光速云与星岛梦对比：IEPL 专线与 BGP 智能选路差异 | 影子VPN对比光速云 | commercial | `/articles/rev-25/` | 已完成待核验 |
 | ART-056 | 鲲鹏加速与 LiZione、哆啦A梦评测：¥5.9 低价梯队、游戏低延迟与流媒体分流 | 哆啦A梦机场评测 | commercial | `/articles/rev-26/` | 已完成待核验 |
 | ART-057 | 奈云跑路复盘与隐云高危预警通告：为什么同主体机场必须立刻避雷 | 奈云跑路隐云避雷 | informational | `/articles/rev-27/` | 已完成待核验 |
-| ART-058 | 2026-2027 主流机场优惠码实效盘点：2027 JLY888、GNT80、yjx888 抵扣规则 | 机场优惠码怎么用 | commercial | `/articles/rev-28/` | 已完成待核验 |
+| ART-058 | 2026-2027 主流机场优惠码实效盘点：JLY888、GNT80、yjx888 抵扣规则 | 机场优惠码怎么用 | commercial | `/articles/rev-28/` | 已完成待核验 |
 | ART-059 | 年付 ¥96 档位专线小包横向大比拼：8 家主流机场条款细看 | 96元年付机场对比 | commercial | `/articles/rev-29/` | 已完成待核验 |
-| ART-060 | 2026-2027 机场不限时流量包横向对比：¥45 到 ¥399 哪个每 GB 最划算 | 不限时机场套餐对比 | commercial | `/articles/rev-30/` | 已完成待核验 |
+| ART-060 | 机场不限时流量包横向对比：¥45 到 ¥399 每 GB 算术单价解析 | 不限时机场套餐对比 | commercial | `/articles/rev-30/` | 已完成待核验 |
 
 ## 集群：客户端教程及下载（共 30 篇）
 

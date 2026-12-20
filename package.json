@@ -21,9 +21,11 @@
     "check-duplicates": "tsx scripts/check-duplicates.ts",
     "verify-providers": "tsx scripts/verify-providers.ts",
     "verify-pricing": "tsx scripts/verify-pricing.ts",
+    "verify-status": "tsx scripts/verify-status.ts",
     "check-coupons": "tsx scripts/check-coupons.ts",
     "check-clients": "tsx scripts/check-client-versions.ts",
-    "indexnow": "tsx scripts/indexnow.ts"
+    "indexnow": "tsx scripts/indexnow.ts",
+    "export-seo-reports": "tsx scripts/export-seo-reports.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.6",

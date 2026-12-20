@@ -27,3 +27,16 @@ faqItems:
 ## 二、安全提示与系统兼容
 
 全线兼容 Windows 10/11、macOS 与常见 Linux 桌面发行版。在 Linux 环境下建议优先使用 AppImage 或官方打包的 deb/rpm 安装包，同样只在需要终端全局接管时开启 TUN 服务权限，常规浏览网页开启系统代理即可有效减少电量开销。
+
+## 二、协议兼容范围与订阅格式说明
+
+根据 `data/clients.json` 核验规格，**Clash Nyanpasu**（内核：Mihomo / Clash-rs）支持平台为 **Windows, macOS, Linux**，芯片架构覆盖 **x64, ARM64**，兼容协议包括：**Shadowsocks, Trojan, VMess, VLESS, Hysteria2, TUIC**。
+
+- **与其他客户端横向对照**：如需比较 Hysteria2、VLESS、AnyTLS 或 Shadowsocks 的跨端支持度，请直接查阅 [客户端协议兼容性矩阵](/download/#compatibility-matrix)。
+- **订阅格式与安全边界**：不同服务商提供的链接可能为 Base64 通用格式、Clash/Mihomo YAML 或 sing-box JSON；导入前建议了解 [订阅链接格式差异](/articles/cli-21/)，并尽量避免把私密订阅丢给未知第三方在线转换服务（详见 [订阅转换安全风险](/articles/cli-22/)）。
+
+## 三、常见故障排查与官方来源校验
+
+1. **安装前校验官方源**：从 GitHub libnyanpasu 仓库获取签发版本。 若从 GitHub Releases 下载桌面安装包，推荐按 [代理客户端防假冒验证教程](/articles/cli-23/) 核对 SHA256 校验值。
+2. **连接超时先查系统时间**：若导入后全部节点显示 Timeout，先同步设备系统时间（误差超过 90 秒会导致 TLS 握手失败），或参考 [节点全红超时排查手册](/articles/faq-01/)。
+3. **延伸配置教程**：推荐继续阅读 [Clash Nyanpasu 上手指南](/articles/cli-05/) 与 [Mihomo 内核解析](/articles/cli-04/)，需要选购适配节点时可在 [机场客观排行榜](/ranking/) 按协议与每 GB 成本筛选。

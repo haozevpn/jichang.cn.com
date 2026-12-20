@@ -28,6 +28,7 @@ const toolSchema = {
 ---
 
 <BaseLayout
+  breadcrumbs={[{ label: '网络工具', href: '/tools/' }, { label: tool.name }]}
   title={`${tool.name} - 在线免费实用网络工具 | 机场索引`}
   description={`${tool.description} 透明计算公式：${tool.formulaSummary}。`}
   canonicalPath={`/tools/${tool.slug}/`}
@@ -35,7 +36,7 @@ const toolSchema = {
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: '网络工具', href: '/tools/' }, { label: tool.name }]} />
+      <Breadcrumbs items={[{ label: '网络工具', href: '/tools/' }, { label: tool.name }]} emitSchema={false} />
       <span class="badge-lime">在线工具 · {tool.shortName}</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">{tool.name}</h1>
       <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">{tool.description}</p>

@@ -1,0 +1,552 @@
+[
+  {
+    "providerSlug": "jilianyun",
+    "providerName": "极连云",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-19",
+    "lastStatusChangeAt": "2026-12-19",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验官方注册入口与公开套餐页，当前处于正常在营收录状态；历史已收录 4 组 SpeedCentre+ 多地三网测速截图参考。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "guangnianti",
+    "providerName": "光年梯",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "yunjing",
+    "providerName": "云镜",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-19",
+    "lastStatusChangeAt": "2026-12-19",
+    "sourceType": "merchant_announcement",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "shunyun",
+    "providerName": "瞬云机场",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "kunpengjiasu",
+    "providerName": "鲲鹏加速",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-19",
+    "lastStatusChangeAt": "2026-12-19",
+    "sourceType": "merchant_announcement",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "yuntujichang",
+    "providerName": "云图机场",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "dalaoyun",
+    "providerName": "大佬云",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-19",
+    "lastStatusChangeAt": "2026-12-19",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "shandianshu",
+    "providerName": "闪电鼠",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-19",
+    "lastStatusChangeAt": "2026-12-19",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "bianyuanjiedian",
+    "providerName": "边缘节点",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "kuaili",
+    "providerName": "快狸",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "sujie",
+    "providerName": "速界",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "yunjiexian",
+    "providerName": "云界线",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-19",
+    "lastStatusChangeAt": "2026-12-19",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "huanqiuti",
+    "providerName": "环球梯",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-19",
+    "lastStatusChangeAt": "2026-12-19",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "shenxingjiasu",
+    "providerName": "神行加速",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-19",
+    "lastStatusChangeAt": "2026-12-19",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "kexinyun",
+    "providerName": "可信云",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "liulianyun",
+    "providerName": "榴莲云",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-19",
+    "lastStatusChangeAt": "2026-12-19",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "bianjieyun",
+    "providerName": "边界云 (边界云加速器)",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "edgex",
+    "providerName": "Edge-X机场",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "dengtajichang",
+    "providerName": "灯塔机场",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "jisucloud",
+    "providerName": "极速cloud",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "jiuyunjichang",
+    "providerName": "九云机场",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "yingzi",
+    "providerName": "影子 (影子VPN)",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "feimaoyun",
+    "providerName": "飞猫云",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "guangsuyun",
+    "providerName": "光速云",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "nicejiasu",
+    "providerName": "Nice加速",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "lingmaowangluo",
+    "providerName": "灵猫网络",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "xingdaomeng",
+    "providerName": "星岛梦",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "quanqiuyun",
+    "providerName": "全球云",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "huanyuyun",
+    "providerName": "寰宇云",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "lumina",
+    "providerName": "Lumina",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "pinhaolian",
+    "providerName": "拼好连 (Runway Cloud)",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "99ba",
+    "providerName": "99吧",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "jinyun",
+    "providerName": "锦云",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "jisuyunjichang",
+    "providerName": "极速云机场",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "shanshuiyun",
+    "providerName": "山水云",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "miaomiaoyun",
+    "providerName": "秒秒云",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "xundavpn",
+    "providerName": "迅达VPN",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "kedajiasuqi",
+    "providerName": "可达加速器",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "naiyun",
+    "providerName": "奈云",
+    "status": "confirmed_defunct",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-06-01",
+    "sourceType": "public_incident_record",
+    "evidenceSummary": "2026年6月确认跑路失联，官网及节点全部停止服务，已永久剔除出推荐榜单与选购器。",
+    "incidentHistory": [
+      {
+        "date": "2026-06-01",
+        "event": "确认跑路失联，全线节点不可用，官网与售后渠道失联",
+        "severity": "critical"
+      },
+      {
+        "date": "2026-12-18",
+        "event": "纳入风险隔离黑名单归档，仅保留避坑查询词条",
+        "severity": "info"
+      }
+    ],
+    "recommendedAction": "严禁付款或充值；如曾使用相同邮箱密码注册其他服务，请立即修改密码。"
+  },
+  {
+    "providerSlug": "yinyun",
+    "providerName": "隐云",
+    "status": "high_risk_warning",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-06-01",
+    "sourceType": "public_incident_record",
+    "evidenceSummary": "与已跑路机场「奈云」属同一运营主体，官网与支付通道存在明显异常，已移出全部推荐排序。",
+    "incidentHistory": [
+      {
+        "date": "2026-06-01",
+        "event": "关联主体「奈云」确认跑路，触发同主体高危预警",
+        "severity": "critical"
+      },
+      {
+        "date": "2026-12-18",
+        "event": "永久隔离出推荐榜单、排行榜及智能选购器",
+        "severity": "info"
+      }
+    ],
+    "recommendedAction": "切勿充值或续费；存量用户请立即迁移至其他独立主体月付或按量备用方案。"
+  },
+  {
+    "providerSlug": "shanhaijichang",
+    "providerName": "山海机场",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "lizione",
+    "providerName": "LiZione",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "duolaameng",
+    "providerName": "哆啦A梦",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "dageyun",
+    "providerName": "大哥云",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "longmaoyun",
+    "providerName": "龙猫云",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "feiniaojichang",
+    "providerName": "飞鸟机场",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "qingyunti",
+    "providerName": "青云梯",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  },
+  {
+    "providerSlug": "huayun",
+    "providerName": "花云 (FlowerCloud)",
+    "status": "operational",
+    "lastCheckedAt": "2026-12-18",
+    "lastStatusChangeAt": "2026-12-18",
+    "sourceType": "official_portal_check",
+    "evidenceSummary": "已核验公开注册入口及套餐信息，未发现跑路/失联记录；长期跨省晚高峰在线率仍待独立探针持续监测。",
+    "incidentHistory": [],
+    "recommendedAction": "首次使用建议以月付低门槛档位在本地晚高峰（20:00-23:00）验真，并自备独立不限时备用包。"
+  }
+]

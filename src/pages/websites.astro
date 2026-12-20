@@ -42,6 +42,7 @@ const websitesSchema = buildCollectionPageSchema({
 ---
 
 <BaseLayout
+  breadcrumbs={[{ label: '海外网站' }]}
   title="海外网站导航 - 科研学术、AI工作台、开发文档与流媒体入口 | 机场索引"
   description={websitesDesc}
   canonicalPath="/websites/"
@@ -49,7 +50,7 @@ const websitesSchema = buildCollectionPageSchema({
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: '海外网站' }]} />
+      <Breadcrumbs items={[{ label: '海外网站' }]} emitSchema={false} />
       <span class="badge-lime">海外官网直达导航</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
         海外常用权威网站与学术开发入口导航

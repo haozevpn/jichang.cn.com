@@ -23,6 +23,7 @@ const appsSchema = buildCollectionPageSchema({
 ---
 
 <BaseLayout
+  breadcrumbs={[{ label: '海外APP' }]}
   title="海外 APP 资源与官方安全下载渠道指南 | 机场索引"
   description={appsDesc}
   canonicalPath="/apps/"
@@ -30,7 +31,7 @@ const appsSchema = buildCollectionPageSchema({
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: '海外APP' }]} />
+      <Breadcrumbs items={[{ label: '海外APP' }]} emitSchema={false} />
       <span class="badge-lime">海外正版应用获取指南</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
         海外常用 APP 清单与官方正版下载渠道

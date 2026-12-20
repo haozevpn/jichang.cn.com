@@ -6,9 +6,9 @@ import { buildCollectionPageSchema } from '../utils/seo';
 
 const wikiArticles = allArticleTasks.filter((a) => a.cluster === 'wiki');
 const wikiDesc =
-  '2026-2027 系统化科学上网与机场网络技术百科（2027 协议科普）：全面科普 IEPL/IPLC 物理专线、BGP 多线中转、CN2 路由、Shadowsocks、Trojan、VLESS、Hysteria2、节点倍率及原生 IP 概念。';
+  '机场线路与网络协议技术百科：系统科普 IEPL/IPLC 物理专线、BGP 多线中转、CN2 路由、Shadowsocks、Trojan、VLESS、Hysteria2、节点倍率与原生 IP。';
 const wikiSchema = buildCollectionPageSchema({
-  name: '2026-2027 机场线路与网络协议技术百科',
+  name: '机场线路与网络协议技术百科',
   description: wikiDesc,
   path: '/wiki/',
   itemList: wikiArticles.map((a) => ({ name: a.title, url: a.canonicalUrl })),
@@ -16,15 +16,16 @@ const wikiSchema = buildCollectionPageSchema({
 ---
 
 <BaseLayout
-  title="2026-2027 机场线路与网络协议百科 - IEPL、IPLC、BGP、VLESS、Hysteria2 科普 | 机场索引"
+  breadcrumbs={[{ label: '线路百科' }]}
+  title="线路百科：IEPL、IPLC、BGP、VLESS 与 Hysteria2 协议科普 | 机场索引"
   description={wikiDesc}
-  keywords="2027机场线路百科,2026-2027 IEPL专线解析,IPLC和IEPL区别,VLESS与Hysteria2协议,机场节点倍率"
+  keywords="线路百科,IEPL原理,IPLC和IEPL区别,VLESS协议,Hysteria2协议"
   canonicalPath="/wiki/"
   structuredData={[wikiSchema]}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: '线路百科' }]} />
+      <Breadcrumbs items={[{ label: '线路百科' }]} emitSchema={false} />
       <span class="badge-lime">线路与协议技术百科</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
         线路百科：跨境专线架构、代理协议与核心指标科普

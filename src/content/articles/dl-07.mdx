@@ -67,3 +67,9 @@ faqItems:
 ## 四、为科研浏览器与学术工具配置独立的规则优化策略
 
 高频查文献的学者经常会在下载某篇上百兆的实验数据集或大型开源权重时发现速度忽快忽慢。这除了跟目标网站自身海外 CDN 节点分配相关之外，在代理客户端内部把常见的学术基础设施域名群（如 \`arxiv.org\`、\`github.com\`、\`githubusercontent.com\`、\`scholar.google.com\`、\`huggingface.co\` 与 \`cdn-lfs.huggingface.co\`）单独编进一个可控策略组也是一项好习惯。平时查文本和看论文可以走低延迟香港专线，一旦点击拉取十几个 GB 的大型大模型或科学数据包，立刻临时在独立组切换至单价划算、月配额高达 500GB–1000GB 的美日高带宽吞吐节点。
+
+---
+
+## 关联工具与安全核验入口
+
+在配置海外数字服务与 AI 工作流时，建议配合查阅 [AI 工具与海外资源指南](/ai/)、[极连云档案与套餐表](/airport/jilianyun/)、[光年梯档案与套餐表](/airport/guangnianti/)，以及 [Clash Verge Rev](/clients/clash-verge-rev/)、[v2rayN](/clients/v2rayn/)，避免误入高仿站点或触发共享 IP 风控。

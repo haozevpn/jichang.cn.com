@@ -57,3 +57,9 @@ faqItems:
 ## 四、处理与浏览器安全扩展（如 SwitchyOmega）的端口打架
 
 很多从早期代理工具迁移过来的老电脑，Chrome 浏览器里依然留着以前装过的 Proxy SwitchyOmega 插件且一直保持着开启“固定情景模式（例如指向已弃用的老端口 1080）”！当你重新装了新版 v2rayN 并打开了系统代理，结果浏览器插件强行接管并依然往死端口发请求，自然怎么开都连不上网！排障时一定要点开浏览器右上角扩展列表，将任何代理辅助插件切换回“系统代理（System Proxy）”或暂时禁用插件，把端口调度权完整交还给系统底层客户端即可。
+
+---
+
+## 延伸排查入口与关联资料
+
+如上述步骤后仍未恢复，建议结合 [故障排查 FAQ 中心](/faq/)、[神行加速档案与套餐表](/airport/shenxingjiasu/)、[九云机场档案与套餐表](/airport/jiuyunjichang/) 继续定位根因；并可在 [v2rayN](/clients/v2rayn/)、[Clash Verge Rev](/clients/clash-verge-rev/) 核对相关配置或数据边界。

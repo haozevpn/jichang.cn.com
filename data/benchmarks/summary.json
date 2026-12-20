@@ -49,7 +49,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；已录入 4 组 SpeedCentre+ 历史测速截图参考（见 data/test-evidence.json 与 /airport/jilianyun/#speedtests），但尚未接入 24×7 多省晚高峰长期探针，数值均值保持留空。",
+      "evidenceGrade": "screenshot_reference",
+      "evidenceCount": 4,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "guangnianti",
@@ -63,7 +66,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "yunjing",
@@ -77,7 +83,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "2026-12-19 补录官方套餐与千兆速率/分级技术支持规则；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "2026-12-19 补录官方套餐与千兆速率/分级技术支持规则；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "shunyun",
@@ -91,7 +100,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "kunpengjiasu",
@@ -105,7 +117,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "2026-12-19 已更新初探北冥(¥5.90/月起)至吞吐山海(¥22.00/月)五档公开套餐、5–8台设备及全球多国原生+冷门线路特性；服务特点来自商家页面，未经独立实测。"
+      "note": "2026-12-19 已更新初探北冥(¥5.90/月起)至吞吐山海(¥22.00/月)五档公开套餐、5–8台设备及全球多国原生+冷门线路特性；服务特点来自商家页面，未经独立实测。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "yuntujichang",
@@ -119,7 +134,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "dalaoyun",
@@ -133,7 +151,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "shandianshu",
@@ -147,7 +168,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "bianyuanjiedian",
@@ -161,7 +185,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "kuaili",
@@ -175,7 +202,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "sujie",
@@ -189,7 +219,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "yunjiexian",
@@ -203,7 +236,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "huanqiuti",
@@ -217,7 +253,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "shenxingjiasu",
@@ -231,7 +270,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "kexinyun",
@@ -245,7 +287,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "liulianyun",
@@ -259,7 +304,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "bianjieyun",
@@ -273,7 +321,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "edgex",
@@ -287,7 +338,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "dengtajichang",
@@ -301,7 +355,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "jisucloud",
@@ -315,7 +372,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "jiuyunjichang",
@@ -329,7 +389,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "yingzi",
@@ -343,7 +406,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "feimaoyun",
@@ -357,7 +423,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "guangsuyun",
@@ -371,7 +440,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "nicejiasu",
@@ -385,7 +457,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "lingmaowangluo",
@@ -399,7 +474,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "xingdaomeng",
@@ -413,7 +491,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "quanqiuyun",
@@ -427,7 +508,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "huanyuyun",
@@ -441,7 +525,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "lumina",
@@ -455,7 +542,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "pinhaolian",
@@ -469,7 +559,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "99ba",
@@ -483,7 +576,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "jinyun",
@@ -497,7 +593,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "jisuyunjichang",
@@ -511,7 +610,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "shanshuiyun",
@@ -525,7 +627,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "miaomiaoyun",
@@ -539,7 +644,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "xundavpn",
@@ -553,7 +661,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "kedajiasuqi",
@@ -567,7 +678,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "naiyun",
@@ -581,7 +695,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "风险主体已隔离，不再纳入测速。"
+      "note": "风险主体已隔离，不再纳入测速。",
+      "evidenceGrade": "suspended_risk",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "yinyun",
@@ -595,7 +712,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "风险主体已隔离，不再纳入测速。"
+      "note": "风险主体已隔离，不再纳入测速。",
+      "evidenceGrade": "suspended_risk",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "shanhaijichang",
@@ -609,7 +729,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "lizione",
@@ -623,7 +746,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "duolaameng",
@@ -637,7 +763,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "dageyun",
@@ -651,7 +780,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "longmaoyun",
@@ -665,7 +797,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "feiniaojichang",
@@ -679,7 +814,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "qingyunti",
@@ -693,7 +831,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     },
     {
       "providerSlug": "huayun",
@@ -707,7 +848,10 @@
       "measuredLatencyMs": null,
       "measuredDownloadMbps": null,
       "measuredPacketLossPct": null,
-      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。"
+      "note": "官方套餐与线路说明已核验；跨省三网晚高峰实测样本待真实节点探针接入后补录。",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "sourceRef": "data/test-evidence.json"
     }
   ]
 }

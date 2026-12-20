@@ -2,8 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
-import { allClients } from '../../utils/data';
-import { buildFaqPageSchema } from '../../utils/seo';
+import { allClients, allArticleTasks, getCompatibleProvidersForClient } from '../../utils/data';
+import { buildClientEntityRef, buildFaqPageSchema } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const clientEntries = await getCollection('clients');
@@ -26,9 +26,21 @@ const description =
   entry?.data.description ||
   `${client.name} 官方正版下载入口、内核(${client.coreEngine})、支持系统(${client.platforms.join('/')})、安全签名校验及机场订阅配置教程。`;
 
+const shortName = client.name.split('(')[0].trim();
+const relatedArticles = allArticleTasks
+  .filter(
+    (a) =>
+      a.title.toLowerCase().includes(shortName.toLowerCase()) ||
+      a.primaryKeyword.toLowerCase().includes(shortName.toLowerCase())
+  )
+  .slice(0, 6);
+const compatibleProviders = getCompatibleProvidersForClient(client.slug, 6);
+const clientRef = buildClientEntityRef(client.slug);
+
 const softwareSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
+  ...(clientRef ? { '@id': clientRef['@id'] } : {}),
   name: client.name,
   operatingSystem: client.platforms.join(', '),
   applicationCategory: 'NetworkingApplication',
@@ -46,17 +58,19 @@ const clientSchemas: Array<Record<string, unknown>> = [softwareSchema];
 if (entry && entry.data.faqItems.length > 0) {
   clientSchemas.push(buildFaqPageSchema(entry.data.faqItems));
 }
+const clientBreadcrumbs = [{ label: '客户端下载', href: '/download/' }, { label: client.name }];
 ---
 
 <BaseLayout
   title={title}
   description={description}
   canonicalPath={`/clients/${client.slug}/`}
+  breadcrumbs={clientBreadcrumbs}
   structuredData={clientSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: '客户端下载', href: '/download/' }, { label: client.name }]} />
+      <Breadcrumbs items={clientBreadcrumbs} emitSchema={false} />
 
       <div class="flex flex-wrap items-center gap-2">
         <span class={client.maintenanceStatus === 'active' ? 'badge-emerald' : client.maintenanceStatus === 'archived' ? 'badge-danger' : 'badge-warning'}>
@@ -74,6 +88,9 @@ if (entry && entry.data.faqItems.length > 0) {
         </a>
         <a href={client.officialRepoUrl} target="_blank" rel="noopener noreferrer" class="btn-outline text-sm no-underline">
           查看官方项目主页
+        </a>
+        <a href="/download/#compatibility-matrix" class="btn-outline text-sm no-underline">
+          返回协议兼容矩阵
         </a>
       </div>
     </div>
@@ -116,6 +133,21 @@ if (entry && entry.data.faqItems.length > 0) {
           <strong class="block">🔒 官方来源安全核验提醒</strong>
           <p>{client.securityNote}</p>
         </div>
+
+        {relatedArticles.length > 0 && (
+          <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 space-y-2.5 text-xs">
+            <h2 class="text-sm font-black">关联深度配置与排障教程</h2>
+            <ul class="space-y-1.5 list-none p-0 m-0">
+              {relatedArticles.map((art) => (
+                <li>
+                  <a href={art.canonicalUrl} class="font-semibold text-[var(--accent-primary)] hover:underline">
+                    {art.title} →
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       <div class="lg:col-span-7 space-y-5">
@@ -132,6 +164,22 @@ if (entry && entry.data.faqItems.length > 0) {
           <article class="prose-directory rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
             <Content />
           </article>
+        )}
+
+        {compatibleProviders.length > 0 && (
+          <div class="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 space-y-3">
+            <h2 class="text-base font-black">协议兼容的在营机场参考（按每 GB 单价升序）</h2>
+            <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 text-xs">
+              {compatibleProviders.map((p) => (
+                <a href={`/airport/${p.slug}/`} class="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-2.5 hover:border-[var(--accent-primary)] no-underline block">
+                  <div class="font-extrabold text-[var(--text-primary)]">{p.name}</div>
+                  <div class="text-[11px] text-[var(--text-muted)] mt-0.5 truncate">
+                    {p.protocols.join('/')} · {p.minCostPerGbMonthly ? `¥${p.minCostPerGbMonthly}/GB起` : '查看档案'}
+                  </div>
+                </a>
+              ))}
+            </div>
+          </div>
         )}
       </div>
     </div>

@@ -55,7 +55,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-19",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-19 更新推广注册链接）；已录入 4 组 SpeedCentre+ 三网测速参考",
-    "logo": "/images/logos/jilianyun.jpg"
+    "logo": "/images/logos/jilianyun.jpg",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-19），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "guangnianti",
@@ -112,7 +141,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": "/images/logos/guangnianti.jpg"
+    "logo": "/images/logos/guangnianti.jpg",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "yunjing",
@@ -161,7 +219,30 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-19",
     "verificationStatus": "公开资料与官方套餐已于 2026-12-19 核验补录（本地多省实测延迟/吞吐待独立环境校验）",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "merchant_public_page",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-19），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "stash",
+      "shadowrocket",
+      "sing-box",
+      "hiddify"
+    ]
   },
   {
     "slug": "shunyun",
@@ -217,7 +298,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": "/images/logos/shunyun.png"
+    "logo": "/images/logos/shunyun.png",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "kunpengjiasu",
@@ -269,7 +379,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-19",
     "verificationStatus": "公开套餐与条款已于 2026-12-19 核验更新（特点源自商家页面，未经独立实测；逍遥畅游130GB/99GB及万里鹏程8.8元细节已标注备注）",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "merchant_public_page",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-19），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "yuntujichang",
@@ -325,7 +464,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "dalaoyun",
@@ -384,7 +552,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-19",
     "verificationStatus": "公开资料、套餐与优惠码已核验（2026-12-19）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-19），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "shandianshu",
@@ -444,7 +641,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-19",
     "verificationStatus": "公开资料、套餐与优惠码已核验（2026-12-19）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-19），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "bianyuanjiedian",
@@ -498,7 +724,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "kuaili",
@@ -554,7 +809,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "sujie",
@@ -611,7 +895,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "yunjiexian",
@@ -669,7 +982,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-19",
     "verificationStatus": "公开资料、套餐与优惠码已核验（2026-12-19）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-19），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "huanqiuti",
@@ -728,7 +1070,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-19",
     "verificationStatus": "公开资料、套餐与优惠码已核验（2026-12-19）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-19），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "shenxingjiasu",
@@ -785,7 +1156,35 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-19",
     "verificationStatus": "公开资料、套餐与优惠码已核验（2026-12-19）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-19），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "kexinyun",
@@ -842,7 +1241,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "liulianyun",
@@ -899,7 +1327,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-19",
     "verificationStatus": "公开资料、套餐与优惠码已核验（2026-12-19）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-19），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "bianjieyun",
@@ -954,7 +1411,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": "/images/logos/bianjieyun.jpg"
+    "logo": "/images/logos/bianjieyun.jpg",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "edgex",
@@ -1011,7 +1497,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": "/images/logos/edgex.jpg"
+    "logo": "/images/logos/edgex.jpg",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "dengtajichang",
@@ -1066,7 +1581,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "jisucloud",
@@ -1121,7 +1665,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "jiuyunjichang",
@@ -1175,7 +1748,35 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "yingzi",
@@ -1232,7 +1833,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "feimaoyun",
@@ -1290,7 +1920,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "guangsuyun",
@@ -1345,7 +2004,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": "/images/logos/guangsuyun.jpg"
+    "logo": "/images/logos/guangsuyun.jpg",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "nicejiasu",
@@ -1402,7 +2090,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "lingmaowangluo",
@@ -1457,7 +2174,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "xingdaomeng",
@@ -1512,7 +2258,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "quanqiuyun",
@@ -1567,7 +2342,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": "/images/logos/quanqiuyun.png"
+    "logo": "/images/logos/quanqiuyun.png",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "huanyuyun",
@@ -1624,7 +2428,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": "/images/logos/huanyuyun.png"
+    "logo": "/images/logos/huanyuyun.png",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "lumina",
@@ -1678,7 +2511,35 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "pinhaolian",
@@ -1732,7 +2593,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "99ba",
@@ -1785,7 +2675,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "jinyun",
@@ -1839,7 +2758,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "jisuyunjichang",
@@ -1893,7 +2841,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": "/images/logos/jisuyunjichang.png"
+    "logo": "/images/logos/jisuyunjichang.png",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "shanshuiyun",
@@ -1949,7 +2926,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": "/images/logos/shanshuiyun.jpg"
+    "logo": "/images/logos/shanshuiyun.jpg",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "miaomiaoyun",
@@ -2003,7 +3009,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "xundavpn",
@@ -2059,7 +3094,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": "/images/logos/xundavpn.jpg"
+    "logo": "/images/logos/xundavpn.jpg",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "kedajiasuqi",
@@ -2112,7 +3176,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": "/images/logos/kedajiasuqi.jpg"
+    "logo": "/images/logos/kedajiasuqi.jpg",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "naiyun",
@@ -2157,7 +3250,15 @@
     "riskWarning": "⚠️ 已于 2026 年 6 月确诊彻底跑路失联，节点全灭，切勿点击付费或充值！",
     "verifiedAt": "2026-12-18",
     "verificationStatus": "风险状态已核验并标红隔离",
-    "logo": "/images/logos/naiyun.png"
+    "logo": "/images/logos/naiyun.png",
+    "dataProvenance": {
+      "priceSource": "archived_snapshot",
+      "lineSpecSource": "public_incident_record",
+      "unlockEvidenceStatus": "unavailable",
+      "lastVerifiedSourceNote": "历史风险归档记录，仅供避坑溯源，不再更新商业资料。"
+    },
+    "supportedSubscriptionFormats": [],
+    "compatibleClientSlugs": []
   },
   {
     "slug": "yinyun",
@@ -2202,7 +3303,15 @@
     "riskWarning": "⚠️ 与已跑路“奈云”为同一运营主体，官网及支付通道严重异常，请勿充值！",
     "verifiedAt": "2026-12-18",
     "verificationStatus": "风险状态已核验并标红隔离",
-    "logo": "/images/logos/yinyun.webp"
+    "logo": "/images/logos/yinyun.webp",
+    "dataProvenance": {
+      "priceSource": "archived_snapshot",
+      "lineSpecSource": "public_incident_record",
+      "unlockEvidenceStatus": "unavailable",
+      "lastVerifiedSourceNote": "历史风险归档记录，仅供避坑溯源，不再更新商业资料。"
+    },
+    "supportedSubscriptionFormats": [],
+    "compatibleClientSlugs": []
   },
   {
     "slug": "shanhaijichang",
@@ -2256,7 +3365,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": "/images/logos/shanhaijichang.png"
+    "logo": "/images/logos/shanhaijichang.png",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "lizione",
@@ -2312,7 +3450,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": "/images/logos/lizione.jpg"
+    "logo": "/images/logos/lizione.jpg",
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "duolaameng",
@@ -2367,7 +3534,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "dageyun",
@@ -2422,7 +3618,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "longmaoyun",
@@ -2479,7 +3704,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "feiniaojichang",
@@ -2535,7 +3789,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "qingyunti",
@@ -2589,7 +3872,36 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   },
   {
     "slug": "huayun",
@@ -2646,6 +3958,35 @@
     "riskWarning": null,
     "verifiedAt": "2026-12-18",
     "verificationStatus": "公开资料与官方套餐已核验（2026-12-18）；本地多省实测延迟/吞吐待独立环境校验",
-    "logo": null
+    "logo": null,
+    "dataProvenance": {
+      "priceSource": "official_portal_public_plans",
+      "lineSpecSource": "merchant_disclosed_spec",
+      "unlockEvidenceStatus": "merchant_claimed",
+      "lastVerifiedSourceNote": "价格与参数摘自商家公开注册页/套餐页（核验日 2026-12-18），流媒体与 AI 解锁声明来自官方披露，实际效果因本地宽带与时段而异。"
+    },
+    "supportedSubscriptionFormats": [
+      "通用 Base64 订阅",
+      "Clash / Mihomo YAML",
+      "Shadowrocket / Stash",
+      "sing-box JSON"
+    ],
+    "compatibleClientSlugs": [
+      "clash-verge-rev",
+      "clash-nyanpasu",
+      "clash-mi",
+      "mihomo",
+      "flclash",
+      "shadowrocket",
+      "quantumult-x",
+      "surge",
+      "stash",
+      "loon",
+      "v2rayn",
+      "v2rayng",
+      "sing-box",
+      "hiddify",
+      "nekobox"
+    ]
   }
 ]

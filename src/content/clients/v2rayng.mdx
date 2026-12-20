@@ -1,7 +1,7 @@
 ---
 slug: "v2rayng"
 name: "v2rayNG"
-title: "v2rayNG 官方下载、支持协议与安装配置教程"
+title: "v2rayNG 官方下载：Android 开源分应用代理工具与内核规格"
 description: "v2rayNG 官方正版资源档案（2.3.15（2026-11-01 官方核验））：覆盖 Android 平台安装指南、支持协议（VLESS/VMess/Trojan/Shadowsocks/Hysteria2/TUIC/WireGuard）、官方仓库安全校验与机场订阅配置教程。"
 verifiedAt: "2026-12-18"
 installSteps:
@@ -23,3 +23,16 @@ faqItems:
 ### 核心工程优势
 - **精准的分应用代理（Per-App Proxy）**：安卓系统赋予了代理应用极高的隔离控制权。你可以直接设定只有 Chrome、GitHub、ChatGPT、Telegram 和 YouTube 穿过加密隧道，从而彻底杜绝国内软件因为误走海外节点引发的风控验证或无谓流量浪费。
 - **官方纯净发布渠道**：在 Google Play 商店与 GitHub `2dust/v2rayNG` 同步发布，安装前注意辨别图标与开发者名称，拒绝第三方套壳广告版。
+
+## 二、v2rayNG 架构定位与兼容性速查
+
+v2rayNG 专注安卓端轻量稳定运行，支持按 App 精细绕行、VLESS/Hysteria2 现代协议与系统电池优化白名单防断流。
+
+- **核心引擎与定价**：Xray-core / AndroidLibXrayLite ｜ 开源免费 (GPL-3.0)
+- **平台与芯片架构**：Android（arm64-v8a / armeabi-v7a / x86_64）
+- **兼容协议**：VLESS / VMess / Trojan / Shadowsocks / Hysteria2 / TUIC / WireGuard（完整横向对比见 [客户端协议兼容性矩阵](/download/#compatibility-matrix)）
+
+## 三、官方获取、安全边界与关联教程
+
+- **官方下载核验**：优先选择 GitHub 2dust 官方 Releases 的 arm64-v8a APK 或 Google Play 官方上架版本，谨防假冒广告壳应用。
+- **关联深入教程**：[v2rayNG 分应用与保活设置](/articles/cli-17/) · [节点超时四步排查](/articles/faq-01/) · 需要选配节点时前往 [机场客观排行榜](/ranking/)。

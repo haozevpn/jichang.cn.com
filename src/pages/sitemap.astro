@@ -7,16 +7,18 @@ import { TOOLS_CATALOG } from '../utils/tools-catalog';
 ---
 
 <BaseLayout
+  breadcrumbs={[{ label: '网站地图' }]}
   title="网站地图与全站索引目录 | 机场索引"
   description={`机场索引全站网站地图：汇总 20 个平级频道、${SITE_METRICS.totalProviders} 家机场档案（${SITE_METRICS.activeProviders} 家在营）、${SITE_METRICS.clientsCount} 款客户端资源、10 款在线工具与 ${SITE_METRICS.articlesCount} 篇文章直达链接。`}
   canonicalPath="/sitemap/"
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: '网站地图' }]} />
+      <Breadcrumbs items={[{ label: '网站地图' }]} emitSchema={false} />
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">全站网站地图</h1>
       <p class="text-sm text-[var(--text-secondary)]">
-        需要提交给搜索引擎的索引文件请访问：<a href="/sitemap-index.xml" class="font-mono-num text-[var(--accent-primary)] underline">网站地图标准文件</a>
+        需要提交给搜索引擎的索引文件请访问：<a href="/sitemap-index.xml" class="font-mono-num text-[var(--accent-primary)] underline">Sitemap XML 索引</a>
+        ｜ 订阅更新请访问：<a href="/rss.xml" class="font-mono-num text-[var(--accent-primary)] underline">RSS 订阅源 (rss.xml)</a>
       </p>
     </div>
   </section>

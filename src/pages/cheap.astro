@@ -10,9 +10,9 @@ const cheapProviders = activeProviders
   .filter((p) => p.hasCheapPlan)
   .sort((a, b) => (a.startingMonthlyPrice ?? 999) - (b.startingMonthlyPrice ?? 999));
 
-const cheapTitle = `2026-2027 便宜机场推荐与 2027 性价比梯子：¥${SITE_METRICS.lowestMonthlyPackagePrice}–¥15 月付入门与年付汇总 | 机场索引`;
+const cheapTitle = `便宜机场推荐：¥${SITE_METRICS.lowestMonthlyPackagePrice}–¥15 月付入门与高性价比套餐筛查 | 机场索引`;
 const cheapDesc =
-  `2026-2027 便宜机场推荐与 2027 低价梯子避坑指南：精选 ${cheapProviders.length} 家低门槛品牌，涵盖鲲鹏加速(¥5.90/月起，年付¥70)、九云机场(¥6起)、山海机场(¥6起)、极速cloud(¥8.9/100G)、青云梯及极连云/光年梯/大佬云(7折码dly88)轻量包，核算每GB算术成本远离跑路陷阱。`;
+  `便宜机场推荐与低价避坑指南：筛选 ${cheapProviders.length} 家低门槛在营品牌（最低月付 ¥${SITE_METRICS.lowestMonthlyPackagePrice} 起），涵盖鲲鹏加速、九云机场、山海机场、极速cloud 与百元年付轻量专线包，按每 GB 算术成本排序远离跑路陷阱。`;
 
 const cheapFaqs = [
   {
@@ -27,7 +27,7 @@ const cheapFaqs = [
 
 const cheapSchemas = [
   buildCollectionPageSchema({
-    name: '2026-2027 便宜机场与 2027 高性价比梯子推荐',
+    name: '便宜机场推荐与高性价比套餐筛查',
     description: cheapDesc,
     path: '/cheap/',
   }),
@@ -41,15 +41,16 @@ const cheapSchemas = [
 ---
 
 <BaseLayout
+  breadcrumbs={[{ label: '便宜机场' }]}
   title={cheapTitle}
   description={cheapDesc}
-  keywords="2027便宜机场推荐,2026-2027高性价比机场,2027平价梯子,10元以内机场推荐,年付便宜机场"
+  keywords="便宜机场推荐,高性价比机场,平价机场,10元以内机场,年付便宜机场"
   canonicalPath="/cheap/"
   structuredData={cheapSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: '便宜机场' }]} />
+      <Breadcrumbs items={[{ label: '便宜机场' }]} emitSchema={false} />
       <span class="badge-lime">便宜与高性价比专题 · 共 {cheapProviders.length} 家在营收录</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
         便宜机场推荐：¥{SITE_METRICS.lowestMonthlyPackagePrice} 起低预算入门与高性价比套餐筛查

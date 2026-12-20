@@ -1,27 +1,17 @@
 ---
-export interface BreadcrumbItem {
-  label: string;
-  href?: string;
-}
+import { buildBreadcrumbListSchema, type BreadcrumbItem } from '../../utils/seo';
+
+export type { BreadcrumbItem };
 
 interface Props {
   items: BreadcrumbItem[];
+  emitSchema?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, emitSchema = true } = Astro.props;
 
 const fullItems: BreadcrumbItem[] = [{ label: '首页 · 机场推荐', href: '/' }, ...items];
-
-const schema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: fullItems.map((item, idx) => ({
-    '@type': 'ListItem',
-    position: idx + 1,
-    name: item.label,
-    ...(item.href ? { item: new URL(item.href, 'https://jichang.cn.com').toString() } : {}),
-  })),
-};
+const schema = emitSchema ? buildBreadcrumbListSchema(items) : null;
 ---
 
 <nav aria-label="面包屑路径" class="mb-5 text-xs text-[var(--text-muted)]">
@@ -44,4 +34,4 @@ const schema = {
     }
   </ol>
 </nav>
-<script type="application/ld+json" set:html={JSON.stringify(schema)} />
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}

@@ -15,6 +15,7 @@ import {
 import { loadAutomationConfig } from './lib/content.ts';
 import { runVerifyProviders } from './verify-providers.ts';
 import { runVerifyPricing } from './verify-pricing.ts';
+import { runVerifyStatus } from './verify-status.ts';
 import { runCheckCoupons } from './check-coupons.ts';
 import { runCheckClientVersions } from './check-client-versions.ts';
 import { runImportBenchmarks } from './import-benchmarks.ts';
@@ -58,6 +59,8 @@ export async function collectWeeklyVerificationBundle(options?: {
   reports.push(runVerifyProviders());
   const pricingReport = runVerifyPricing({ writeSnapshot: !dryRun });
   reports.push(pricingReport);
+  const statusReport = runVerifyStatus();
+  reports.push(statusReport);
   reports.push(runCheckCoupons());
   reports.push(
     await runCheckClientVersions({
@@ -80,7 +83,7 @@ export async function collectWeeklyVerificationBundle(options?: {
   const researchReport = runResearchTopics({ writeOutput: !dryRun });
   reports.push(researchReport);
 
-  // 仅当显式开启 --produce 时（且有 AI 凭据与周限额内待生成文章），才执行 <= maxNewArticles 篇生成
+  // 仅当显式开启 --produce 时（且有 AI 凭据与周限额内待生成文章），才执行 <= maxNewArticles 篇生成（默认草稿待人工审核）
   let actualGeneratedNewArticles = 0;
   if (options?.produceMissing && !dryRun) {
     const genReport = await runGenerateArticleCli({
@@ -99,11 +102,15 @@ export async function collectWeeklyVerificationBundle(options?: {
     })
   );
 
-  // 严格遵守 dateModifiedPolicy：没有实际价格变动或实质修改时，变更时间戳次数为 0
+  // 严格遵守 dateModifiedPolicy：仅当价格/运营状态等发生真实变动时才记录待推送 URL
   const changedUrls = new Set<string>();
   for (const diff of pricingReport.diffs) {
     changedUrls.add(`/airport/${diff.providerSlug}/`);
     changedUrls.add('/compare/');
+  }
+  for (const slug of statusReport.statusChangedSlugs) {
+    changedUrls.add(`/airport/${slug}/`);
+    changedUrls.add('/airport/');
   }
 
   const bundle: WeeklyExecutionBundle = {

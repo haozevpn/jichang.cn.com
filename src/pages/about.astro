@@ -4,19 +4,20 @@ import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 ---
 
 <BaseLayout
+  breadcrumbs={[{ label: '关于与评测方法' }]}
   title="关于本站、编辑原则与透明评测方法论 | 机场索引"
   description="了解机场索引的建立初衷、编辑独立原则、商业推广披露声明、客观算术评测口径及禁止虚构跑分准则。"
   canonicalPath="/about/"
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: '关于与评测方法' }]} />
+      <Breadcrumbs items={[{ label: '关于与评测方法' }]} emitSchema={false} />
       <span class="badge-lime">编辑原则与评测方法论</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
         关于机场索引与评测方法论
       </h1>
       <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-        “2026-2027 稳定好用、便宜性价比专线机场推荐与 2027 梯子排行榜，建立属于你自己的透明选择标准。”——这是我们搭建本站的全部出发点。
+        “建立透明、可追溯、商业推广与客观算术指标完全分离的中文机场技术知识库。”——这是我们搭建本站的全部出发点。
       </p>
     </div>
   </section>

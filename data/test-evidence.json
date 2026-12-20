@@ -1,0 +1,555 @@
+{
+  "generatedAt": "2026-12-19",
+  "evidencePolicy": "严格区分【screenshot_reference 历史测速截图参考】、【probe_verified 长期探针实测（当前 0 家）】、【public_spec_only 仅公开参数核验】与【suspended_risk 风险隔离停测】。在未接入持续多省探针前，严禁写入虚假延迟、速率或综合评分。",
+  "records": [
+    {
+      "providerSlug": "jilianyun",
+      "providerName": "极连云",
+      "evidenceGrade": "screenshot_reference",
+      "evidenceCount": 4,
+      "lastEvidenceDate": "2026-08-11",
+      "probeStatusLabel": "含 4 组 SpeedCentre+ 历史测速图参考",
+      "limitationNote": "已录入 4 组白天单次测速截图供参考，但尚未接入 24×7 多省晚高峰（20:00-23:00）持续探针，不计算虚假均值评分。",
+      "screenshots": [
+        {
+          "id": "gd-unicom",
+          "label": "广东联通 1Gbps",
+          "ispTag": "联通千兆",
+          "backend": "广东联通@1Gbps",
+          "testedAt": "2026-08-11 11:15:56 CST",
+          "nodeSummary": "54/54（52 节点出速，美国09/韩国01空测）",
+          "trafficConsumed": "26.18 GB",
+          "protocol": "AnyTLS（6 线程）",
+          "peakHighlight": "美国06 139.09MB/s · 日本08 138.84MB/s · 新加坡09 136.16MB/s",
+          "summaryNote": "华南联通环境下新/台/日三大核心集群平均吞吐稳居 70–103 MB/s，美/印/英节点亦具备较高峰值。",
+          "imageSrc": "/images/benchmarks/jilianyun-gd-unicom-1g.jpg",
+          "width": 471,
+          "height": 1024,
+          "sourceType": "speedcentre_screenshot",
+          "limitationNote": "白天单次多节点测速截图参考（11:15 CST），不代表晚高峰 20:00-23:00 持续速率，亦不代表其他省份宽带表现。"
+        },
+        {
+          "id": "gx-mobile",
+          "label": "广西移动 2Gbps",
+          "ispTag": "移动 2G",
+          "backend": "广西移动@2Gbps",
+          "testedAt": "2026-08-11 11:39:27 CST",
+          "nodeSummary": "54/54（52 节点出速，美国09/韩国01空测）",
+          "trafficConsumed": "26.44 GB",
+          "protocol": "AnyTLS（6 线程）",
+          "peakHighlight": "台湾09 134.69MB/s（均速 102.71MB/s）· 新加坡全组均速 80–99.7MB/s",
+          "summaryNote": "移动宽带下台湾与新加坡线路一致性极佳，10 个新加坡节点平均速率普遍超过 92 MB/s，香港最高 120.94 MB/s。",
+          "imageSrc": "/images/benchmarks/jilianyun-gx-mobile-2g.jpg",
+          "width": 471,
+          "height": 1024,
+          "sourceType": "speedcentre_screenshot",
+          "limitationNote": "白天单次多节点测速截图参考（11:39 CST），不代表晚高峰持续吞吐或全国移动宽带通用表现。"
+        },
+        {
+          "id": "cs-telecom",
+          "label": "长沙电信 2Gbps",
+          "ispTag": "电信 2G",
+          "backend": "长沙电信@2Gbps",
+          "testedAt": "2026-08-11 11:53:31 CST",
+          "nodeSummary": "54/54（52 节点出速，美国09/韩国01空测）",
+          "trafficConsumed": "10.88 GB",
+          "protocol": "AnyTLS（6 线程）",
+          "peakHighlight": "香港05 92.91MB/s · 新加坡02 92.91MB/s（均速 60.95MB/s）",
+          "summaryNote": "华中电信跨省路由下，香港05 与新加坡02 仍可冲至约 743 Mbps（92.91 MB/s），部分欧美节点方差较联通略大。",
+          "imageSrc": "/images/benchmarks/jilianyun-cs-telecom-2g.jpg",
+          "width": 459,
+          "height": 1024,
+          "sourceType": "speedcentre_screenshot",
+          "limitationNote": "白天单次多节点测速截图参考（11:53 CST），华中电信样本仅作历史横向参考。"
+        },
+        {
+          "id": "zj-unicom",
+          "label": "浙江联通 1Gbps",
+          "ispTag": "华东联通",
+          "backend": "浙江联通@1Gbps",
+          "testedAt": "2026-05-10 14:44:55 CST",
+          "nodeSummary": "55/55（全部 55 节点均出速，含德国01/韩国01）",
+          "trafficConsumed": "33.71 GB",
+          "protocol": "AnyTLS（6 线程）",
+          "peakHighlight": "美国09 157.25MB/s · 新加坡04 153.88MB/s · 日本09 TLS RTT 45ms",
+          "summaryNote": "华东联通测试中几乎全线跑满千兆口上限，新加坡/日本/美国多组均速突破 105–118 MB/s，日本03/09 握手仅 45–51ms。",
+          "imageSrc": "/images/benchmarks/jilianyun-zj-unicom-1g.jpg",
+          "width": 463,
+          "height": 1024,
+          "sourceType": "speedcentre_screenshot",
+          "limitationNote": "历史单次测速截图参考（2026-05-10 14:44 CST），距今存在节点扩容或路由调整可能，仅供参考。"
+        }
+      ]
+    },
+    {
+      "providerSlug": "guangnianti",
+      "providerName": "光年梯",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "yunjing",
+      "providerName": "云镜",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "shunyun",
+      "providerName": "瞬云机场",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "kunpengjiasu",
+      "providerName": "鲲鹏加速",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "yuntujichang",
+      "providerName": "云图机场",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "dalaoyun",
+      "providerName": "大佬云",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "shandianshu",
+      "providerName": "闪电鼠",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "bianyuanjiedian",
+      "providerName": "边缘节点",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "kuaili",
+      "providerName": "快狸",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "sujie",
+      "providerName": "速界",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "yunjiexian",
+      "providerName": "云界线",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "huanqiuti",
+      "providerName": "环球梯",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "shenxingjiasu",
+      "providerName": "神行加速",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "kexinyun",
+      "providerName": "可信云",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "liulianyun",
+      "providerName": "榴莲云",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "bianjieyun",
+      "providerName": "边界云 (边界云加速器)",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "edgex",
+      "providerName": "Edge-X机场",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "dengtajichang",
+      "providerName": "灯塔机场",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "jisucloud",
+      "providerName": "极速cloud",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "jiuyunjichang",
+      "providerName": "九云机场",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "yingzi",
+      "providerName": "影子 (影子VPN)",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "feimaoyun",
+      "providerName": "飞猫云",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "guangsuyun",
+      "providerName": "光速云",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "nicejiasu",
+      "providerName": "Nice加速",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "lingmaowangluo",
+      "providerName": "灵猫网络",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "xingdaomeng",
+      "providerName": "星岛梦",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "quanqiuyun",
+      "providerName": "全球云",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "huanyuyun",
+      "providerName": "寰宇云",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "lumina",
+      "providerName": "Lumina",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "pinhaolian",
+      "providerName": "拼好连 (Runway Cloud)",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "99ba",
+      "providerName": "99吧",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "jinyun",
+      "providerName": "锦云",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "jisuyunjichang",
+      "providerName": "极速云机场",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "shanshuiyun",
+      "providerName": "山水云",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "miaomiaoyun",
+      "providerName": "秒秒云",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "xundavpn",
+      "providerName": "迅达VPN",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "kedajiasuqi",
+      "providerName": "可达加速器",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "naiyun",
+      "providerName": "奈云",
+      "evidenceGrade": "suspended_risk",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "风险隔离 · 停止监测",
+      "limitationNote": "已确认跑路或高危预警主体，停止一切测速与推荐数据采集。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "yinyun",
+      "providerName": "隐云",
+      "evidenceGrade": "suspended_risk",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "风险隔离 · 停止监测",
+      "limitationNote": "已确认跑路或高危预警主体，停止一切测速与推荐数据采集。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "shanhaijichang",
+      "providerName": "山海机场",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "lizione",
+      "providerName": "LiZione",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "duolaameng",
+      "providerName": "哆啦A梦",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "dageyun",
+      "providerName": "大哥云",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "longmaoyun",
+      "providerName": "龙猫云",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "feiniaojichang",
+      "providerName": "飞鸟机场",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "qingyunti",
+      "providerName": "青云梯",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    },
+    {
+      "providerSlug": "huayun",
+      "providerName": "花云 (FlowerCloud)",
+      "evidenceGrade": "public_spec_only",
+      "evidenceCount": 0,
+      "lastEvidenceDate": null,
+      "probeStatusLabel": "仅公开参数核验（待实测探针）",
+      "limitationNote": "当前仅核验官方公开套餐价格、标称线路与协议参数，未挂载独立多省三网探针，严禁虚构延迟或速率数值。",
+      "screenshots": []
+    }
+  ]
+}

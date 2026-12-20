@@ -43,3 +43,16 @@ function main(config) {
 ## 三、官方下载与安全性校验要点
 
 下载桌面客户端时，切忌通过搜索引擎广告或陌生网盘搜索下载所谓“中文汉化极速版”。任何对代理客户端的篡改都有可能拦截你的登录令牌甚至修改路由表窃取账号权限。务必核对仓库地址为 `clash-verge-rev/clash-verge-rev`，并在安装前确认下载文件具备一致的校验哈希值。
+
+## 二、协议兼容范围与订阅格式说明
+
+根据 `data/clients.json` 核验规格，**Clash Verge Rev**（内核：Mihomo (Clash.Meta) / Clash Rust）支持平台为 **Windows, macOS, Linux**，芯片架构覆盖 **x64, ARM64 (Apple Silicon / Windows ARM)**，兼容协议包括：**Shadowsocks, Trojan, VMess, VLESS, Hysteria2, TUIC, WireGuard**。
+
+- **与其他客户端横向对照**：如需比较 Hysteria2、VLESS、AnyTLS 或 Shadowsocks 的跨端支持度，请直接查阅 [客户端协议兼容性矩阵](/download/#compatibility-matrix)。
+- **订阅格式与安全边界**：不同服务商提供的链接可能为 Base64 通用格式、Clash/Mihomo YAML 或 sing-box JSON；导入前建议了解 [订阅链接格式差异](/articles/cli-21/)，并尽量避免把私密订阅丢给未知第三方在线转换服务（详见 [订阅转换安全风险](/articles/cli-22/)）。
+
+## 三、常见故障排查与官方来源校验
+
+1. **安装前校验官方源**：仅从 GitHub clash-verge-rev 官方 Releases 下载，安装前核对 SHA256 校验和，切勿使用第三方网盘改包。 若从 GitHub Releases 下载桌面安装包，推荐按 [代理客户端防假冒验证教程](/articles/cli-23/) 核对 SHA256 校验值。
+2. **连接超时先查系统时间**：若导入后全部节点显示 Timeout，先同步设备系统时间（误差超过 90 秒会导致 TLS 握手失败），或参考 [节点全红超时排查手册](/articles/faq-01/)。
+3. **延伸配置教程**：推荐继续阅读 [Clash Verge Rev 安装与订阅导入教程](/articles/cli-01/) 与 [TUN 虚拟网卡模式详解](/articles/cli-02/)，需要选购适配节点时可在 [机场客观排行榜](/ranking/) 按协议与每 GB 成本筛选。

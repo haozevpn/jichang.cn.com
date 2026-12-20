@@ -1,95 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, Calculator, Info, Maximize2, ShieldCheck, X } from 'lucide-react';
 import CopyBadge from '../common/CopyBadge';
-import type { PlanRecord } from '../../utils/data';
-
-interface SpeedtestReportItem {
-  id: string;
-  label: string;
-  ispTag: string;
-  backend: string;
-  testedAt: string;
-  nodeSummary: string;
-  trafficConsumed: string;
-  protocol: string;
-  peakHighlight: string;
-  summaryNote: string;
-  imageSrc: string;
-  width: number;
-  height: number;
-}
-
-const JILIANYUN_SPEEDTESTS: SpeedtestReportItem[] = [
-  {
-    id: 'gd-unicom',
-    label: '广东联通 1Gbps',
-    ispTag: '联通千兆',
-    backend: '广东联通@1Gbps',
-    testedAt: '2026-08-11 11:15:56 CST',
-    nodeSummary: '54/54（52 节点出速，美国09/韩国01空测）',
-    trafficConsumed: '26.18 GB',
-    protocol: 'AnyTLS（6 线程）',
-    peakHighlight: '美国06 139.09MB/s · 日本08 138.84MB/s · 新加坡09 136.16MB/s',
-    summaryNote: '华南联通环境下新/台/日三大核心集群平均吞吐稳居 70–103 MB/s，美/印/英节点亦具备较高峰值。',
-    imageSrc: '/images/benchmarks/jilianyun-gd-unicom-1g.jpg',
-    width: 471,
-    height: 1024,
-  },
-  {
-    id: 'gx-mobile',
-    label: '广西移动 2Gbps',
-    ispTag: '移动 2G',
-    backend: '广西移动@2Gbps',
-    testedAt: '2026-08-11 11:39:27 CST',
-    nodeSummary: '54/54（52 节点出速，美国09/韩国01空测）',
-    trafficConsumed: '26.44 GB',
-    protocol: 'AnyTLS（6 线程）',
-    peakHighlight: '台湾09 134.69MB/s（均速 102.71MB/s）· 新加坡全组均速 80–99.7MB/s',
-    summaryNote: '移动宽带下台湾与新加坡线路一致性极佳，10 个新加坡节点平均速率普遍超过 92 MB/s，香港最高 120.94 MB/s。',
-    imageSrc: '/images/benchmarks/jilianyun-gx-mobile-2g.jpg',
-    width: 471,
-    height: 1024,
-  },
-  {
-    id: 'cs-telecom',
-    label: '长沙电信 2Gbps',
-    ispTag: '电信 2G',
-    backend: '长沙电信@2Gbps',
-    testedAt: '2026-08-11 11:53:31 CST',
-    nodeSummary: '54/54（52 节点出速，美国09/韩国01空测）',
-    trafficConsumed: '10.88 GB',
-    protocol: 'AnyTLS（6 线程）',
-    peakHighlight: '香港05 92.91MB/s · 新加坡02 92.91MB/s（均速 60.95MB/s）',
-    summaryNote: '华中电信跨省路由下，香港05 与新加坡02 仍可冲至约 743 Mbps（92.91 MB/s），部分欧美节点方差较联通略大。',
-    imageSrc: '/images/benchmarks/jilianyun-cs-telecom-2g.jpg',
-    width: 459,
-    height: 1024,
-  },
-  {
-    id: 'zj-unicom',
-    label: '浙江联通 1Gbps',
-    ispTag: '华东联通',
-    backend: '浙江联通@1Gbps',
-    testedAt: '2026-05-10 14:44:55 CST',
-    nodeSummary: '55/55（全部 55 节点均出速，含德国01/韩国01）',
-    trafficConsumed: '33.71 GB',
-    protocol: 'AnyTLS（6 线程）',
-    peakHighlight: '美国09 157.25MB/s · 新加坡04 153.88MB/s · 日本09 TLS RTT 45ms',
-    summaryNote: '华东联通测试中几乎全线跑满千兆口上限，新加坡/日本/美国多组均速突破 105–118 MB/s，日本03/09 握手仅 45–51ms。',
-    imageSrc: '/images/benchmarks/jilianyun-zj-unicom-1g.jpg',
-    width: 463,
-    height: 1024,
-  },
-];
+import type { PlanRecord, SpeedtestScreenshotItem } from '../../utils/data';
 
 interface JilianyunInteractiveSuiteProps {
   plans: PlanRecord[];
+  speedtests: SpeedtestScreenshotItem[];
   couponCode: string;
   registerUrl: string;
 }
 
 export default function JilianyunInteractiveSuite({
   plans,
+  speedtests,
   couponCode,
   registerUrl,
 }: JilianyunInteractiveSuiteProps) {
@@ -98,12 +21,12 @@ export default function JilianyunInteractiveSuite({
   );
   const [applyCoupon, setApplyCoupon] = useState<boolean>(true);
   const [customDiscount, setCustomDiscount] = useState<number>(80); // 80 代表 8 折
-  const [activeSpeedId, setActiveSpeedId] = useState<string>(JILIANYUN_SPEEDTESTS[0].id);
+  const [activeSpeedId, setActiveSpeedId] = useState<string>(speedtests[0]?.id || '');
   const lightboxRef = useRef<HTMLDialogElement | null>(null);
 
   const activeSpeed = useMemo(
-    () => JILIANYUN_SPEEDTESTS.find((item) => item.id === activeSpeedId) || JILIANYUN_SPEEDTESTS[0],
-    [activeSpeedId]
+    () => speedtests.find((item) => item.id === activeSpeedId) || speedtests[0],
+    [speedtests, activeSpeedId]
   );
 
   useEffect(() => {
@@ -326,7 +249,7 @@ export default function JilianyunInteractiveSuite({
       </div>
 
       {/* 3. 三网多地 SpeedCentre+ 测速实录与实验性说明 */}
-      <div className="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5">
+      <div id="speedtests" className="scroll-mt-8 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
           <div className="flex items-start gap-2.5">
             <Activity className="h-5 w-5 text-[var(--accent-primary)] shrink-0 mt-0.5" aria-hidden="true" />
@@ -347,7 +270,7 @@ export default function JilianyunInteractiveSuite({
 
         {/* 运营商切换标签 */}
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="选择不同运营商测速截图">
-          {JILIANYUN_SPEEDTESTS.map((item) => {
+          {speedtests.map((item) => {
             const active = item.id === activeSpeed.id;
             return (
               <button
@@ -429,7 +352,7 @@ export default function JilianyunInteractiveSuite({
             <div>
               <div className="text-xs font-bold text-[var(--text-muted)] mb-2">快速切换查看其余运营商批次：</div>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {JILIANYUN_SPEEDTESTS.map((item) => {
+                {speedtests.map((item) => {
                   const selected = item.id === activeSpeed.id;
                   return (
                     <button

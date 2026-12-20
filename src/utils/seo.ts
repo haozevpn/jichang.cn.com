@@ -1,21 +1,41 @@
+import brandEntitiesRaw from '../../brand-entities.json';
 import { SITE_METRICS, type ProviderRecord } from './data';
 
 export const SITE_ORIGIN = 'https://jichang.cn.com';
 export const SITE_NAME = '机场索引';
-export const SITE_TAGLINE_SHORT = '2026-2027 稳定好用、便宜性价比专线机场推荐与梯子排行榜';
+export const SITE_TAGLINE_SHORT = '中文机场技术知识库、客观每 GB 成本排行与客户端配置指南';
 export const SITE_TAGLINE_FULL =
-  `2026-2027 稳定好用、便宜性价比专线机场推荐与梯子排行榜（${SITE_METRICS.totalProviders}家价格对比与三网测速）`;
+  `中文机场技术知识库（${SITE_METRICS.totalProviders} 家档案核验 · ${SITE_METRICS.activePlans} 档公开套餐算术对比）`;
 export const DEFAULT_SEO_KEYWORDS =
-  '2027机场推荐,2026-2027机场推荐,2027梯子推荐,2027机场排行榜,2027好用的机场,便宜性价比机场,IEPL专线机场,科学上网梯子,Clash客户端,Shadowrocket小火箭';
+  '机场推荐,机场排行榜,机场对比,IEPL专线机场,Clash教程,Shadowrocket小火箭,每GB成本计算,代理客户端兼容性';
 
 export interface FaqEntry {
   question: string;
   answer: string;
 }
 
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
 export function toAbsoluteSiteUrl(path: string): string {
   const clean = path.startsWith('/') ? path : `/${path}`;
   return new URL(clean, SITE_ORIGIN).toString();
+}
+
+export function buildBreadcrumbListSchema(items: BreadcrumbItem[]): Record<string, unknown> {
+  const fullItems: BreadcrumbItem[] = [{ label: '首页 · 机场推荐', href: '/' }, ...items];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: fullItems.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.label,
+      ...(item.href ? { item: toAbsoluteSiteUrl(item.href) } : {}),
+    })),
+  };
 }
 
 export function buildFaqPageSchema(items: FaqEntry[]): Record<string, unknown> {
@@ -30,6 +50,58 @@ export function buildFaqPageSchema(items: FaqEntry[]): Record<string, unknown> {
         text: item.answer,
       },
     })),
+  };
+}
+
+export function buildDatasetSchema(options: {
+  name: string;
+  description: string;
+  path: string;
+  dateModified: string;
+  variableMeasured: string[];
+}): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: options.name,
+    description: options.description,
+    url: toAbsoluteSiteUrl(options.path),
+    inLanguage: 'zh-CN',
+    isAccessibleForFree: true,
+    dateModified: options.dateModified,
+    creator: {
+      '@id': `${SITE_ORIGIN}/#organization`,
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: `${SITE_ORIGIN}/`,
+    },
+    variableMeasured: options.variableMeasured,
+  };
+}
+
+export function buildBrandEntityRef(slug: string): Record<string, unknown> | null {
+  const found = (brandEntitiesRaw.brands as Array<{ '@id': string; name: string; slug: string; url: string }>).find(
+    (b) => b.slug === slug
+  );
+  if (!found) return null;
+  return {
+    '@id': found['@id'],
+    '@type': 'Brand',
+    name: found.name,
+    url: found.url,
+  };
+}
+
+export function buildClientEntityRef(slug: string): Record<string, unknown> | null {
+  const found = (brandEntitiesRaw.clients as Array<{ '@id': string; name: string; slug: string; url: string }>).find(
+    (c) => c.slug === slug
+  );
+  if (!found) return null;
+  return {
+    '@id': found['@id'],
+    '@type': 'SoftwareApplication',
+    name: found.name,
+    url: found.url,
   };
 }
 
@@ -76,6 +148,7 @@ export function buildCollectionPageSchema(options: {
     url: pageUrl,
     inLanguage: 'zh-CN',
     isPartOf: {
+      '@id': `${SITE_ORIGIN}/#website`,
       '@type': 'WebSite',
       name: SITE_NAME,
       url: `${SITE_ORIGIN}/`,

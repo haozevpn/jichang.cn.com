@@ -19,7 +19,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制并发设备数量",
     "note": "适合轻度用户，晚高峰不限速",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jilianyun__plan_2",
@@ -41,7 +43,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制并发设备数量",
     "note": "全IPLC专线，原生IP，不限设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jilianyun__plan_3",
@@ -63,7 +67,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制并发设备数量",
     "note": "优化带宽调度，AI服务全解锁",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jilianyun__plan_4",
@@ -85,7 +91,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制并发设备数量",
     "note": "高速专线，低延迟极速体验",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jilianyun__plan_5",
@@ -107,7 +115,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制并发设备数量",
     "note": "顶级旗舰，最高2.5Gbps带宽",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jilianyun__plan_6",
@@ -129,7 +139,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制并发设备数量",
     "note": "一次性流量，永久有效，不限时间",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "guangnianti__plan_1",
@@ -151,7 +163,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限客户端数量",
     "note": "全IPLC专线，SS协议，不限速不限客户端",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "guangnianti__plan_2",
@@ -173,7 +187,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限客户端数量",
     "note": "轻度/入门主力，全节点x1倍率",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "guangnianti__plan_3",
@@ -195,7 +211,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限客户端数量",
     "note": "进阶使用，晚高峰满速不降速",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "guangnianti__plan_4",
@@ -217,7 +235,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限客户端数量",
     "note": "主力使用，自有机房与全球节点",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "guangnianti__plan_5",
@@ -239,7 +259,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限客户端数量",
     "note": "重度用户，超大带宽吞吐",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "guangnianti__plan_6",
@@ -261,7 +283,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限客户端数量",
     "note": "独立带宽，独立公网IP，企业/极致专属",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "yunjing__plan_1",
@@ -283,7 +307,9 @@
     "multiplier": "以官网为准",
     "deviceLimit": "5台设备同时在线",
     "note": "180GiB一次性流量，每年自动重置流量，最高1000Mbps千兆连接，有限技术支持，适合轻度与备用需求",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "yunjing__plan_2",
@@ -305,7 +331,9 @@
     "multiplier": "以官网为准",
     "deviceLimit": "5台设备同时在线",
     "note": "100GiB/月，全套餐可用高速节点组，最高1000Mbps，有限技术支持，适合日常上网与AI办公",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "yunjing__plan_3",
@@ -327,7 +355,9 @@
     "multiplier": "以官网为准",
     "deviceLimit": "5台设备同时在线",
     "note": "100GiB/月（年总1200GiB），折合¥15.67/月，年付约87折，有限技术支持，适合长期日常使用",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "yunjing__plan_4",
@@ -349,7 +379,9 @@
     "multiplier": "以官网为准",
     "deviceLimit": "5台设备同时在线",
     "note": "200GiB/月，全套餐可用高速节点组，标准技术支持，适合流媒体观看及中重度用户",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "yunjing__plan_5",
@@ -371,7 +403,9 @@
     "multiplier": "以官网为准",
     "deviceLimit": "5台设备同时在线",
     "note": "200GiB/月（年总2400GiB），折合¥28.17/月，年付约78折，标准技术支持，适合长期综合使用",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "yunjing__plan_6",
@@ -393,7 +427,9 @@
     "multiplier": "以官网为准",
     "deviceLimit": "5台设备同时在线",
     "note": "300GiB/月，全套餐可用高速节点组，远程技术支持，适合重度视频及高流量用户",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "yunjing__plan_7",
@@ -415,7 +451,9 @@
     "multiplier": "以官网为准",
     "deviceLimit": "5台设备同时在线",
     "note": "300GiB/月（年总3600GiB），折合¥38.25/月，年付约78折，远程技术支持，适合长期高流量需求用户",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "shunyun__plan_1",
@@ -437,7 +475,9 @@
     "multiplier": "1.0x（无倍率）",
     "deviceLimit": "多设备支持",
     "note": "Anycast智能多入口专线，无倍率无虚标",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shunyun__plan_2",
@@ -459,7 +499,9 @@
     "multiplier": "1.0x（无倍率）",
     "deviceLimit": "多设备支持",
     "note": "晚高峰无卡顿，流媒体极速秒开",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shunyun__plan_3",
@@ -481,7 +523,9 @@
     "multiplier": "1.0x（无倍率）",
     "deviceLimit": "多设备支持",
     "note": "负载均衡高可用，解锁ChatGPT/Netflix",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shunyun__plan_4",
@@ -503,7 +547,9 @@
     "multiplier": "1.0x（无倍率）",
     "deviceLimit": "多设备支持",
     "note": "超大带宽，重度4K影音与下载",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shunyun__plan_5",
@@ -525,7 +571,9 @@
     "multiplier": "1.0x（无倍率）",
     "deviceLimit": "多设备支持",
     "note": "一次性流量，永久有效",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kunpengjiasu__plan_1",
@@ -547,7 +595,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "5台设备同时在线",
     "note": "轻度上网与日常备用；支持月付/半年付/年付，普通套餐工单24h响应（售出概不退换）",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "kunpengjiasu__plan_2",
@@ -569,7 +619,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "5台设备同时在线",
     "note": "折合¥5.83/月，低预算长期使用（年付价格据页面显示节省金额推算，半年付暂未公开）",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "kunpengjiasu__plan_3",
@@ -591,7 +643,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "5台设备同时在线",
     "note": "日常浏览与AI办公（备注：套餐标题标价8.9元，实际价格区域显示8.8元，按8.8元计）",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "kunpengjiasu__plan_4",
@@ -613,7 +667,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "5台设备同时在线",
     "note": "折合¥8.25/月，长期稳定订阅需求（年付价格据页面显示节省金额推算）",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "kunpengjiasu__plan_5",
@@ -635,7 +691,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "5台设备同时在线",
     "note": "日常办公与流媒体观看；覆盖多国原生及冷门节点，支持ChatGPT等AI工具",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "kunpengjiasu__plan_6",
@@ -657,7 +715,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "5台设备同时在线",
     "note": "折合¥8.33/月，百GB流量高性价比年付套餐（年付价格据页面显示节省金额推算）",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "kunpengjiasu__plan_7",
@@ -679,7 +739,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "5台设备同时在线",
     "note": "适合中度视频及娱乐用户；额外支持季付/半年付/年付（备注：标题130GB、权益详情99GB待核实）",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "kunpengjiasu__plan_8",
@@ -701,7 +763,9 @@
     "multiplier": "以官网为准（未单列1.0x）",
     "deviceLimit": "8台设备同时在线",
     "note": "晚高峰专属备用节点，VIP工单优先客服，适合重度追剧及4K视频用户（额外支持季付/半年付/年付）",
-    "verifiedAt": "2026-12-19"
+    "verifiedAt": "2026-12-19",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自官方公开套餐页（2026-12-19）；每 GB 单价由标价 ÷ 周期配额纯算术计算，结算实付以官网下单页为准。"
   },
   {
     "id": "yuntujichang__plan_1",
@@ -723,7 +787,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "5 台设备同时在线",
     "note": "金融级专线传输，支持5台设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "yuntujichang__plan_2",
@@ -745,7 +811,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "5 台设备同时在线",
     "note": "原生IP解锁Netflix/ChatGPT，支持5台设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "yuntujichang__plan_3",
@@ -767,7 +835,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "5 台设备同时在线",
     "note": "晚高峰低延迟，适合商务办公与4K流媒体",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "yuntujichang__plan_4",
@@ -789,7 +859,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "5 台设备同时在线",
     "note": "超大带宽吞吐，重度用户专属",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "yuntujichang__plan_5",
@@ -811,7 +883,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "5 台设备同时在线",
     "note": "永久有效，不限时间，支持5台设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "dalaoyun__plan_1",
@@ -833,7 +907,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "小流量/新手用户，全IPLC专线2.5Gbps，原生IP解锁，不限设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "dalaoyun__plan_2",
@@ -855,7 +931,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "电商与AI工作者专属，全节点x1倍率，晚高峰不限速",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "dalaoyun__plan_3",
@@ -877,7 +955,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "每天不到¥0.65，旗舰级IEPL专线，99.9%高可用SLA保障",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "dalaoyun__plan_4",
@@ -899,7 +979,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "每天不到¥0.80，IEPL专线直连低延迟，适合日常浏览、AI助手与影音",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shandianshu__plan_1",
@@ -921,7 +1003,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限同时在线设备数量",
     "note": "小流量/新手用户，全IPLC专线峰值2.5Gbps，原生IP解锁，不限设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shandianshu__plan_2",
@@ -943,7 +1027,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限同时在线设备数量",
     "note": "AI工作者与海量追剧选手，全节点x1倍率，晚高峰不限速",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shandianshu__plan_3",
@@ -965,7 +1051,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限同时在线设备数量",
     "note": "日均低至¥0.66，智能自动调度低延迟节点，全节点解锁ChatGPT/Claude",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shandianshu__plan_4",
@@ -987,7 +1075,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限同时在线设备数量",
     "note": "每天不到¥0.84，IEPL专线直连，适合日常浏览、AI助手与影音娱乐",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "bianyuanjiedian__plan_1",
@@ -1009,7 +1099,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "BGP中转加速，自研客户端一键登录",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "bianyuanjiedian__plan_2",
@@ -1031,7 +1123,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "不限设备数，低延迟稳定连接",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "bianyuanjiedian__plan_3",
@@ -1053,7 +1147,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "流媒体与AI解锁，健全退款保障",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "bianyuanjiedian__plan_4",
@@ -1075,7 +1171,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "高速中转通道，主力办公娱乐",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "bianyuanjiedian__plan_5",
@@ -1097,7 +1195,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "永久有效，不过期",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kuaili__plan_1",
@@ -1119,7 +1219,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "自研傻瓜式客户端，不限设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kuaili__plan_2",
@@ -1141,7 +1243,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "60+全球专线节点，解锁ChatGPT/Netflix",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kuaili__plan_3",
@@ -1163,7 +1267,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "高速专线，晚高峰4K流畅",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kuaili__plan_4",
@@ -1185,7 +1291,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "大流量不限速，多终端共享",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kuaili__plan_5",
@@ -1207,7 +1315,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "一次性流量，不限时",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "sujie__plan_1",
@@ -1229,7 +1339,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数",
     "note": "自研客户端一键登录，不限设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "sujie__plan_2",
@@ -1251,7 +1363,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数",
     "note": "高速大带宽，不限速，解锁流媒体",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "sujie__plan_3",
@@ -1273,7 +1387,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数",
     "note": "晚高峰稳定高速，支持全家共享",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "sujie__plan_4",
@@ -1295,7 +1411,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数",
     "note": "超大流量与带宽，重度办公娱乐",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "sujie__plan_5",
@@ -1317,7 +1435,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数",
     "note": "永久有效，不限设备数",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "yunjiexian__plan_1",
@@ -1339,7 +1459,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制同时在线设备数量",
     "note": "轻度网络用户，日常网页浏览、社交通讯与轻量办公，晚高峰不降速",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "yunjiexian__plan_2",
@@ -1361,7 +1483,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制同时在线设备数量",
     "note": "查阅文献、社交通讯、主力翻墙及4K/HDR看剧，全节点x1倍率",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "yunjiexian__plan_3",
@@ -1383,7 +1507,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制同时在线设备数量",
     "note": "日常重度浏览、外贸办公、多设备主力使用，纯专线流量",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "yunjiexian__plan_4",
@@ -1405,7 +1531,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制同时在线设备数量",
     "note": "大流量用户、跨国远程办公、极速下载与高码率串流，全天候带宽冗余",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "huanqiuti__plan_1",
@@ -1427,7 +1555,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备并发",
     "note": "轻度个人用户，解锁常用流媒体与AI，流量重置包¥15/次",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "huanqiuti__plan_2",
@@ -1449,7 +1579,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备并发",
     "note": "轻度与日常个人用户，多地区线路智能选择，流量重置包¥18/次",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "huanqiuti__plan_3",
@@ -1471,7 +1603,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备并发",
     "note": "全球原生高速节点，晚高峰4K/8K秒开，不限设备并发",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shenxingjiasu__plan_1",
@@ -1493,7 +1627,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制设备连接数",
     "note": "小流量/新手用户，BGP三网优化+VLESS协议，不限设备（不参与7折优惠）",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shenxingjiasu__plan_2",
@@ -1515,7 +1651,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制设备连接数",
     "note": "入门首选，覆盖网页浏览、社交通讯与轻度视频，支持季付9折/半年8.5折",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shenxingjiasu__plan_3",
@@ -1537,7 +1675,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制设备连接数",
     "note": "平衡价格与流量的核心主推，适合高清视频观影、高频社交与日常办公",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kexinyun__plan_1",
@@ -1559,7 +1699,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数",
     "note": "IEPL专线，不限速不限设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kexinyun__plan_2",
@@ -1581,7 +1723,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数",
     "note": "60+顶级专线节点，原生IP解锁",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kexinyun__plan_3",
@@ -1603,7 +1747,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数",
     "note": "全平台AI与流媒体解锁，不限设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kexinyun__plan_4",
@@ -1625,7 +1771,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数",
     "note": "高速低延迟，适合多设备共享",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kexinyun__plan_5",
@@ -1647,7 +1795,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数",
     "note": "不限时间，永久有效",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "liulianyun__plan_1",
@@ -1669,7 +1819,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制设备并发数",
     "note": "活动特惠套餐，适合小流量/新手用户，全IPLC专线，不限速不限设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "liulianyun__plan_2",
@@ -1691,7 +1843,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制设备并发数",
     "note": "日常之选，兼顾日常网页浏览、社交通讯与偶尔观看视频",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "liulianyun__plan_3",
@@ -1713,7 +1867,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制设备并发数",
     "note": "进阶之选，适合经常观看视频、学习网课与下载文件",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "liulianyun__plan_4",
@@ -1735,7 +1891,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制设备并发数",
     "note": "重度之选，高频使用工作娱乐均有余量，大流量主力",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "bianjieyun__plan_1",
@@ -1757,7 +1915,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "老牌IPLC/IEPL专线，支持3天无理由退款",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "bianjieyun__plan_2",
@@ -1779,7 +1939,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "不限设备数量，全平台流媒体解锁",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "bianjieyun__plan_3",
@@ -1801,7 +1963,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "晚高峰稳定高速，配备活跃TG群",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "bianjieyun__plan_4",
@@ -1823,7 +1987,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "高速专线通道，适合多设备主力使用",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "bianjieyun__plan_5",
@@ -1845,7 +2011,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备数量",
     "note": "一次性流量，永久有效",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "edgex__plan_1",
@@ -1867,7 +2035,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "企业级IEPL/IPLC专线，全速运行",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "edgex__plan_2",
@@ -1889,7 +2059,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "全流媒体及ChatGPT解锁，晚高峰稳定",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "edgex__plan_3",
@@ -1911,7 +2083,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "高速低延迟，商务与AI高频用户首选",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "edgex__plan_4",
@@ -1933,7 +2107,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "一次性流量，永久有效",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "dengtajichang__plan_1",
@@ -1955,7 +2131,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持 6 台设备同时在线",
     "note": "最高300Mbps带宽，支持6台设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "dengtajichang__plan_2",
@@ -1977,7 +2155,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持 6 台设备同时在线",
     "note": "全平台节点覆盖，24h退款保障",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "dengtajichang__plan_3",
@@ -1999,7 +2179,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持 6 台设备同时在线",
     "note": "高速流媒体解锁，支持6台设备在线",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "dengtajichang__plan_4",
@@ -2021,7 +2203,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持 6 台设备同时在线",
     "note": "1000GB/年超大流量年付，重度用户专属",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "dengtajichang__plan_5",
@@ -2043,7 +2227,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持 6 台设备同时在线",
     "note": "永久有效，支持6台设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jisucloud__plan_1",
@@ -2065,7 +2251,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多终端兼容",
     "note": "三网优化线路，性价比入门",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jisucloud__plan_2",
@@ -2087,7 +2275,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多终端兼容",
     "note": "全流媒体及AI解锁，晚高峰稳定",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jisucloud__plan_3",
@@ -2109,7 +2299,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多终端兼容",
     "note": "高速精品节点，4K视频无压力",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jisucloud__plan_4",
@@ -2131,7 +2323,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多终端兼容",
     "note": "永久有效，不过期",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jiuyunjichang__plan_1",
@@ -2153,7 +2347,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "海外中转VLESS协议，极致性价比入门",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jiuyunjichang__plan_2",
@@ -2175,7 +2371,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "解锁ChatGPT/Netflix，晚高峰4K流畅",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jiuyunjichang__plan_3",
@@ -2197,7 +2395,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "大流量高速通道，主力使用",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jiuyunjichang__plan_4",
@@ -2219,7 +2419,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "一次性流量，永久有效",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "yingzi__plan_1",
@@ -2241,7 +2443,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "高端IEPL跨境专线，原生IP解锁",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "yingzi__plan_2",
@@ -2263,7 +2467,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "Netflix/Disney+/AI全解锁，极高稳定性",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "yingzi__plan_3",
@@ -2285,7 +2491,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "晚高峰满速不降速，主力商务首选",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "yingzi__plan_4",
@@ -2307,7 +2515,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "顶级带宽保障，重度4K与团队使用",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "feimaoyun__plan_1",
@@ -2329,7 +2539,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制设备连接数量",
     "note": "轻度学习与日常网页浏览，IPLC专线",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "feimaoyun__plan_2",
@@ -2351,7 +2563,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制设备连接数量",
     "note": "全IPLC专线，原生IP解锁，不限设备数",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "feimaoyun__plan_3",
@@ -2373,7 +2587,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制设备连接数量",
     "note": "最高2.5Gbps速率，晚高峰4K秒开",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "feimaoyun__plan_4",
@@ -2395,7 +2611,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制设备连接数量",
     "note": "大流量主力套餐，全平台流媒体/AI解锁",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "feimaoyun__plan_5",
@@ -2417,7 +2635,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制设备连接数量",
     "note": "重度下载与团队多端共享首选",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "feimaoyun__plan_6",
@@ -2439,7 +2659,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限制设备连接数量",
     "note": "一次性流量，不限时，用完为止",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "guangsuyun__plan_1",
@@ -2461,7 +2683,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端通用",
     "note": "智能动态选路，港日新节点优化",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "guangsuyun__plan_2",
@@ -2483,7 +2707,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端通用",
     "note": "BGP+专线混合，大流量高性价比",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "guangsuyun__plan_3",
@@ -2505,7 +2731,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端通用",
     "note": "晚高峰低延迟，解锁主流AI与流媒体",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "guangsuyun__plan_4",
@@ -2527,7 +2755,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端通用",
     "note": "高速大带宽，有专属TG群售后",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "guangsuyun__plan_5",
@@ -2549,7 +2779,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端通用",
     "note": "永久有效，备用首选",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "nicejiasu__plan_1",
@@ -2571,7 +2803,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端适用",
     "note": "IEPL南北双通道专线，纯净家宽IP",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "nicejiasu__plan_2",
@@ -2593,7 +2827,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端适用",
     "note": "专享AI专属节点，防风控极少掉线",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "nicejiasu__plan_3",
@@ -2615,7 +2851,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端适用",
     "note": "纯净住宅IP出口，完美解锁TikTok/Claude",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "nicejiasu__plan_4",
@@ -2637,7 +2875,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端适用",
     "note": "高速专线，商务办公首选",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "nicejiasu__plan_5",
@@ -2659,7 +2899,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端适用",
     "note": "永久有效，不过期",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "lingmaowangluo__plan_1",
@@ -2681,7 +2923,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备可用",
     "note": "企业级IPLC专线，原生住宅IP出口",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "lingmaowangluo__plan_2",
@@ -2703,7 +2947,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备可用",
     "note": "完美解锁Netflix与ChatGPT，晚高峰稳定",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "lingmaowangluo__plan_3",
@@ -2725,7 +2971,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备可用",
     "note": "住宅级IP防风控，AI重度用户推荐",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "lingmaowangluo__plan_4",
@@ -2747,7 +2995,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备可用",
     "note": "企业级大带宽，高速低延迟",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "lingmaowangluo__plan_5",
@@ -2769,7 +3019,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备可用",
     "note": "一次性流量，永久有效",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "xingdaomeng__plan_1",
@@ -2791,7 +3043,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端通用",
     "note": "多线BGP中转大带宽，解锁原生流媒体",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "xingdaomeng__plan_2",
@@ -2813,7 +3067,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端通用",
     "note": "Netflix/Disney+/ChatGPT全解锁",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "xingdaomeng__plan_3",
@@ -2835,7 +3091,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端通用",
     "note": "晚高峰高速流畅，配备专属TG群",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "xingdaomeng__plan_4",
@@ -2857,7 +3115,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端通用",
     "note": "永久有效，不限时间",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "quanqiuyun__plan_1",
@@ -2879,7 +3139,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持多台设备同时在线",
     "note": "IEPL国际专线，大内网隔离防泄密",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "quanqiuyun__plan_2",
@@ -2901,7 +3163,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持多台设备同时在线",
     "note": "外贸办公专用，支持多设备同时在线",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "quanqiuyun__plan_3",
@@ -2923,7 +3187,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持多台设备同时在线",
     "note": "高并发稳定传输，跨境电商与团队首选",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "quanqiuyun__plan_4",
@@ -2945,7 +3211,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持多台设备同时在线",
     "note": "永久有效，备用防失联",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "huanyuyun__plan_1",
@@ -2967,7 +3235,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "IEPL国际全专线，原生住宅IP出口",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "huanyuyun__plan_2",
@@ -2989,7 +3259,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "Claude/ChatGPT深度优化，降低滑块率",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "huanyuyun__plan_3",
@@ -3011,7 +3283,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "晚高峰稳定高速，全平台流媒体解锁",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "huanyuyun__plan_4",
@@ -3033,7 +3307,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "顶级专线带宽，AI开发与办公主力",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "huanyuyun__plan_5",
@@ -3055,7 +3331,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "永久有效，不过期",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "lumina__plan_1",
@@ -3077,7 +3355,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备并发数量",
     "note": "Hysteria2+AnyTLS混合架构，不限设备数",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "lumina__plan_2",
@@ -3099,7 +3379,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备并发数量",
     "note": "1000Mbps大带宽，晚高峰高速吞吐",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "lumina__plan_3",
@@ -3121,7 +3403,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限设备并发数量",
     "note": "超大流量池，适合多设备及大文件下载",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "pinhaolian__plan_1",
@@ -3143,7 +3427,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限客户端连接数",
     "note": "IEPL/BGP专线，200M带宽，不限设备数",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "pinhaolian__plan_2",
@@ -3165,7 +3451,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限客户端连接数",
     "note": "400M高速带宽，晚高峰4K秒开",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "pinhaolian__plan_3",
@@ -3187,7 +3475,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限客户端连接数",
     "note": "不限速全速通道，支持流媒体与AI解锁",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "pinhaolian__plan_4",
@@ -3209,7 +3499,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "不限客户端连接数",
     "note": "永久有效，不限客户端连接",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "99ba__plan_1",
@@ -3231,7 +3523,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持 99 台设备同时在线",
     "note": "SS加密通道，支持99台设备同时在线",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "99ba__plan_2",
@@ -3253,7 +3547,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持 99 台设备同时在线",
     "note": "解锁ChatGPT及主流流媒体，多端共享",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "99ba__plan_3",
@@ -3275,7 +3571,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持 99 台设备同时在线",
     "note": "高速稳定通道，适合合租与团队使用",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "99ba__plan_4",
@@ -3297,7 +3595,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持 99 台设备同时在线",
     "note": "永久有效，支持99台设备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jinyun__plan_1",
@@ -3319,7 +3619,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端一键导入",
     "note": "极致低价入门，中转/专线节点全覆盖",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jinyun__plan_2",
@@ -3341,7 +3643,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端一键导入",
     "note": "多端一键导入，解锁主流流媒体",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jinyun__plan_3",
@@ -3363,7 +3667,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端一键导入",
     "note": "大流量高性价比，专属TG群技术支持",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jisuyunjichang__plan_1",
@@ -3385,7 +3691,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端可用",
     "note": "IEPL/BGP融合，800GB/月超大流量性价比突出",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jisuyunjichang__plan_2",
@@ -3407,7 +3715,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端可用",
     "note": "晚高峰高速稳定，适合4K视频与下载",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jisuyunjichang__plan_3",
@@ -3429,7 +3739,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端可用",
     "note": "1TB超大月流量，重度用户专属",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "jisuyunjichang__plan_4",
@@ -3451,7 +3763,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端可用",
     "note": "一次性大流量包，永久有效",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shanshuiyun__plan_1",
@@ -3473,7 +3787,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "IEPL专线，三网路由精细化优化",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shanshuiyun__plan_2",
@@ -3495,7 +3811,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "晚高峰极低丢包，流媒体与AI全解锁",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shanshuiyun__plan_3",
@@ -3517,7 +3835,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "高速低延迟，配备活跃TG群售后",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shanshuiyun__plan_4",
@@ -3539,7 +3859,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "永久有效，不过期",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "miaomiaoyun__plan_1",
@@ -3561,7 +3883,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "完全不限制同时在线设备数",
     "note": "BGP多线智能中转，完全不限设备数",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "miaomiaoyun__plan_2",
@@ -3583,7 +3907,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "完全不限制同时在线设备数",
     "note": "家庭合租首选，流媒体与AI全解锁",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "miaomiaoyun__plan_3",
@@ -3605,7 +3931,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "完全不限制同时在线设备数",
     "note": "大带宽不限速，多端同时在线流畅",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "miaomiaoyun__plan_4",
@@ -3627,7 +3955,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "完全不限制同时在线设备数",
     "note": "永久有效，不限设备数",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "xundavpn__plan_1",
@@ -3649,7 +3979,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "BGP中转/专线，原生IP节点极多",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "xundavpn__plan_2",
@@ -3671,7 +4003,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "晚高峰YouTube秒开4K，流媒体深度解锁",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "xundavpn__plan_3",
@@ -3693,7 +4027,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "超大流量池，重度影音追剧必备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kedajiasuqi__plan_1",
@@ -3715,7 +4051,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端通用",
     "note": "极简轻量中转/专线，适合查资料与网页检索",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kedajiasuqi__plan_2",
@@ -3737,7 +4075,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端通用",
     "note": "稳定低延迟，支持常见AI与流媒体",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "kedajiasuqi__plan_3",
@@ -3759,7 +4099,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端通用",
     "note": "大流量日常主力，连接稳定",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "naiyun__plan_1",
@@ -3781,7 +4123,9 @@
     "multiplier": "N/A",
     "deviceLimit": "已跑路",
     "note": "⚠️ 已确认跑路失联，切勿购买",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "archived_snapshot",
+    "priceBasisNote": "历史归档快照（该主体已跑路或高危预警，仅供避坑查证，不可购买）。"
   },
   {
     "id": "yinyun__plan_1",
@@ -3803,7 +4147,9 @@
     "multiplier": "N/A",
     "deviceLimit": "高危预警",
     "note": "⚠️ 与奈云同主体，高危预警，请避雷",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "archived_snapshot",
+    "priceBasisNote": "历史归档快照（该主体已跑路或高危预警，仅供避坑查证，不可购买）。"
   },
   {
     "id": "shanhaijichang__plan_1",
@@ -3825,7 +4171,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端适用",
     "note": "专线线路，极致低预算入门与备用",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shanhaijichang__plan_2",
@@ -3847,7 +4195,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端适用",
     "note": "晚高峰流畅，解锁主流AI与视频平台",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shanhaijichang__plan_3",
@@ -3869,7 +4219,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端适用",
     "note": "大流量高性价比，专属TG群支持",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "shanhaijichang__plan_4",
@@ -3891,7 +4243,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端适用",
     "note": "按量付费永久有效，备用防失联良药",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "lizione__plan_1",
@@ -3913,7 +4267,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端傻瓜式导入",
     "note": "纯正BGP专线直达，多端傻瓜式导入",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "lizione__plan_2",
@@ -3935,7 +4291,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端傻瓜式导入",
     "note": "流媒体针对性解锁配置，晚高峰稳定",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "lizione__plan_3",
@@ -3957,7 +4315,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多端傻瓜式导入",
     "note": "高速大带宽，适合4K流媒体与AI使用",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "duolaameng__plan_1",
@@ -3979,7 +4339,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "IEPL内网专线，游戏低延迟优化",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "duolaameng__plan_2",
@@ -4001,7 +4363,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "联机加速+流媒体全解锁，晚高峰稳健",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "duolaameng__plan_3",
@@ -4023,7 +4387,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "高速专线通道，游戏玩家与主力首选",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "duolaameng__plan_4",
@@ -4045,7 +4411,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备支持",
     "note": "一次性流量，永久有效",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "dageyun__plan_1",
@@ -4067,7 +4435,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持自研定制客户端及常见客户端",
     "note": "免费/低价试用限量体验定制客户端与线路",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "dageyun__plan_2",
@@ -4089,7 +4459,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持自研定制客户端及常见客户端",
     "note": "老牌IEPL/IPLC专线，自研傻瓜客户端",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "dageyun__plan_3",
@@ -4111,7 +4483,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持自研定制客户端及常见客户端",
     "note": "免去复杂配置一键连接，晚高峰满速",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "dageyun__plan_4",
@@ -4133,7 +4507,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持自研定制客户端及常见客户端",
     "note": "高速稳定专线，配备专属TG社群售后",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "longmaoyun__plan_1",
@@ -4155,7 +4531,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持多终端同步运行",
     "note": "高速IEPL物理专线，多终端同步运行",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "longmaoyun__plan_2",
@@ -4177,7 +4555,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持多终端同步运行",
     "note": "全平台流媒体与AI解锁，晚高峰流畅",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "longmaoyun__plan_3",
@@ -4199,7 +4579,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持多终端同步运行",
     "note": "大流量高速通道，主力办公与4K影音",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "longmaoyun__plan_4",
@@ -4221,7 +4603,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "支持多终端同步运行",
     "note": "一次性大额流量，永久有效",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "feiniaojichang__plan_1",
@@ -4243,7 +4627,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多终端支持",
     "note": "IEPL物理全专线过境，大带宽突发吞吐",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "feiniaojichang__plan_2",
@@ -4265,7 +4651,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多终端支持",
     "note": "晚高峰4K播放无缝平滑，解锁主流AI",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "feiniaojichang__plan_3",
@@ -4287,7 +4675,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多终端支持",
     "note": "顶级专线稳定性，配备专属TG群",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "feiniaojichang__plan_4",
@@ -4309,7 +4699,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多终端支持",
     "note": "永久有效，不过期",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "qingyunti__plan_1",
@@ -4331,7 +4723,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "一键导入多端支持",
     "note": "IPLC专线/直连优化，学生科研必备",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "qingyunti__plan_2",
@@ -4353,7 +4747,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "一键导入多端支持",
     "note": "傻瓜式快速配置一键导入，稳定流畅",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "qingyunti__plan_3",
@@ -4375,7 +4771,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "一键导入多端支持",
     "note": "解锁ChatGPT/Netflix，晚高峰低延迟",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "qingyunti__plan_4",
@@ -4397,7 +4795,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "一键导入多端支持",
     "note": "永久有效，备用首选",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "huayun__plan_1",
@@ -4419,7 +4819,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备商业支持",
     "note": "行业旗舰金牌IEPL专线，轻度备用与办公",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "huayun__plan_2",
@@ -4441,7 +4843,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备商业支持",
     "note": "顶级线路质量，高标准商业办公首选",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "huayun__plan_3",
@@ -4463,7 +4867,9 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备商业支持",
     "note": "晚高峰零丢包口碑，全平台原生IP解锁",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   },
   {
     "id": "huayun__plan_4",
@@ -4485,6 +4891,8 @@
     "multiplier": "1.0x",
     "deviceLimit": "多设备商业支持",
     "note": "旗舰级带宽保障，外贸团队与重度用户",
-    "verifiedAt": "2026-12-18"
+    "verifiedAt": "2026-12-18",
+    "sourceType": "merchant_public_page",
+    "priceBasisNote": "核验自公开套餐资料（2026-12-18）；每 GB 算术成本按标称配额折算，未计入额外汇率或支付手续费。"
   }
 ]

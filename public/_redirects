@@ -1,11 +1,15 @@
-# 规范路径与常见旧入口 301 重定向
+# 规范路径与常见旧入口 301 重定向（页面目标严格遵守 trailingSlash: 'always'）
 /index.html / 301
 /airports/ /airport/ 301
 /airports/:slug/ /airport/:slug/ 301
+/providers/ /airport/ 301
+/providers/:slug/ /airport/:slug/ 301
 /jichang/ /airport/ 301
 /jilianyun/ /airport/jilianyun/ 301
 /review/jilianyun/ /airport/jilianyun/ 301
 /reviews/ /airport/ 301
+/benchmarks/ /ranking/ 301
+/status/ /airport/#risk-archive 301
 /clients/ /download/ 301
 /client/ /download/ 301
 /clash-tutorial/ /clash/ 301
@@ -14,3 +18,5 @@
 /rankings/ /ranking/ 301
 /tool/ /tools/ 301
 /sitemap.xml /sitemap-index.xml 301
+/feed /rss.xml 301
+/feed.xml /rss.xml 301

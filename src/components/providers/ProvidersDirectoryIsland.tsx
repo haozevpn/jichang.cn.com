@@ -83,9 +83,9 @@ export default function ProvidersDirectoryIsland({
               onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
               className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-3 py-2 text-xs font-bold text-[var(--text-primary)]"
             >
-              <option value="order">默认索引排序（按 1–{providers.length} 收录序）</option>
-              <option value="price_asc">折合最低月价（从低到高）</option>
-              <option value="cost_per_gb">月付每 GB 算术成本（从低到高）</option>
+              <option value="order">档案收录序（前 8 位含商业合作展位）</option>
+              <option value="cost_per_gb">客观：月付每 GB 算术成本（从低到高）</option>
+              <option value="price_asc">客观：折合最低月价（从低到高）</option>
             </select>
           </div>
         </div>
@@ -168,6 +168,11 @@ export default function ProvidersDirectoryIsland({
                     {p.couponCode && !isRisk && (
                       <span className="rounded border border-[var(--border-strong)] bg-[var(--bg-surface-subtle)] px-2 py-0.5 font-mono-num text-[11px] font-bold text-[var(--accent-primary)]">
                         码: {p.couponCode}
+                      </span>
+                    )}
+                    {p.isSponsored && !isRisk && (
+                      <span className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">
+                        含推广链接
                       </span>
                     )}
                   </div>

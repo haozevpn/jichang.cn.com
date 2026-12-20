@@ -2,21 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/navigation/Breadcrumbs.astro';
 import { allArticleTasks } from '../../utils/data';
+import { CONTENT_CLUSTERS, mapArticleToSixCluster } from '../../utils/clusters';
 import { buildCollectionPageSchema } from '../../utils/seo';
 
-const groups = [
-  { id: 'recommendations', title: '一、机场推荐与梯子推荐（30 篇）' },
-  { id: 'reviews', title: '二、机场品牌深度评测及套餐对比（30 篇）' },
-  { id: 'clients', title: '三、客户端教程及下载（30 篇）' },
-  { id: 'wiki', title: '四、机场线路及协议百科（20 篇）' },
-  { id: 'faq', title: '五、机场常见问题及长尾词（25 篇）' },
-  { id: 'digital-life', title: '六、AI 工具及海外数字资源（15 篇）' },
-];
-
+const articlesBreadcrumbs = [{ label: '文章归档' }];
 const articlesDesc =
-  '机场索引 150 篇结构化内容归档总目录：涵盖 2026-2027 机场推荐与 2027 梯子指南、品牌对比、Clash/小火箭客户端教程、IEPL/IPLC 线路百科、排障FAQ 与 AI 海外工具指南。';
+  '机场索引 150 篇深度文章归档总目录：按商业推荐、品牌测评、细分选购需求、客户端兼容性、技术教程、故障排查六大内容集群清晰索引，全部静态 HTML 输出。';
 const articlesSchema = buildCollectionPageSchema({
-  name: '2026-2027 机场索引全部 150 篇深度文章归档',
+  name: '全站 150 篇深度文章与六大内容集群归档',
   description: articlesDesc,
   path: '/articles/',
   itemList: allArticleTasks.slice(0, 30).map((a) => ({ name: a.title, url: a.canonicalUrl })),
@@ -24,40 +17,69 @@ const articlesSchema = buildCollectionPageSchema({
 ---
 
 <BaseLayout
-  title="2026-2027 全站 150 篇深度文章与 2027 机场技术专题归档 | 机场索引"
+  title="全站文章归档：六大内容集群 150 篇评测、教程与百科索引 | 机场索引"
   description={articlesDesc}
-  keywords="2027机场推荐文章,2026-2027机场评测大全,机场对比指南,梯子使用教程归档"
+  keywords="机场文章归档,机场评测大全,客户端教程,线路百科,故障排查FAQ"
   canonicalPath="/articles/"
+  breadcrumbs={articlesBreadcrumbs}
   structuredData={[articlesSchema]}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
-    <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: '文章归档' }]} />
-      <span class="badge-lime">全站文章归档 · 150 篇内容全库</span>
+    <div class="container-directory space-y-5">
+      <Breadcrumbs items={articlesBreadcrumbs} emitSchema={false} />
+      <span class="badge-lime">六大内容集群 · 150 篇独立文章全库</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
-        机场索引全部 150 篇评测、教程与百科索引
+        机场索引全部 150 篇评测、教程与排障文章归档
       </h1>
       <p class="text-base text-[var(--text-secondary)] max-w-3xl">
-        全站文章按 6 大核心内容集群严密排布，所有正文 100% 静态 HTML 输出，兼顾直接答案摘要、结构化数据与排障实操步骤。
+        全站文章严格归入六大内容集群，每篇文章拥有唯一主关键词与独立信息增量，100% 静态 HTML 输出并配有直答结论、参考依据与延伸 FAQ。
       </p>
+
+      <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-6 text-xs">
+        {CONTENT_CLUSTERS.map((c) => {
+          const count = allArticleTasks.filter((a) => mapArticleToSixCluster(a.id, a.cluster) === c.id).length;
+          return (
+            <a
+              href={`#cluster-${c.id}`}
+              class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-2.5 hover:border-[var(--accent-primary)] no-underline block"
+            >
+              <div class="font-extrabold text-[var(--text-primary)]">{c.name}</div>
+              <div class="mt-0.5 font-mono-num text-[var(--accent-primary)] font-bold">{count} 篇文章</div>
+            </a>
+          );
+        })}
+      </div>
     </div>
   </section>
 
   <section class="py-10">
-    <div class="container-directory space-y-10">
+    <div class="container-directory space-y-12">
       {
-        groups.map((g) => {
-          const items = allArticleTasks.filter((a) => a.cluster === g.id);
+        CONTENT_CLUSTERS.map((c) => {
+          const items = allArticleTasks.filter((a) => mapArticleToSixCluster(a.id, a.cluster) === c.id);
           return (
-            <div class="space-y-4">
-              <h2 class="text-xl sm:text-2xl font-black border-b border-[var(--border-subtle)] pb-2">{g.title}</h2>
+            <div id={`cluster-${c.id}`} class="scroll-mt-8 space-y-4">
+              <div class="flex flex-wrap items-end justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
+                    {c.name}（{items.length} 篇）
+                  </h2>
+                  <p class="mt-1 text-xs text-[var(--text-secondary)]">{c.description}</p>
+                </div>
+                <a href={c.pillarHref} class="text-xs font-bold text-[var(--accent-primary)] hover:underline shrink-0">
+                  进入「{c.pillarLabel}」专题页 →
+                </a>
+              </div>
               <div class="grid gap-2.5 md:grid-cols-2">
                 {items.map((art) => (
                   <a
                     href={art.canonicalUrl}
                     class="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-xs sm:text-sm hover:border-[var(--accent-primary)] no-underline"
                   >
-                    <span class="font-bold text-[var(--text-primary)]">{art.title}</span>
+                    <div class="min-w-0">
+                      <span class="font-bold text-[var(--text-primary)] block truncate">{art.title}</span>
+                      <span class="text-[11px] text-[var(--text-muted)]">主词：{art.primaryKeyword}</span>
+                    </div>
                     <span class="text-xs font-semibold text-[var(--accent-primary)] shrink-0">阅读 →</span>
                   </a>
                 ))}

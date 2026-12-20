@@ -58,7 +58,7 @@ test.describe('机场索引核心全栈验收测试', () => {
 
   test('首页合作顺序与极连云深度评测页交互正常', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1')).toContainText('机场推荐与梯子推荐指南');
+    await expect(page.locator('h1')).toContainText('机场推荐与客观选购知识库');
     await expect(page.getByText('极连云 IEPL/IPLC 物理内网专线重点评测')).toBeVisible();
     await expect(page.locator('body')).not.toContainText('JICHANG INDEX');
     await expect(page.locator('body')).not.toContainText('DIGITAL DIRECTORY');
@@ -113,8 +113,9 @@ test.describe('机场索引核心全栈验收测试', () => {
     await expect(page.getByText('¥0.100/GB')).toBeVisible();
 
     await page.goto('/download/');
+    await expect(page.locator('#compatibility-matrix')).toBeVisible();
     await page.getByRole('button', { name: 'iOS / iPadOS' }).click();
-    await expect(page.getByRole('link', { name: 'Shadowrocket (小火箭)', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Shadowrocket (小火箭)', exact: true }).first()).toBeVisible();
   });
 
   test('文章长文详情、目录与版权页正常渲染', async ({ page }) => {
@@ -126,7 +127,7 @@ test.describe('机场索引核心全栈验收测试', () => {
     await expect(page.locator('h1')).toBeVisible();
   });
 
-  test('网站地图、robots.txt 放行静态渲染资源与 AI 搜索支持', async ({ request }) => {
+  test('网站地图、RSS、robots.txt 放行静态渲染资源与 AI 搜索支持', async ({ request }) => {
     const robotsRes = await request.get('/robots.txt');
     expect(robotsRes.status()).toBe(200);
     const robotsTxt = await robotsRes.text();
@@ -147,6 +148,12 @@ test.describe('机场索引核心全栈验收测试', () => {
     expect(sm0Xml).toContain('https://jichang.cn.com/airport/jilianyun/');
     expect(sm0Xml).toContain('<lastmod>');
     expect(sm0Xml).not.toContain('/404');
+
+    const rssRes = await request.get('/rss.xml');
+    expect(rssRes.status()).toBe(200);
+    const rssXml = await rssRes.text();
+    expect(rssXml).toContain('<rss version="2.0"');
+    expect(rssXml).toContain('https://jichang.cn.com/rss.xml');
   });
 
   test('16 家机场 Logo 资源可访问且在首页与详情页真实渲染', async ({ page, request }) => {
@@ -242,13 +249,13 @@ test.describe('机场索引核心全栈验收测试', () => {
     await expect(lightbox).not.toBeVisible();
   });
 
-  test('新增 7 折优惠码、Header 机场口号、llms.txt 与全站 SEO/AEO 结构化输出', async ({ page, request }) => {
+  test('新增 7 折优惠码、llms.txt、商业与客观分离及唯一 BreadcrumbList', async ({ page, request }) => {
     const llmsRes = await request.get('/llms.txt');
     expect(llmsRes.status()).toBe(200);
     const llmsText = await llmsRes.text();
     expect(llmsText).toContain('sd88');
     expect(llmsText).toContain('dly88');
-    expect(llmsText).toContain('2027 机场推荐');
+    expect(llmsText).toContain('商业推广与客观排名完全分离');
 
     await page.goto('/coupon/');
     for (const code of ['sd88', 'dly88', 'sx0077', 'hq66', 'll88', 'yjx888', 'JLY888', 'GNT80', 'xk808', 'kl888', 'sujie888', 'kxy80']) {
@@ -256,15 +263,25 @@ test.describe('机场索引核心全栈验收测试', () => {
     }
 
     await page.goto('/');
-    await expect(page.locator('header')).toContainText('2026-2027 稳定好用、便宜性价比专线机场推荐与梯子排行榜');
-    await expect(page.locator('header')).toContainText('2026-2027 机场推荐总榜');
-    await expect(page.locator('h1')).toContainText('2026-2027');
-    await expect(page.locator('h1')).toContainText('2027');
-    const metaKeywords = await page.locator('meta[name="keywords"]').getAttribute('content');
-    expect(metaKeywords).toContain('2027机场推荐');
+    await expect(page.locator('header')).toContainText('中文机场技术知识库');
+    await expect(page.locator('h1')).toContainText('机场推荐');
+    await expect(page.getByText('六大内容集群专题入口')).toBeVisible();
+    await expect(page.getByText('四步科学挑选机场')).toBeVisible();
     const faqLdJson = (await page.locator('script[type="application/ld+json"]').allInnerTexts()).join('\n');
     expect(faqLdJson).toContain('FAQPage');
     expect(faqLdJson).toContain('SearchAction');
+
+    await page.goto('/ranking/');
+    await expect(page.getByRole('button', { name: '站点索引序' })).toHaveCount(0);
+    const rankingLdScripts = await page.locator('script[type="application/ld+json"]').allInnerTexts();
+    const bcCount = rankingLdScripts.filter((s) => s.includes('"BreadcrumbList"')).length;
+    expect(bcCount).toBe(1);
+    expect(rankingLdScripts.join('\n')).toContain('"Dataset"');
+
+    const res404 = await request.get('/404.html');
+    const html404 = await res404.text();
+    expect(html404).not.toContain('rel="canonical"');
+    expect(html404).toContain('noindex, follow');
 
     await page.goto('/airport/?q=%E6%9E%81%E8%BF%9E%E4%BA%91');
     await expect(page.locator('#directory-search-input')).toHaveValue('极连云');

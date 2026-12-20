@@ -66,16 +66,19 @@ jobs:
       - name: 1. TypeScript 静态类型检查
         run: npx tsc --noEmit
 
-      - name: 2. 核验 47 家机场源数据与风险隔离
+      - name: 2. 核验 48 家机场源数据与风险隔离
         run: npx tsx scripts/verify-providers.ts
 
       - name: 3. 核验套餐价格、每 GB 成本与历史异动
         run: npx tsx scripts/verify-pricing.ts
 
-      - name: 4. 核验优惠码与在营关联状态
+      - name: 4. 核验 48 家运营状态与测试证据库一致性
+        run: npx tsx scripts/verify-status.ts
+
+      - name: 5. 核验优惠码与在营关联状态
         run: npx tsx scripts/check-coupons.ts
 
-      - name: 5. 核验 16 款客户端官方入口与 GitHub Releases 版本
+      - name: 6. 核验 16 款客户端官方入口与 GitHub Releases 版本
         run: |
           if [ "${{ inputs.offline }}" = "true" ]; then
             npx tsx scripts/check-client-versions.ts --offline
@@ -83,16 +86,16 @@ jobs:
             npx tsx scripts/check-client-versions.ts
           fi
 
-      - name: 6. 核验测速基准结构完整性（严禁虚假跑分）
+      - name: 7. 核验测速基准结构完整性（严禁虚假跑分）
         run: npx tsx scripts/import-benchmarks.ts
 
-      - name: 7. 校验任务库与内容集合一致性
+      - name: 8. 校验任务库与内容集合一致性
         run: npx tsx scripts/validate-content.ts
 
-      - name: 8. 站内主题/关键词/正文查重
+      - name: 9. 站内主题/关键词/正文查重
         run: npx tsx scripts/check-duplicates.ts
 
-      - name: 9. 执行每周自动化运营调度（复核旧文<=20、研究缺口<=8、无实质变化不改时间戳）
+      - name: 10. 执行每周自动化运营调度（复核旧文<=20、研究缺口<=8、无实质变化不改时间戳）
         run: |
           ARGS=""
           if [ "${{ inputs.dry_run }}" = "true" ]; then
@@ -103,15 +106,15 @@ jobs:
           fi
           npx tsx scripts/weekly-update.ts $ARGS
 
-      - name: 10. 站内链接与 SEO 静态审计
+      - name: 11. 站内链接与 SEO 静态审计
         run: |
           npx tsx scripts/check-links.ts
           npx tsx scripts/seo-audit.ts
 
-      - name: 11. 生成图文周报 (reports/weekly-report-latest.md)
+      - name: 12. 生成图文周报 (reports/weekly-report-latest.md)
         run: npx tsx scripts/weekly-report.ts
 
-      - name: 12. 上传周报与变更清单产物
+      - name: 13. 上传周报与变更清单产物
         uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -121,19 +124,19 @@ jobs:
             reports/weekly-changes-latest.json
           retention-days: 30
 
-      - name: 13. 自动创建审核 Pull Request
+      - name: 14. 自动创建审核 Pull Request
         if: inputs.dry_run != true
         uses: peter-evans/create-pull-request@v7
         with:
           commit-message: "chore(weekly): 每周自动核验与内容更新周报"
-          title: "chore(weekly): JICHANG INDEX 每周自动核验与更新审核 PR"
+          title: "chore(weekly): 机场索引每周自动核验与更新审核 PR"
           body: |
             本 PR 由 `.github/workflows/weekly-content.yml` 按北京时间每周一上午 09:00 (`0 1 * * 1` UTC) 自动生成。
 
             ### 执行清单
-            - 已完成 47 家机场源数据、194 档套餐、优惠码及 16 款客户端官方入口核验
+            - 已完成 48 家机场源数据、运营状态、测试证据库、204 档套餐、14 条优惠码及 16 款客户端官方入口核验
             - 已完成任务库一致性与站内 N-gram 查重检查
-            - 已执行旧文章复核（周上限 20 篇）与独立价值缺口选题分析（周上限 8 篇）
+            - 已执行旧文章复核（周上限 20 篇）与独立价值缺口选题分析（周上限 8 篇，新增 AI 稿件默认 draft: true 待复核）
             - 严格遵守：**无实质内容变化绝不机械修改 `updatedAt` / `dateModified` / `lastmod`**
             - 详细检查汇总请审阅 `reports/weekly-report-latest.md`
 

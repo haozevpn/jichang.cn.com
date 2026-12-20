@@ -6,21 +6,23 @@ import { activeProviders } from '../utils/data';
 import { buildCollectionPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 // 筛选稳定定位：老牌专线、SLA保障、Anycast负载均衡及多线BGP架构
-const stableProviders = activeProviders.filter(
-  (p) =>
-    p.isFeatured ||
-    p.lineCategory === 'dedicated' ||
-    p.refundPolicy.includes('SLA') ||
-    p.refundPolicy.includes('退款')
-);
+const stableProviders = activeProviders
+  .filter(
+    (p) =>
+      p.isFeatured ||
+      p.lineCategory === 'dedicated' ||
+      p.refundPolicy.includes('SLA') ||
+      p.refundPolicy.includes('退款')
+  )
+  .sort((a, b) => (a.minCostPerGbMonthly ?? 999) - (b.minCostPerGbMonthly ?? 999));
 
-const stableTitle = '2026-2027 稳定机场推荐与 2027 不卡顿 IEPL/IPLC 物理专线梯子精选指南 | 机场索引';
+const stableTitle = '稳定机场推荐：长期主力、晚高峰抗压与专线架构指南 | 机场索引';
 const stableDesc =
-  '2026-2027 稳定机场推荐专题（适用 2027 长期稳定办公与主力需求）：聚焦 IEPL/IPLC 物理内网专线、99.9% 高可用 SLA 承诺与 Anycast 多入口均衡架构（极连云、大佬云、花云、光年梯、瞬云等），附极连云三网测速参考。';
+  '稳定机场推荐专题：聚焦 IEPL/IPLC 物理内网专线、99.9% SLA 高可用承诺与 Anycast 多入口均衡架构，按客观每 GB 成本排序，附极连云历史三网测速图参考与备用容灾建议。';
 
 const stableSchemas = [
   buildCollectionPageSchema({
-    name: '2026-2027 稳定好用专线机场推荐（2027 长期主力榜）',
+    name: '稳定机场推荐：长期主力与专线架构筛选',
     description: stableDesc,
     path: '/stable/',
   }),
@@ -33,15 +35,16 @@ const stableSchemas = [
 ---
 
 <BaseLayout
+  breadcrumbs={[{ label: '稳定机场' }]}
   title={stableTitle}
   description={stableDesc}
-  keywords="2027稳定机场推荐,2026-2027稳定机场,2027不卡顿梯子,2027专线机场推荐,晚高峰稳定机场,IEPL专线机场"
+  keywords="稳定机场推荐,晚高峰稳定机场,SLA高可用机场,长期主力机场,IEPL专线"
   canonicalPath="/stable/"
   structuredData={stableSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: '稳定机场' }]} />
+      <Breadcrumbs items={[{ label: '稳定机场' }]} emitSchema={false} />
       <span class="badge-lime">稳定机场推荐专题</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
         稳定机场推荐：长期主力、晚高峰抗压与专线架构指南

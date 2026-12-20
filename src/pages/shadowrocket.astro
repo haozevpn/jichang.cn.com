@@ -10,10 +10,10 @@ const iosArticles = allArticleTasks.filter(
   (a) => a.title.includes('Shadowrocket') || a.title.includes('小火箭') || a.title.includes('Apple') || a.title.includes('iPhone') || a.title.includes('Stash') || a.title.includes('Quantumult') || a.title.includes('Loon')
 );
 const rocketDesc =
-  '2026-2027 Shadowrocket (小火箭) iOS 正版 App Store 获取安全提示（2027 更新）、外区 Apple ID 避坑、节点订阅导入、按需自动连接、去广告分流规则及兼容专线机场推荐。';
+  'Shadowrocket (小火箭) iOS 正版 App Store 获取安全提示、外区 Apple ID 防锁机避坑、订阅导入、规则分流配置与兼容机场参考。';
 const rocketSchemas = [
   buildCollectionPageSchema({
-    name: '2026-2027 Shadowrocket 小火箭下载、配置教程与 2027 iOS 机场推荐',
+    name: 'Shadowrocket 小火箭下载与配置指南',
     description: rocketDesc,
     path: '/shadowrocket/',
   }),
@@ -26,15 +26,16 @@ const rocketSchemas = [
 ---
 
 <BaseLayout
-  title="2026-2027 Shadowrocket 小火箭下载、配置教程与 2027 iOS 机场推荐 | 机场索引"
+  breadcrumbs={[{ label: '小火箭' }]}
+  title="Shadowrocket 小火箭下载、订阅导入与 iOS 安全配置指南 | 机场索引"
   description={rocketDesc}
-  keywords="2027小火箭下载,2026-2027 Shadowrocket教程,2027 iOS机场推荐,小火箭配置订阅,美区Apple ID"
+  keywords="小火箭,Shadowrocket下载,小火箭配置教程,iOS小火箭"
   canonicalPath="/shadowrocket/"
   structuredData={rocketSchemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: '小火箭' }]} />
+      <Breadcrumbs items={[{ label: '小火箭' }]} emitSchema={false} />
       <span class="badge-lime">小火箭官方专题</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
         Shadowrocket (小火箭) 下载、订阅导入与安全使用指南

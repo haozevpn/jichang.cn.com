@@ -2,8 +2,17 @@ import providersRaw from '../../data/providers.json';
 import plansRaw from '../../data/plans.json';
 import couponsRaw from '../../data/coupons.json';
 import clientsRaw from '../../data/clients.json';
+import operationalStatusRaw from '../../data/operational-status.json';
+import testEvidenceRaw from '../../data/test-evidence.json';
 import articleTasksRaw from '../../data/article-tasks.json';
 import benchmarkSummaryRaw from '../../data/benchmarks/summary.json';
+
+export interface ProviderDataProvenance {
+  priceSource: string;
+  lineSpecSource: string;
+  unlockEvidenceStatus: 'merchant_claimed' | 'unavailable';
+  lastVerifiedSourceNote: string;
+}
 
 export interface ProviderRecord {
   slug: string;
@@ -45,6 +54,9 @@ export interface ProviderRecord {
   riskWarning: string | null;
   verifiedAt: string;
   verificationStatus: string;
+  dataProvenance?: ProviderDataProvenance;
+  supportedSubscriptionFormats?: string[];
+  compatibleClientSlugs?: string[];
 }
 
 export interface PlanRecord {
@@ -68,6 +80,8 @@ export interface PlanRecord {
   deviceLimit: string;
   note: string;
   verifiedAt: string;
+  sourceType?: string;
+  priceBasisNote?: string;
 }
 
 export interface CouponRecord {
@@ -82,6 +96,10 @@ export interface CouponRecord {
   status: string;
   verifiedAt: string;
   registerUrl: string;
+  sourceType?: string;
+  verificationMethod?: string;
+  lastCheckedAt?: string;
+  expiryPolicy?: string;
 }
 
 export interface ClientRecord {
@@ -102,6 +120,59 @@ export interface ClientRecord {
   summary: string;
   securityNote: string;
   recommendedFor: string[];
+}
+
+export interface OperationalIncident {
+  date: string;
+  event: string;
+  severity: 'info' | 'warning' | 'critical';
+}
+
+export interface OperationalStatusRecord {
+  providerSlug: string;
+  providerName: string;
+  status: 'operational' | 'degraded_watch' | 'high_risk_warning' | 'confirmed_defunct';
+  lastCheckedAt: string;
+  lastStatusChangeAt: string;
+  sourceType: 'official_portal_check' | 'public_incident_record' | 'merchant_announcement';
+  evidenceSummary: string;
+  incidentHistory: OperationalIncident[];
+  recommendedAction: string;
+}
+
+export interface SpeedtestScreenshotItem {
+  id: string;
+  label: string;
+  ispTag: string;
+  backend: string;
+  testedAt: string;
+  nodeSummary: string;
+  trafficConsumed: string;
+  protocol: string;
+  peakHighlight: string;
+  summaryNote: string;
+  imageSrc: string;
+  width: number;
+  height: number;
+  sourceType: string;
+  limitationNote: string;
+}
+
+export interface TestEvidenceRecord {
+  providerSlug: string;
+  providerName: string;
+  evidenceGrade: 'probe_verified' | 'screenshot_reference' | 'public_spec_only' | 'suspended_risk';
+  evidenceCount: number;
+  lastEvidenceDate: string | null;
+  probeStatusLabel: string;
+  limitationNote: string;
+  screenshots: SpeedtestScreenshotItem[];
+}
+
+export interface TestEvidenceDataset {
+  generatedAt: string;
+  evidencePolicy: string;
+  records: TestEvidenceRecord[];
 }
 
 export interface ArticleTaskRecord {
@@ -140,6 +211,18 @@ export const allCoupons: CouponRecord[] = couponsRaw as CouponRecord[];
 export const activeCoupons: CouponRecord[] = allCoupons.filter((c) => c.status === 'verified');
 
 export const allClients: ClientRecord[] = clientsRaw as ClientRecord[];
+
+export const allOperationalStatuses: OperationalStatusRecord[] =
+  operationalStatusRaw as OperationalStatusRecord[];
+export const operationalStatusMap: Record<string, OperationalStatusRecord> = Object.fromEntries(
+  allOperationalStatuses.map((s) => [s.providerSlug, s])
+);
+
+export const testEvidenceData: TestEvidenceDataset = testEvidenceRaw as TestEvidenceDataset;
+export const testEvidenceMap: Record<string, TestEvidenceRecord> = Object.fromEntries(
+  testEvidenceData.records.map((r) => [r.providerSlug, r])
+);
+
 export const allArticleTasks: ArticleTaskRecord[] = articleTasksRaw as ArticleTaskRecord[];
 export const benchmarkSummary = benchmarkSummaryRaw;
 
@@ -170,6 +253,7 @@ export const SITE_METRICS = {
   activeCoupons: activeCoupons.length,
   clientsCount: allClients.length,
   articlesCount: allArticleTasks.length,
+  evidenceProvidersCount: testEvidenceData.records.filter((r) => r.evidenceCount > 0).length,
   lowestMonthlyPackagePrice: activeMonthlyPackagePrices.length > 0 ? Math.min(...activeMonthlyPackagePrices) : 5.9,
   lowestStartingMonthlyPrice: activeStartingMonthlyPrices.length > 0 ? Math.min(...activeStartingMonthlyPrices) : 5.83,
   minCostPerGbMonthly: activeMinCosts.length > 0 ? Math.min(...activeMinCosts) : 0.01,
@@ -189,6 +273,49 @@ export function getCouponByProvider(slug: string): CouponRecord | undefined {
 
 export function getClientBySlug(slug: string): ClientRecord | undefined {
   return allClients.find((c) => c.slug === slug);
+}
+
+export function getOperationalStatusBySlug(slug: string): OperationalStatusRecord | undefined {
+  return operationalStatusMap[slug];
+}
+
+export function getTestEvidenceByProvider(slug: string): TestEvidenceRecord | undefined {
+  return testEvidenceMap[slug];
+}
+
+export function getCompatibleClientsForProvider(slug: string): ClientRecord[] {
+  const provider = getProviderBySlug(slug);
+  if (!provider || provider.riskStatus !== 'active') return [];
+  if (provider.compatibleClientSlugs && provider.compatibleClientSlugs.length > 0) {
+    return provider.compatibleClientSlugs
+      .map((cSlug) => getClientBySlug(cSlug))
+      .filter((c): c is ClientRecord => Boolean(c));
+  }
+  return allClients.filter(
+    (c) =>
+      c.maintenanceStatus !== 'archived' &&
+      c.protocols.some((cp) => provider.protocols.includes(cp))
+  );
+}
+
+export function getCompatibleProvidersForClient(slug: string, limit = 8): ProviderRecord[] {
+  return activeProviders
+    .filter((p) => p.compatibleClientSlugs?.includes(slug))
+    .sort((a, b) => (a.minCostPerGbMonthly ?? 999) - (b.minCostPerGbMonthly ?? 999))
+    .slice(0, limit);
+}
+
+export function formatOperationalStatusLabel(status: OperationalStatusRecord['status']): string {
+  switch (status) {
+    case 'operational':
+      return '正常在营';
+    case 'degraded_watch':
+      return '波动观察';
+    case 'high_risk_warning':
+      return '高危预警';
+    case 'confirmed_defunct':
+      return '已确认跑路';
+  }
 }
 
 export function formatCycleLabel(cycle: PlanRecord['cycle']): string {

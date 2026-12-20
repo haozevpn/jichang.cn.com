@@ -194,6 +194,27 @@ export function reviewSingleArticleMdx(
       });
     }
 
+    // 7. 事实来源、正文关联内链与搜索意图门禁
+    if (fmResult.success) {
+      if (fmResult.data.sources.length === 0) {
+        issues.push({
+          level: 'warning',
+          code: 'MISSING_FACT_SOURCES',
+          target: relPath,
+          message: '文章缺少 sources 可追溯资料来源，建议至少列出 1-2 条核验依据',
+        });
+      }
+    }
+    const bodyInternalLinks = [...parsed.body.matchAll(/\[[^\]]+\]\((\/[^)\s]+)\)/g)];
+    if (bodyInternalLinks.length < 2) {
+      issues.push({
+        level: 'warning',
+        code: 'INSUFFICIENT_INTERNAL_LINKS',
+        target: relPath,
+        message: `正文站内关联内链仅 ${bodyInternalLinks.length} 条，建议补充至少 2 条自然上下文内链`,
+      });
+    }
+
     bodyNgrams = buildCharacterNgrams(stripMdxSyntax(parsed.body), 3);
   } catch (err) {
     issues.push({

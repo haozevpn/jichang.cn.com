@@ -7,6 +7,8 @@ import CopyBadge from '../../components/common/CopyBadge';
 import ProviderLogo from '../../components/common/ProviderLogo.astro';
 import { getProviderBySlug, getClientBySlug, allArticleTasks } from '../../utils/data';
 import { TOOLS_CATALOG } from '../../utils/tools-catalog';
+import { getClusterMeta, mapArticleToSixCluster } from '../../utils/clusters';
+import { buildBrandEntityRef, buildClientEntityRef } from '../../utils/seo';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles', ({ data }) => !data.draft);
@@ -29,6 +31,7 @@ const clusterPillarMap: Record<string, { label: string; href: string }> = {
   'digital-life': { label: 'AI工具与资源', href: '/ai/' },
 };
 const pillar = clusterPillarMap[data.cluster] || { label: '文章目录', href: '/articles/' };
+const sixCluster = getClusterMeta(mapArticleToSixCluster(data.id, data.cluster));
 
 const relProviders = data.relatedProviders
   .map((slug) => getProviderBySlug(slug))
@@ -43,9 +46,21 @@ const relTools = data.relatedTools
   .map((slug) => TOOLS_CATALOG.find((t) => t.slug === slug))
   .filter((t): t is NonNullable<typeof t> => Boolean(t));
 
-const relatedArticles = allArticleTasks
-  .filter((a) => a.cluster === data.cluster && a.id !== data.id)
-  .slice(0, 6);
+// 循环邻接挑选同集群文章，确保所有 150 篇文章均匀获得站内静态入链而非永远只链前 6 篇
+const clusterSiblings = allArticleTasks.filter((a) => a.cluster === data.cluster);
+const selfIdx = clusterSiblings.findIndex((a) => a.id === data.id);
+const relatedArticles = [];
+if (clusterSiblings.length > 1) {
+  const start = selfIdx >= 0 ? selfIdx : 0;
+  for (let step = 1; step <= Math.min(6, clusterSiblings.length - 1); step++) {
+    relatedArticles.push(clusterSiblings[(start + step) % clusterSiblings.length]);
+  }
+}
+
+const mentionRefs = [
+  ...relProviders.map((p) => buildBrandEntityRef(p.slug)),
+  ...relClients.map((c) => buildClientEntityRef(c.slug)),
+].filter((x): x is Record<string, unknown> => x !== null);
 
 const schemas: Array<Record<string, unknown>> = [
   {
@@ -56,13 +71,17 @@ const schemas: Array<Record<string, unknown>> = [
     keywords: [data.primaryKeyword, ...data.secondaryKeywords].join(', '),
     datePublished: data.publishedAt,
     dateModified: data.updatedAt,
+    articleSection: sixCluster.name,
     inLanguage: 'zh-CN',
+    ...(mentionRefs.length > 0 ? { mentions: mentionRefs } : {}),
     author: {
+      '@id': 'https://jichang.cn.com/#organization',
       '@type': 'Organization',
       name: '机场索引技术编辑部',
       url: 'https://jichang.cn.com/about/',
     },
     publisher: {
+      '@id': 'https://jichang.cn.com/#organization',
       '@type': 'Organization',
       name: '机场索引',
       url: 'https://jichang.cn.com/',
@@ -85,6 +104,8 @@ if (data.faqItems.length > 0) {
     })),
   });
 }
+
+const articleBreadcrumbs = [{ label: pillar.label, href: pillar.href }, { label: data.primaryKeyword }];
 ---
 
 <BaseLayout
@@ -92,17 +113,23 @@ if (data.faqItems.length > 0) {
   description={data.description}
   canonicalPath={`/articles/${data.id}/`}
   ogType="article"
+  publishedTime={data.publishedAt}
+  modifiedTime={data.updatedAt}
+  section={sixCluster.name}
+  breadcrumbs={articleBreadcrumbs}
   showReadingProgress={true}
   structuredData={schemas}
 >
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-8 sm:py-10">
     <div class="container-directory space-y-4">
-      <Breadcrumbs items={[{ label: pillar.label, href: pillar.href }, { label: data.primaryKeyword }]} />
+      <Breadcrumbs items={articleBreadcrumbs} emitSchema={false} />
 
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <span class="badge-lime">{pillar.label}</span>
+        <a href={`/articles/#cluster-${sixCluster.id}`} class="badge-lime no-underline">{sixCluster.name}</a>
         <span class="badge-emerald">主词：{data.primaryKeyword}</span>
-        <span class="font-mono-num text-[var(--text-muted)]">更新：{data.updatedAt}</span>
+        <span class="font-mono-num text-[var(--text-muted)]">
+          发布：<time datetime={data.publishedAt}>{data.publishedAt}</time> · 更新：<time datetime={data.updatedAt}>{data.updatedAt}</time>
+        </span>
       </div>
 
       <h1 class="text-2xl sm:text-4xl font-black text-[var(--text-primary)] leading-tight max-w-4xl">

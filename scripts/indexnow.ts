@@ -42,6 +42,13 @@ function collectUrlsFromGitDiff(): string[] {
         urls.add('/');
         urls.add('/airport/');
         urls.add('/ranking/');
+      } else if (f === 'data/operational-status.json') {
+        urls.add('/airport/');
+        urls.add('/ranking/');
+        urls.add('/rss.xml');
+      } else if (f === 'data/test-evidence.json' || f === 'data/benchmarks/summary.json') {
+        urls.add('/ranking/');
+        urls.add('/airport/jilianyun/');
       } else if (f === 'data/plans.json') {
         urls.add('/compare/');
         urls.add('/cheap/');
@@ -49,6 +56,12 @@ function collectUrlsFromGitDiff(): string[] {
         urls.add('/coupon/');
       } else if (f === 'data/clients.json') {
         urls.add('/download/');
+      } else if (f.startsWith('src/pages/') && f.endsWith('.astro') && !f.includes('[')) {
+        const rel = f.replace(/^src\/pages/, '').replace(/\.astro$/, '');
+        if (rel === '/404') continue;
+        if (rel === '/index') urls.add('/');
+        else if (rel.endsWith('/index')) urls.add(`${rel.slice(0, -'/index'.length)}/`);
+        else urls.add(`${rel}/`);
       }
     }
   } catch {

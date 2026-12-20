@@ -22,6 +22,7 @@ export default function SmartSelectorIsland({
   const [lineFilter, setLineFilter] = useState<'all' | 'dedicated' | 'bgp' | 'transit'>('all');
   const [unlimitedDevicesOnly, setUnlimitedDevicesOnly] = useState<boolean>(false);
   const [clientFilter, setClientFilter] = useState<'all' | 'clash' | 'shadowrocket' | 'custom'>('all');
+  const [sortBy, setSortBy] = useState<'cost_per_gb' | 'price' | 'traffic'>('cost_per_gb');
 
   const activeProviders = useMemo(
     () => providers.filter((p) => p.riskStatus === 'active'),
@@ -34,7 +35,7 @@ export default function SmartSelectorIsland({
   );
 
   const matchedResults = useMemo(() => {
-    return activeProviders
+    const list = activeProviders
       .map((provider) => {
         const providerPlans = plans.filter((pl) => pl.providerSlug === provider.slug);
         // 匹配符合周期、预算与流量的套餐
@@ -62,16 +63,27 @@ export default function SmartSelectorIsland({
           return null;
         }
 
-        const bestPlan = [...qualifyingPlans].sort((a, b) => a.price - b.price)[0];
+        const bestPlan = [...qualifyingPlans].sort((a, b) => (a.costPerGb ?? 999) - (b.costPerGb ?? 999))[0];
         return {
           provider,
           bestPlan,
           matchCount: qualifyingPlans.length,
         };
       })
-      .filter((x): x is NonNullable<typeof x> => x !== null)
-      .slice(0, maxResults);
-  }, [activeProviders, plans, maxBudget, minTraffic, cycleFilter, lineFilter, unlimitedDevicesOnly, clientFilter, maxResults]);
+      .filter((x): x is NonNullable<typeof x> => x !== null);
+
+    list.sort((a, b) => {
+      if (sortBy === 'price') {
+        return (a.bestPlan.monthlyEquiv ?? a.bestPlan.price) - (b.bestPlan.monthlyEquiv ?? b.bestPlan.price);
+      }
+      if (sortBy === 'traffic') {
+        return b.bestPlan.trafficGb - a.bestPlan.trafficGb;
+      }
+      return (a.bestPlan.costPerGb ?? 999) - (b.bestPlan.costPerGb ?? 999);
+    });
+
+    return list.slice(0, maxResults);
+  }, [activeProviders, plans, maxBudget, minTraffic, cycleFilter, lineFilter, unlimitedDevicesOnly, clientFilter, sortBy, maxResults]);
 
   const resetFilters = () => {
     setMaxBudget(35);
@@ -80,6 +92,7 @@ export default function SmartSelectorIsland({
     setLineFilter('all');
     setUnlimitedDevicesOnly(false);
     setClientFilter('all');
+    setSortBy('cost_per_gb');
   };
 
   return (
@@ -95,19 +108,34 @@ export default function SmartSelectorIsland({
                 机场智能选购与套餐实时匹配器
               </h3>
               <p className="text-xs text-[var(--text-muted)]">
-                从 {activeProviders.length} 家在营机场与 {activePlansCount} 档有效套餐中按真实条件筛选（自动过滤跑路与高危主体）
+                从 {activeProviders.length} 家在营机场与 {activePlansCount} 档有效套餐中按客观指标排序筛选（已隔离跑路与高危主体）
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={resetFilters}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-primary)] cursor-pointer min-h-[36px]"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>重置条件</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <label htmlFor="selector-sort-select" className="text-xs font-bold text-[var(--text-muted)]">
+              客观排序：
+            </label>
+            <select
+              id="selector-sort-select"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as 'cost_per_gb' | 'price' | 'traffic')}
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-primary)] min-h-[36px]"
+            >
+              <option value="cost_per_gb">每 GB 成本最低</option>
+              <option value="price">折合月价最低</option>
+              <option value="traffic">流量配额最高</option>
+            </select>
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-3 py-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent-primary)] cursor-pointer min-h-[36px]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>重置条件</span>
+            </button>
+          </div>
         </div>
 
         {/* 筛选控件组 */}

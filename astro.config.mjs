@@ -6,6 +6,7 @@ import mdx from '@astrojs/mdx';
 import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import remarkGfm from 'remark-gfm';
+import buildLinkCheckIntegration from './src/integrations/build-link-check.mjs';
 
 const CORE_HUB_PATHS = new Set([
   '/ladder/',
@@ -18,6 +19,26 @@ const CORE_HUB_PATHS = new Set([
   '/coupon/',
   '/compare/',
 ]);
+
+function readJsonSafe(relPath) {
+  const full = path.resolve(process.cwd(), relPath);
+  if (!fs.existsSync(full)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(full, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+function maxIsoDate(dates, fallback = '2026-12-18') {
+  let max = fallback;
+  for (const d of dates) {
+    if (typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && d > max) {
+      max = d;
+    }
+  }
+  return max;
+}
 
 function buildContentLastmodMap() {
   const map = new Map();
@@ -45,6 +66,42 @@ function buildContentLastmodMap() {
   registerFromDir('src/content/articles', '/articles/', ['updatedAt', 'publishedAt']);
   registerFromDir('src/content/providers', '/airport/', ['verifiedAt']);
   registerFromDir('src/content/clients', '/clients/', ['verifiedAt']);
+
+  // 基于统一数据库真实核验日期为聚合页设置准确 lastmod（拒绝机械统一刷日期）
+  const providers = readJsonSafe('data/providers.json') ?? [];
+  const plans = readJsonSafe('data/plans.json') ?? [];
+  const coupons = readJsonSafe('data/coupons.json') ?? [];
+  const statuses = readJsonSafe('data/operational-status.json') ?? [];
+  const clients = readJsonSafe('data/clients.json') ?? [];
+
+  const maxProviderDate = maxIsoDate(providers.map((p) => p.verifiedAt));
+  const maxPlanDate = maxIsoDate(plans.map((p) => p.verifiedAt));
+  const maxCouponDate = maxIsoDate(coupons.map((c) => c.lastCheckedAt || c.verifiedAt));
+  const maxStatusDate = maxIsoDate(statuses.map((s) => s.lastCheckedAt));
+  const maxClientDate = maxIsoDate(
+    clients.map((c) => {
+      const m = String(c.versionDisplay || '').match(/(\d{4}-\d{2}-\d{2})/);
+      return m?.[1];
+    })
+  );
+
+  const hubDates = {
+    '/': maxIsoDate([maxProviderDate, maxPlanDate, maxCouponDate, maxStatusDate]),
+    '/airport/': maxIsoDate([maxProviderDate, maxStatusDate]),
+    '/ranking/': maxIsoDate([maxProviderDate, maxPlanDate]),
+    '/compare/': maxIsoDate([maxProviderDate, maxPlanDate]),
+    '/stable/': maxProviderDate,
+    '/cheap/': maxPlanDate,
+    '/dedicated/': maxProviderDate,
+    '/traffic/': maxPlanDate,
+    '/coupon/': maxCouponDate,
+    '/download/': maxClientDate,
+    '/ladder/': maxProviderDate,
+  };
+  for (const [k, v] of Object.entries(hubDates)) {
+    map.set(k, v);
+    if (v > latestDate) latestDate = v;
+  }
 
   return { map, latestDate };
 }
@@ -99,6 +156,7 @@ export default defineConfig({
         return { ...item, lastmod, changefreq: ChangeFreqEnum.WEEKLY, priority: 0.7 };
       },
     }),
+    buildLinkCheckIntegration(),
   ],
   markdown: {
     remarkPlugins: [remarkGfm],

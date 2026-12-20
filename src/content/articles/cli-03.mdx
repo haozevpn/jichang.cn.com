@@ -86,3 +86,9 @@ function main(config) {
 ## 六、验证全局扩展脚本生效状态的直观测试法
 
 写完 Script 函数后，不要凭感觉猜测有没有注入成功。进入 Clash Verge Rev 左侧“配置”页面，右键点击当前正在使用的机场订阅配置选择“编辑规则”或直接在“日志/连接”面板访问一个原本没有专门标出分流目标的域名（例如刚加进去的 \`claude.ai\` 或公司内网地址）；观察连接列表中该请求的“规则命中项”列是否精准显示出了你定义的规则标签以及正确的走线代理组名字，即可百发百中确认覆写顺利落地。
+
+---
+
+## 关联客户端与协议参考
+
+为保障软件来源安全并完成订阅兼容核验，请同步查阅 [客户端下载与兼容矩阵](/download/)、[极连云档案与套餐表](/airport/jilianyun/)、[神行加速档案与套餐表](/airport/shenxingjiasu/)；需要进一步排障或对比时可参考 [Clash Verge Rev](/clients/clash-verge-rev/)、[Mihomo (Clash.Meta 内核)](/clients/mihomo/)。

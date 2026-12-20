@@ -6,7 +6,7 @@ import ProviderLogo from '../components/common/ProviderLogo.astro';
 import CompareButton from '../components/providers/CompareButton';
 import RankingTableIsland from '../components/benchmarks/RankingTableIsland';
 import SmartSelectorIsland from '../components/providers/SmartSelectorIsland';
-import PricingCenterIsland from '../components/comparison/PricingCenterIsland';
+import FaqSection from '../components/common/FaqSection.astro';
 import {
   activeProviders,
   allProviders,
@@ -14,14 +14,14 @@ import {
   coreEightProviders,
   activePlans,
   allPlans,
-  activeCoupons,
   allClients,
   allArticleTasks,
-  providerLogoMap,
+  testEvidenceMap,
   SITE_METRICS,
   getProviderBySlug,
   getPlansByProvider,
 } from '../utils/data';
+import { CONTENT_CLUSTERS } from '../utils/clusters';
 import { TOOLS_CATALOG } from '../utils/tools-catalog';
 import { buildCollectionPageSchema, buildFaqPageSchema } from '../utils/seo';
 
@@ -29,16 +29,31 @@ const jilianyun = getProviderBySlug('jilianyun')!;
 const jilianyunPlans = getPlansByProvider('jilianyun');
 const partnerTwoToEight = coreEightProviders.filter((p) => p.slug !== 'jilianyun');
 
-const wikiArticles = allArticleTasks.filter((a) => a.cluster === 'wiki').slice(0, 8);
-const faqArticles = allArticleTasks.filter((a) => a.cluster === 'faq').slice(0, 8);
-const latestArticles = allArticleTasks.slice(0, 8);
+const latestArticles = [...allArticleTasks]
+  .sort((a, b) => (b.updatedAt || b.publishedAt).localeCompare(a.updatedAt || a.publishedAt))
+  .slice(0, 8);
+
+const evidenceSummaryMap = Object.fromEntries(
+  Object.entries(testEvidenceMap).map(([slug, ev]) => [
+    slug,
+    {
+      evidenceGrade: ev.evidenceGrade,
+      evidenceCount: ev.evidenceCount,
+      probeStatusLabel: ev.probeStatusLabel,
+    },
+  ])
+);
+
+const rankedByCostTop10 = [...activeProviders]
+  .sort((a, b) => (a.minCostPerGbMonthly ?? 999) - (b.minCostPerGbMonthly ?? 999))
+  .slice(0, 10);
 
 const homeItemListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: '2026-2027 机场推荐与 2027 梯子排行榜核心推荐目录',
-  numberOfItems: coreEightProviders.length,
-  itemListElement: coreEightProviders.map((p, idx) => ({
+  name: '在营机场客观每 GB 算术成本前 10 名参考',
+  numberOfItems: rankedByCostTop10.length,
+  itemListElement: rankedByCostTop10.map((p, idx) => ({
     '@type': 'ListItem',
     position: idx + 1,
     name: p.name,
@@ -47,27 +62,35 @@ const homeItemListSchema = {
 };
 
 const homeCollectionSchema = buildCollectionPageSchema({
-  name: '2026-2027 机场推荐与 2027 梯子排行榜（12月全库核验）',
-  description: `收录 ${SITE_METRICS.totalProviders} 家机场（${SITE_METRICS.activeProviders} 家在营、${SITE_METRICS.riskProviders} 家跑路/高危隔离）与 ${SITE_METRICS.activePlans} 档公开套餐透明价格对比、2027 性价比每 GB 算术排行榜、7折/8折优惠码、三网测速参考与客户端下载教程。`,
+  name: '机场推荐与中文机场技术知识库（2026-2027 核验版）',
+  description: `收录 ${SITE_METRICS.totalProviders} 家机场品牌档案（${SITE_METRICS.activeProviders} 家在营、${SITE_METRICS.riskProviders} 家风险隔离）、${SITE_METRICS.activePlans} 档公开套餐每 GB 算术对比、${SITE_METRICS.activeCoupons} 条优惠码、${SITE_METRICS.clientsCount} 款客户端兼容性与 ${SITE_METRICS.articlesCount} 篇技术教程。`,
   path: '/',
 });
 
 const homeFaqItems = [
   {
-    question: '2026-2027 年跨年与 2027 机场推荐有哪些稳定好用的专线机场？',
-    answer: '根据预算与用途推荐：核心推荐前八梯队包含极连云（¥8/月起，8折码 JLY888，含 4 组 SpeedCentre+ 三网测速）、光年梯（GNT80）、云镜（千兆节点与分级支持）、瞬云机场、鲲鹏加速（¥5.90/月起）、云图机场（yt88）、大佬云（dly88 享 7 折）与闪电鼠（sd88 享 7 折）；同时快狸（kl888）、速界（sujie888）、环球梯（hq66 享 7 折）与神行加速（sx0077 享 7 折）亦具备鲜明优势。',
+    question: '2026-2027 年选择机场时，为什么不能只看“综合评分”或排行榜第一名？',
+    answer: '市场上许多榜单的位次与评分受推广返佣影响。本站将“商业合作展示位”与“客观每 GB 算术排行榜”彻底分离，未接入跨省多运营商持续探针前不输出任何虚构评分，建议结合每 GB 单价、线路架构（IEPL/IPLC vs BGP）、流量倍率（优先 1.0x）与本地晚高峰月付验真做决策。',
   },
   {
-    question: '预算有限找便宜高性价比机场，月付最低多少钱起步？',
-    answer: `全库在营便宜机场月付低至 ¥${SITE_METRICS.lowestMonthlyPackagePrice} 起（如鲲鹏加速初探北冥 ¥5.90/月起、年付 ¥70 折合 ¥5.83/月，九云机场 ¥6/月起、山海机场 ¥6/月起、锦云 ¥6/月起、极速cloud ¥8.9/100G）；如确认本地宽带适配且用量在 60GB/月内，极连云、大佬云、闪电鼠（sd88 享 7 折）、榴莲云（ll88 享 7 折）均提供 ¥96/年（约 ¥8/月）的年付轻量专线包。`,
+    question: '预算有限找便宜入门机场，月付最低多少钱起步？',
+    answer: `全库在营低门槛方案月付低至 ¥${SITE_METRICS.lowestMonthlyPackagePrice} 起（如鲲鹏加速初探北冥 ¥5.90/月起、年付 ¥70 折合 ¥5.83/月，九云机场、山海机场、锦云 ¥6/月起，极速cloud ¥8.9/100G）；如需 IEPL/IPLC 物理专线轻度年付包，极连云、大佬云、闪电鼠、榴莲云等亦提供约 ¥96/年（折合 ¥8/月）的 60GB/月档位。`,
   },
   {
-    question: '如何避免选到已跑路或高危机场？',
-    answer: '不要轻信站外“永久 1 元不限流”宣传。本站已核验并将确认跑路的【奈云】与同主体高危预警【隐云】永久剔除出推荐榜与选购器，在 /airport/#risk-archive 单独标红预警；初次购买陌生机场一律先买月付并自备一条不限时备用流量包。',
+    question: '怎么规避机场跑路或失联导致钱财损失？',
+    answer: '核心策略是“主力月付 + 独立主体不限时备用流量包”。切勿轻信“永久 1 元不限流”宣传。本站已将确认跑路的【奈云】与同主体高危预警【隐云】永久移出排行榜与选购器，仅在 /airport/#risk-archive 保留避坑记录。',
   },
   {
-    question: '哪些机场适合使用 ChatGPT、Claude 与 Gemini 等 AI 工具？',
-    answer: 'ChatGPT 与 Anthropic Claude 对香港 IP 与频繁跳变节点极为敏感。建议优先选择具备原生/纯净住宅节点的 Nice加速、寰宇云、灵猫网络，或在极连云、神行加速、闪电鼠等机场内通过规则分组手动锁定新加坡或美国单节点使用。',
+    question: '使用 ChatGPT、Claude 与 Gemini 应该选什么地区节点？',
+    answer: '主流海外大模型大多限制香港 IP 接入，且 Anthropic Claude 对多人共享数据中心 IP 与频繁跳变国家 IP 极为敏感。建议在 Clash Verge Rev 或 Shadowrocket 内新建独立 AI 策略组，手动锁定新加坡或美国单节点并关闭自动测速切换。',
+  },
+  {
+    question: '关闭本站全部推广链接后，还有哪些独立查询和学习价值？',
+    answer: '本站保留完整的 48 家品牌技术档案、202 档公开套餐算术单价表、16 款正版代理客户端与协议兼容矩阵、10 款纯前端成本计算工具、IEPL/IPLC/VLESS/Hysteria2 百科以及 25 篇故障排查手册，全部可免费静态查询与对照。',
+  },
+  {
+    question: '本站的测速图和套餐数据多久核验一次？',
+    answer: '每周一通过自动化核验脚本检查 48 家机场档案状态、204 档套餐算术成本、14 条优惠码一致性与 16 款客户端官方 Releases 版本；仅在确实发生价格、状态或版本变化时才更新对应页面日期，绝不机械刷新时间戳。',
   },
 ];
 
@@ -75,29 +98,34 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
 ---
 
 <BaseLayout
-  title={`2026-2027 机场推荐与 2027 梯子排行榜：${SITE_METRICS.activeProviders}家稳定好用、便宜性价比专线机场对比与测速 | 机场索引`}
-  description={`2026-2027 机场推荐与 2027 好用机场精选（12月核验更新）：从 ${SITE_METRICS.totalProviders} 家机场中严选 ${SITE_METRICS.activeProviders} 家在营稳定梯子（极连云、光年梯、云镜、瞬云、鲲鹏加速、云图、大佬云、闪电鼠），月付¥${SITE_METRICS.lowestMonthlyPackagePrice}起含三网SpeedCentre+测速图、${SITE_METRICS.activePlans}档套餐对比、7折优惠码与Clash/小火箭教程。`}
-  keywords="2027机场推荐,2026-2027机场推荐,2027梯子推荐,2027机场排行榜,2027好用的机场,2027性价比机场,IEPL专线机场,Clash教程"
+  title={`机场推荐与客观选购知识库：${SITE_METRICS.activeProviders} 家在营对比、每 GB 成本排行与教程 | 机场索引`}
+  description={`2026-2027 中文机场技术知识库与客观机场推荐指南：严选 ${SITE_METRICS.activeProviders} 家在营机场（${SITE_METRICS.riskProviders} 家跑路/高危隔离），商业推广展位与每 GB 算术排行榜完全分离，涵盖 ${SITE_METRICS.activePlans} 档公开套餐、${SITE_METRICS.clientsCount} 款正版客户端兼容矩阵、选型方法与排障 FAQ。`}
+  keywords="机场推荐,2026-2027机场推荐,每GB成本对比,IEPL专线机场,机场选型指南,机场知识库"
   canonicalPath="/"
   structuredData={[homeItemListSchema, homeCollectionSchema, homeFaqSchema]}
 >
-  <!-- 模块 1：品牌首屏 -->
+  <!-- 区块 1：简明答案、核心推荐结论与全库数据概览 -->
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10 sm:py-14">
     <div class="container-directory">
       <div class="grid gap-8 lg:grid-cols-12 items-center">
         <div class="lg:col-span-8 space-y-5">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="badge-lime">2026-2027 机场推荐 · {SITE_METRICS.activeProviders} 家在营核验</span>
-            <span class="badge-emerald">全站更新：2026-12-19（2027 跨年最新版）</span>
+            <span class="badge-lime">中文机场技术知识库 · {SITE_METRICS.activeProviders} 家在营核验</span>
+            <span class="badge-emerald">商业展位与客观排行完全分离</span>
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-[var(--text-primary)] leading-[1.15]">
-            2026-2027 机场推荐与梯子推荐指南：2027 {SITE_METRICS.activeProviders}家稳定、便宜、专线机场排行榜
+            机场推荐与客观选购知识库：算清每 GB 成本、线路架构与风险边界
           </h1>
 
-          <p class="text-base sm:text-lg font-medium text-[var(--text-secondary)] max-w-2xl leading-relaxed">
-            从 {SITE_METRICS.totalProviders} 家品牌中实测核验 {SITE_METRICS.activeProviders} 家正常在营机场（含极连云三网 SpeedCentre+ 测速、{SITE_METRICS.activePlans} 档套餐每 GB 算术排行、{SITE_METRICS.activeCoupons} 条核验优惠码及跑路风险隔离），按预算与用途直给专业梯子选型方案。
-          </p>
+          <div class="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-1.5 shadow-[var(--shadow-sm)]">
+            <div class="text-xs font-extrabold tracking-wider text-[var(--accent-primary)]">
+              简明答案与选型结论
+            </div>
+            <p class="text-sm sm:text-base font-medium text-[var(--text-primary)] leading-relaxed">
+              挑选机场优先遵循三原则：<strong>1）看跨境架构与倍率</strong>（高频办公与晚高峰优先 IEPL/IPLC 物理专线 + 1.0x 倍率）；<strong>2）算真实每 GB 单价</strong>（而非只看宣传最低月价）；<strong>3）首单月付验真 + 备用不限时包</strong>。本站从 {SITE_METRICS.totalProviders} 家档案中隔离 {SITE_METRICS.riskProviders} 家跑路/高危主体，保留 {SITE_METRICS.activeProviders} 家在营数据与 {SITE_METRICS.activePlans} 档套餐供透明核对。
+            </p>
+          </div>
 
           <HeroSearchBox
             activeProvidersCount={activeProviders.length}
@@ -107,79 +135,115 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
             client:load
           />
 
-          <!-- 首屏 AEO 按预算与场景直答速览条 -->
           <div class="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 pt-1 text-xs">
             <a href="/dedicated/" class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-primary)] no-underline block">
-              <div class="font-extrabold text-[var(--accent-primary)]">稳定 IEPL/IPLC 专线</div>
-              <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">极连云 · 光年梯 · 大佬云</div>
-              <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">¥7.5–¥8/月起 · 附三网测速</div>
+              <div class="font-extrabold text-[var(--accent-primary)]">物理专线 ({SITE_METRICS.dedicatedProviders} 家)</div>
+              <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">IEPL / IPLC 内网传输</div>
+              <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">低丢包 · 抗晚高峰拥塞</div>
             </a>
             <a href="/cheap/" class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-primary)] no-underline block">
-              <div class="font-extrabold text-[var(--accent-primary)]">便宜性价比月付 ({SITE_METRICS.cheapProviders} 家)</div>
-              <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">鲲鹏 ¥5.9 · 九云 · 山海</div>
-              <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">月付 ¥{SITE_METRICS.lowestMonthlyPackagePrice} 起 · 年付 ¥70 起</div>
-            </a>
-            <a href="/coupon/" class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-primary)] no-underline block">
-              <div class="font-extrabold text-[var(--accent-primary)]">最新 7 折 / 8 折优惠</div>
-              <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">dly88 · sd88 · yjx888</div>
-              <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">{SITE_METRICS.activeCoupons} 条核验码一键复制折算</div>
+              <div class="font-extrabold text-[var(--accent-primary)]">便宜入门 ({SITE_METRICS.cheapProviders} 家)</div>
+              <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">月付 ¥{SITE_METRICS.lowestMonthlyPackagePrice} 起</div>
+              <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">年付折合低至 ¥{SITE_METRICS.lowestStartingMonthlyPrice}/月</div>
             </a>
             <a href="/traffic/" class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-primary)] no-underline block">
               <div class="font-extrabold text-[var(--accent-primary)]">按量不限时 ({SITE_METRICS.unlimitedProviders} 家)</div>
-              <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">山海 ¥45 · Nice加速 · 寰宇云</div>
-              <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">永久不过期防失联 + 家宽 IP</div>
+              <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">永久不过期备用包</div>
+              <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">低频用户 & 容灾防失联</div>
+            </a>
+            <a href="/download/#compatibility-matrix" class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-primary)] no-underline block">
+              <div class="font-extrabold text-[var(--accent-primary)]">客户端兼容 ({SITE_METRICS.clientsCount} 款)</div>
+              <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">Clash / 小火箭 / sing-box</div>
+              <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">官方开源/商店渠道核验</div>
             </a>
           </div>
         </div>
 
-        <!-- 右侧原创几何数据概览卡 -->
         <aside class="lg:col-span-4 rounded-2xl border border-[var(--border-ink)] bg-[var(--bg-ink-block)] p-6 text-[var(--text-on-ink)] shadow-[var(--shadow-lg)] space-y-5">
           <div class="flex items-center justify-between border-b border-[var(--border-ink)] pb-3">
             <span class="text-xs font-bold tracking-wider text-[var(--accent-highlight)]">
-              全库核验概览
+              全库核验概览（五大数据库）
             </span>
-            <span class="text-[11px] text-[var(--text-on-ink-muted)]">全库 {SITE_METRICS.totalProviders} 家 · 在营 {SITE_METRICS.activeProviders} 家</span>
+            <span class="text-[11px] text-[var(--text-on-ink-muted)]">{SITE_METRICS.totalProviders} 家档案</span>
           </div>
 
           <div class="space-y-3 text-xs">
             <div class="flex items-center justify-between rounded-xl bg-[var(--bg-ink-block-elevated)] p-3 border border-[var(--border-ink)]">
-              <span class="text-[var(--text-on-ink-muted)]">核验月付 / 折合起步</span>
+              <span class="text-[var(--text-on-ink-muted)]">核验月付 / 年付折合起步</span>
               <span class="font-mono-num text-base font-black text-[var(--accent-highlight)]">¥{SITE_METRICS.lowestMonthlyPackagePrice} / 年约 ¥{SITE_METRICS.lowestStartingMonthlyPrice}</span>
             </div>
             <div class="flex items-center justify-between rounded-xl bg-[var(--bg-ink-block-elevated)] p-3 border border-[var(--border-ink)]">
-              <span class="text-[var(--text-on-ink-muted)]">线路与套餐对比规模</span>
+              <span class="text-[var(--text-on-ink-muted)]">专线与公开套餐总量</span>
               <span class="font-mono-num text-sm font-black text-white">{SITE_METRICS.dedicatedProviders} 专线 · {SITE_METRICS.activePlans} 档套餐</span>
             </div>
             <div class="flex items-center justify-between rounded-xl bg-[var(--bg-ink-block-elevated)] p-3 border border-[var(--border-ink)]">
-              <span class="text-[var(--text-on-ink-muted)]">跑路与高危预警隔离</span>
-              <span class="font-mono-num text-base font-black text-[var(--palette-danger-dark)]">{riskProviders.length} 家标红拦截</span>
+              <span class="text-[var(--text-on-ink-muted)]">测速证据收录与风险隔离</span>
+              <span class="font-mono-num text-sm font-black text-[var(--palette-danger-dark)]">{SITE_METRICS.evidenceProvidersCount} 家图谱 · {riskProviders.length} 家标红拦截</span>
             </div>
           </div>
 
           <div class="rounded-xl border border-[var(--border-ink)] bg-[color-mix(in_oklab,var(--palette-pine-darker)_50%,transparent)] p-3.5 text-xs text-[var(--text-on-ink-muted)]">
             <strong class="text-white block mb-1">透明披露与排序纪律：</strong>
-            首页重点推荐区按协议合作顺序列示；客观排行榜严格遵循每 GB 算术成本及公开参数，无实测数据前绝不虚构综合得分。
+            下方「客观数据比较区」完全按公开套餐每 GB 单价、月价与架构计算；「商业合作重点推荐区」独立标注并声明推广链接属性，绝不干扰客观排序。
           </div>
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- 模块 2：极连云重点专题 -->
+  <!-- 区块 2：客观数据比较（纯算术排行 + 智能条件匹配，独立于商业推荐） -->
   <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-    <div class="container-directory">
-      <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <span class="badge-lime">核心合作品牌深度专题</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-            极连云 IEPL/IPLC 物理内网专线重点评测
-          </h2>
+    <div class="container-directory space-y-8">
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="badge-emerald">客观指标 · 无商业加权</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
+              客观数据比较：每 GB 算术成本前 10 名速览
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="/compare/" class="btn-outline text-xs no-underline">打开多品牌对比器 →</a>
+            <a href="/ranking/" class="btn-primary text-xs no-underline">查看完整 {SITE_METRICS.activeProviders} 家客观排行 →</a>
+          </div>
         </div>
-        <a href="/airport/jilianyun/" class="btn-primary no-underline text-xs sm:text-sm">
-          阅读极连云 5000 字深度评测 →
-        </a>
+        <RankingTableIsland
+          providers={allProviders}
+          plans={allPlans}
+          evidenceMap={evidenceSummaryMap}
+          limit={10}
+          client:visible
+        />
       </div>
 
+      <div class="space-y-4 pt-2">
+        <div>
+          <span class="badge-lime">按预算与协议即时筛选</span>
+          <h2 class="mt-2 text-xl sm:text-2xl font-black text-[var(--text-primary)]">
+            机场智能选购器（默认按每 GB 成本最低排序）
+          </h2>
+        </div>
+        <SmartSelectorIsland providers={allProviders} plans={allPlans} maxResults={8} client:visible />
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块 3：商业合作重点推荐区（独立披露，不影响上方客观排行） -->
+  <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)]">
+    <div class="container-directory space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <span class="badge-lime">商业合作披露展位 · 不影响客观排行</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
+            商业合作重点推荐（极连云专题及 2–8 位展示位）
+          </h2>
+        </div>
+        <p class="text-xs text-[var(--text-muted)]">
+          所有注册推广外链均标注 <code class="font-mono-num">rel="sponsored"</code>，客观单价位次请以上方排行及 <a href="/ranking/" class="text-[var(--accent-primary)] underline">/ranking/</a> 为准。
+        </p>
+      </div>
+
+      <!-- 极连云重点专题 -->
       <div class="rounded-2xl border-2 border-[var(--palette-pine-deep)] bg-[var(--bg-ink-block)] p-6 sm:p-8 text-[var(--text-on-ink)] shadow-[var(--shadow-lg)]">
         <div class="grid gap-8 lg:grid-cols-12">
           <div class="lg:col-span-7 space-y-5">
@@ -193,8 +257,8 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
                 eager={true}
               />
               <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="text-xl sm:text-2xl font-black text-white">{jilianyun.name}</h3>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="text-xl sm:text-2xl font-black text-white">{jilianyun.name} IEPL/IPLC 物理内网专线重点评测</h3>
                   <span class="badge-lime">重点合作品牌</span>
                 </div>
                 <p class="text-xs text-[var(--text-on-ink-muted)]">{jilianyun.tagline}</p>
@@ -219,8 +283,8 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
                 <dd class="mt-1 font-bold text-white">不限制设备数</dd>
               </div>
               <div class="rounded-xl border border-[var(--border-ink)] bg-[var(--bg-ink-block-elevated)] p-3">
-                <dt class="text-[var(--text-on-ink-muted)]">支持协议</dt>
-                <dd class="mt-1 font-mono-num font-bold text-white">{jilianyun.protocols.join(' / ')}</dd>
+                <dt class="text-[var(--text-on-ink-muted)]">测速证据</dt>
+                <dd class="mt-1 font-bold text-white">4 组截图参考</dd>
               </div>
             </dl>
 
@@ -232,13 +296,13 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
                 rel="sponsored noopener noreferrer"
                 class="btn-primary no-underline text-xs sm:text-sm"
               >
-                访问极连云官网（含邀请码）
+                访问极连云官网（推广链接）
               </a>
               <a
-                href="/airport/jilianyun/#plans"
+                href="/airport/jilianyun/"
                 class="btn-outline no-underline text-xs sm:text-sm bg-transparent text-white border-[var(--border-ink)] hover:bg-[var(--bg-ink-block-elevated)]"
               >
-                查看全部 {jilianyunPlans.length} 档套餐
+                查看深度评测与测速图 →
               </a>
               <CompareButton slug="jilianyun" name="极连云" client:load />
             </div>
@@ -248,11 +312,10 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
             </p>
           </div>
 
-          <!-- 右侧极连云核心套餐矩阵速览（直接从统一 plans.json 读取） -->
           <div class="lg:col-span-5 rounded-xl border border-[var(--border-ink)] bg-[var(--bg-ink-block-elevated)] p-4 sm:p-5">
             <div class="flex items-center justify-between mb-3">
-              <span class="text-xs font-extrabold text-[var(--accent-highlight)] uppercase tracking-wider">
-                极连云公开套餐价格速览
+              <span class="text-xs font-extrabold text-[var(--accent-highlight)] tracking-wider">
+                极连云公开套餐速览（源自 data/plans.json）
               </span>
               <span class="text-[11px] text-[var(--text-on-ink-muted)] font-mono-num">核验：2026-12-18</span>
             </div>
@@ -277,530 +340,261 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 模块 3：重点机场推荐（按规定顺序 2-8 横向产品索引设计，非普通卡片堆叠） -->
-  <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)]">
-    <div class="container-directory">
-      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span class="badge-emerald">重点合作品牌横向索引</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-            重点机场推荐列表
-          </h2>
-        </div>
+      <!-- 2–8 位重点合作横向索引 -->
+      <div class="space-y-2">
         <p class="text-xs text-[var(--text-muted)]">
-          注：按最新核验顺序排位（{partnerTwoToEight.map((p) => p.name).join(' → ')}），均已标注推广披露。
+          重点合作展位顺序：{partnerTwoToEight.map((p) => p.name).join(' → ')}（以下条目均含商业推广披露）。
         </p>
-      </div>
-
-      <div class="divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] overflow-hidden shadow-[var(--shadow-sm)]">
-        {
-          partnerTwoToEight.map((p) => (
-            <article class="grid gap-4 p-4 sm:p-5 lg:grid-cols-12 items-center hover:bg-[var(--bg-surface-subtle)] transition-colors">
-              <div class="lg:col-span-4 flex items-center gap-3 min-w-0">
-                <ProviderLogo
-                  slug={p.slug}
-                  name={p.name}
-                  logo={p.logo}
-                  size="md"
-                  isFlagship={p.isFlagship}
-                  decorative={true}
-                />
-                <div class="space-y-1 min-w-0">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <a href={`/airport/${p.slug}/`} class="text-lg font-black text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
-                      {p.name}
-                    </a>
-                    {p.couponCode && (
-                      <span class="rounded bg-[var(--accent-highlight)] px-1.5 py-0.5 font-mono-num text-[11px] font-bold text-[var(--accent-highlight-text)]">
-                        码: {p.couponCode}
-                      </span>
-                    )}
+        <div class="divide-y divide-[var(--border-subtle)] rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] overflow-hidden shadow-[var(--shadow-sm)]">
+          {
+            partnerTwoToEight.map((p) => (
+              <article class="grid gap-4 p-4 sm:p-5 lg:grid-cols-12 items-center hover:bg-[var(--bg-surface-subtle)] transition-colors">
+                <div class="lg:col-span-4 flex items-center gap-3 min-w-0">
+                  <ProviderLogo
+                    slug={p.slug}
+                    name={p.name}
+                    logo={p.logo}
+                    size="md"
+                    isFlagship={p.isFlagship}
+                    decorative={true}
+                  />
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <a href={`/airport/${p.slug}/`} class="text-lg font-black text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
+                        {p.name}
+                      </a>
+                      {p.couponCode && (
+                        <span class="rounded bg-[var(--accent-highlight)] px-1.5 py-0.5 font-mono-num text-[11px] font-bold text-[var(--accent-highlight-text)]">
+                          码: {p.couponCode}
+                        </span>
+                      )}
+                    </div>
+                    <p class="text-xs text-[var(--text-secondary)]">{p.tagline}</p>
                   </div>
-                  <p class="text-xs text-[var(--text-secondary)]">{p.tagline}</p>
                 </div>
-              </div>
 
-              <div class="lg:col-span-4 grid grid-cols-3 gap-2 text-xs">
-                <div class="rounded-lg bg-[var(--bg-surface-subtle)] p-2 border border-[var(--border-subtle)]">
-                  <span class="block text-[10px] text-[var(--text-muted)]">折合起步</span>
-                  <span class="font-mono-num font-black text-[var(--accent-primary)]">
-                    {p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}/月` : '—'}
-                  </span>
+                <div class="lg:col-span-4 grid grid-cols-3 gap-2 text-xs">
+                  <div class="rounded-lg bg-[var(--bg-surface-subtle)] p-2 border border-[var(--border-subtle)]">
+                    <span class="block text-[10px] text-[var(--text-muted)]">折合起步</span>
+                    <span class="font-mono-num font-black text-[var(--accent-primary)]">
+                      {p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}/月` : '—'}
+                    </span>
+                  </div>
+                  <div class="rounded-lg bg-[var(--bg-surface-subtle)] p-2 border border-[var(--border-subtle)]">
+                    <span class="block text-[10px] text-[var(--text-muted)]">最低单价</span>
+                    <span class="font-mono-num font-bold">
+                      {p.minCostPerGbMonthly ? `¥${p.minCostPerGbMonthly}/G` : '—'}
+                    </span>
+                  </div>
+                  <div class="rounded-lg bg-[var(--bg-surface-subtle)] p-2 border border-[var(--border-subtle)]">
+                    <span class="block text-[10px] text-[var(--text-muted)]">倍率/设备</span>
+                    <span class="font-bold truncate block">{p.multiplier} · {p.deviceLimit.includes('不限') ? '不限设备' : p.deviceLimit}</span>
+                  </div>
                 </div>
-                <div class="rounded-lg bg-[var(--bg-surface-subtle)] p-2 border border-[var(--border-subtle)]">
-                  <span class="block text-[10px] text-[var(--text-muted)]">最低单价</span>
-                  <span class="font-mono-num font-bold">
-                    {p.minCostPerGbMonthly ? `¥${p.minCostPerGbMonthly}/G` : '—'}
-                  </span>
-                </div>
-                <div class="rounded-lg bg-[var(--bg-surface-subtle)] p-2 border border-[var(--border-subtle)]">
-                  <span class="block text-[10px] text-[var(--text-muted)]">倍率/设备</span>
-                  <span class="font-bold truncate block">{p.multiplier} · {p.deviceLimit.includes('不限') ? '不限设备' : p.deviceLimit}</span>
-                </div>
-              </div>
 
-              <div class="lg:col-span-4 flex flex-wrap items-center justify-start lg:justify-end gap-2">
-                <CompareButton slug={p.slug} name={p.name} compact client:load />
-                <a href={`/airport/${p.slug}/`} class="btn-outline px-3 py-1.5 text-xs min-h-[34px] no-underline">
-                  深度评测
-                </a>
-                <a
-                  href={p.registerUrl}
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                  class="btn-primary px-3 py-1.5 text-xs min-h-[34px] no-underline"
-                >
-                  官网注册
-                </a>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 模块 4：机场排行榜（明确评价方法与透明算术排序，无虚假评分） -->
-  <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-    <div class="container-directory space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span class="badge-emerald">透明评价指标天梯榜</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-            机场排行榜（按算术价格、每 GB 成本与架构排序）
-          </h2>
+                <div class="lg:col-span-4 flex flex-wrap items-center justify-start lg:justify-end gap-2">
+                  <CompareButton slug={p.slug} name={p.name} compact client:load />
+                  <a href={`/airport/${p.slug}/`} class="btn-outline px-3 py-1.5 text-xs min-h-[34px] no-underline">
+                    品牌档案
+                  </a>
+                  <a
+                    href={p.registerUrl}
+                    target="_blank"
+                    rel="sponsored noopener noreferrer"
+                    class="btn-primary px-3 py-1.5 text-xs min-h-[34px] no-underline"
+                  >
+                    官网注册
+                  </a>
+                </div>
+              </article>
+            ))
+          }
         </div>
-        <a href="/ranking/" class="btn-outline text-xs no-underline">查看完整 {SITE_METRICS.activeProviders} 家排行榜 →</a>
       </div>
-
-      <RankingTableIsland providers={allProviders} plans={allPlans} limit={12} client:visible />
     </div>
   </section>
 
-  <!-- 模块 5：机场智能选购 -->
-  <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)]">
+  <!-- 区块 4：四步科学选择方法 -->
+  <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
     <div class="container-directory space-y-5">
       <div>
-        <span class="badge-lime">智能条件匹配</span>
+        <span class="badge-emerald">独立选型方法论</span>
         <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-          机场智能选购器
+          四步科学挑选机场（不依赖他人软文榜单）
         </h2>
       </div>
-      <SmartSelectorIsland providers={allProviders} plans={allPlans} maxResults={8} client:visible />
-    </div>
-  </section>
-
-  <!-- 模块 6：梯子推荐（按五大系统平台指南） -->
-  <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-    <div class="container-directory space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span class="badge-emerald">全平台科学上网指南</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-            梯子推荐：按设备终端匹配方案
-          </h2>
-        </div>
-        <a href="/ladder/" class="btn-outline text-xs no-underline">进入梯子推荐总览 →</a>
-      </div>
-
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         {[
-          { os: 'Windows', client: 'Clash Verge Rev / v2rayN', href: '/articles/rec-16/', desc: '开启 TUN 虚拟网卡接管终端与游戏，兼顾 Mihomo 与 Xray。' },
-          { os: 'macOS', client: 'Clash Verge Rev / Stash / Surge', href: '/articles/rec-17/', desc: 'Apple Silicon 原生低耗运行，支持网关与终端代理。' },
-          { os: 'iOS / iPadOS', client: 'Shadowrocket 小火箭 / Loon', href: '/shadowrocket/', desc: '需自行准备外区 Apple ID 于官方 App Store 购买正版。' },
-          { os: 'Android 安卓', client: 'FlClash / Clash Mi / v2rayNG', href: '/articles/rec-19/', desc: '推荐迁移至仍在活跃维护的新生代开源客户端与分应用代理。' },
-          { os: 'Linux / 软路由', client: 'Mihomo / sing-box / OpenWrt', href: '/articles/rec-20/', desc: '旁路由与家庭局域网透明代理，注意开启 DNS 防泄露。' },
-        ].map((plat) => (
-          <a
-            href={plat.href}
-            class="group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 hover:border-[var(--accent-primary)] transition-colors no-underline"
-          >
-            <div>
-              <div class="text-xs font-mono-num font-bold text-[var(--accent-primary)]">{plat.os}</div>
-              <h3 class="mt-1 text-base font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)]">
-                {plat.client}
-              </h3>
-              <p class="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">{plat.desc}</p>
+          {
+            step: '第一步',
+            title: '测算真实月流量需求',
+            desc: '纯网页与文字 AI 对话每月约 15–35GB；每天 2 小时 4K 视频需 200GB 以上。切勿盲目为用不到的 1TB 配额付费。',
+            href: '/tools/traffic-calculator/',
+            linkText: '打开流量估算器 →',
+          },
+          {
+            step: '第二步',
+            title: '核验线路架构与倍率',
+            desc: '区分 IEPL/IPLC 物理内网专线、BGP 多线中转与直连协议；重点检查常用地区节点是否标注 1.0x 透明倍率。',
+            href: '/wiki/',
+            linkText: '查阅线路百科 →',
+          },
+          {
+            step: '第三步',
+            title: '核算每 GB 单价与折扣',
+            desc: '按「实付金额 ÷ 有效总流量」统一折算，再用核验优惠码复核结算价，避免被首单低价或虚标高倍率误导。',
+            href: '/tools/cost-per-gb/',
+            linkText: '使用每 GB 计算器 →',
+          },
+          {
+            step: '第四步',
+            title: '月付试水 + 备用容灾',
+            desc: '先在本地宽带晚高峰（20:00–23:00）验证两周再考虑长周期，同时配置一条独立主体的不限时流量包防失联。',
+            href: '/traffic/',
+            linkText: '浏览不限时备用包 →',
+          },
+        ].map((item) => (
+          <div class="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 space-y-3">
+            <div class="space-y-2">
+              <span class="badge-lime font-mono-num">{item.step}</span>
+              <h3 class="text-base font-black text-[var(--text-primary)]">{item.title}</h3>
+              <p class="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">{item.desc}</p>
             </div>
-            <span class="mt-3 text-xs font-bold text-[var(--accent-primary)]">查看平台选购指南 →</span>
-          </a>
+            <a href={item.href} class="text-xs font-bold text-[var(--accent-primary)] hover:underline no-underline">
+              {item.linkText}
+            </a>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 模块 7：机场专题 -->
+  <!-- 区块 5：六大内容集群与实用工具入口 -->
   <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)]">
-    <div class="container-directory space-y-5">
-      <div>
-        <span class="badge-emerald">细分场景权威通道</span>
-        <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-          机场专题分类索引
-        </h2>
+    <div class="container-directory space-y-8">
+      <div class="space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="badge-emerald">全站信息架构</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
+              六大内容集群专题入口
+            </h2>
+          </div>
+          <a href="/articles/" class="btn-outline text-xs no-underline">浏览全站 {SITE_METRICS.articlesCount} 篇文章归档 →</a>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {
+            CONTENT_CLUSTERS.map((cluster) => (
+              <div class="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3">
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-lg font-black text-[var(--text-primary)]">{cluster.name}</h3>
+                    <span class="rounded bg-[var(--bg-surface-subtle)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent-primary)]">
+                      {cluster.badgeText}
+                    </span>
+                  </div>
+                  <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{cluster.description}</p>
+                </div>
+                <ul class="flex flex-wrap gap-1.5 list-none p-0 m-0 pt-2 border-t border-[var(--border-subtle)]">
+                  {cluster.featuredLinks.map((lk) => (
+                    <li>
+                      <a
+                        href={lk.href}
+                        class="inline-block rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2.5 py-1 text-[11px] font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] no-underline"
+                      >
+                        {lk.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
       </div>
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {[
-          { title: '稳定机场专题', href: '/stable/', desc: 'IEPL/IPLC 物理专线与高可用 SLA 保障机场', tag: '稳健主力' },
-          { title: '便宜机场专题', href: '/cheap/', desc: `¥${SITE_METRICS.lowestMonthlyPackagePrice}–¥15 月付入门及 ¥70–¥100 年付轻度套餐`, tag: `低门槛 (${SITE_METRICS.cheapProviders}家)` },
-          { title: '专线机场专题', href: '/dedicated/', desc: '不过公网堵点的 IEPL/IPLC 物理专线汇总', tag: `物理专线 (${SITE_METRICS.dedicatedProviders}家)` },
-          { title: '按量/不限时机场', href: '/traffic/', desc: '永久有效一次性流量包（备用防失联首选）', tag: `永久有效 (${SITE_METRICS.unlimitedProviders}家)` },
-          { title: '大流量机场推荐', href: '/articles/rec-09/', desc: '月配额 500GB–1000GB 重度 4K 与下载方案', tag: '超大配额' },
-          { title: '高性价比机场对比', href: '/compare/', desc: '算清 1.0x 倍率下的真实每 GB 成本拐点', tag: '精打细算' },
-          { title: '机场优惠中心', href: '/coupon/', desc: '已核验优惠码与季付/半年/年付阶梯折扣', tag: '立减优惠' },
-          { title: '⚠️ 跑路高危避雷档案', href: '/airport/#risk-archive', desc: '奈云已跑路确认与隐云同主体高危预警', tag: '风险隔离' },
-        ].map((topic) => (
-          <a
-            href={topic.href}
-            class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)] transition-colors no-underline block"
-          >
-            <div class="flex items-center justify-between">
-              <span class="font-extrabold text-sm text-[var(--text-primary)]">{topic.title}</span>
-              <span class="rounded bg-[var(--bg-surface-subtle)] px-2 py-0.5 text-[10px] font-bold text-[var(--accent-primary)]">
-                {topic.tag}
-              </span>
-            </div>
-            <p class="mt-1.5 text-xs text-[var(--text-secondary)]">{topic.desc}</p>
-          </a>
-        ))}
+
+      <!-- 10 款实用工具快捷入口 -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-black text-[var(--text-primary)]">10 款纯前端可验证成本与诊断工具</h2>
+          <a href="/tools/" class="text-xs font-bold text-[var(--accent-primary)] hover:underline">查看工具中心总览 →</a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
+          {
+            TOOLS_CATALOG.map((tool) => (
+              <a
+                href={`/tools/${tool.slug}/`}
+                class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 font-bold text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)] no-underline truncate"
+              >
+                {tool.name}
+              </a>
+            ))
+          }
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 模块 8：机场品牌数据库索引条 -->
+  <!-- 区块 6：48 家品牌档案索引与真实维护日志 -->
   <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-    <div class="container-directory space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span class="badge-emerald">{SITE_METRICS.totalProviders} 家全量索引</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-            机场品牌数据库（含全量品牌档案与风险隔离名单）
-          </h2>
+    <div class="container-directory space-y-8">
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span class="badge-emerald">{SITE_METRICS.totalProviders} 家全量品牌档案</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
+              机场品牌数据库与风险隔离名单
+            </h2>
+          </div>
+          <a href="/airport/" class="btn-primary text-xs no-underline">打开完整 {SITE_METRICS.totalProviders} 家可筛选全库 →</a>
         </div>
-        <a href="/airport/" class="btn-primary text-xs no-underline">打开完整 {SITE_METRICS.totalProviders} 家可筛选全库 →</a>
-      </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
-        {
-          allProviders.map((p) => (
-            <a
-              href={`/airport/${p.slug}/`}
-              class:list={[
-                'flex items-center justify-between gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-bold no-underline transition-colors',
-                p.riskStatus !== 'active'
-                  ? 'border-[var(--status-danger)] bg-[var(--status-danger-bg)] text-[var(--status-danger)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]',
-              ]}
-            >
-              <span class="flex items-center gap-1.5 min-w-0">
-                <ProviderLogo
-                  slug={p.slug}
-                  name={p.name}
-                  logo={p.logo}
-                  size="xs"
-                  isRisk={p.riskStatus !== 'active'}
-                  isFlagship={p.isFlagship}
-                  decorative={true}
-                />
-                <span class="truncate">
-                  {p.name}
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
+          {
+            allProviders.map((p) => (
+              <a
+                href={`/airport/${p.slug}/`}
+                class:list={[
+                  'flex items-center justify-between gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-bold no-underline transition-colors',
+                  p.riskStatus !== 'active'
+                    ? 'border-[var(--status-danger)] bg-[var(--status-danger-bg)] text-[var(--status-danger)]'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]',
+                ]}
+              >
+                <span class="flex items-center gap-1.5 min-w-0">
+                  <ProviderLogo
+                    slug={p.slug}
+                    name={p.name}
+                    logo={p.logo}
+                    size="xs"
+                    isRisk={p.riskStatus !== 'active'}
+                    isFlagship={p.isFlagship}
+                    decorative={true}
+                  />
+                  <span class="truncate">{p.name}</span>
                 </span>
-              </span>
-              <span class="font-mono-num text-[11px] shrink-0 opacity-80">
-                {p.riskStatus !== 'active' ? '⚠️' : p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}` : '详细'}
-              </span>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 模块 9：套餐价格中心 -->
-  <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)]">
-    <div class="container-directory space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span class="badge-emerald">统一数据库联动</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-            套餐价格中心（支持月付 / 年付 / 不限时切换）
-          </h2>
-        </div>
-        <a href="/compare/" class="btn-outline text-xs no-underline">打开横向对比器 →</a>
-      </div>
-      <PricingCenterIsland plans={allPlans} logoMap={providerLogoMap} limit={18} client:visible />
-    </div>
-  </section>
-
-  <!-- 模块 10：机场优惠中心 -->
-  <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-    <div class="container-directory space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span class="badge-lime">已核验优惠汇总</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-            机场优惠码与阶梯折扣中心
-          </h2>
-        </div>
-        <a href="/coupon/" class="btn-outline text-xs no-underline">查看全部优惠规则与计算器 →</a>
-      </div>
-
-      <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-        {
-          activeCoupons.slice(0, 12).map((c) => (
-            <div class="flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <a href={`/airport/${c.providerSlug}/`} class="inline-flex items-center gap-2 font-extrabold text-sm text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
-                    <ProviderLogo
-                      slug={c.providerSlug}
-                      name={c.providerName}
-                      logo={providerLogoMap[c.providerSlug]}
-                      size="sm"
-                      decorative={true}
-                    />
-                    <span>{c.providerName}</span>
-                  </a>
-                  <span class="badge-emerald">{c.discountLabel}</span>
-                </div>
-                <p class="mt-2 text-xs text-[var(--text-secondary)]">{c.applicableScope}</p>
-                <p class="mt-1 text-[11px] text-[var(--text-muted)]">{c.note}</p>
-              </div>
-              <div class="mt-3 pt-3 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
-                {c.code ? (
-                  <CopyBadge value={c.code} compact variant="lime" client:visible />
-                ) : (
-                  <span class="text-xs font-semibold text-[var(--text-muted)]">无需输码 · 结算自动减免</span>
-                )}
-                <a
-                  href={c.registerUrl}
-                  target="_blank"
-                  rel="sponsored noopener noreferrer"
-                  class="text-xs font-bold text-[var(--accent-primary)] hover:underline"
-                >
-                  前往核验使用 →
-                </a>
-              </div>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 模块 11：客户端资源中心 -->
-  <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)]">
-    <div class="container-directory space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span class="badge-emerald">官方开源与商店渠道核验</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-            客户端资源中心（16 款主流软件全收录）
-          </h2>
-        </div>
-        <a href="/download/" class="btn-primary text-xs no-underline">进入客户端下载中心 →</a>
-      </div>
-
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          allClients.slice(0, 12).map((c) => (
-            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <a href={`/clients/${c.slug}/`} class="font-extrabold text-sm text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">
-                    {c.name}
-                  </a>
-                  <span class={c.maintenanceStatus === 'active' ? 'badge-emerald' : 'badge-danger'}>
-                    {c.maintenanceStatus === 'active' ? '维护中' : c.maintenanceStatus === 'archived' ? '已归档' : '留意分支'}
-                  </span>
-                </div>
-                <p class="mt-1.5 text-xs text-[var(--text-muted)]">{c.platforms.join(' · ')}</p>
-                <p class="mt-2 text-xs text-[var(--text-secondary)] line-clamp-2">{c.summary}</p>
-              </div>
-              <div class="mt-3 pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs">
-                <a href={`/clients/${c.slug}/`} class="font-bold text-[var(--text-primary)] hover:text-[var(--accent-primary)] no-underline">教程档案</a>
-                <a href={c.officialDownloadUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-[var(--accent-primary)] hover:underline">官方入口 →</a>
-              </div>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 模块 12：机场深度评测 -->
-  <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-    <div class="container-directory space-y-5">
-      <div>
-        <span class="badge-emerald">核心品牌深度长文</span>
-        <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-          8 大核心品牌深度评测报告
-        </h2>
-      </div>
-      <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
-        {
-          coreEightProviders.map((p) => (
-            <a
-              href={`/airport/${p.slug}/`}
-              class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 hover:border-[var(--accent-primary)] transition-colors no-underline block"
-            >
-              <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-[var(--accent-primary)]">重点品牌评测</span>
-                <span class="text-[var(--text-muted)]">{p.multiplier}</span>
-              </div>
-              <div class="mt-2 flex items-center gap-2.5">
-                <ProviderLogo
-                  slug={p.slug}
-                  name={p.name}
-                  logo={p.logo}
-                  size="sm"
-                  isFlagship={p.isFlagship}
-                  decorative={true}
-                />
-                <h3 class="text-base font-black text-[var(--text-primary)]">{p.name}深度评测</h3>
-              </div>
-              <p class="mt-1.5 text-xs text-[var(--text-secondary)] line-clamp-2">{p.tagline}</p>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 模块 13 & 模块 14：网络技术百科 + 机场常见问题（双栏索引矩阵） -->
-  <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)]">
-    <div class="container-directory grid gap-8 lg:grid-cols-2">
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="badge-emerald">协议与链路底层科普</span>
-            <h2 class="mt-1.5 text-xl sm:text-2xl font-black text-[var(--text-primary)]">网络技术百科</h2>
-          </div>
-          <a href="/wiki/" class="text-xs font-bold text-[var(--accent-primary)] hover:underline">全部 20 篇百科 →</a>
-        </div>
-        <div class="divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-          {
-            wikiArticles.map((art) => (
-              <a
-                href={art.canonicalUrl}
-                class="flex items-center justify-between gap-3 px-4 py-3 text-xs sm:text-sm hover:bg-[var(--bg-surface-subtle)] transition-colors no-underline"
-              >
-                <span class="font-bold text-[var(--text-primary)]">{art.title}</span>
-                <span class="shrink-0 text-xs text-[var(--accent-primary)]">阅读 →</span>
+                <span class="font-mono-num text-[11px] shrink-0 opacity-80">
+                  {p.riskStatus !== 'active' ? '预警' : p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}` : '档案'}
+                </span>
               </a>
             ))
           }
         </div>
-      </div>
-
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="badge-lime">排障与避坑解答</span>
-            <h2 class="mt-1.5 text-xl sm:text-2xl font-black text-[var(--text-primary)]">机场常见问题库</h2>
-          </div>
-          <a href="/faq/" class="text-xs font-bold text-[var(--accent-primary)] hover:underline">全部 25 篇问答 →</a>
-        </div>
-        <div class="divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-          {
-            faqArticles.map((art) => (
-              <a
-                href={art.canonicalUrl}
-                class="flex items-center justify-between gap-3 px-4 py-3 text-xs sm:text-sm hover:bg-[var(--bg-surface-subtle)] transition-colors no-underline"
-              >
-                <span class="font-bold text-[var(--text-primary)]">{art.title}</span>
-                <span class="shrink-0 text-xs text-[var(--accent-primary)]">排查 →</span>
-              </a>
-            ))
-          }
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 模块 15：AI 及海外数字资源 -->
-  <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-    <div class="container-directory space-y-5">
-      <div>
-        <span class="badge-emerald">跨境数字生产力</span>
-        <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-          AI 工具及海外数字资源导航
-        </h2>
-      </div>
-      <div class="grid gap-4 md:grid-cols-4">
-        {[
-          { title: 'AI 工具与防风控指南', href: '/ai/', desc: 'ChatGPT Plus、Claude、Gemini、Cursor 节点地区选择与防滑块锁区策略。' },
-          { title: '海外科研与开发网站', href: '/websites/', desc: 'arXiv、Google Scholar、GitHub、HuggingFace 与外贸生态实用入口。' },
-          { title: '海外官方 APP 清单', href: '/apps/', desc: 'Shadowrocket、Stash、Telegram、Google Play 正版安装获取指南。' },
-          { title: '外区账号与 2FA 安全', href: '/accounts/', desc: '美区/港区 Apple ID 注册、Google 手机号验证与 Passkey 两步验证。' },
-        ].map((box) => (
-          <a
-            href={box.href}
-            class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 hover:border-[var(--accent-primary)] transition-colors no-underline block"
-          >
-            <h3 class="text-base font-black text-[var(--text-primary)]">{box.title}</h3>
-            <p class="mt-2 text-xs text-[var(--text-secondary)] leading-relaxed">{box.desc}</p>
-            <span class="mt-3 inline-block text-xs font-bold text-[var(--accent-primary)]">进入专栏 →</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- 模块 16：网络工具（10 款实用计算器与检测工具） -->
-  <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)]">
-    <div class="container-directory space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span class="badge-lime">实算工程工具集</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-            10 款实用在线计算器与网络检查工具
-          </h2>
-        </div>
-        <a href="/tools/" class="btn-outline text-xs no-underline">打开全部工具中心 →</a>
-      </div>
-
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {
-          TOOLS_CATALOG.map((tool) => (
-            <a
-              href={`/tools/${tool.slug}/`}
-              class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)] transition-colors no-underline block"
-            >
-              <span class="text-[11px] font-bold text-[var(--accent-primary)]">
-                在线实用工具
-              </span>
-              <h3 class="mt-1 text-sm font-extrabold text-[var(--text-primary)]">{tool.name}</h3>
-              <p class="mt-1.5 text-xs text-[var(--text-secondary)] line-clamp-2">{tool.description}</p>
-            </a>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 模块 17：最新文章与更新记录 -->
-  <section class="py-10 sm:py-12">
-    <div class="container-directory space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span class="badge-emerald">内容与价格变更记录</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-            最新深度文章与数据库核验日志
-          </h2>
-        </div>
-        <a href="/articles/" class="btn-outline text-xs no-underline">浏览全部 150 篇文章归档 →</a>
       </div>
 
       <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div class="min-w-0 lg:col-span-7 divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+        <div class="min-w-0 lg:col-span-7 divide-y divide-[var(--border-subtle)] rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)]">
+          <div class="flex items-center justify-between px-4 py-2.5 text-xs font-bold text-[var(--text-muted)]">
+            <span>最近实质更新文章</span>
+            <a href="/rss.xml" class="font-mono-num text-[var(--accent-primary)] hover:underline">RSS 订阅 ↗</a>
+          </div>
           {
             latestArticles.map((art) => (
               <a
                 href={art.canonicalUrl}
-                class="flex items-center justify-between gap-3 px-4 py-3 text-xs sm:text-sm hover:bg-[var(--bg-surface-subtle)] transition-colors no-underline"
+                class="flex items-center justify-between gap-3 px-4 py-3 text-xs sm:text-sm hover:bg-[var(--bg-surface)] transition-colors no-underline"
               >
                 <div class="min-w-0">
                   <span class="font-bold text-[var(--text-primary)] block truncate">{art.title}</span>
@@ -812,26 +606,26 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
           }
         </div>
 
-        <div class="lg:col-span-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3">
+        <div class="lg:col-span-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-5 space-y-3">
           <h3 class="text-sm font-extrabold text-[var(--text-primary)] border-b border-[var(--border-subtle)] pb-2">
-            最近真实维护与核验快照（2026-12-19）
+            真实数据库核验日志
           </h3>
           <ul class="space-y-2.5 text-xs text-[var(--text-secondary)] list-none p-0 m-0">
             <li class="flex gap-2">
-              <span class="font-mono-num font-bold text-[var(--accent-primary)] shrink-0">12-19</span>
-              <span>补全第 3 位新成员【云镜】（千兆高速组 + Air/Core/Prime/Ultra）并按 1–48 名最新顺位重组全站索引；更新鲲鹏加速新版档案、极连云 4 组三网测速图与 16 家 Logo，实时同步 {SITE_METRICS.totalProviders} 家机场（{SITE_METRICS.activeProviders} 家在营、{SITE_METRICS.activePlans} 档套餐）统计指标。</span>
+              <span class="font-mono-num font-bold text-[var(--accent-primary)] shrink-0">架构</span>
+              <span>完成五大统一数据库重构（品牌、套餐、测试证据、优惠码、运营状态）与品牌实体图谱 `brand-entities.json`，商业推广位与客观算术排行彻底分离。</span>
             </li>
             <li class="flex gap-2">
-              <span class="font-mono-num font-bold text-[var(--accent-primary)] shrink-0">12-18</span>
-              <span>建立全库 {SITE_METRICS.totalProviders} 家机场档案、{SITE_METRICS.activeCoupons} 条优惠方案及价格历史基线，覆盖 {SITE_METRICS.clientsCount} 款客户端与 {SITE_METRICS.articlesCount} 篇深度内容。</span>
+              <span class="font-mono-num font-bold text-[var(--accent-primary)] shrink-0">12-19</span>
+              <span>收录第 3 位【云镜】并按最新档案重排全库；更新鲲鹏加速 8 档套餐与极连云 4 组 SpeedCentre+ 历史测速图溯源记录。</span>
             </li>
             <li class="flex gap-2">
               <span class="font-mono-num font-bold text-[var(--status-danger)] shrink-0">预警</span>
-              <span>确认标红归档【奈云】（2026-06 跑路失联）与【隐云】（同主体高危预警），全面移出排行榜及选购器推荐结果。</span>
+              <span>确认标红归档【奈云】（2026-06 跑路失联）与【隐云】（同主体高危预警），全面移出排行榜及选购器结果。</span>
             </li>
             <li class="flex gap-2">
               <span class="font-mono-num font-bold text-[var(--accent-primary)] shrink-0">软件</span>
-              <span>核验 16 款客户端官方开源仓库，标明 Clash Meta for Android 已停止主线维护并列出安全迁移替代路径。</span>
+              <span>核验 16 款客户端官方开源仓库，标明 Clash Meta for Android 已停止主线维护并上线协议兼容性矩阵。</span>
             </li>
           </ul>
         </div>
@@ -839,28 +633,6 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
     </div>
   </section>
 
-  <!-- 模块 18：2026-2027 机场推荐高频问答速答（AEO 结构化问答） -->
-  <section class="py-10 border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-    <div class="container-directory space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <span class="badge-lime">AEO 直答精选</span>
-          <h2 class="mt-2 text-2xl font-black text-[var(--text-primary)]">
-            2026-2027 机场推荐与 2027 梯子选购高频问题解答
-          </h2>
-        </div>
-        <a href="/faq/" class="text-xs font-bold text-[var(--accent-primary)] hover:underline">查看全部 25 篇排障 FAQ →</a>
-      </div>
-      <div class="grid gap-3 md:grid-cols-2">
-        {
-          homeFaqItems.map((faq) => (
-            <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] p-4 space-y-1.5">
-              <h3 class="text-sm font-extrabold text-[var(--text-primary)]">{faq.question}</h3>
-              <p class="text-xs text-[var(--text-secondary)] leading-relaxed">{faq.answer}</p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
+  <!-- 区块 7：常见问题 FAQ（AEO 结构化问答，与 JSON-LD 100% 一致） -->
+  <FaqSection title="常见问题与客观选购解答" items={homeFaqItems} />
 </BaseLayout>

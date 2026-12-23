@@ -3,11 +3,11 @@ import { SITE_METRICS, type ProviderRecord } from './data';
 
 export const SITE_ORIGIN = 'https://jichang.cn.com';
 export const SITE_NAME = '机场索引';
-export const SITE_TAGLINE_SHORT = '中文机场技术知识库、客观每 GB 成本排行与客户端配置指南';
+export const SITE_TAGLINE_SHORT = '2026-2027 机场推荐、梯子推荐与每 GB 成本评测知识库';
 export const SITE_TAGLINE_FULL =
-  `中文机场技术知识库（${SITE_METRICS.totalProviders} 家档案核验 · ${SITE_METRICS.activePlans} 档公开套餐算术对比）`;
+  `2026-2027 机场推荐与梯子评测知识库（${SITE_METRICS.totalProviders} 家档案核验 · ${SITE_METRICS.activePlans} 档公开套餐算术对比）`;
 export const DEFAULT_SEO_KEYWORDS =
-  '机场推荐,机场排行榜,机场对比,IEPL专线机场,Clash教程,Shadowrocket小火箭,每GB成本计算,代理客户端兼容性';
+  '2026-2027机场推荐,2026-2027梯子推荐,机场推荐,梯子推荐,机场排行榜,IEPL专线机场,Clash教程,Shadowrocket小火箭';
 
 export interface FaqEntry {
   question: string;

@@ -15,8 +15,8 @@ const largeTrafficProviders = activeProviders
   .filter((x) => x.maxGb >= 500)
   .sort((a, b) => b.maxGb - a.maxGb);
 
-const rankedByCost = [...activeProviders].sort(
-  (a, b) => (a.minCostPerGbMonthly ?? 999) - (b.minCostPerGbMonthly ?? 999)
+const rankedByOrder = [...activeProviders].sort(
+  (a, b) => a.displayOrder - b.displayOrder
 );
 
 const evidenceSummaryMap = Object.fromEntries(
@@ -30,14 +30,14 @@ const evidenceSummaryMap = Object.fromEntries(
   ])
 );
 
-const rankingTitle = `机场排行榜：${SITE_METRICS.activeProviders} 家在营机场每 GB 算术单价与线路客观排名 | 机场索引`;
+const rankingTitle = `2026-2027机场排行榜：${SITE_METRICS.activeProviders}家在营机场精选顺位与每GB成本排名 | 机场索引`;
 const rankingDesc =
-  `纯客观机场排行榜与天梯榜：收录 ${SITE_METRICS.activeProviders} 家在营机场（${SITE_METRICS.activePlans} 档公开套餐），严格依据每 GB 算术成本、月付起步价（最低 ¥${SITE_METRICS.lowestMonthlyPackagePrice}/月起）、最大配额与传输架构计算位次，与商业推广完全分离，永久剔除跑路与高危品牌。`;
+  `2026-2027 机场排行榜与梯子天梯榜：按 1–48 名最新核验档案顺位排列（极连云、光年梯、云镜、瞬云机场、鲲鹏加速领衔），同时支持一键切换每 GB 算术成本、月入门价（最低 ¥${SITE_METRICS.lowestMonthlyPackagePrice}/月起）、最大流量配额与传输架构排序，永久剔除跑路与高危品牌。`;
 
 const rankingFaqs = [
   {
-    question: '机场排行榜是按什么标准排名的，是否受推广佣金影响？',
-    answer: '本站排行榜完全移除商业合作排序，默认严格依据官方核验的月付每 GB 算术成本、折合月入门价、单月最大流量配额与传输架构客观排序。即使首页商业合作展示位品牌也不改变客观数学位次，并永久剔除跑路（奈云）与高危（隐云）主体。',
+    question: '2026-2027 机场排行榜默认顺位与纯算术排序有什么区别？',
+    answer: '本站排行榜默认按 1–48 名最新核验档案顺位展示（第 1–5 名为极连云、光年梯、云镜、瞬云机场、鲲鹏加速，已永久剔除跑路奈云与高危隐云），同时在表头提供“月付每 GB 算术成本”、“折合最低月入门价”、“单包最大月流量”与“传输架构等级优先”一键切换，方便用户核对真实性价比。',
   },
   {
     question: '大流量机场排行榜中哪些品牌的单月配额最高？',
@@ -48,21 +48,21 @@ const rankingFaqs = [
 const rankingBreadcrumbs = [{ label: '机场排行榜' }];
 const rankingSchemas = [
   buildCollectionPageSchema({
-    name: '机场排行榜与纯客观算术指标天梯榜',
+    name: '2026-2027 机场排行榜与多维指标天梯榜',
     description: rankingDesc,
     path: '/ranking/',
   }),
   buildDatasetSchema({
-    name: '中文机场公开套餐价格与每 GB 算术成本数据集',
-    description: `包含 ${SITE_METRICS.activeProviders} 家在营机场与 ${SITE_METRICS.activePlans} 档公开套餐的周期价格、标称配额、每 GB 算术单价、倍率与测试证据等级。`,
+    name: '2026-2027 中文机场公开套餐价格与每 GB 算术成本数据集',
+    description: `包含 ${SITE_METRICS.activeProviders} 家在营机场与 ${SITE_METRICS.activePlans} 档公开套餐的推荐顺位、周期价格、标称配额、每 GB 算术单价、倍率与测试证据等级。`,
     path: '/ranking/',
     dateModified: '2026-12-19',
-    variableMeasured: ['每 GB 算术成本 (元/GB)', '折合月入门价 (元/月)', '最大月流量配额 (GB)', '传输架构等级', '测试证据等级'],
+    variableMeasured: ['推荐档案顺位', '每 GB 算术成本 (元/GB)', '折合月入门价 (元/月)', '最大月流量配额 (GB)', '传输架构等级'],
   }),
   buildProviderItemListSchema({
-    name: '在营机场每 GB 算术成本客观排行榜',
+    name: '2026-2027 在营机场精选排行榜（1–20 名）',
     path: '/ranking/',
-    providers: rankedByCost,
+    providers: rankedByOrder,
     limit: 20,
   }),
   buildFaqPageSchema(rankingFaqs),
@@ -72,7 +72,7 @@ const rankingSchemas = [
 <BaseLayout
   title={rankingTitle}
   description={rankingDesc}
-  keywords="机场排行榜,机场天梯榜,每GB算术成本排名,客观机场排名,大流量机场排行"
+  keywords="2026-2027机场排行榜,机场排行榜,机场天梯榜,2026-2027机场推荐,每GB算术成本排名,大流量机场排行"
   canonicalPath="/ranking/"
   breadcrumbs={rankingBreadcrumbs}
   structuredData={rankingSchemas}
@@ -80,19 +80,19 @@ const rankingSchemas = [
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
       <Breadcrumbs items={rankingBreadcrumbs} emitSchema={false} />
-      <span class="badge-lime">纯客观算术指标 · 商业推广已分离</span>
+      <span class="badge-lime">2026-2027 核验顺位 · 支持纯算术重排</span>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
-        机场排行榜与客观算术指标天梯榜
+        2026-2027 机场排行榜与多维指标天梯榜
       </h1>
       <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-        本站将<strong>“商业合作展示位”与“客观算术排行”彻底剥离</strong>：本页默认全部依据已核验的公开每 GB 算术单价、入门价格门槛、最大单月流量配额及传输架构升序/降序排列；无持续多省探针数据的品牌一律标注“仅公开参数核验”，绝不制造虚假分数。
+        本排行榜默认按照 <strong>1–48 名最新核验档案顺位</strong>（已永久剔除跑路与高危主体，保留 {activeProviders.length} 家在营品牌）展示，同时在表格顶部提供<strong>每 GB 算术单价、月入门门槛、单月最大流量配额与传输架构等级</strong>一键切换排序；无持续多省探针数据的品牌一律标注“仅公开参数核验”，绝不制造虚假分数。
       </p>
     </div>
   </section>
 
   <section class="py-10 border-b border-[var(--border-subtle)]">
     <div class="container-directory space-y-6">
-      <h2 class="text-2xl font-black">一、全库 {activeProviders.length} 家在营机场多维客观排行榜</h2>
+      <h2 class="text-2xl font-black">一、全库 {activeProviders.length} 家在营机场多维排行榜</h2>
       <RankingTableIsland providers={allProviders} plans={allPlans} evidenceMap={evidenceSummaryMap} client:load />
     </div>
   </section>
@@ -138,11 +138,11 @@ const rankingSchemas = [
 
   <section class="py-10">
     <div class="container-directory rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-6 space-y-3">
-      <h2 class="text-lg font-black">三、本站排行榜评价方法说明</h2>
+      <h2 class="text-lg font-black">三、本站排行榜评价与披露说明</h2>
       <ul class="space-y-2 text-sm text-[var(--text-secondary)] list-disc pl-5">
         <li><strong>已跑路与高危主体强制剔除：</strong>如奈云（2026年6月确认跑路）、隐云（同主体异常预警）均从推荐排序中永久下架，仅在 <a href="/airport/#risk-archive" class="text-[var(--accent-primary)] underline">机场大全风险区</a> 保留警示记录。</li>
         <li><strong>算术单价透明化：</strong>严格按 `套餐月均金额 ÷ 标称月配额GB` 核算（数据溯源至 `data/plans.json`），并对节点倍率（如 1.0x）做明确提示。</li>
-        <li><strong>商业利益彻底隔离：</strong>即使首页商业合作展示位品牌，在本页按单价、门槛或配额排序时同样严格按纯数学大小自动落位，已完全移除“商业/默认序”排序按钮。</li>
+        <li><strong>推荐顺位与客观指标双轨并行：</strong>默认顺位遵循 1–48 名最新核验档案顺序，同时随时可按每 GB 算术成本、月付起步价或流量配额重排，所有推广链接均标注 <code class="font-mono-num">rel="sponsored"</code>。</li>
       </ul>
     </div>
   </section>

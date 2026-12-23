@@ -1,11 +1,11 @@
 keyword,secondary_keywords,intent,canonical_url,content_cluster,cluster,page_role,article_id,title,cannibalization_status,notes
-机场推荐,2026-2027机场推荐;好用的机场;机场索引首页,commercial,/,commercial-recommendations,core-pillar,pillar,home-index,2026-2027 机场推荐与客观选购知识库,unique_verified,全站主入口：简明结论、客观数据比较、选型方法与六大集群导航；商业推广位与客观排行分离
-梯子推荐,全平台梯子推荐;Windows梯子;Mac梯子;iOS梯子,commercial,/ladder/,commercial-recommendations,core-pillar,pillar,pillar-ladder,梯子推荐：全平台科学上网客户端与节点搭配指南,unique_verified,专注设备终端与客户端搭配，不抢占首页机场推荐或排行榜主词
-机场排行榜,机场天梯榜;每GB成本排名;客观机场排名,commercial,/ranking/,commercial-recommendations,core-pillar,pillar,pillar-ranking,机场排行榜：46 家在营机场每 GB 算术单价与线路客观排名,unique_verified,纯客观算术排序页面，已剔除商业合作排序按钮
+机场推荐,2026-2027机场推荐;好用的机场;机场索引首页,commercial,/,commercial-recommendations,core-pillar,pillar,home-index,2026-2027机场推荐与梯子推荐：46家稳定专线机场排行榜与套餐对比,unique_verified,全站主入口：2026-2027 机场推荐与梯子推荐核心结论、1–10 名精选榜与六大集群导航
+梯子推荐,2026-2027梯子推荐;全平台梯子推荐;Windows梯子;Mac梯子;iOS梯子,commercial,/ladder/,commercial-recommendations,core-pillar,pillar,pillar-ladder,2026-2027梯子推荐指南：全平台稳定客户端与专线节点搭配,unique_verified,专注 2026-2027 梯子推荐、设备终端与客户端搭配，与首页分化
+机场排行榜,2026-2027机场排行榜;机场天梯榜;每GB成本排名;客观机场排名,commercial,/ranking/,commercial-recommendations,core-pillar,pillar,pillar-ranking,2026-2027机场排行榜：46家在营机场精选顺位与每GB成本排名,unique_verified,默认按 1–46 名最新档案顺位，支持一键切换纯客观算术指标重排
 机场大全,48家机场目录;机场官网入口;机场跑路查询,navigational,/airport/,brand-reviews,core-pillar,pillar,pillar-airport,机场大全：48 家机场品牌档案目录、运营状态与跑路避坑查询,unique_verified,全库品牌档案检索与运营状态/跑路黑名单查询，已移除与首页重叠的推荐大全词
-稳定机场推荐,晚高峰稳定机场;SLA高可用机场;长期主力机场,commercial,/stable/,segmented-needs,core-pillar,pillar,pillar-stable,稳定机场推荐：长期主力、晚高峰抗压与专线架构指南,unique_verified,聚焦晚高峰抗拥塞与 SLA 架构筛选；与 rec-01 评测基准长尾分化
-便宜机场推荐,平价机场;10元以内机场;高性价比入门机场,commercial,/cheap/,segmented-needs,core-pillar,pillar,pillar-cheap,便宜机场推荐：低预算入门与高性价比套餐筛查,unique_verified,聚焦 ¥5.9–¥15 月付入门与百元年付包筛选；与 rec-02 避坑法则长尾分化
-专线机场推荐,IEPL专线机场;IPLC专线机场;物理内网专线,commercial,/dedicated/,segmented-needs,core-pillar,pillar,pillar-dedicated,专线机场推荐：IEPL / IPLC 物理内网专线全库索引,unique_verified,物理内网专线专题索引与拓扑图解读；与 rec-03 原理长尾分化
+稳定机场推荐,2026-2027稳定机场推荐;晚高峰稳定机场;SLA高可用机场;长期主力机场,commercial,/stable/,segmented-needs,core-pillar,pillar,pillar-stable,2026-2027稳定机场推荐：长期主力、晚高峰抗压与专线架构指南,unique_verified,聚焦晚高峰抗拥塞与 SLA 架构筛选；与 rec-01 评测基准长尾分化
+便宜机场推荐,2026-2027便宜机场推荐;平价机场;10元以内机场;高性价比入门机场,commercial,/cheap/,segmented-needs,core-pillar,pillar,pillar-cheap,2026-2027便宜机场推荐：低预算入门与高性价比套餐筛查,unique_verified,聚焦 ¥5.9–¥15 月付入门与百元年付包筛选；与 rec-02 避坑法则长尾分化
+专线机场推荐,2026-2027专线机场推荐;IEPL专线机场;IPLC专线机场;物理内网专线,commercial,/dedicated/,segmented-needs,core-pillar,pillar,pillar-dedicated,2026-2027专线机场推荐：IEPL/IPLC 物理内网专线全库索引与拓扑解析,unique_verified,物理内网专线专题索引与拓扑图解读；与 rec-03 原理长尾分化
 按量机场,不限时机场;永久流量包机场;备用防失联机场,commercial,/traffic/,segmented-needs,core-pillar,pillar,pillar-traffic,按量机场与不限时流量包推荐（备用防失联首选）,unique_verified,永久有效一次性流量包横向单价表；与 rec-04 策略文章分化
 机场优惠码,机场7折优惠券;机场8折码;梯子折扣码,transactional,/coupon/,commercial-recommendations,core-pillar,pillar,pillar-coupon,机场优惠码与阶梯折扣汇总中心,unique_verified,已核验优惠码与实时实付计算器
 机场对比,机场套餐横向对比;每GB成本对比;多品牌对比器,commercial,/compare/,commercial-recommendations,core-pillar,pillar,pillar-compare,机场横向对比器与全库套餐价格中心,unique_verified,支持最多 4 家在营品牌对齐对比与 202 档套餐查询

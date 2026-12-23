@@ -14,11 +14,11 @@ const stableProviders = activeProviders
       p.refundPolicy.includes('SLA') ||
       p.refundPolicy.includes('退款')
   )
-  .sort((a, b) => (a.minCostPerGbMonthly ?? 999) - (b.minCostPerGbMonthly ?? 999));
+  .sort((a, b) => a.displayOrder - b.displayOrder);
 
-const stableTitle = '稳定机场推荐：长期主力、晚高峰抗压与专线架构指南 | 机场索引';
+const stableTitle = '2026-2027稳定机场推荐：长期主力、晚高峰抗压与专线架构指南 | 机场索引';
 const stableDesc =
-  '稳定机场推荐专题：聚焦 IEPL/IPLC 物理内网专线、99.9% SLA 高可用承诺与 Anycast 多入口均衡架构，按客观每 GB 成本排序，附极连云历史三网测速图参考与备用容灾建议。';
+  '2026-2027 稳定机场推荐专题：聚焦 IEPL/IPLC 物理内网专线、99.9% SLA 高可用承诺与 Anycast 多入口均衡架构，按最新核验顺位排列，附极连云历史三网测速图参考与备用容灾建议。';
 
 const stableSchemas = [
   buildCollectionPageSchema({

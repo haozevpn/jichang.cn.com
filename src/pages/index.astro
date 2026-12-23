@@ -44,16 +44,16 @@ const evidenceSummaryMap = Object.fromEntries(
   ])
 );
 
-const rankedByCostTop10 = [...activeProviders]
-  .sort((a, b) => (a.minCostPerGbMonthly ?? 999) - (b.minCostPerGbMonthly ?? 999))
+const rankedRecommendedTop10 = [...activeProviders]
+  .sort((a, b) => a.displayOrder - b.displayOrder)
   .slice(0, 10);
 
 const homeItemListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
-  name: '在营机场客观每 GB 算术成本前 10 名参考',
-  numberOfItems: rankedByCostTop10.length,
-  itemListElement: rankedByCostTop10.map((p, idx) => ({
+  name: '2026-2027 机场推荐与梯子排行榜核心前 10 名',
+  numberOfItems: rankedRecommendedTop10.length,
+  itemListElement: rankedRecommendedTop10.map((p, idx) => ({
     '@type': 'ListItem',
     position: idx + 1,
     name: p.name,
@@ -62,15 +62,19 @@ const homeItemListSchema = {
 };
 
 const homeCollectionSchema = buildCollectionPageSchema({
-  name: '机场推荐与中文机场技术知识库（2026-2027 核验版）',
+  name: '2026-2027 机场推荐与梯子推荐知识库（48 家档案核验版）',
   description: `收录 ${SITE_METRICS.totalProviders} 家机场品牌档案（${SITE_METRICS.activeProviders} 家在营、${SITE_METRICS.riskProviders} 家风险隔离）、${SITE_METRICS.activePlans} 档公开套餐每 GB 算术对比、${SITE_METRICS.activeCoupons} 条优惠码、${SITE_METRICS.clientsCount} 款客户端兼容性与 ${SITE_METRICS.articlesCount} 篇技术教程。`,
   path: '/',
 });
 
 const homeFaqItems = [
   {
-    question: '2026-2027 年选择机场时，为什么不能只看“综合评分”或排行榜第一名？',
-    answer: '市场上许多榜单的位次与评分受推广返佣影响。本站将“商业合作展示位”与“客观每 GB 算术排行榜”彻底分离，未接入跨省多运营商持续探针前不输出任何虚构评分，建议结合每 GB 单价、线路架构（IEPL/IPLC vs BGP）、流量倍率（优先 1.0x）与本地晚高峰月付验真做决策。',
+    question: '2026-2027 机场推荐前五名有哪些，各自适合什么人群？',
+    answer: '按本站 1–48 名最新核验档案顺位，前五名为：1. 极连云（IEPL/IPLC 物理专线、1.0x 不限设备、8 折码 JLY888，含 4 组三网 SpeedCentre+ 测速参考，适合主力稳健办公与 AI 使用）；2. 光年梯（老牌全线 IPLC 专线与经典 SS 低延迟，8 折码 GNT80）；3. 云镜（最高 1000Mbps 兼容 Mihomo 内核，提供 ¥59 一次性年重置及分级售后，适合日常与重度流媒体）；4. 瞬云机场（Anycast 智能多入口负载均衡、全节点 1.0x）；5. 鲲鹏加速（月付 ¥5.90 起、年付折合 ¥5.83/月，覆盖多国原生与冷门地区，适合低预算入门）。',
+  },
+  {
+    question: '2026-2027 梯子推荐怎么搭配客户端与线路最稳定？',
+    answer: '稳定梯子的核心在于“正版开源客户端 + 透明倍率订阅 + 备用容灾”。桌面端（Windows / macOS）推荐 Clash Verge Rev 或 FlClash，iOS 推荐 App Store 正版 Shadowrocket（小火箭）或 Stash，Android 推荐 FlClash 或 v2rayNG（避免已停更的 Clash Meta for Android）。高频办公优先 IEPL/IPLC 专线（如极连云、光年梯、大佬云），并按 1.0x 倍率核算真实每 GB 单价，完整搭配方案可查看 /ladder/ 专题页。',
   },
   {
     question: '预算有限找便宜入门机场，月付最低多少钱起步？',
@@ -85,10 +89,6 @@ const homeFaqItems = [
     answer: '主流海外大模型大多限制香港 IP 接入，且 Anthropic Claude 对多人共享数据中心 IP 与频繁跳变国家 IP 极为敏感。建议在 Clash Verge Rev 或 Shadowrocket 内新建独立 AI 策略组，手动锁定新加坡或美国单节点并关闭自动测速切换。',
   },
   {
-    question: '关闭本站全部推广链接后，还有哪些独立查询和学习价值？',
-    answer: '本站保留完整的 48 家品牌技术档案、202 档公开套餐算术单价表、16 款正版代理客户端与协议兼容矩阵、10 款纯前端成本计算工具、IEPL/IPLC/VLESS/Hysteria2 百科以及 25 篇故障排查手册，全部可免费静态查询与对照。',
-  },
-  {
     question: '本站的测速图和套餐数据多久核验一次？',
     answer: '每周一通过自动化核验脚本检查 48 家机场档案状态、204 档套餐算术成本、14 条优惠码一致性与 16 款客户端官方 Releases 版本；仅在确实发生价格、状态或版本变化时才更新对应页面日期，绝不机械刷新时间戳。',
   },
@@ -98,9 +98,9 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
 ---
 
 <BaseLayout
-  title={`机场推荐与客观选购知识库：${SITE_METRICS.activeProviders} 家在营对比、每 GB 成本排行与教程 | 机场索引`}
-  description={`2026-2027 中文机场技术知识库与客观机场推荐指南：严选 ${SITE_METRICS.activeProviders} 家在营机场（${SITE_METRICS.riskProviders} 家跑路/高危隔离），商业推广展位与每 GB 算术排行榜完全分离，涵盖 ${SITE_METRICS.activePlans} 档公开套餐、${SITE_METRICS.clientsCount} 款正版客户端兼容矩阵、选型方法与排障 FAQ。`}
-  keywords="机场推荐,2026-2027机场推荐,每GB成本对比,IEPL专线机场,机场选型指南,机场知识库"
+  title={`2026-2027机场推荐与梯子推荐：${SITE_METRICS.activeProviders}家稳定专线机场排行榜与套餐对比 | 机场索引`}
+  description={`2026-2027 机场推荐与梯子推荐（最新核验）：按 1–48 名档案顺位排序，严选 ${SITE_METRICS.activeProviders} 家在营稳定机场（隔离 ${SITE_METRICS.riskProviders} 家跑路/高危主体），涵盖极连云、光年梯、云镜、瞬云、鲲鹏加速等 ${SITE_METRICS.activePlans} 档公开套餐每 GB 对比、7 折/8 折优惠码与 Clash/小火箭教程。`}
+  keywords="2026-2027机场推荐,2026-2027梯子推荐,机场推荐,梯子推荐,稳定机场排行榜,IEPL专线机场,每GB成本对比"
   canonicalPath="/"
   structuredData={[homeItemListSchema, homeCollectionSchema, homeFaqSchema]}
 >
@@ -110,20 +110,25 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
       <div class="grid gap-8 lg:grid-cols-12 items-center">
         <div class="lg:col-span-8 space-y-5">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="badge-lime">中文机场技术知识库 · {SITE_METRICS.activeProviders} 家在营核验</span>
-            <span class="badge-emerald">商业展位与客观排行完全分离</span>
+            <span class="badge-lime">2026-2027 机场与梯子推荐 · {SITE_METRICS.activeProviders} 家在营核验</span>
+            <span class="badge-emerald">1–48 名精选顺位 · 每 GB 算术透明对比</span>
           </div>
 
           <h1 class="text-3xl sm:text-5xl font-black tracking-tight text-[var(--text-primary)] leading-[1.15]">
-            机场推荐与客观选购知识库：算清每 GB 成本、线路架构与风险边界
+            2026-2027 机场推荐与梯子推荐：稳定专线、每 GB 成本排行与避坑指南
           </h1>
 
-          <div class="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-1.5 shadow-[var(--shadow-sm)]">
-            <div class="text-xs font-extrabold tracking-wider text-[var(--accent-primary)]">
-              简明答案与选型结论
+          <div class="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-2 shadow-[var(--shadow-sm)]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold tracking-wider text-[var(--accent-primary)]">
+                2026-2027 机场与梯子选购核心结论（先看结论）
+              </span>
+              <a href="/ladder/" class="text-xs font-bold text-[var(--accent-primary)] hover:underline">
+                查看全平台梯子推荐搭配 →
+              </a>
             </div>
             <p class="text-sm sm:text-base font-medium text-[var(--text-primary)] leading-relaxed">
-              挑选机场优先遵循三原则：<strong>1）看跨境架构与倍率</strong>（高频办公与晚高峰优先 IEPL/IPLC 物理专线 + 1.0x 倍率）；<strong>2）算真实每 GB 单价</strong>（而非只看宣传最低月价）；<strong>3）首单月付验真 + 备用不限时包</strong>。本站从 {SITE_METRICS.totalProviders} 家档案中隔离 {SITE_METRICS.riskProviders} 家跑路/高危主体，保留 {SITE_METRICS.activeProviders} 家在营数据与 {SITE_METRICS.activePlans} 档套餐供透明核对。
+              2026–2027 年挑选稳定机场与科学上网梯子，核心看三项硬指标：<strong>1）跨国架构与倍率</strong>（主力办公、AI 工具与晚高峰优先 IEPL/IPLC 物理专线 + 1.0x 倍率，如排名前五的<strong>极连云、光年梯、云镜、瞬云机场、鲲鹏加速</strong>）；<strong>2）算清真实每 GB 单价</strong>（月付门槛 ¥{SITE_METRICS.lowestMonthlyPackagePrice} 起，可随时按每 GB 成本对照重排）；<strong>3）客户端解耦与容灾</strong>（桌面配 Clash Verge Rev / FlClash、iOS 配 Shadowrocket 小火箭，首单月付试水 + 备一条不限时流量包，远离已跑路<strong>奈云</strong>与高危<strong>隐云</strong>）。
             </p>
           </div>
 
@@ -151,9 +156,9 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
               <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">永久不过期备用包</div>
               <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">低频用户 & 容灾防失联</div>
             </a>
-            <a href="/download/#compatibility-matrix" class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-primary)] no-underline block">
-              <div class="font-extrabold text-[var(--accent-primary)]">客户端兼容 ({SITE_METRICS.clientsCount} 款)</div>
-              <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">Clash / 小火箭 / sing-box</div>
+            <a href="/ladder/" class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3 hover:border-[var(--accent-primary)] no-underline block">
+              <div class="font-extrabold text-[var(--accent-primary)]">梯子搭配 ({SITE_METRICS.clientsCount} 款软件)</div>
+              <div class="mt-0.5 font-bold text-[var(--text-primary)] truncate">Win/Mac/iOS小火箭/安卓</div>
               <div class="mt-0.5 text-[11px] text-[var(--text-muted)]">官方开源/商店渠道核验</div>
             </a>
           </div>
@@ -183,28 +188,28 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
           </div>
 
           <div class="rounded-xl border border-[var(--border-ink)] bg-[color-mix(in_oklab,var(--palette-pine-darker)_50%,transparent)] p-3.5 text-xs text-[var(--text-on-ink-muted)]">
-            <strong class="text-white block mb-1">透明披露与排序纪律：</strong>
-            下方「客观数据比较区」完全按公开套餐每 GB 单价、月价与架构计算；「商业合作重点推荐区」独立标注并声明推广链接属性，绝不干扰客观排序。
+            <strong class="text-white block mb-1">透明披露与排序规则：</strong>
+            排行榜默认严格遵循 1–48 名最新核验档案顺序，并支持一键切换纯每 GB 成本、最低月入门价与最大流量排序；所有推广外链均标注 <code class="font-mono-num">rel="sponsored"</code>，无实测探针前绝不虚构综合评分。
           </div>
         </aside>
       </div>
     </div>
   </section>
 
-  <!-- 区块 2：客观数据比较（纯算术排行 + 智能条件匹配，独立于商业推荐） -->
+  <!-- 区块 2：2026-2027 机场推荐排行前 10 名速览 + 智能条件匹配 -->
   <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
     <div class="container-directory space-y-8">
       <div class="space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span class="badge-emerald">客观指标 · 无商业加权</span>
+            <span class="badge-emerald">2026-2027 机场推荐榜 · 支持多维重排</span>
             <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-              客观数据比较：每 GB 算术成本前 10 名速览
+              2026-2027 机场与梯子排行榜：前 10 名精选对照
             </h2>
           </div>
           <div class="flex flex-wrap gap-2">
             <a href="/compare/" class="btn-outline text-xs no-underline">打开多品牌对比器 →</a>
-            <a href="/ranking/" class="btn-primary text-xs no-underline">查看完整 {SITE_METRICS.activeProviders} 家客观排行 →</a>
+            <a href="/ranking/" class="btn-primary text-xs no-underline">查看完整 {SITE_METRICS.activeProviders} 家排行榜 →</a>
           </div>
         </div>
         <RankingTableIsland
@@ -220,7 +225,7 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
         <div>
           <span class="badge-lime">按预算与协议即时筛选</span>
           <h2 class="mt-2 text-xl sm:text-2xl font-black text-[var(--text-primary)]">
-            机场智能选购器（默认按每 GB 成本最低排序）
+            机场与梯子智能选购器（按推荐顺位或每 GB 成本筛选）
           </h2>
         </div>
         <SmartSelectorIsland providers={allProviders} plans={allPlans} maxResults={8} client:visible />
@@ -228,18 +233,18 @@ const homeFaqSchema = buildFaqPageSchema(homeFaqItems);
     </div>
   </section>
 
-  <!-- 区块 3：商业合作重点推荐区（独立披露，不影响上方客观排行） -->
+  <!-- 区块 3：重点推荐专题（第 1 名极连云深度卡及 2–8 位档案直达） -->
   <section class="py-10 sm:py-12 border-b border-[var(--border-subtle)]">
     <div class="container-directory space-y-6">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <span class="badge-lime">商业合作披露展位 · 不影响客观排行</span>
+          <span class="badge-lime">1–8 名重点品牌档案 · 含推广披露</span>
           <h2 class="mt-2 text-2xl sm:text-3xl font-black text-[var(--text-primary)]">
-            商业合作重点推荐（极连云专题及 2–8 位展示位）
+            核心推荐品牌详解（第 1 名极连云专题及 2–8 位速览）
           </h2>
         </div>
         <p class="text-xs text-[var(--text-muted)]">
-          所有注册推广外链均标注 <code class="font-mono-num">rel="sponsored"</code>，客观单价位次请以上方排行及 <a href="/ranking/" class="text-[var(--accent-primary)] underline">/ranking/</a> 为准。
+          所有注册推广外链均标注 <code class="font-mono-num">rel="sponsored"</code>，完整 46 家纯算术对比见 <a href="/ranking/" class="text-[var(--accent-primary)] underline">/ranking/</a>。
         </p>
       </div>
 

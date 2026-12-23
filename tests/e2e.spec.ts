@@ -58,7 +58,7 @@ test.describe('机场索引核心全栈验收测试', () => {
 
   test('首页合作顺序与极连云深度评测页交互正常', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('h1')).toContainText('机场推荐与客观选购知识库');
+    await expect(page.locator('h1')).toContainText('2026-2027 机场推荐与梯子推荐');
     await expect(page.getByText('极连云 IEPL/IPLC 物理内网专线重点评测')).toBeVisible();
     await expect(page.locator('body')).not.toContainText('JICHANG INDEX');
     await expect(page.locator('body')).not.toContainText('DIGITAL DIRECTORY');
@@ -249,13 +249,13 @@ test.describe('机场索引核心全栈验收测试', () => {
     await expect(lightbox).not.toBeVisible();
   });
 
-  test('新增 7 折优惠码、llms.txt、商业与客观分离及唯一 BreadcrumbList', async ({ page, request }) => {
+  test('新增 7 折优惠码、llms.txt、2026-2027 标题优化与唯一 BreadcrumbList', async ({ page, request }) => {
     const llmsRes = await request.get('/llms.txt');
     expect(llmsRes.status()).toBe(200);
     const llmsText = await llmsRes.text();
     expect(llmsText).toContain('sd88');
     expect(llmsText).toContain('dly88');
-    expect(llmsText).toContain('商业推广与客观排名完全分离');
+    expect(llmsText).toContain('2026-2027 机场推荐与梯子推荐');
 
     await page.goto('/coupon/');
     for (const code of ['sd88', 'dly88', 'sx0077', 'hq66', 'll88', 'yjx888', 'JLY888', 'GNT80', 'xk808', 'kl888', 'sujie888', 'kxy80']) {
@@ -263,16 +263,23 @@ test.describe('机场索引核心全栈验收测试', () => {
     }
 
     await page.goto('/');
-    await expect(page.locator('header')).toContainText('中文机场技术知识库');
-    await expect(page.locator('h1')).toContainText('机场推荐');
+    await expect(page.locator('header')).toContainText('2026-2027 机场推荐与梯子评测知识库');
+    await expect(page.locator('h1')).toContainText('2026-2027 机场推荐与梯子推荐');
     await expect(page.getByText('六大内容集群专题入口')).toBeVisible();
     await expect(page.getByText('四步科学挑选机场')).toBeVisible();
+    const firstRowName = await page.locator('table.data-table tbody tr').first().locator('th').innerText();
+    expect(firstRowName).toContain('极连云');
     const faqLdJson = (await page.locator('script[type="application/ld+json"]').allInnerTexts()).join('\n');
     expect(faqLdJson).toContain('FAQPage');
     expect(faqLdJson).toContain('SearchAction');
 
+    await page.goto('/ladder/');
+    await expect(page.locator('h1')).toContainText('2026-2027 梯子推荐');
+
     await page.goto('/ranking/');
     await expect(page.getByRole('button', { name: '站点索引序' })).toHaveCount(0);
+    const rankingFirstRow = await page.locator('table.data-table tbody tr').first().locator('th').innerText();
+    expect(rankingFirstRow).toContain('极连云');
     const rankingLdScripts = await page.locator('script[type="application/ld+json"]').allInnerTexts();
     const bcCount = rankingLdScripts.filter((s) => s.includes('"BreadcrumbList"')).length;
     expect(bcCount).toBe(1);

@@ -8,7 +8,7 @@ import { buildCollectionPageSchema, buildProviderItemListSchema } from '../utils
 
 const unlimitedProviders = activeProviders
   .filter((p) => p.hasUnlimitedTimePlan)
-  .sort((a, b) => (a.minCostPerGbMonthly ?? 999) - (b.minCostPerGbMonthly ?? 999));
+  .sort((a, b) => a.displayOrder - b.displayOrder);
 const oneTimePlans = activePlans
   .filter((pl) => pl.isUnlimitedTime)
   .sort((a, b) => (a.costPerGb ?? 999) - (b.costPerGb ?? 999));

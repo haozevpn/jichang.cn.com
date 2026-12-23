@@ -7,11 +7,11 @@ import { buildCollectionPageSchema, buildProviderItemListSchema } from '../utils
 
 const dedicatedProviders = activeProviders
   .filter((p) => p.lineCategory === 'dedicated')
-  .sort((a, b) => (a.minCostPerGbMonthly ?? 999) - (b.minCostPerGbMonthly ?? 999));
+  .sort((a, b) => a.displayOrder - b.displayOrder);
 
-const dedicatedTitle = '专线机场推荐：IEPL/IPLC 物理内网专线全库索引与拓扑解析 | 机场索引';
+const dedicatedTitle = '2026-2027专线机场推荐：IEPL/IPLC 物理内网专线全库索引与拓扑解析 | 机场索引';
 const dedicatedDesc =
-  '专线机场推荐全录：汇总全部在营 IEPL/IPLC 物理内网专线品牌，拆解三段式专线路由拓扑、节点倍率与每 GB 算术单价，按客观成本排序。';
+  '2026-2027 专线机场推荐全录：汇总全部在营 IEPL/IPLC 物理内网专线品牌，拆解三段式专线路由拓扑、节点倍率与每 GB 算术单价，按最新核验档案顺位排列。';
 
 const dedicatedSchemas = [
   buildCollectionPageSchema({

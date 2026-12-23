@@ -3,33 +3,50 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/navigation/Breadcrumbs.astro';
 import ProviderLogo from '../components/common/ProviderLogo.astro';
 import SmartSelectorIsland from '../components/providers/SmartSelectorIsland';
+import FaqSection from '../components/common/FaqSection.astro';
 import { activeProviders, allPlans, allProviders, allArticleTasks, coreEightProviders, SITE_METRICS } from '../utils/data';
-import { buildCollectionPageSchema, buildProviderItemListSchema } from '../utils/seo';
+import { buildCollectionPageSchema, buildFaqPageSchema, buildProviderItemListSchema } from '../utils/seo';
 
 const recArticles = allArticleTasks.filter((a) => a.cluster === 'recommendations');
-const ladderTitle = '梯子推荐：全平台 Windows/Mac/iOS小火箭/安卓客户端与节点搭配指南 | 机场索引';
+const ladderTitle = '2026-2027梯子推荐指南：全平台稳定客户端与专线节点搭配 | 机场索引';
 const ladderDesc =
-  `全平台梯子推荐与选型指南：按 Windows、macOS、iOS Shadowrocket 小火箭、Android、Linux 软路由与一键端场景组合正版客户端与稳定节点，提供 ${SITE_METRICS.activeProviders} 家在营品牌与 ${SITE_METRICS.activePlans} 档套餐实时筛选。`;
-const ladderBreadcrumbs = [{ label: '梯子推荐' }];
+  `2026-2027 梯子推荐与全平台科学上网指南：覆盖 Windows、macOS、iOS Shadowrocket 小火箭、Android、Linux 软路由与一键端客户端，按 1–48 名最新档案搭配 ${SITE_METRICS.activeProviders} 家在营专线机场与 ${SITE_METRICS.activePlans} 档公开套餐，避开跑路与高倍率陷阱。`;
+const ladderBreadcrumbs = [{ label: '2026-2027 梯子推荐' }];
+
+const ladderFaqs = [
+  {
+    question: '2026-2027 年挑选好用稳定的梯子，为什么推荐“开源客户端 + 订阅制机场”？',
+    answer: '传统一键式 VPN 往往协议封闭且易被集中识别限速；而使用 Clash Verge Rev、FlClash、Shadowrocket 等正版开源或商店客户端搭配 IEPL/IPLC 专线机场订阅，不仅支持按域名规则分流（国内外分流不拖慢本地网速），还能在主线维护时随时切换备用节点，性价比与可控性更高。',
+  },
+  {
+    question: '2026-2027 梯子推荐中，电脑和手机分别应该装什么客户端？',
+    answer: 'Windows 与 macOS 首选持续迭代的 Clash Verge Rev 或跨端 FlClash；iPhone / iPad 请自备非国区 Apple ID 于 App Store 正版购买 Shadowrocket（小火箭）或 Stash，切勿登录网传共享账号防锁机；Android 手机推荐使用 FlClash 或 v2rayNG。',
+  },
+  {
+    question: '新手买梯子预算有限，怎么搭配最不容易踩坑？',
+    answer: '建议遵循“主力月付专线 + 低价备用包”原则：先按本地宽带晚高峰（20:00–23:00）选月付试水（如鲲鹏加速 ¥5.90/月起、极连云基础版 ¥15.50/月用 8 折码 JLY888），同时备一条不限时一次性流量包防失联，并避开已确认跑路的奈云与高危预警隐云。',
+  },
+];
 
 const ladderSchemas = [
   buildCollectionPageSchema({
-    name: '全平台梯子推荐与客户端匹配指南',
+    name: '2026-2027 梯子推荐与全平台客户端匹配指南',
     description: ladderDesc,
     path: '/ladder/',
   }),
   buildProviderItemListSchema({
-    name: '梯子推荐重点合作品牌对照',
+    name: '2026-2027 梯子推荐重点品牌对照（1–8 名）',
     path: '/ladder/',
     providers: coreEightProviders,
   }),
+  buildFaqPageSchema(ladderFaqs),
 ];
 ---
 
 <BaseLayout
   title={ladderTitle}
   description={ladderDesc}
-  keywords="梯子推荐,全平台梯子指南,Windows梯子,Mac梯子,iOS小火箭,安卓梯子"
+  keywords="2026-2027梯子推荐,梯子推荐,2026-2027机场推荐,全平台梯子指南,Windows梯子,Mac梯子,iOS小火箭,安卓梯子"
   canonicalPath="/ladder/"
   breadcrumbs={ladderBreadcrumbs}
   structuredData={ladderSchemas}
@@ -37,12 +54,15 @@ const ladderSchemas = [
   <section class="border-b border-[var(--border-subtle)] bg-directory-grid py-10">
     <div class="container-directory space-y-4">
       <Breadcrumbs items={ladderBreadcrumbs} emitSchema={false} />
-      <span class="badge-lime">全平台梯子推荐</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="badge-lime">2026-2027 梯子推荐 · 全平台核验</span>
+        <span class="badge-emerald">客户端解耦 · 1–8 名精选节点对照</span>
+      </div>
       <h1 class="text-3xl sm:text-4xl font-black text-[var(--text-primary)]">
-        梯子推荐：按操作系统与使用场景匹配优质连接
+        2026-2027 梯子推荐：全平台客户端与高性价比节点搭配指南
       </h1>
       <p class="text-base text-[var(--text-secondary)] max-w-3xl leading-relaxed">
-        所谓“梯子”，由<strong>前端代理客户端软件（如 Clash Verge Rev、Shadowrocket）</strong>与<strong>后端机场节点订阅</strong>两部分协同组成。选对梯子的核心，不是轻信单一榜单，而是根据自己的本地宽带（电信/联通/移动）、主力设备系统与每月真实流量消耗组合最稳妥的客户端与线路。
+        所谓“梯子”，由<strong>前端代理客户端软件（如 Clash Verge Rev、Shadowrocket）</strong>与<strong>后端机场节点订阅</strong>两部分协同组成。选对 2026–2027 年梯子的核心，不是轻信所谓“永久免费软件”，而是根据自己的本地宽带（电信/联通/移动）、主力设备系统与每月真实流量消耗，组合正版客户端与 1–48 名核验档案中的稳定专线线路。
       </p>
     </div>
   </section>
@@ -114,15 +134,15 @@ const ladderSchemas = [
   <section class="py-10 border-b border-[var(--border-subtle)]">
     <div class="container-directory space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-2xl font-black">三、重点合作品牌快速对照</h2>
+        <h2 class="text-2xl font-black">三、重点推荐梯子品牌快速对照（1–8 名）</h2>
         <a href="/airport/" class="text-xs font-bold text-[var(--accent-primary)] hover:underline">浏览全库 {activeProviders.length} 家在营品牌 →</a>
       </div>
       <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
         {
-          coreEightProviders.map((p) => (
+          coreEightProviders.map((p, idx) => (
             <a href={`/airport/${p.slug}/`} class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent-primary)] no-underline block">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-bold text-[var(--accent-primary)]">重点品牌</span>
+                <span class="font-bold text-[var(--accent-primary)]">第 {idx + 1} 名推荐</span>
                 <span class="font-mono-num font-bold">{p.startingMonthlyPrice ? `¥${p.startingMonthlyPrice}/月起` : ''}</span>
               </div>
               <div class="mt-2 flex items-center gap-2.5">
@@ -144,7 +164,7 @@ const ladderSchemas = [
     </div>
   </section>
 
-  <section class="py-10">
+  <section class="py-10 border-b border-[var(--border-subtle)]">
     <div class="container-directory space-y-4">
       <h2 class="text-2xl font-black">四、梯子选购全场景专题文章库（30 篇）</h2>
       <div class="grid gap-2.5 md:grid-cols-2">
@@ -162,4 +182,6 @@ const ladderSchemas = [
       </div>
     </div>
   </section>
+
+  <FaqSection title="五、2026-2027 梯子推荐常见问题解答" items={ladderFaqs} />
 </BaseLayout>

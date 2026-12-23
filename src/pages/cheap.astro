@@ -8,11 +8,11 @@ import { buildCollectionPageSchema, buildFaqPageSchema, buildProviderItemListSch
 
 const cheapProviders = activeProviders
   .filter((p) => p.hasCheapPlan)
-  .sort((a, b) => (a.startingMonthlyPrice ?? 999) - (b.startingMonthlyPrice ?? 999));
+  .sort((a, b) => a.displayOrder - b.displayOrder);
 
-const cheapTitle = `便宜机场推荐：¥${SITE_METRICS.lowestMonthlyPackagePrice}–¥15 月付入门与高性价比套餐筛查 | 机场索引`;
+const cheapTitle = `2026-2027便宜机场推荐：¥${SITE_METRICS.lowestMonthlyPackagePrice}–¥15 月付入门与高性价比套餐筛查 | 机场索引`;
 const cheapDesc =
-  `便宜机场推荐与低价避坑指南：筛选 ${cheapProviders.length} 家低门槛在营品牌（最低月付 ¥${SITE_METRICS.lowestMonthlyPackagePrice} 起），涵盖鲲鹏加速、九云机场、山海机场、极速cloud 与百元年付轻量专线包，按每 GB 算术成本排序远离跑路陷阱。`;
+  `2026-2027 便宜机场推荐与低价避坑指南：筛选 ${cheapProviders.length} 家低门槛在营品牌（最低月付 ¥${SITE_METRICS.lowestMonthlyPackagePrice} 起），涵盖极连云、光年梯、瞬云机场、鲲鹏加速、九云机场与山海机场等，按最新核验顺位与每 GB 单价透明对照。`;
 
 const cheapFaqs = [
   {

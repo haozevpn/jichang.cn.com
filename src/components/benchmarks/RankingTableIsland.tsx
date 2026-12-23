@@ -12,7 +12,7 @@ interface RankingTableIslandProps {
 }
 
 // 纯客观算术与架构指标排序（彻底移除商业合作/站点索引序）
-type SortKey = 'cost_per_gb' | 'starting_price' | 'max_traffic' | 'line_tier';
+type SortKey = 'recommended' | 'cost_per_gb' | 'starting_price' | 'max_traffic' | 'line_tier';
 
 const LINE_TIER_WEIGHT: Record<string, number> = {
   dedicated: 1,
@@ -28,7 +28,7 @@ export default function RankingTableIsland({
   evidenceMap,
   limit,
 }: RankingTableIslandProps) {
-  const [sortKey, setSortKey] = useState<SortKey>('cost_per_gb');
+  const [sortKey, setSortKey] = useState<SortKey>('recommended');
   const [onlyDedicated, setOnlyDedicated] = useState(false);
 
   const rows = useMemo(() => {
@@ -47,24 +47,27 @@ export default function RankingTableIsland({
     });
 
     enriched.sort((a, b) => {
+      if (sortKey === 'recommended') {
+        return a.provider.displayOrder - b.provider.displayOrder;
+      }
       if (sortKey === 'cost_per_gb') {
         const diff = (a.provider.minCostPerGbMonthly ?? 999) - (b.provider.minCostPerGbMonthly ?? 999);
         if (diff !== 0) return diff;
-        return (a.provider.startingMonthlyPrice ?? 999) - (b.provider.startingMonthlyPrice ?? 999);
+        return a.provider.displayOrder - b.provider.displayOrder;
       }
       if (sortKey === 'starting_price') {
         const diff = (a.provider.startingMonthlyPrice ?? 999) - (b.provider.startingMonthlyPrice ?? 999);
         if (diff !== 0) return diff;
-        return (a.provider.minCostPerGbMonthly ?? 999) - (b.provider.minCostPerGbMonthly ?? 999);
+        return a.provider.displayOrder - b.provider.displayOrder;
       }
       if (sortKey === 'max_traffic') {
         const diff = b.maxTrafficGb - a.maxTrafficGb;
         if (diff !== 0) return diff;
-        return (a.provider.minCostPerGbMonthly ?? 999) - (b.provider.minCostPerGbMonthly ?? 999);
+        return a.provider.displayOrder - b.provider.displayOrder;
       }
       const wDiff = (LINE_TIER_WEIGHT[a.provider.lineCategory] ?? 50) - (LINE_TIER_WEIGHT[b.provider.lineCategory] ?? 50);
       if (wDiff !== 0) return wDiff;
-      return (a.provider.minCostPerGbMonthly ?? 999) - (b.provider.minCostPerGbMonthly ?? 999);
+      return a.provider.displayOrder - b.provider.displayOrder;
     });
 
     return typeof limit === 'number' ? enriched.slice(0, limit) : enriched;
@@ -76,9 +79,10 @@ export default function RankingTableIsland({
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="inline-flex items-center gap-1 font-bold text-[var(--text-muted)]">
             <ArrowDownUp className="h-3.5 w-3.5" aria-hidden="true" />
-            纯客观指标排序：
+            排序维度：
           </span>
           {[
+            { key: 'recommended', label: '推荐综合排名' },
             { key: 'cost_per_gb', label: '月付每 GB 算术成本' },
             { key: 'starting_price', label: '折合最低月入门价' },
             { key: 'max_traffic', label: '单包最大月流量' },
@@ -113,7 +117,7 @@ export default function RankingTableIsland({
       <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-4 py-2.5 text-xs text-[var(--text-secondary)] flex items-center gap-2">
         <Info className="h-4 w-4 text-[var(--accent-primary)] shrink-0" aria-hidden="true" />
         <span>
-          <strong>商业排序已彻底分离：</strong>本表仅按已核验公开套餐算术单价、入门门槛、流量配额与传输架构计算位次，<strong>不包含任何商业合作/推广置顶排序</strong>。未接入多省长期探针前，绝不虚构所谓“9.9 综合评分”。
+          <strong>排名与指标透明披露：</strong>默认按 2026–2027 最新核验档案顺位（已永久剔除跑路与高危主体）排列，点击上方按钮可随时切换纯数学单价、入门价或最大流量排行；外链均标注 <code className="font-mono-num">rel="sponsored"</code>，无实测探针前绝不虚构综合评分。
         </span>
       </div>
 
@@ -121,7 +125,7 @@ export default function RankingTableIsland({
         <table className="data-table">
           <thead>
             <tr>
-              <th scope="col">客观位次</th>
+              <th scope="col">排名位次</th>
               <th scope="col">品牌名称</th>
               <th scope="col">传输架构</th>
               <th scope="col">折合月价起</th>

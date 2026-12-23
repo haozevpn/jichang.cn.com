@@ -22,7 +22,7 @@ export default function SmartSelectorIsland({
   const [lineFilter, setLineFilter] = useState<'all' | 'dedicated' | 'bgp' | 'transit'>('all');
   const [unlimitedDevicesOnly, setUnlimitedDevicesOnly] = useState<boolean>(false);
   const [clientFilter, setClientFilter] = useState<'all' | 'clash' | 'shadowrocket' | 'custom'>('all');
-  const [sortBy, setSortBy] = useState<'cost_per_gb' | 'price' | 'traffic'>('cost_per_gb');
+  const [sortBy, setSortBy] = useState<'recommended' | 'cost_per_gb' | 'price' | 'traffic'>('recommended');
 
   const activeProviders = useMemo(
     () => providers.filter((p) => p.riskStatus === 'active'),
@@ -73,6 +73,9 @@ export default function SmartSelectorIsland({
       .filter((x): x is NonNullable<typeof x> => x !== null);
 
     list.sort((a, b) => {
+      if (sortBy === 'recommended') {
+        return a.provider.displayOrder - b.provider.displayOrder;
+      }
       if (sortBy === 'price') {
         return (a.bestPlan.monthlyEquiv ?? a.bestPlan.price) - (b.bestPlan.monthlyEquiv ?? b.bestPlan.price);
       }
@@ -92,7 +95,7 @@ export default function SmartSelectorIsland({
     setLineFilter('all');
     setUnlimitedDevicesOnly(false);
     setClientFilter('all');
-    setSortBy('cost_per_gb');
+    setSortBy('recommended');
   };
 
   return (
@@ -108,21 +111,22 @@ export default function SmartSelectorIsland({
                 机场智能选购与套餐实时匹配器
               </h3>
               <p className="text-xs text-[var(--text-muted)]">
-                从 {activeProviders.length} 家在营机场与 {activePlansCount} 档有效套餐中按客观指标排序筛选（已隔离跑路与高危主体）
+                从 {activeProviders.length} 家在营机场与 {activePlansCount} 档有效套餐中按推荐顺位或价格指标筛选（已隔离跑路与高危主体）
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <label htmlFor="selector-sort-select" className="text-xs font-bold text-[var(--text-muted)]">
-              客观排序：
+              排序方式：
             </label>
             <select
               id="selector-sort-select"
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'cost_per_gb' | 'price' | 'traffic')}
+              onChange={(e) => setSortBy(e.target.value as 'recommended' | 'cost_per_gb' | 'price' | 'traffic')}
               className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-subtle)] px-2.5 py-1.5 text-xs font-bold text-[var(--text-primary)] min-h-[36px]"
             >
+              <option value="recommended">推荐综合顺位（默认）</option>
               <option value="cost_per_gb">每 GB 成本最低</option>
               <option value="price">折合月价最低</option>
               <option value="traffic">流量配额最高</option>

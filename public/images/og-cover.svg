@@ -10,8 +10,8 @@
   <circle cx="174" cy="138" r="6" fill="#C9F36B"/>
   <text x="216" y="152" fill="#C9F36B" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="3">机场索引 · 专业数字目录</text>
   <text x="216" y="186" fill="#9BB3AB" font-family="system-ui, -apple-system, sans-serif" font-size="20">https://jichang.cn.com/</text>
-  <text x="116" y="295" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800">机场索引 · 机场推荐与梯子评测</text>
-  <text x="116" y="362" fill="#D5E2DD" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="500">2026-2027 稳定好用、便宜性价比专线机场推荐与梯子排行榜</text>
+  <text x="116" y="295" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="800">2026-2027 机场推荐与梯子推荐</text>
+  <text x="116" y="362" fill="#D5E2DD" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="500">46 家在营稳定专线机场排行榜、每 GB 成本对比与客户端指南</text>
   <rect x="116" y="424" width="210" height="54" rx="10" fill="#C9F36B"/>
   <text x="142" y="459" fill="#142D29" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700">48 家机场档案</text>
   <rect x="348" y="424" width="220" height="54" rx="10" fill="#1B3B35" stroke="#306057" stroke-width="1.5"/>
